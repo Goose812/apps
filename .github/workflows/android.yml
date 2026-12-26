@@ -1,0 +1,46 @@
+name: Android app
+on:
+  push:
+    branches: [main]
+    paths: ['docs/dela/**', 'native/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+    inputs:
+      try: { description: 'Start it once in an emulator', type: boolean, default: false }
+permissions:
+  contents: write
+concurrency: android
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: native } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx cap add android && node prepare.mjs
+      - name: Build
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/dela.p12
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$KEYSTORE_FILE"
+          (cd android && ./gradlew --no-daemon assembleRelease)
+          rm "$KEYSTORE_FILE"
+          cp android/app/build/outputs/apk/release/app-release.apk dela.apk
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs dela.apk
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view dela > /dev/null 2>&1 || gh release create dela --title "Dela for Android" --notes "Always the newest version. Download dela.apk and open it."
+          gh release upload dela dela.apk --clobber
+      - name: Try it
+        if: inputs.try
+        run: bash try.sh
+      - uses: actions/upload-artifact@v7
+        if: inputs.try && !cancelled()
+        with: { name: start, path: native/start.png }

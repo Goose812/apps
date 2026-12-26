@@ -1,3 +1,6 @@
 node_modules/
 screenshots/
 .claude/
+native/node_modules/
+native/android/
+*.p12

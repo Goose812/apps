@@ -8,8 +8,10 @@ let state = store.load();
 let tab = 'expenses';
 let draft = null;       // the form being filled in: { kind: 'entry' | 'group', key, ... }
 let toastTimer;
-let installer = null;    // Chrome's own install question, when it offers one
+let newer = '';           // a newer version of the Android app, when there is one
 
+const native = globalThis.Capacitor?.isNativePlatform?.() ? globalThis.Capacitor : null; // set inside the Android app
+const APK = 'https://github.com/Goose812/apps/releases/download/dela/dela.apk';
 const $ = (sel) => document.querySelector(sel);
 const uid = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -62,6 +64,8 @@ const go = (hash) => location.replace(hash);
 
 /* ── Screens ────────────────────────────────────────────────── */
 
+const update = () => newer && h`<div class="stack"><a class="link" href="${APK}">${t('update', { v: newer })}</a></div>`;
+
 const top = (backHref, right) => h`<header class="top">
   ${backHref ? h`<a href="${backHref}">${icon.back}${t('back')}</a>` : h`<span class="brand">Dela</span>`}${right}</header>`;
 
@@ -83,11 +87,11 @@ function homeScreen() {
   if (!state.groups.length) {
     return h`${top(null, right)}<main><div class="hero"><h1>${t('welcome')}</h1><p>${t('welcomeText')}</p></div>
       <div class="row"><a class="btn" href="#/new">${t('newGroup')}</a><button class="btn outline" data-a="example">${t('tryExample')}</button></div>
-      ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}</main>`;
+      ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}${update()}</main>`;
   }
   return h`${top(null, right)}<main><div class="hero"><h1>${t('groups')}</h1></div>
     <ul class="list groups">${live.map(row)}</ul>
-    ${old.length > 0 && h`<h2>${t('archived')}</h2><ul class="list">${old.map(row)}</ul>`}</main>
+    ${old.length > 0 && h`<h2>${t('archived')}</h2><ul class="list">${old.map(row)}</ul>`}${update()}</main>
     <div class="dock"><a class="btn wide" href="#/new">${t('newGroup')}</a></div>`;
 }
 
@@ -157,20 +161,16 @@ const options = (list, current) => list.map(([v, label]) => (v === current
 
 /* ── Putting it on the phone ────────────────────────────────── */
 
-const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const installed = () => !!native || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = /android/i.test(navigator.userAgent);
-const isFirefox = /firefox/i.test(navigator.userAgent);
 
 function installScreen() {
-  const steps = (kind) => h`<ol class="steps">${[1, 2, 3].map((n) => h`<li>${t(kind + n)}</li>`)}</ol>`;
-  const copy = h`<div class="row gap"><button class="btn outline" data-a="copyLink">${t('copyLink')}</button></div>`;
+  const apple = h`<ol class="steps">${[1, 2, 3].map((n) => h`<li>${t('apple' + n)}</li>`)}</ol><p class="note">${t('appleNote')}</p>
+    <div class="row gap"><button class="btn outline" data-a="copyLink">${t('copyLink')}</button></div>`;
+  const android = h`<a class="btn wide" href="${APK}">${t('download')}</a><p class="note">${t('androidNote')}</p>`;
   const body = installed() ? h`<p>${t('installedText')}</p><div class="row gap"><a class="btn" href="#/">${t('start')}</a></div>`
-    : installer ? h`<button class="btn wide" data-a="install">${t('install')}</button>`
-    : isApple ? h`${steps('apple')}<p class="note">${t('appleNote')}</p>${copy}`
-    : isAndroid && isFirefox ? steps('firefox')
-    : isAndroid ? h`${steps('android')}<p class="note">${t('androidNote')}</p>${copy}`
-    : h`<h2>iPhone</h2>${steps('apple')}<h2>Android</h2>${steps('android')}${copy}`;
+    : isApple ? apple : isAndroid ? android : h`<h2>Android</h2>${android}<h2>iPhone</h2>${apple}`;
   return h`${top('#/')}<main><div class="hero"><h1>${t('putOnPhone')}</h1></div>${body}</main>`;
 }
 
@@ -368,6 +368,7 @@ function render() {
   document.documentElement.lang = lang();
   const theme = state.settings.theme;
   document.documentElement.dataset.theme = theme !== 'auto' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  native?.nativePromise('SystemBars', 'setStyle', { style: document.documentElement.dataset.theme.toUpperCase() }); // clock and battery readable
   $('#app').innerHTML = r.view(draft).s;
   calc();
 }
@@ -383,13 +384,6 @@ function showError(message) {
 const actions = {
   undo() { const el = $('#toast'); el.classList.remove('on'); el.undo?.(); el.undo = null; },
   tab({ v }) { tab = v; render(); },
-  async install() {
-    const question = installer;
-    installer = null;     // it can only be asked once
-    question.prompt();
-    await question.userChoice;
-    render();
-  },
   copyLink() { navigator.clipboard.writeText(location.href).then(() => toast(t('copied')), () => toast(location.href)); },
   lang({ v }) { state.settings.lang = v; save(); render(); },
   theme({ v }) { state.settings.theme = v; save(); render(); },
@@ -471,13 +465,22 @@ const actions = {
     const text = [g.name, `${t('totalSpent')}: ${money(core.totals(g).total, g.currency)}`, '',
       ...(pay.length ? pay.map((p) => `${t('pays', { from: nameOf(g, p.from), to: nameOf(g, p.to) })} ${money(p.amount, g.currency)}`) : [t('noDebts')])].join('\n');
     try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
+      if (native) await native.nativePromise('Share', 'share', { text });
+      else if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
       else { await navigator.clipboard.writeText(text); toast(t('copied')); }
     } catch { /* closed the share sheet */ }
   },
-  backup() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'dela', saved: today(), groups: state.groups }, null, 1)], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: `dela-${today()}.json` });
+  async backup() {
+    const data = JSON.stringify({ app: 'dela', saved: today(), groups: state.groups }, null, 1), file = `dela-${today()}.json`;
+    if (native) {
+      try {
+        const { uri } = await native.nativePromise('Filesystem', 'writeFile', { path: file, data, directory: 'CACHE', encoding: 'utf8' });
+        await native.nativePromise('Share', 'share', { files: [uri] });
+      } catch { /* closed the share sheet */ }
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: file });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   },
@@ -572,6 +575,14 @@ store.onOutsideChange(() => { state = store.load(); render(); });
 catchUp();
 render();
 shown = location.hash;
-addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); installer = ev; if (location.hash === '#/install') render(); });
-addEventListener('appinstalled', () => { installer = null; toast(t('installedText')); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (native) {
+  native.addListener('App', 'backButton', () => {
+    if ($('#ask').open) $('#ask').close();
+    else if (/^#?\/?$/.test(location.hash)) native.nativePromise('App', 'minimizeApp', {});
+    else $('.top a').click();
+  });
+  const version = async (url) => (await (await fetch(url, { cache: 'no-store' })).json()).version;
+  Promise.all([version('https://goose812.github.io/apps/dela/version.json'), version('version.json')]).then(([theirs, mine]) => {
+    if (theirs.localeCompare(mine, 'en', { numeric: true }) > 0) { newer = theirs; if (!draft) render(); }
+  }).catch(() => { /* offline */ });
+} else if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
