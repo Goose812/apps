@@ -134,21 +134,16 @@ try {
     await b.shot(`img/dela-${lang}.png`);
   }
   await b.js('localStorage.clear()'); await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
-  await step('the storefront leads to installing', async () => {
-    await b.click('.btn', 'Install'); await b.sleep(1500); await has('Install'); // Chrome's own offer
-    await b.js(`(()=>{const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{window.asked=true};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e)})()`);
-    await b.shot('12-install-android'); await b.click('button', 'Install'); assert.equal(await b.js('window.asked'), true);
+  await step('one install button for the phone you are on', async () => {
     const { userAgent } = await b.cdp('Browser.getVersion');
-    const { identifier } = await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: "addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); e.stopImmediatePropagation(); })" });
-    await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', acceptLanguage: 'en-GB' });
-    await b.goto('dela/?i#/install'); await has('Add to Home Screen'); assert.ok(!(await b.text()).includes('Android')); await b.shot('12-install-iphone');
-    await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', acceptLanguage: 'en-GB' });
-    await b.goto('dela/?a#/install'); await b.sleep(1000); await has('Tap the three dots', 'Copy link'); await noSideScroll(); await b.shot('12-install-android-steps');
-    await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', acceptLanguage: 'en-GB' });
-    await b.goto('dela/?f#/install'); await b.sleep(1000); await has("Tap Firefox's menu button"); assert.ok(!(await b.text()).includes('Chrome')); await noSideScroll(); await b.shot('12-install-firefox');
-    await b.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    for (const [name, ua, want] of [['android', 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', 'Download for Android'], ['iphone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', 'Add to Home Screen']]) {
+      await b.cdp('Network.setUserAgentOverride', { userAgent: ua, acceptLanguage: 'en-GB' });
+      await b.goto(''); await b.sleep(300); await noSideScroll(); await b.shot(`12-store-${name}`, true);
+      await b.goto('dela/?i#/install'); await b.sleep(300); await has(want); await noSideScroll(); await b.shot(`12-install-${name}`); 
+    }
     await b.cdp('Network.setUserAgentOverride', { userAgent, acceptLanguage: 'en-GB' });
   });
+  await b.goto('dela/'); await b.sleep(300);
   await step('Chrome accepts the app as installable', async () => assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []));
   await b.goto(''); await b.click('#lang'); await has('Appar för familjen');
   await b.size(1440, 900, 1); await b.shot('13-store-desktop', true); await b.click('.btn', 'Öppna'); await b.sleep(400);
