@@ -7,7 +7,8 @@ const $ = (s) => document.querySelector(s);
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 
 // One clear button for the phone you are on; a computer shows both.
-const buttons = (a, w) => (isAndroid ? `<a class="btn" href="${a.android}">${w.android}</a><a class="btn outline" href="${a.path}">${w.open}</a>`
+const buttons = (a, w) => (a.androidOnly ? (isApple ? `<p class="muted">${w.androidOnly}</p>` : `<a class="btn" href="${a.android}">${w.android}</a>`)
+  : isAndroid ? `<a class="btn" href="${a.android}">${w.android}</a><a class="btn outline" href="${a.path}">${w.open}</a>`
   : isApple ? `<a class="btn" href="${a.path}#/install">${w.install}</a><a class="btn outline" href="${a.path}">${w.open}</a>`
   : `<a class="btn" href="${a.path}">${w.open}</a><a class="btn outline" href="${a.android}">${w.android}</a><a class="btn outline" href="${a.path}#/install">${w.iphone}</a>`);
 

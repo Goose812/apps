@@ -8,6 +8,7 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - First app: **Split** (called Dela before 0.5), cost splitting, modelled on Settle Up's features without the ads. English is the default language, Swedish a choice.
 - The old name stays on purpose in the folder `docs/dela/`, the Android app id, the storage key `dela.v1`, the release `dela` and the file `dela.apk`: installed apps look there for updates and data.
 - The family has both iPhone and Android. Android: a real app, `split.apk` in the release `dela`, built by `.github/workflows/android.yml` on every push that touches `docs/dela/` or `native/`. iPhone: Add to Home Screen from Safari (no paid Apple membership).
+- Second app: **Media**, a gallery and editor for photos, videos and PDFs. Native Kotlin in `media/`, Android only, no internet access. `media.apk` in the release `media`, built by `.github/workflows/media.yml` on every push that touches it. Read `media/README.md` first.
 - To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
 ## Sharing groups

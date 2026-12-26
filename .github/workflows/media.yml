@@ -1,0 +1,37 @@
+name: Media for Android
+on:
+  push:
+    branches: [main]
+    paths: ['media/**', 'docs/media/**', '.github/workflows/media.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: media
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: media } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - name: Test and build
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/apps.p12
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$KEYSTORE_FILE"
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease
+          rm "$KEYSTORE_FILE"
+          cp app/build/outputs/apk/release/app-release.apk media.apk
+          TOOLS="$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)"
+          "$TOOLS/apksigner" verify --print-certs media.apk | tee cert.txt
+          if grep -q "Android Debug" cert.txt; then echo "Signed with the wrong key"; exit 1; fi
+          if "$TOOLS/aapt2" dump permissions media.apk | grep -q "android.permission.INTERNET"; then echo "Media must not have internet access"; exit 1; fi
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view media > /dev/null 2>&1 || gh release create media --latest=false --title "Media for Android" --notes "Always the newest version. Download media.apk and open it."
+          gh release upload media media.apk --clobber

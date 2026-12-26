@@ -1,0 +1,7 @@
+-keep class com.tom_roush.** { *; }
+-keep class org.bouncycastle.jce.provider.** { *; }
+-keep class org.bouncycastle.jcajce.provider.** { *; }
+-dontwarn com.gemalto.jp2.**
+-dontwarn org.bouncycastle.**
+-dontwarn javax.naming.**
+-keepattributes *Annotation*, InnerClasses, SourceFile, LineNumberTable
