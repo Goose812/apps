@@ -135,7 +135,7 @@ try {
   }
   await b.js('localStorage.clear()'); await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
   await step('the storefront leads to installing', async () => {
-    await b.click('.btn', 'Put it on your phone'); await b.sleep(1500); await has('Install'); // Chrome's own offer
+    await b.click('.btn', 'Install'); await b.sleep(1500); await has('Install'); // Chrome's own offer
     await b.js(`(()=>{const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{window.asked=true};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e)})()`);
     await b.shot('12-install-android'); await b.click('button', 'Install'); assert.equal(await b.js('window.asked'), true);
     const { userAgent } = await b.cdp('Browser.getVersion');
@@ -144,6 +144,8 @@ try {
     await b.goto('dela/?i#/install'); await has('Add to Home Screen'); assert.ok(!(await b.text()).includes('Android')); await b.shot('12-install-iphone');
     await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 15; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36', acceptLanguage: 'en-GB' });
     await b.goto('dela/?a#/install'); await b.sleep(1000); await has('Tap the three dots', 'Copy link'); await noSideScroll(); await b.shot('12-install-android-steps');
+    await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', acceptLanguage: 'en-GB' });
+    await b.goto('dela/?f#/install'); await b.sleep(1000); await has("Tap Firefox's menu button"); assert.ok(!(await b.text()).includes('Chrome')); await noSideScroll(); await b.shot('12-install-firefox');
     await b.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     await b.cdp('Network.setUserAgentOverride', { userAgent, acceptLanguage: 'en-GB' });
   });

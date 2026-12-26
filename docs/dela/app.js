@@ -160,6 +160,7 @@ const options = (list, current) => list.map(([v, label]) => (v === current
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const isAndroid = /android/i.test(navigator.userAgent);
+const isFirefox = /firefox/i.test(navigator.userAgent);
 
 function installScreen() {
   const steps = (kind) => h`<ol class="steps">${[1, 2, 3].map((n) => h`<li>${t(kind + n)}</li>`)}</ol>`;
@@ -167,6 +168,7 @@ function installScreen() {
   const body = installed() ? h`<p>${t('installedText')}</p><div class="row gap"><a class="btn" href="#/">${t('start')}</a></div>`
     : installer ? h`<button class="btn wide" data-a="install">${t('install')}</button>`
     : isApple ? h`${steps('apple')}<p class="note">${t('appleNote')}</p>${copy}`
+    : isAndroid && isFirefox ? steps('firefox')
     : isAndroid ? h`${steps('android')}<p class="note">${t('androidNote')}</p>${copy}`
     : h`<h2>iPhone</h2>${steps('apple')}<h2>Android</h2>${steps('android')}${copy}`;
   return h`${top('#/')}<main><div class="hero"><h1>${t('putOnPhone')}</h1></div>${body}</main>`;
