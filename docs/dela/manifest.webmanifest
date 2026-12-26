@@ -1,6 +1,6 @@
 {
   "name": "Dela", "short_name": "Dela", "description": "Share costs, keep it simple.",
-  "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "id": "/apps/dela/", "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#ffffff", "theme_color": "#ffffff",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

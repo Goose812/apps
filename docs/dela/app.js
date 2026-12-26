@@ -8,6 +8,7 @@ let state = store.load();
 let tab = 'expenses';
 let draft = null;       // the form being filled in: { kind: 'entry' | 'group', key, ... }
 let toastTimer;
+let installer = null;    // Chrome's own install question, when it offers one
 
 const $ = (sel) => document.querySelector(sel);
 const uid = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -81,7 +82,8 @@ function homeScreen() {
   const right = h`<a href="#/settings">${t('settings')}</a>`;
   if (!state.groups.length) {
     return h`${top(null, right)}<main><div class="hero"><h1>${t('welcome')}</h1><p>${t('welcomeText')}</p></div>
-      <div class="row"><a class="btn" href="#/new">${t('newGroup')}</a><button class="btn outline" data-a="example">${t('tryExample')}</button></div></main>`;
+      <div class="row"><a class="btn" href="#/new">${t('newGroup')}</a><button class="btn outline" data-a="example">${t('tryExample')}</button></div>
+      ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}</main>`;
   }
   return h`${top(null, right)}<main><div class="hero"><h1>${t('groups')}</h1></div>
     <ul class="list groups">${live.map(row)}</ul>
@@ -153,10 +155,28 @@ const segment = (action, options, current) => h`<div class="segment" role="group
 const options = (list, current) => list.map(([v, label]) => (v === current
   ? h`<option value="${v}" selected>${label}</option>` : h`<option value="${v}">${label}</option>`));
 
+/* ── Putting it on the phone ────────────────────────────────── */
+
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(navigator.userAgent);
+
+function installScreen() {
+  const steps = (kind) => h`<ol class="steps">${[1, 2, 3].map((n) => h`<li>${t(kind + n)}</li>`)}</ol>`;
+  const copy = h`<div class="row gap"><button class="btn outline" data-a="copyLink">${t('copyLink')}</button></div>`;
+  const body = installed() ? h`<p>${t('installedText')}</p><div class="row gap"><a class="btn" href="#/">${t('start')}</a></div>`
+    : installer ? h`<button class="btn wide" data-a="install">${t('install')}</button>`
+    : isApple ? h`${steps('apple')}<p class="note">${t('appleNote')}</p>${copy}`
+    : isAndroid ? h`${steps('android')}<p class="note">${t('androidNote')}</p>${copy}`
+    : h`<h2>iPhone</h2>${steps('apple')}<h2>Android</h2>${steps('android')}${copy}`;
+  return h`${top('#/')}<main><div class="hero"><h1>${t('putOnPhone')}</h1></div>${body}</main>`;
+}
+
 function settingsScreen() {
   return h`${top('#/')}<main class="settings"><div class="hero"><h1>${t('settings')}</h1></div>
     <p class="label">${t('language')}</p>${segment('lang', [['auto', t('auto')], ['sv', 'Svenska'], ['en', 'English']], state.settings.lang)}
    <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]], state.settings.theme)}
+    ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}
     <h2>${t('data')}</h2><p class="note">${t('dataText')}</p>
     <div class="row gap"><button class="btn outline" data-a="backup">${t('backup')}</button><button class="btn outline" data-a="pickRestore">${t('restore')}</button>
     <input type="file" id="restore" accept="application/json,.json" hidden></div></main>`;
@@ -327,6 +347,7 @@ function buildGroup(g, d) {
 function route() {
   const [, a, id, sub, eid] = location.hash.split('/');
   if (a === 'settings') return { view: settingsScreen };
+  if (a === 'install') return { view: installScreen };
   if (a === 'new') return { key: 'new', draft: () => groupDraft(null), view: (d) => groupForm(null, d) };
   if (a !== 'g') return { view: homeScreen };
   const g = findGroup(id);
@@ -360,6 +381,14 @@ function showError(message) {
 const actions = {
   undo() { const el = $('#toast'); el.classList.remove('on'); el.undo?.(); el.undo = null; },
   tab({ v }) { tab = v; render(); },
+  async install() {
+    const question = installer;
+    installer = null;     // it can only be asked once
+    question.prompt();
+    await question.userChoice;
+    render();
+  },
+  copyLink() { navigator.clipboard.writeText(location.href).then(() => toast(t('copied')), () => toast(location.href)); },
   lang({ v }) { state.settings.lang = v; save(); render(); },
   theme({ v }) { state.settings.theme = v; save(); render(); },
   type({ v }) { draft.type = v; draft.error = ''; render(); },
@@ -541,4 +570,6 @@ store.onOutsideChange(() => { state = store.load(); render(); });
 catchUp();
 render();
 shown = location.hash;
+addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); installer = ev; if (location.hash === '#/install') render(); });
+addEventListener('appinstalled', () => { installer = null; toast(t('installedText')); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

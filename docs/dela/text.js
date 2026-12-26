@@ -33,6 +33,12 @@ const en = {
   data: 'Your data', dataText: 'Everything is saved on this device only. Make a backup now and then, and before you change phones.',
   backup: 'Save backup', restore: 'Restore backup', restoreAsk: 'Replace everything in the app with this backup? It has {n} groups.',
   restoreFail: "That file isn't a backup from this app.", restored: 'Backup restored', deleted: 'Deleted', repeatsAdded: 'Added {n} repeating',
+  putOnPhone: 'Put it on your phone', install: 'Install', installedText: 'Dela is installed. You find it among your other apps.', start: 'Start',
+  apple1: 'Open this page in Safari.', apple2: 'Tap the Share button. On newer iPhones it can be under the three dots.', apple3: 'Choose Add to Home Screen, then Add.',
+  appleNote: 'Do this before you add anything. The app on your home screen keeps its own data.',
+  android1: 'Open this page in Chrome.', android2: 'Tap the three dots at the top.', android3: 'Choose Add to Home screen, then Install.',
+  androidNote: "If you opened the link from a chat or another app, copy it and paste it into Chrome. If Install isn't there, Dela may already be among your apps.",
+  copyLink: 'Copy link',
   saveFail: "Couldn't save. The device may be out of space.", notFound: 'This group is no longer here.',
 };
 const sv = {
@@ -69,6 +75,12 @@ const sv = {
   data: 'Dina data', dataText: 'Allt sparas bara på den här enheten. Spara en säkerhetskopia då och då, och innan du byter telefon.',
   backup: 'Spara säkerhetskopia', restore: 'Läs in säkerhetskopia', restoreAsk: 'Ersätta allt i appen med säkerhetskopian? Den har {n} grupper.',
   restoreFail: 'Filen är inte en säkerhetskopia från den här appen.', restored: 'Säkerhetskopian är inläst', deleted: 'Borttaget', repeatsAdded: 'Lade till {n} upprepade',
+  putOnPhone: 'Lägg den på telefonen', install: 'Installera', installedText: 'Dela är installerad. Du hittar den bland dina andra appar.', start: 'Börja',
+  apple1: 'Öppna den här sidan i Safari.', apple2: 'Tryck på Dela-knappen. På nyare iPhone kan den ligga under de tre prickarna.', apple3: 'Välj Lägg till på hemskärmen och sedan Lägg till.',
+  appleNote: 'Gör det här innan du lägger in något. Appen på hemskärmen har sina egna data.',
+  android1: 'Öppna den här sidan i Chrome.', android2: 'Tryck på de tre prickarna högst upp.', android3: 'Välj Lägg till på startskärmen och sedan Installera.',
+  androidNote: 'Om du öppnade länken från en chatt eller en annan app: kopiera den och klistra in den i Chrome. Om Installera inte finns kan Dela redan ligga bland dina appar.',
+  copyLink: 'Kopiera länk',
   saveFail: 'Kunde inte spara. Enheten kan ha slut på utrymme.', notFound: 'Gruppen finns inte längre.',
 };
 export const texts = { en, sv };
