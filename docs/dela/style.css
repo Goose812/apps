@@ -37,6 +37,7 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 }
 .top a, .top button { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
 .top a:hover, .top button:hover, .top .brand { color: var(--text); }
+.top nav { display: flex; gap: 24px; }
 .top svg { width: 20px; height: 20px; margin-left: -6px; }
 
 /* The one big thing on each screen */
@@ -48,6 +49,13 @@ h1, h2 { font-weight: 400; text-wrap: balance; }
 
 h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 40px 0 8px; }
 .note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+/* Sharing */
+.hero .code { font-size: clamp(42px, 13vw, 64px); letter-spacing: .02em; font-variant-numeric: tabular-nums; margin: 8px 0 16px; white-space: nowrap; user-select: all; }
+.codebox { text-transform: uppercase; font-size: 28px; letter-spacing: .06em; }
+.codebox::placeholder { opacity: .4; }
+.notice { margin-bottom: 40px; }
+.btn:disabled { opacity: .5; cursor: default; }
 
 /* Lists */
 .steps { padding-left: 22px; }

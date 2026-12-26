@@ -1,4 +1,4 @@
-"""Draws Dela's app icons: a circle split in two."""
+"""Draws Split's app icons: a circle split in two."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 OUT = Path(__file__).parent / "docs/dela/icons"

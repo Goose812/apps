@@ -1,6 +1,6 @@
 import { apps, words } from './apps.js';
 
-let lang = localStorage.getItem('store.lang') || (navigator.language.toLowerCase().startsWith('sv') ? 'sv' : 'en');
+let lang = localStorage.getItem('store.lang') === 'sv' ? 'sv' : 'en';
 const isAndroid = /android/i.test(navigator.userAgent);
 const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const $ = (s) => document.querySelector(s);

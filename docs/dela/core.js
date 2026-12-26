@@ -182,35 +182,108 @@ export function addDueRepeats(group, today) {
   return added.length;
 }
 
+/* ── Checking data that comes from outside: backups and shared groups ── */
+
+const bad = () => { throw new Error('bad data'); };
+const str = (v) => (typeof v === 'string' ? v : bad());
+const int = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : bad());
+const num = (v) => (Number.isFinite(v) && v >= 0 ? v : bad());
+const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(str(v)) && !Number.isNaN(Date.parse(v)) ? v : bad());
+const cur = (v) => (CURRENCIES.includes(v) ? v : bad());
+const one = (v, list) => (list.includes(v) ? v : bad());
+
+const readMember = (m) => ({ id: str(m.id), name: str(m.name), weight: num(m.weight), active: m.active !== false });
+
+function readEntry(e, who = str) {
+  return {
+    id: str(e.id), type: one(e.type, ['expense', 'income', 'transfer']), title: str(e.title),
+    amount: int(e.amount), currency: cur(e.currency), rate: num(e.rate), date: date(e.date),
+    payers: e.payers.map((p) => ({ id: who(p.id), amount: int(p.amount) })),
+    split: {
+      mode: one(e.split.mode, ['equal', 'shares', 'exact']),
+      parts: e.split.parts.map((p) => ({ id: who(p.id), value: num(p.value) })),
+    },
+    repeat: e.repeat ? { every: one(e.repeat.every, ['week', 'month', 'year']), last: e.repeat.last ? date(e.repeat.last) : null } : null,
+    created: num(e.created ?? 0),
+  };
+}
+
 /** Checks a backup file before it replaces anything. Returns clean data or throws. */
 export function readBackup(text) {
-  const bad = () => { throw new Error('bad backup'); };
   const data = JSON.parse(text);
   if (data?.app !== 'dela' || !Array.isArray(data.groups)) bad();
-  const str = (v) => (typeof v === 'string' ? v : bad());
-  const int = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : bad());
-  const num = (v) => (Number.isFinite(v) && v >= 0 ? v : bad());
-  const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(str(v)) && !Number.isNaN(Date.parse(v)) ? v : bad());
-  const cur = (v) => (CURRENCIES.includes(v) ? v : bad());
-  const one = (v, list) => (list.includes(v) ? v : bad());
   return data.groups.map((g) => {
-    const members = g.members.map((m) => ({ id: str(m.id), name: str(m.name), weight: num(m.weight), active: m.active !== false }));
+    const members = g.members.map(readMember);
     const ids = members.map((m) => m.id);
-    const who = (v) => one(v, ids);
     return {
       id: str(g.id), name: str(g.name), currency: cur(g.currency), simplify: g.simplify !== false,
       archived: g.archived === true, me: ids.includes(g.me) ? g.me : null, members,
-      entries: g.entries.map((e) => ({
-        id: str(e.id), type: one(e.type, ['expense', 'income', 'transfer']), title: str(e.title),
-        amount: int(e.amount), currency: cur(e.currency), rate: num(e.rate), date: date(e.date),
-        payers: e.payers.map((p) => ({ id: who(p.id), amount: int(p.amount) })),
-        split: {
-          mode: one(e.split.mode, ['equal', 'shares', 'exact']),
-          parts: e.split.parts.map((p) => ({ id: who(p.id), value: num(p.value) })),
-        },
-        repeat: e.repeat ? { every: one(e.repeat.every, ['week', 'month', 'year']), last: e.repeat.last ? date(e.repeat.last) : null } : null,
-        created: num(e.created ?? 0),
-      })),
+      entries: g.entries.map((e) => readEntry(e, (v) => one(v, ids))),
     };
   });
+}
+
+/** A group as it goes into a backup: without what belongs to the sharing. */
+export const plain = ({ id, name, currency, simplify, archived, me, members, entries }) => ({
+  id, name, currency, simplify, archived, me, members: members.map(readMember), entries });
+
+/* ── Shared groups ──────────────────────────────────────────────────────
+ * Each phone keeps its own full copy. `g.out` marks what was changed here and hasn't reached the others yet:
+ * 'name', 'simplify', 'm/<member id>' and 'e/<entry id>'. Marked things keep this phone's version until they are sent. */
+
+export const usedMembers = (g) => new Set(g.entries.flatMap((e) => [...e.payers, ...e.split.parts].map((p) => p.id)));
+
+export const memberDoc = ({ name, weight, active, n }) => ({ name, weight, active, n });
+
+/** Puts an edited group form into the group. Only what was changed in the form counts, so others' changes in the meantime stay. */
+export function applyEdit(g, before, next) {
+  const changed = [];
+  for (const k of ['name', 'currency', 'simplify']) if (before[k] !== next[k]) { g[k] = next[k]; changed.push(k); }
+  const was = new Map(before.members.map((m) => [m.id, m]));
+  let n = Math.max(-1, ...g.members.map((m, i) => m.n ?? i));
+  for (const m of next.members) {
+    const b = was.get(m.id);
+    if (b && b.name === m.name && b.weight === m.weight && b.active === m.active) continue;
+    const i = g.members.findIndex((x) => x.id === m.id);
+    if (i >= 0) g.members[i] = { ...g.members[i], ...m }; else g.members.push({ ...m, n: ++n });
+    changed.push(`m/${m.id}`);
+  }
+  const keep = new Set(next.members.map((m) => m.id)), used = usedMembers(g);
+  for (const id of was.keys()) {
+    if (keep.has(id) || used.has(id)) continue;
+    g.members = g.members.filter((m) => m.id !== id);
+    changed.push(`m/${id}`);
+  }
+  if (before.me !== next.me) g.me = next.me;
+  return changed;
+}
+
+/** Brings in what the others have done: `doc` is the shared group, `docs` its entries. Throws if the group can't be read. */
+export function merge(g, doc, docs) {
+  const mine = (key) => g.out[key] !== undefined;
+  const members = new Map(Object.entries(doc.members).map(([id, m]) => [id, { ...readMember({ ...m, id }), n: num(m.n ?? 0) }]));
+  const here = new Map(g.members.map((m) => [m.id, m]));
+  const entries = new Map(), out = { ...g.out };
+  let unread = 0;
+  for (const raw of docs) {
+    try { const e = readEntry(raw); if (!mine(`e/${e.id}`)) entries.set(e.id, e); } catch { unread++; }
+  }
+  for (const e of g.entries) if (mine(`e/${e.id}`)) entries.set(e.id, e);
+  const list = [...entries.values()].sort((a, b) => a.created - b.created || (a.id < b.id ? -1 : 1));
+  const used = usedMembers({ entries: list });
+  for (const key of Object.keys(out)) {
+    if (!key.startsWith('m/')) continue;
+    const id = key.slice(2);
+    if (here.has(id)) members.set(id, here.get(id));
+    else if (used.has(id) && members.has(id)) delete out[key]; // removed here, but someone else has used them since
+    else members.delete(id);
+  }
+  // Money for someone who was removed on another phone must still count.
+  for (const id of used) if (!members.has(id)) members.set(id, { id, name: here.get(id)?.name ?? '?', weight: 1, active: false, n: 1e6 });
+  const next = {
+    currency: cur(doc.currency), name: mine('name') ? g.name : str(doc.name), simplify: mine('simplify') ? g.simplify : doc.simplify !== false,
+    members: [...members.values()].sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1)), entries: list, out, unread,
+  };
+  if (!members.has(g.me)) next.me = null;
+  return Object.assign(g, next);
 }

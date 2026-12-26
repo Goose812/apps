@@ -1,21 +1,24 @@
 import * as core from './core.js';
 import { texts } from './text.js';
 import * as store from './store.js';
+import * as sharing from './share.js';
 
 /* ── Basics ─────────────────────────────────────────────────── */
 
 let state = store.load();
 let tab = 'expenses';
-let draft = null;       // the form being filled in: { kind: 'entry' | 'group', key, ... }
+let draft = null;       // the form being filled in: { kind: 'entry' | 'group' | 'join', key, ... }
 let toastTimer;
 let newer = '';           // a newer version of the Android app, when there is one
+let busy = false;         // waiting for an answer from the shared groups
+let phoneList = null;     // { id: group, list } on the share screen
 
 const native = globalThis.Capacitor?.isNativePlatform?.() ? globalThis.Capacitor : null; // set inside the Android app
-const APK = 'https://github.com/Goose812/apps/releases/download/dela/dela.apk';
+const APK = 'https://github.com/Goose812/apps/releases/download/dela/split.apk';
 const $ = (sel) => document.querySelector(sel);
 const uid = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-const lang = () => (state.settings.lang !== 'auto' ? state.settings.lang : navigator.language.toLowerCase().startsWith('sv') ? 'sv' : 'en');
+const lang = () => (state.settings.lang === 'sv' ? 'sv' : 'en');
 const t = (key, v = {}) => texts[lang()][key].replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const locale = () => (lang() === 'sv' ? 'sv-SE' : 'en-GB');
 const money = core.formatMoney;
@@ -67,7 +70,7 @@ const go = (hash) => location.replace(hash);
 const update = () => newer && h`<div class="stack"><a class="link" href="${APK}">${t('update', { v: newer })}</a></div>`;
 
 const top = (backHref, right) => h`<header class="top">
-  ${backHref ? h`<a href="${backHref}">${icon.back}${t('back')}</a>` : h`<span class="brand">Dela</span>`}${right}</header>`;
+  ${backHref ? h`<a href="${backHref}">${icon.back}${t('back')}</a>` : h`<span class="brand">Split</span>`}<nav>${right}</nav></header>`;
 
 function myStatus(g) {
   const v = g.me ? core.balances(g).get(g.me) : 0;
@@ -86,22 +89,68 @@ function homeScreen() {
   const right = h`<a href="#/settings">${t('settings')}</a>`;
   if (!state.groups.length) {
     return h`${top(null, right)}<main><div class="hero"><h1>${t('welcome')}</h1><p>${t('welcomeText')}</p></div>
-      <div class="row"><a class="btn" href="#/new">${t('newGroup')}</a><button class="btn outline" data-a="example">${t('tryExample')}</button></div>
-      ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}${update()}</main>`;
+      <div class="row"><a class="btn" href="#/new">${t('newGroup')}</a>${sharing.available && h`<a class="btn outline" href="#/join">${t('join')}</a>`}</div>
+      <div class="stack"><button class="link" data-a="example">${t('tryExample')}</button>
+      ${!installed() && h`<a class="link" href="#/install">${t('putOnPhone')}</a>`}</div>${update()}</main>`;
   }
   return h`${top(null, right)}<main><div class="hero"><h1>${t('groups')}</h1></div>
     <ul class="list groups">${live.map(row)}</ul>
-    ${old.length > 0 && h`<h2>${t('archived')}</h2><ul class="list">${old.map(row)}</ul>`}${update()}</main>
+    ${old.length > 0 && h`<h2>${t('archived')}</h2><ul class="list">${old.map(row)}</ul>`}
+    ${sharing.available && h`<div class="stack"><a class="link" href="#/join">${t('join')}</a></div>`}${update()}</main>
     <div class="dock"><a class="btn wide" href="#/new">${t('newGroup')}</a></div>`;
 }
 
 function groupScreen(g) {
   const s = myStatus(g);
-  return h`${top('#/', h`<a href="#/g/${g.id}/edit">${t('edit')}</a>`)}<main>
-    <div class="hero"><h1>${g.name}</h1><p class="over">${s.label}</p><p class="big">${s.text}</p></div>
+  const right = !g.lost && h`${sharing.available && h`<a href="#/g/${g.id}/share">${t('shareGroup')}</a>`}<a href="#/g/${g.id}/edit">${t('edit')}</a>`;
+  return h`${top('#/', right)}<main>
+    <div class="hero"><h1>${g.name}</h1><p class="over">${s.label}</p><p class="big">${s.text}</p>
+    ${sharing.waiting(g) && !g.lost && h`<p>${t('waiting')}</p>`}${g.unread > 0 && h`<p class="minus" role="alert">${t('unread', { n: g.unread })}</p>`}</div>
+    ${g.lost && h`<div class="notice"><p>${t('lost')}</p><div class="row gap"><a class="btn" href="#/join">${t('join')}</a><button class="btn outline" data-a="leave">${t('removeHere')}</button></div></div>`}
     <div class="tabs" role="tablist">${['expenses', 'balances'].map((k) => h`<button role="tab" aria-selected="${String(tab === k)}" data-a="tab" data-v="${k}">${t(k)}</button>`)}</div>
     ${tab === 'expenses' ? expenseList(g) : balanceList(g)}</main>
-    <div class="dock"><a class="btn wide" href="#/g/${g.id}/new">${t('addExpense')}</a></div>`;
+    ${!g.lost && h`<div class="dock"><a class="btn wide" href="#/g/${g.id}/new">${t('addExpense')}</a></div>`}`;
+}
+
+/* ── Sharing ────────────────────────────────────────────────── */
+
+const showCode = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
+
+function shareScreen(g) {
+  const wide = (action, label) => h`<div class="dock"><button class="btn wide" data-a="${action}" ${busy ? new Html('disabled') : ''}>${busy ? t('busy') : label}</button></div>`;
+  if (!g.shared) return h`${top(`#/g/${g.id}`)}<main><div class="hero"><h1>${t('shareTitle', { name: g.name })}</h1><p>${t('shareText')}</p></div></main>${wide('shareGroup', t('getCode'))}`;
+  const works = g.invite?.expires > Date.now();
+  if (phoneList?.id !== g.id) { phoneList = { id: g.id, list: null }; loadPhones(g); }
+  const phone = (p) => h`<li class="item"><span><strong>${p.member && g.members.some((m) => m.id === p.member) ? nameOf(g, p.member) : t('nobody')}</strong>
+    ${p.mine && h`<small>${t('thisPhone')}</small>`}</span>${!p.mine && h`<button class="btn outline small" data-a="removePhone" data-id="${p.id}">${t('remove')}</button>`}</li>`;
+  return h`${top(`#/g/${g.id}`)}<main><div class="hero">${works ? h`<p>${t('groupCode', { name: g.name })}</p><h1 class="code">${showCode(g.invite.code)}</h1>
+      <p>${t('codeText', { time: new Date(g.invite.expires).toLocaleString(locale(), { weekday: 'long', hour: '2-digit', minute: '2-digit' }) })}</p>` : h`<h1>${t('shareTitle', { name: g.name })}</h1><p>${t('shareText')}</p>`}</div>
+    <h2>${t('phones')}</h2>${phoneList.list ? h`<ul class="list">${phoneList.list.map(phone)}</ul>` : h`<p class="note">${t(phoneList.failed ? 'needNet' : 'busy')}</p>`}
+    <p class="note">${t('phonesText')}</p>
+    <div class="stack"><button class="link danger" data-a="leave">${t('leave')}</button></div></main>
+    ${works ? wide('sendCode', t('sendCode')) : wide('shareGroup', t('getCode'))}`;
+}
+
+async function loadPhones(g) {
+  const mine = phoneList;
+  try { mine.list = await sharing.phones(g); } catch { mine.failed = true; }
+  if (phoneList === mine && location.hash.endsWith('/share')) render();
+}
+
+const joinScreen = (d) => h`${top('#/')}<main><div class="hero"><h1>${t('join')}</h1><p>${t('joinText')}</p></div><form id="form" novalidate autocomplete="off">
+    <label class="field"><span>${t('code')}</span><input class="codebox" data-f="code" maxlength="12" placeholder="ABCD-2345" value="${d.code}" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+    <button hidden></button></form></main>
+    <div class="dock"><p class="error" role="alert">${d.error}</p><button class="btn wide" data-a="joinGroup" ${busy ? new Html('disabled') : ''}>${busy ? t('busy') : t('joinDo')}</button></div>`;
+
+const whoScreen = (g) => h`${top(`#/g/${g.id}`)}<main><div class="hero"><p>${g.name}</p><h1>${t('who')}</h1></div>
+    <ul class="list">${g.members.filter((m) => m.active).map((m) => h`<li><button class="item" data-a="iAm" data-id="${m.id}"><strong>${m.name}</strong></button></li>`)}
+    <li><button class="item" data-a="iAm" data-id=""><strong>${t('notListed')}</strong><small>${t('notListedText')}</small></button></li></ul></main>`;
+
+/** Runs something that needs the internet, with the button showing that it's working. */
+async function online(work) {
+  if (busy) return false;
+  busy = true; render();
+  try { await work(); return true; } catch (e) { console.warn(e); toast(t('needNet')); return false; } finally { busy = false; render(); }
 }
 
 function expenseList(g) {
@@ -176,10 +225,10 @@ function installScreen() {
 
 function settingsScreen() {
   return h`${top('#/')}<main class="settings"><div class="hero"><h1>${t('settings')}</h1></div>
-    <p class="label">${t('language')}</p>${segment('lang', [['auto', t('auto')], ['sv', 'Svenska'], ['en', 'English']], state.settings.lang)}
+    <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska']], lang())}
    <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]], state.settings.theme)}
     ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}
-    <h2>${t('data')}</h2><p class="note">${t('dataText')}</p>
+    <h2>${t('data')}</h2><p class="note">${t('dataText')}</p>${sharing.available && h`<p class="note">${t('dataShared')}</p>`}
     <div class="row gap"><button class="btn outline" data-a="backup">${t('backup')}</button><button class="btn outline" data-a="pickRestore">${t('restore')}</button>
     <input type="file" id="restore" accept="application/json,.json" hidden></div></main>`;
 }
@@ -292,8 +341,9 @@ function buildEntry(g, d) {
   let repeat = null;
   if (!transfer && d.repeat !== 'never') {
     const same = d.oldRepeat?.every === d.repeat && d.oldDate === d.date;
+    const last = g.entries.find((e) => e.id === d.id)?.repeat?.last ?? d.oldRepeat?.last; // may have moved on while the form was open
     // A changed schedule only counts from today, so it can't fill in the past a second time.
-    repeat = { every: d.repeat, last: same ? d.oldRepeat.last : d.oldRepeat ? today() : null };
+    repeat = { every: d.repeat, last: same ? last ?? null : d.oldRepeat ? today() : null };
   }
   return { id: d.id ?? uid(), type: d.type, title: transfer ? '' : d.title.trim(), amount, currency: d.currency, rate, date: d.date, payers, split, repeat, created: d.created ?? Date.now() };
 }
@@ -305,16 +355,17 @@ function groupDraft(g) {
     kind: 'group', id: g?.id ?? null, name: g?.name ?? '', currency: g?.currency ?? state.groups.at(-1)?.currency ?? 'SEK', simplify: g?.simplify ?? true, error: '',
     members: g ? g.members.map((m) => ({ ...m, weight: String(m.weight).replace('.', ',') })) : [0, 1].map(() => ({ id: uid(), name: '', weight: '1', active: true })),
     me: g ? g.me : 0,
+    before: g && structuredClone({ name: g.name, currency: g.currency, simplify: g.simplify, me: g.me, members: g.members }),
   };
 }
 
 function groupForm(g, d) {
-  const used = new Set(g?.entries.flatMap((e) => [...e.payers, ...e.split.parts].map((p) => p.id)));
+  const used = g ? core.usedMembers(g) : new Set();
   if (d.me === 0) d.me = d.members[0].id;
   return h`${top(g ? `#/g/${g.id}` : '#/')}<main><div class="hero"><h1>${t(g ? 'editGroup' : 'newGroup')}</h1></div><form id="form" novalidate autocomplete="off">
     <label class="field"><span>${t('groupName')}</span><input data-f="name" maxlength="60" placeholder="${t('groupNameEx')}" value="${d.name}" autocapitalize="sentences"></label>
-    <label class="field"><span>${t('currency')}</span><select data-f="currency" ${g?.entries.length ? new Html('disabled') : ''}>${options(core.CURRENCIES.map((c) => [c, c]), d.currency)}</select></label>
-    ${g?.entries.length > 0 && h`<p class="note">${t('currencyLocked')}</p>`}
+    <label class="field"><span>${t('currency')}</span><select data-f="currency" ${g?.entries.length || g?.shared ? new Html('disabled') : ''}>${options(core.CURRENCIES.map((c) => [c, c]), d.currency)}</select></label>
+    ${g?.shared ? h`<p class="note">${t('currencyShared')}</p>` : g?.entries.length > 0 && h`<p class="note">${t('currencyLocked')}</p>`}
     <h2>${t('members')}</h2>
     <ul class="members">${d.members.map((m, i) => h`<li><label><span class="label">${t('name')}</span><input data-f="mname" data-i="${i}" maxlength="40" value="${m.name}" autocapitalize="words"></label>
       <label><span class="label">${t('share')}</span><input data-f="mweight" data-i="${i}" inputmode="decimal" value="${m.weight}"></label>
@@ -324,7 +375,7 @@ function groupForm(g, d) {
     <p class="note">${t('shareHelp')}</p>
     <label class="field"><span>${t('me')}</span><select data-f="me">${options([['', t('nobody')], ...d.members.map((m, i) => [m.id, m.name || `${t('name')} ${i + 1}`])], d.me ?? '')}</select></label>
     <label class="check"><input type="checkbox" data-f="simplify" ${d.simplify ? new Html('checked') : ''}><span>${t('simplify')}<small>${t('simplifyText')}</small></span></label>
-    ${g && h`<div class="stack"><button type="button" class="link" data-a="archive">${t(g.archived ? 'unarchive' : 'archive')}</button><button type="button" class="link danger" data-a="deleteGroup">${t('deleteGroup')}</button></div>`}
+    ${g && h`<div class="stack"><button type="button" class="link" data-a="archive">${t(g.archived ? 'unarchive' : 'archive')}</button>${g.shared ? h`<button type="button" class="link danger" data-a="leave">${t('leave')}</button>` : h`<button type="button" class="link danger" data-a="deleteGroup">${t('deleteGroup')}</button>`}</div>`}
     <button hidden></button></form></main>
     <div class="dock"><p class="error" role="alert">${d.error}</p><button class="btn wide" data-a="saveGroup">${t(g ? 'save' : 'create')}</button></div>`;
 }
@@ -339,7 +390,7 @@ function buildGroup(g, d) {
   if (members.some((m) => !m.weight)) fail('errShare');
   if (!members.some((m) => m.active)) fail('errParts');
   return {
-    id: uid(), entries: [], archived: false, ...g, name: d.name.trim(), currency: d.currency, simplify: d.simplify,
+    id: g?.id ?? uid(), entries: [], archived: false, name: d.name.trim(), currency: d.currency, simplify: d.simplify,
     members, me: members.some((m) => m.id === d.me) ? d.me : null,
   };
 }
@@ -351,9 +402,13 @@ function route() {
   if (a === 'settings') return { view: settingsScreen };
   if (a === 'install') return { view: installScreen };
   if (a === 'new') return { key: 'new', draft: () => groupDraft(null), view: (d) => groupForm(null, d) };
+  if (a === 'join' && sharing.available) return { key: 'join', draft: () => ({ kind: 'join', code: '', error: '' }), view: joinScreen };
   if (a !== 'g') return { view: homeScreen };
   const g = findGroup(id);
   if (!g) return { view: () => h`${top('#/')}<main><div class="hero"><h1>${t('notFound')}</h1></div></main>` };
+  if (g.lost) return { g, view: () => groupScreen(g) };
+  if (sub === 'share' && sharing.available) return { g, view: () => shareScreen(g) };
+  if (sub === 'who') return { g, view: () => whoScreen(g) };
   if (sub === 'edit') return { g, key: `edit${id}`, draft: () => groupDraft(g), view: (d) => groupForm(g, d) };
   if (sub === 'new') return { g, key: `add${id}`, draft: () => entryDraft(g), view: (d) => entryScreen(g, d) };
   const e = sub === 'e' && g.entries.find((x) => x.id === decodeURIComponent(eid));
@@ -410,20 +465,28 @@ const actions = {
 
   saveEntry() {
     const { g } = route();
+    if (!g || g.lost) return go(g ? `#/g/${g.id}` : '#/');
     let e;
     try { e = buildEntry(g, draft); } catch (err) { return showError(err.message); }
     const i = g.entries.findIndex((x) => x.id === e.id);
     if (i >= 0) g.entries[i] = e; else g.entries.push(e);
-    core.addDueRepeats(g, today());
+    if (!g.shared) core.addDueRepeats(g, today()); // for shared groups share.js does it
+    sharing.touch(g, `e/${e.id}`);
     save(); store.keep();
     tab = e.type === 'transfer' ? 'balances' : 'expenses';
     go(`#/g/${g.id}`);
   },
   deleteEntry() {
     const { g, e } = route();
+    if (!e) return go(g ? `#/g/${g.id}` : '#/'); // someone else just deleted it
     g.entries = g.entries.filter((x) => x !== e);
+    sharing.touch(g, `e/${e.id}`);
     save(); go(`#/g/${g.id}`);
-    toast(t('deleted'), () => { findGroup(g.id)?.entries.push(e); save(); render(); });
+    toast(t('deleted'), () => {
+      const now = findGroup(g.id);
+      if (!now || now.entries.some((x) => x.id === e.id)) return;
+      now.entries.push(e); sharing.touch(now, `e/${e.id}`); save(); render();
+    });
   },
   duplicate() {
     const { g, e } = route();
@@ -448,7 +511,11 @@ const actions = {
     const { g } = route();
     let next;
     try { next = buildGroup(g, draft); } catch (err) { return showError(err.message); }
-    if (g) Object.assign(g, next); else { state.groups.push(next); tab = 'expenses'; }
+    if (g) {
+      const me = g.me;
+      sharing.touch(g, ...core.applyEdit(g, draft.before, next));
+      if (g.me !== me) sharing.setMe(g);
+    } else { state.groups.push(next); tab = 'expenses'; }
     save(); store.keep(); go(`#/g/${next.id}`);
   },
   archive() { const { g } = route(); g.archived = !g.archived; save(); go('#/'); },
@@ -457,6 +524,57 @@ const actions = {
     if (!(await ask(t('deleteGroupAsk', { name: g.name }), t('delete')))) return;
     state.groups = state.groups.filter((x) => x !== g);
     save(); go('#/');
+  },
+
+  async shareGroup() {
+    const { g } = route();
+    const ok = await online(async () => {
+      if (!g.shared) { await sharing.share(g, uid()); save(); }
+      history.replaceState(null, '', `#/g/${g.id}/share`);
+      await sharing.invite(g); save();
+    });
+    if (ok) store.keep();
+  },
+  async sendCode() {
+    const { g } = route(), code = showCode(g.invite.code);
+    const text = t('codeMessage', { name: g.name, code, url: 'https://goose812.github.io/apps/' });
+    try {
+      if (native) await native.nativePromise('Share', 'share', { text });
+      else if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });
+      else { await navigator.clipboard.writeText(text); toast(t('copied')); }
+    } catch { /* closed the share sheet */ }
+  },
+  async joinGroup() {
+    const d = draft;
+    if (d.code.replace(/[^a-z0-9]/gi, '').length !== 8) return showError(t('errCode'));
+    let g;
+    if (!(await online(async () => { g = await sharing.join(d.code); }))) return;
+    if (!g) return showError(t('errCodeWrong'));
+    if (!findGroup(g.id)) state.groups.push(g);
+    save(); store.keep(); sharing.sync();
+    go(`#/g/${g.id}${g.me ? '' : '/who'}`);
+  },
+  iAm({ id }) {
+    const { g } = route();
+    g.me = id || null;
+    save(); sharing.setMe(g); go(`#/g/${g.id}`);
+  },
+  async removePhone({ id }) {
+    const { g } = route();
+    if (!(await ask(t('removePhoneAsk'), t('remove')))) return;
+    await online(async () => { await sharing.removePhone(g, id); save(); });
+    phoneList = null; render();
+  },
+  async leave() {
+    const { g } = route();
+    let alone = false;
+    if (!g.lost && !(await online(async () => { alone = (await sharing.phones(g)).every((p) => p.mine); }))) return;
+    if (!(await ask(t(alone ? 'leaveLastAsk' : g.lost ? 'removeHereAsk' : 'leaveAsk', { name: g.name }), t(g.lost ? 'removeHere' : 'leave')))) return;
+    await online(async () => {
+      await sharing.leave(g);
+      state.groups = state.groups.filter((x) => x.id !== g.id);
+      save(); sharing.sync(); go('#/');
+    });
   },
 
   async share() {
@@ -471,7 +589,7 @@ const actions = {
     } catch { /* closed the share sheet */ }
   },
   async backup() {
-    const data = JSON.stringify({ app: 'dela', saved: today(), groups: state.groups }, null, 1), file = `dela-${today()}.json`;
+    const data = JSON.stringify({ app: 'dela', saved: today(), groups: state.groups.map(core.plain) }, null, 1), file = `split-${today()}.json`;
     if (native) {
       try {
         const { uri } = await native.nativePromise('Filesystem', 'writeFile', { path: file, data, directory: 'CACHE', encoding: 'utf8' });
@@ -491,8 +609,9 @@ const actions = {
 async function restore(file) {
   let groups;
   try { groups = core.readBackup(await file.text()); } catch { return toast(t('restoreFail')); }
-  if (!(await ask(t('restoreAsk', { n: groups.length }), t('restore')))) return;
-  state.groups = groups;
+  const shared = state.groups.filter((g) => g.shared); // these live on, whatever is in the backup
+  if (!(await ask(t(shared.length ? 'restoreAskShared' : 'restoreAsk', { n: groups.length }), t('restore')))) return;
+  state.groups = [...shared, ...groups.filter((g) => !shared.some((s) => s.id === g.id))];
   save(); render(); toast(t('restored'));
 }
 
@@ -519,7 +638,7 @@ document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]');
   if (el) actions[el.dataset.a](el.dataset);
 });
-document.addEventListener('submit', (ev) => { ev.preventDefault(); actions[draft.kind === 'entry' ? 'saveEntry' : 'saveGroup'](); });
+document.addEventListener('submit', (ev) => { ev.preventDefault(); actions[{ entry: 'saveEntry', group: 'saveGroup', join: 'joinGroup' }[draft.kind]](); });
 
 document.addEventListener('input', (ev) => {
   const el = ev.target, { f, id, i } = el.dataset;
@@ -555,7 +674,7 @@ document.addEventListener('input', (ev) => {
 document.addEventListener('change', (ev) => { if (ev.target.id === 'restore' && ev.target.files[0]) restore(ev.target.files[0]); });
 
 function catchUp() {
-  const n = state.groups.filter((g) => !g.archived).reduce((a, g) => a + core.addDueRepeats(g, today()), 0);
+  const n = state.groups.filter((g) => !g.archived && !g.shared).reduce((a, g) => a + core.addDueRepeats(g, today()), 0);
   if (n) { save(); toast(t('repeatsAdded', { n })); }
   return n;
 }
@@ -566,6 +685,7 @@ addEventListener('hashchange', () => {
   if (location.hash !== shown) scrollTo(0, 0);
   if (!location.hash.startsWith('#/g/')) tab = 'expenses';
   shown = location.hash;
+  if (!location.hash.endsWith('/share')) phoneList = null;
   if (location.hash.endsWith('/new') && location.hash.includes('/g/')) $('[data-f="amount"]')?.focus();
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && catchUp() && !draft) render(); });
@@ -575,6 +695,11 @@ store.onOutsideChange(() => { state = store.load(); render(); });
 catchUp();
 render();
 shown = location.hash;
+sharing.begin({
+  groups: () => state.groups, today,
+  changed() { save(); if (!draft && !$('#ask').open) render(); },
+  refused() { toast(t('refused')); },
+});
 if (native) {
   native.addListener('App', 'backButton', () => {
     if ($('#ask').open) $('#ask').close();

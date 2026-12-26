@@ -1,4 +1,4 @@
-// Turns the freshly made Android project into Dela: version, icon, start screen and signing.
+// Turns the freshly made Android project into Split: version, icon, start screen and signing.
 import { readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 
 const app = 'android/app/', res = `${app}src/main/res/`;
@@ -39,4 +39,4 @@ change(`${res}values/ic_launcher_background.xml`, [[/#FFFFFF/i, '#111111']]);
 change(`${res}values/styles.xml`, [[/<item name="android:background">@drawable\/splash<\/item>/, `<item name="windowSplashScreenBackground">#111111</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>`]]);
-console.log(`Dela ${version}`);
+console.log(`Split ${version}`);

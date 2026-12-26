@@ -100,3 +100,71 @@ test('backups: good ones come back the same, broken ones are refused', () => {
   assert.throws(() => c.readBackup('{}'));
   assert.throws(() => c.readBackup('not json'));
 });
+
+/* Shared groups. `cloud` is what Firebase holds, and each phone has its own copy with its own marks. */
+const cloudOf = (g) => ({ doc: { name: g.name, currency: g.currency, simplify: g.simplify, members: Object.fromEntries(g.members.map((m, n) => [m.id, { name: m.name, weight: m.weight, active: m.active, n }])) }, docs: structuredClone(g.entries) });
+const phoneWith = (cloud) => c.merge({ id: 'g', me: null, archived: false, shared: true, members: [], entries: [], out: {} }, cloud.doc, cloud.docs);
+const sendAll = (g, cloud) => {
+  for (const k of Object.keys(g.out)) {
+    const id = k.slice(2);
+    if (k.startsWith('e/')) { cloud.docs = cloud.docs.filter((e) => e.id !== id); const e = g.entries.find((x) => x.id === id); if (e) cloud.docs.push(structuredClone(e)); }
+    else if (k.startsWith('m/')) { const m = g.members.find((x) => x.id === id); if (m) cloud.doc.members[id] = c.memberDoc(m); else delete cloud.doc.members[id]; }
+    else cloud.doc[k] = g[k];
+  }
+  g.out = {};
+};
+const get = (g, cloud) => c.merge(g, structuredClone(cloud.doc), structuredClone(cloud.docs));
+
+test('shared: a group arrives with the same balances', () => {
+  const g = group([expense(), expense({ id: 'f', amount: 10001, payers: [{ id: 'b', amount: 10001 }] })]);
+  const other = phoneWith(cloudOf(g));
+  assert.deepEqual(obj(c.balances(other)), obj(c.balances(g)));
+  assert.deepEqual(c.payments(other), c.payments(g));
+  assert.equal(other.unread, 0);
+});
+
+test('shared: two phones add, change and delete offline, and end up the same', () => {
+  const cloud = cloudOf(group([expense(), expense({ id: 'old', created: 1 })]));
+  const a = phoneWith(cloud), b = phoneWith(cloud);
+  a.entries.push(expense({ id: 'x', created: 2, amount: 500, payers: [{ id: 'a', amount: 500 }] })); a.out['e/x'] = 1;
+  b.entries.push(expense({ id: 'y', created: 3, amount: 700, payers: [{ id: 'b', amount: 700 }] })); b.out['e/y'] = 1;
+  b.entries = b.entries.filter((e) => e.id !== 'old'); b.out['e/old'] = 2;
+  sendAll(a, cloud);
+  get(b, cloud);
+  assert.deepEqual(b.entries.map((e) => e.id), ['e', 'x', 'y']); // its own changes are kept while they wait
+  sendAll(b, cloud); get(a, cloud); get(b, cloud);
+  assert.deepEqual(a.entries, b.entries);
+  assert.deepEqual(a.entries.map((e) => e.id), ['e', 'x', 'y']);
+  assert.equal([...c.balances(a).values()].reduce((x, y) => x + y, 0), 0);
+});
+
+test('shared: editing a group keeps what others changed in the meantime', () => {
+  const cloud = cloudOf(group([]));
+  const a = phoneWith(cloud), b = phoneWith(cloud);
+  const form = structuredClone(a); // a has the form open
+  b.members.push({ id: 'd', name: 'd', weight: 1, active: true, n: 3 }); b.out['m/d'] = 1; sendAll(b, cloud); get(a, cloud);
+  const next = { ...structuredClone(form), name: 'new', members: [...structuredClone(form.members), { id: 'z', name: 'z', weight: 2, active: true }] };
+  assert.deepEqual(c.applyEdit(a, form, next), ['name', 'm/z']);
+  assert.deepEqual(a.members.map((m) => m.id), ['a', 'b', 'c', 'd', 'z']);
+  assert.equal(a.members[4].n, 4);
+});
+
+test('shared: nobody with money in the group disappears', () => {
+  const cloud = cloudOf(group([]));
+  const a = phoneWith(cloud), b = phoneWith(cloud);
+  // a removes c while b adds something c shares
+  assert.deepEqual(c.applyEdit(a, structuredClone(a), { ...a, members: a.members.slice(0, 2) }), ['m/c']); a.out['m/c'] = 1;
+  b.entries.push(expense()); b.out['e/e'] = 1; sendAll(b, cloud);
+  get(a, cloud);
+  assert.ok(a.members.some((m) => m.id === 'c' && m.active)); assert.deepEqual(a.out, {});
+  // and if the removal got there first, the amounts still count
+  delete cloud.doc.members.c; get(a, cloud); get(b, cloud); const late = phoneWith(cloud);
+  for (const g of [a, b, late]) assert.deepEqual(obj(c.balances(g)), { a: 20000, b: -10000, c: -10000 });
+  assert.equal(c.totals(late).total, 30000);
+});
+
+test('shared: something unreadable is counted, not hidden', () => {
+  const cloud = cloudOf(group([expense()])); cloud.docs.push({ id: 'q', type: 'new kind' });
+  assert.equal(phoneWith(cloud).unread, 1);
+  assert.throws(() => phoneWith({ doc: { ...cloud.doc, currency: 'XXX' }, docs: [] }));
+});

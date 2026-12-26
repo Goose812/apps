@@ -1,0 +1,57 @@
+rules_version = '2';
+// Who can see what in Split. The app's Firebase settings are public, so these rules are what keeps groups private.
+// A phone is in a group when groups/{group}/phones/{its id} exists, and it can only put itself there with a code that still works.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function phone(g) { return /databases/$(db)/documents/groups/$(g)/phones/$(request.auth.uid); }
+    function inGroup(g) { return signedIn() && exists(phone(g)); }
+    function newGroup(g) { return !exists(/databases/$(db)/documents/groups/$(g)) && existsAfter(/databases/$(db)/documents/groups/$(g)); }
+    function hasCode(g, code) {
+      return code is string && code.size() == 8
+        && exists(/databases/$(db)/documents/invites/$(code))
+        && get(/databases/$(db)/documents/invites/$(code)).data.group == g
+        && get(/databases/$(db)/documents/invites/$(code)).data.expires > request.time;
+    }
+    function goodGroup(d) {
+      return d.keys().hasOnly(['name', 'currency', 'simplify', 'members', 'invite']) && d.name is string && d.name.size() <= 500
+        && d.currency is string && d.currency.size() == 3 && d.simplify is bool && d.members is map && d.members.size() <= 200;
+    }
+    function goodEntry(d) {
+      return d.keys().hasOnly(['id', 'type', 'title', 'amount', 'currency', 'rate', 'date', 'payers', 'split', 'repeat', 'created'])
+        && d.id is string && d.type in ['expense', 'income', 'transfer'] && d.title is string && d.title.size() <= 500
+        && d.amount is int && d.amount >= 0 && d.amount <= 1000000000000 && d.currency is string && d.currency.size() == 3
+        && d.rate is number && d.rate > 0 && d.date is string && d.date.size() == 10
+        && d.payers is list && d.payers.size() <= 200 && d.split is map && d.split.parts is list && d.split.parts.size() <= 200;
+    }
+
+    match /groups/{g} {
+      allow get: if inGroup(g);
+      allow create: if signedIn() && goodGroup(request.resource.data) && existsAfter(phone(g));
+      allow update: if inGroup(g) && goodGroup(request.resource.data) && request.resource.data.currency == resource.data.currency;
+      allow delete: if inGroup(g);
+
+      match /entries/{e} {
+        allow read, delete: if inGroup(g);
+        allow create, update: if inGroup(g) && goodEntry(request.resource.data);
+      }
+      match /phones/{p} {
+        allow get: if signedIn() && p == request.auth.uid; // so a removed phone notices
+        allow read: if inGroup(g);
+        allow create: if signedIn() && p == request.auth.uid && request.resource.data.keys().hasOnly(['member', 'joined', 'code'])
+          && (newGroup(g) || hasCode(g, request.resource.data.code));
+        allow update: if signedIn() && p == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['member']);
+        allow delete: if inGroup(g);
+      }
+    }
+
+    // Codes can be looked up one at a time by someone who knows them, never listed.
+    match /invites/{code} {
+      allow get: if signedIn() && (resource == null || resource.data.expires > request.time);
+      allow create: if code.matches('^[2-9A-HJ-NP-Z]{8}$') && request.resource.data.keys().hasOnly(['group', 'expires'])
+        && inGroup(request.resource.data.group) && request.resource.data.expires is timestamp
+        && request.resource.data.expires > request.time && request.resource.data.expires < request.time + duration.value(2, 'd');
+      allow delete: if inGroup(resource.data.group);
+    }
+  }
+}

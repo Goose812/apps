@@ -4,3 +4,4 @@ screenshots/
 native/node_modules/
 native/android/
 *.p12
+*.log

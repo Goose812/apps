@@ -1,5 +1,5 @@
 {
-  "name": "Dela", "short_name": "Dela", "description": "Share costs, keep it simple.",
+  "name": "Split", "short_name": "Split", "description": "Share costs, keep it simple.",
   "id": "/apps/dela/", "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#ffffff", "theme_color": "#ffffff",
   "icons": [

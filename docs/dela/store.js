@@ -1,12 +1,12 @@
-// Where the data lives. Today that's this device; Firebase can replace this file later.
+// This phone's own copy of everything. Shared groups are kept up to date by share.js.
 const KEY = 'dela.v1';
 
 export function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && Array.isArray(s.groups)) return { settings: { lang: 'auto', theme: 'auto', ...s.settings }, groups: s.groups };
+    if (s && Array.isArray(s.groups)) return { settings: { lang: 'en', theme: 'auto', ...s.settings }, groups: s.groups };
   } catch { /* first start, or storage is blocked */ }
-  return { settings: { lang: 'auto', theme: 'auto' }, groups: [] };
+  return { settings: { lang: 'en', theme: 'auto' }, groups: [] };
 }
 
 export function save(state) {

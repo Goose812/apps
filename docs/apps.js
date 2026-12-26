@@ -1,18 +1,18 @@
 // The storefront's content. A new app is one more entry here, plus its folder (with a version.json) and picture.
 export const apps = [
   {
-    name: 'Dela', path: 'dela/', icon: 'dela/icons/icon.svg',
-    android: 'https://github.com/Goose812/apps/releases/download/dela/dela.apk',
+    name: 'Split', path: 'dela/', icon: 'dela/icons/icon.svg',
+    android: 'https://github.com/Goose812/apps/releases/download/dela/split.apk',
     shot: { en: 'img/dela-en.png', sv: 'img/dela-sv.png' },
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
-      news: 'Now a real Android app, with one button to download it. Everything is saved on your own phone, so groups are not shared between phones yet.',
+      news: 'Share a group with the family: tap Share, send the code, and everyone sees the same expenses. No login. The app was called Dela before.',
     },
     sv: {
       line: 'Dela på kostnader, enkelt.',
       text: 'Lägg in det ni betalar på resan eller hemma och se vem som är skyldig vad. Ingen reklam.',
-      news: 'Nu en riktig Android-app, med en knapp för att ladda ner den. Allt sparas på din egen telefon, så grupper delas inte mellan telefoner än.',
+      news: 'Dela en grupp med familjen: tryck på Dela, skicka koden, så ser alla samma utgifter. Ingen inloggning. Appen hette Dela tidigare.',
     },
   },
 ];

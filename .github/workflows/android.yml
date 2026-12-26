@@ -36,8 +36,10 @@ jobs:
       - name: Publish
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release view dela > /dev/null 2>&1 || gh release create dela --title "Dela for Android" --notes "Always the newest version. Download dela.apk and open it."
-          gh release upload dela dela.apk --clobber
+          gh release view dela > /dev/null 2>&1 || gh release create dela --title Split
+          cp dela.apk split.apk  # dela.apk is the old name, which versions before 0.5 update from
+          gh release upload dela split.apk dela.apk --clobber
+          gh release edit dela --title "Split for Android" --notes "Always the newest version. Download split.apk and open it."
       - name: Try it
         if: inputs.try
         run: bash try.sh

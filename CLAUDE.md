@@ -5,16 +5,19 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 ## Where things stand (2026-12-26)
 
 - Live: https://goose812.github.io/apps/ (GitHub Pages serves `docs/` from `main`; a push is live after about a minute).
-- First app: **Dela**, cost splitting, modelled on Settle Up's features without the ads. Version 0.4. "Dela" and "Apps" are working names.
-- The family has both iPhone and Android. Android: a real app, `dela.apk` in the release `dela`, built by `.github/workflows/android.yml` on every push that touches `docs/dela/` or `native/`. iPhone: Add to Home Screen from Safari (no paid Apple membership).
-- Data is stored on each phone only. Groups are not shared yet.
+- First app: **Split** (called Dela before 0.5), cost splitting, modelled on Settle Up's features without the ads. English is the default language, Swedish a choice.
+- The old name stays on purpose in the folder `docs/dela/`, the Android app id, the storage key `dela.v1`, the release `dela` and the file `dela.apk`: installed apps look there for updates and data.
+- The family has both iPhone and Android. Android: a real app, `split.apk` in the release `dela`, built by `.github/workflows/android.yml` on every push that touches `docs/dela/` or `native/`. iPhone: Add to Home Screen from Safari (no paid Apple membership).
+- To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
-## Next: sharing groups with Firebase
+## Sharing groups
 
-1. The owner creates a Firebase project (no Google Analytics), adds a Web app and pastes the `firebaseConfig`. That text is not secret; service account files and private keys are, and are never pasted or committed.
-2. Logins: email and password was suggested (works the same on iPhone and Android). Not decided yet.
-3. Firestore with rules so only a group's members can read or change it. The rules are what protects the data, since the config is public.
-4. `docs/dela/store.js` is the file to replace. Repeating expenses already get the same id on every phone (`<id>@<date>`), so two phones don't create doubles. Add the Firebase addresses to the Content-Security-Policy in `docs/dela/index.html`, and keep the app working offline.
+- No logins: each phone signs in silently (Firebase anonymous), and an 8 character code that works for a day lets it into a group. The owner prefers this for shared apps in general.
+- Groups stay on the phone until someone taps Share. Firebase isn't loaded before that.
+- Every phone keeps a full copy. `g.out` marks what hasn't been sent yet; `core.merge` brings in the rest. The last change to an expense wins.
+- `firebase/firestore.rules` is what protects the data. After changing it: run the tests, then paste it in the Firebase console (Firestore, Rules, Publish). It is not published by a push.
+- Keep the project on the free Spark plan, and don't turn on automatic clean-up of anonymous accounts: phones would lose their groups.
+- The `firebaseConfig` is not secret. Service account files and private keys are, and are never pasted or committed.
 
 ## How to work here
 

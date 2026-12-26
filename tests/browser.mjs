@@ -12,18 +12,19 @@ const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function open({ lang = 'en-GB' } = {}) {
+/** `change` can alter a file on its way to the browser: { 'dela/config.js': (text) => text } */
+export async function open({ lang = 'en-GB', change = {} } = {}) {
   const server = http.createServer(async (req, res) => {
     let p = path.join(DOCS, decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (!p.startsWith(path.normalize(DOCS))) return res.writeHead(403).end();
     if (p.endsWith(path.sep)) p += 'index.html';
-    try { const body = await readFile(p); res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }).end(body); }
+    try { let body = await readFile(p); const alter = change[path.relative(DOCS, p).replaceAll('\\', '/')]; if (alter) body = alter(body.toString()); res.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }).end(body); }
     catch { res.writeHead(404).end(); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}/`;
   const profile = await mkdtemp(path.join(tmpdir(), 'dela-test-'));
-  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--lang=${lang}`, 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--disable-features=BackForwardCache', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--lang=${lang}`, ...(process.env.CHROME_ARGS?.split(' ') ?? []), 'about:blank'], { stdio: 'ignore' });
   let port;
   for (let i = 0; i < 100 && !port; i++) { await sleep(100); port = (await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '')).split('\n')[0]; }
   const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === 'page');
@@ -65,7 +66,7 @@ export async function open({ lang = 'en-GB' } = {}) {
       if (full) { const s = (await cdp('Page.getLayoutMetrics')).cssContentSize; o.captureBeyondViewport = true; o.clip = { x: 0, y: 0, width: s.width, height: s.height, scale: 1 }; }
       await writeFile(name.endsWith('.png') ? path.join(DOCS, name) : path.join(SHOTS, `${name}.png`), Buffer.from((await cdp('Page.captureScreenshot', o)).data, 'base64'));
     },
-    async close() { await cdp('Browser.close').catch(() => {}); server.closeAllConnections(); server.close(); await sleep(800); await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }).catch(() => {}); },
+    async close() { await Promise.race([cdp('Browser.close').catch(() => {}), sleep(3000)]); chrome.kill(); server.closeAllConnections(); server.close(); await sleep(800); await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }).catch(() => {}); },
   };
   return b;
 }

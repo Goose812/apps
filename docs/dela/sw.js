@@ -1,6 +1,6 @@
 // Always the newest version when online, the saved one when offline.
 const CACHE = 'dela';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'core.js', 'text.js', 'store.js', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'core.js', 'text.js', 'store.js', 'share.js', 'config.js', 'firebase.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
