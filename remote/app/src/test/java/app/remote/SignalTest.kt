@@ -74,6 +74,26 @@ class SignalTest {
         assertTrue(alike(frame(signal("rc6:241.118", false).press), listOf(2700, 850, 550, 800, 550, 350, 550, 350, 550, 800, 1400, 400, 550, 400, 550, 350, 550, 800, 550, 350, 500, 450, 1000, 750, 1000, 450, 500, 400, 500, 850, 950, 450, 550, 750, 550)))
     }
 
+    /** The two most usual remotes for LED strips, as their codes are written everywhere. */
+    @Test fun lamps() {
+        fun lamp(n: String, key: String) = bits(codes.first { it.kind == Kind.LIGHT && it.brand == n }.keys.getValue(key), 32)
+        for ((k, hex) in mapOf("power_on" to "00F7C03F", "power_off" to "00F740BF", "light_up" to "00F700FF", "light_down" to "00F7807F", "rgbFF2A1F" to "00F720DF", "rgb1FC93A" to "00F7A05F", "rgb2A5CFF" to "00F7609F", "rgbFFFFFF" to "00F7E01F", "xFlash" to "00F7D02F")) assertEquals(k, hex, lamp("24", k))
+        for ((k, hex) in mapOf("power_on" to "00FF02FD", "power_off" to "00FF827D", "light_up" to "00FF3AC5", "light_down" to "00FFBA45", "rgbFF2A1F" to "00FF1AE5", "rgb1FC93A" to "00FF9A65", "rgb2A5CFF" to "00FFA25D", "rgbFFFFFF" to "00FF22DD")) assertEquals(k, hex, lamp("44", k))
+        val tried = candidates(codes, Kind.LIGHT, null)
+        assertEquals("24", tried.first().brand); assertEquals(tried.size, tried.map { it.signal }.distinct().size)
+        // Every lamp can be found by trying them all, and no button is lost on the screen
+        for (s in codes.filter { it.kind == Kind.LIGHT }) {
+            assertTrue(s.brand, tried.any { s in lookalikes(codes, it) }); assertEquals("power_off", s.probe); assertTrue("power_on" in s.keys)
+            val shown = setOf("power_on", "power_off", "steady", "candle", "white_on", "white_off") + listOf("light", "speed", "mode", "red", "green", "blue", "white").flatMap { listOf("${it}_up", "${it}_down") }
+            for (k in s.keys.keys) assertTrue("${s.brand} $k", k in shown || k.startsWith("x") || rgb(k) != null)
+        }
+    }
+
+    @Test fun coloursInOrder() {
+        assertEquals(-1, hue(0xFFF1DC)); assertEquals(0, hue(0xFF0000)); assertEquals(120, hue(0x00FF00)); assertEquals(240, hue(0x0000FF)); assertEquals(300, hue(0xFF00FF)); assertNull(rgb("red"))
+        assertEquals(listOf("rgbFF2A1F", "rgbFFE600", "rgb1FC93A", "rgb2A5CFF", "rgbFF4F9A", "rgbFFF1DC", "rgbFFFFFF", "rgbDDF8FF"), rainbow(listOf("rgbFFFFFF", "rgbDDF8FF", "rgbFFF1DC", "rgbFF4F9A", "rgb2A5CFF", "red", "rgb1FC93A", "rgbFFE600", "rgbFF2A1F")))
+    }
+
     @Test fun everyPackedCodeCanBeSent() {
         assertTrue(codes.size > 100)
         for (s in codes) for ((k, c) in s.keys) for (t in listOf(signal(c).press, signal(c, true).hold)) {

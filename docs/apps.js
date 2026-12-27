@@ -74,13 +74,13 @@ export const apps = [
     android: 'https://github.com/Goose812/apps/releases/download/remote/remote.apk',
     en: {
       line: 'See what your phone can do, and do it.',
-      text: 'Shows what is built into the phone and lets you test it. Works as a remote for the TV on phones with an infrared transmitter, and reads and writes NFC tags. No account, no ads and no internet access.',
-      news: 'My phone is calmer, with symbols and less text. The tests now draw what the phone feels: a compass, a spirit level, light, height and more.',
+      text: 'Shows what is built into the phone and lets you test it. Works as a remote for the TV and LED lamps on phones with an infrared transmitter, and reads and writes NFC tags. No account, no ads and no internet access.',
+      news: 'Remotes for LED strips, colour bulbs and LED candles, with the colours to tap on. Add a remote and choose Lamp.',
     },
     sv: {
       line: 'Se vad telefonen kan, och använd det.',
-      text: 'Visar vad som finns inbyggt i telefonen och låter dig testa det. Blir fjärrkontroll till tv:n i telefoner med infraröd sändare, och läser och skriver NFC-taggar. Inget konto, ingen reklam och ingen internetåtkomst.',
-      news: 'Min telefon är lugnare, med symboler och mindre text. Testerna ritar nu det telefonen känner av: kompass, vattenpass, ljus, höjd och mer.',
+      text: 'Visar vad som finns inbyggt i telefonen och låter dig testa det. Blir fjärrkontroll till tv:n och LED-lampor i telefoner med infraröd sändare, och läser och skriver NFC-taggar. Inget konto, ingen reklam och ingen internetåtkomst.',
+      news: 'Fjärrkontroller till LED-slingor, färglampor och LED-ljus, med färgerna att trycka på. Lägg till en fjärrkontroll och välj Lampa.',
     },
   },
 ];

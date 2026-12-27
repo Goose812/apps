@@ -6,7 +6,7 @@
 The downloaded files are only read as text, never run. Where they come from and why these: ../README.md, "Codes".
 A signal that follows a known protocol is stored as a short number ("sony12:95"); the app builds the pulses from it (ir/Signal.kt).
 """
-import ast, base64, collections, json, re, sys
+import ast, base64, collections, colorsys, json, re, sys
 from pathlib import Path
 from urllib.parse import quote
 
@@ -253,6 +253,42 @@ def read_ha(folder):
                        else "rc6:%d.%d" % (addr, v) if proto == "rc6" else "sharp:%04X" % (v[0] | v[1] << 5 | v[2] << 13))
         yield kind, brand, "", "ha", keys
 
+# ── Lamps ──
+
+# A remote for LED lamps has no brand, so it goes by its number of buttons. The most usual first: the app tries them in this order.
+LAMPS = [("24", "generic__led__generic_24_key"), ("44", "generic__led__generic_44_key"), ("40", "generic__led__generic_40_key"), ("21", "generic__led__generic_21_key"), ("21", "generic__led__generic_21_key_2"),
+         ("13", "generic__led__generic_13_key"), ("10", "generic__led__generic_10_key"), ("10", "generic__led__generic_10_key_b708"), ("8", "generic__led__generic_8_key"), ("8", "generic__led__generic_8_key_2"),
+         ("6", "generic__led__generic_6_key"), ("Osram Ledvance", "osram__light")]
+# Colours are stored by what the button looks like, "rgbFF2A1F". The names in the source are only near what a lamp shows, and so are these
+COLOUR = {"RED": "FF2A1F", "TOMATO": "FF5722", "ORANGE_RED": "FF7A1A", "ORANGE": "FF9800", "AMBER": "FFB300", "YELLOWISH": "FFC21A", "LIGHT_YELLOW": "FFF06A", "YELLOW": "FFE600",
+          "LIGHT_GREEN": "6BE04B", "GREEN": "1FC93A", "TURQUOISE": "1FD6B0", "CYAN": "20DDE0", "DARK_CYAN": "1AA6B8", "AQUA": "3CC8F0", "SKY_BLUE": "4AA8FF", "LIGHT_BLUE": "7CC4FF", "BLUE": "2A5CFF", "DEEP_BLUE": "2F4BFF",
+          "REBECCA_PURPLE": "7A3FE0", "PURPLE": "A03CF0", "PLUM": "D050E0", "MAGENTA": "F03CC8", "PINK": "FF4F9A",
+          "WHITE": "FFFFFF", "COLD_WHITE": "EAF3FF", "MOCCASIN": "FFE0B0", "FLORAL_WHITE": "FFF1DC", "LAVENDER_BLUSH": "FFE6EE", "GHOST_WHITE": "EEF0FF", "LIGHT_CYAN": "DDF8FF"}
+LAMP_KEYS = {"ON": "power_on", "OFF": "power_off", "BRIGHTNESS_UP": "light_up", "BRIGHTNESS_DOWN": "light_down", "QUICK": "speed_up", "SLOW": "speed_down", "CANDLE": "candle", "LIGHT": "steady",
+             "WHITE_BRIGHTNESS_UP": "white_up", "WHITE_BRIGHTNESS_DOWN": "white_down", "SPEED_UP": "speed_up", "SPEED_DOWN": "speed_down",
+             **{x + "_" + y: (x + "_" + y).lower() for x in ("RED", "GREEN", "BLUE", "MODE") for y in ("UP", "DOWN")}, "WHITE_ON": "white_on", "WHITE_OFF": "white_off"}
+# The underwater lamp gets stuck in these until its battery is turned around, says the source
+STUCK = {"generic__led__generic_21_key_2": {"STROBE", "FADE", "BRIGHTNESS_UP", "BRIGHTNESS_DOWN"}}
+
+def lamp_key(label):
+    if label in LAMP_KEYS: return LAMP_KEYS[label]
+    if label in COLOUR: return "rgb" + COLOUR[label]
+    if m := re.fullmatch(r"HUE_(\d+)", label): return "rgb" + "".join("%02X" % round(x * 255) for x in colorsys.hls_to_rgb(int(m[1]) / 360, .56, 1))
+    if m := re.fullmatch(r"TIMER_(\d+)H", label): return f"xTimer {m[1]} h"
+    if m := re.fullmatch(r"WHITE_BRIGHTNESS_(\d+)", label): return f"x{m[1]} %"
+    if re.fullmatch(r"DIY\d|(JUMP|FADE)\d|MODE_\d|FLASH|STROBE|FADE|SMOOTH|AUTO|MODE|TIMER", label): return "x" + re.sub(r"_?(\d)$", r" \1", label).title().replace("Diy", "DIY")
+    raise ValueError(label)
+
+def read_lamps(folder):
+    for name, file in LAMPS:
+        text = (folder / f"infrared_protocols__codes__{file}.py").read_text("utf8"); keys = {}
+        addr = int(re.search(r"(?:address=|ADDRESS = )(0x\w+)", text)[1], 16)
+        for m in next(n for n in ast.parse(text).body if isinstance(n, ast.ClassDef)).body:
+            if not isinstance(m, ast.Assign) or m.targets[0].id in STUCK.get(file, ()): continue
+            k = lamp_key(m.targets[0].id); assert k not in keys, (file, k)
+            keys[k] = nec(addr, ast.literal_eval(m.value))
+        yield name, keys
+
 # ── Putting it together ──
 
 def family(c):
@@ -292,6 +328,7 @@ def pack(src):
             models = list(dict.fromkeys(x for x in (re.sub(rf"(?i)^{re.escape(brand)}[ -]*|^unknown$", "", m) for m, _ in members) if x))
             out.append(f"@{kind};{brand};{' / '.join(models)[:80]}")
             out += [f"{k}={c}" for k, c in merged.items()]; total += 1
+    for name, keys in read_lamps(src / "ha"): out += [f"@light;{name};"] + [f"{k}={c}" for k, c in keys.items()]; total += 1
     target = HERE.parent / "app/src/main/assets/codes.txt"; target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(out) + "\n", "utf8", newline="\n")
     seen = collections.Counter(); test = []

@@ -43,7 +43,12 @@ drawings light
 # Walk through finding a remote
 show try light; tap "Send"; sleep 2; shot light-try-sent; tap "Yes, it reacted"; sleep 2; shot light-try-save; tap "Save"; sleep 2; shot light-try-saved
 tap "Volume up"; sleep 1; shot light-use-sent; tap "Numbers"; sleep 1; shot light-use-digits; tap "More"; sleep 1; shot light-use-more; tap "Change this remote"; sleep 2; shot light-use-edit
-adb shell cmd uimode night yes; sleep 2
+# Lamps
+show brands light; tap "Lamp"; sleep 2; shot light-lamps; down; shot light-lamps2
+show alllamps light; tap "Send"; sleep 2; shot light-lamp-sent; for i in 1 2; do tap "No, send the next code"; sleep 1; done; tap "Yes, it went off"; sleep 2; shot light-lamp-save
+for n in 24 44 40 21 13 10 8; do show lamp$n light; done; show lamp44 light; tap "Turquoise"; down; shot light-lamp44b; show lamp40 light; down; shot light-lamp40b; show remotes light
+adb shell cmd uimode night yes; sleep 2; show lamp24 dark; show brands dark; tap "Lamp"; sleep 2; shot dark-lamps
+show lamp44 sv "--ez sv true"; show brands sv "--ez sv true"; tap "Lampa"; sleep 2; shot sv-lamps
 for s in use try tag brands write; do show $s dark; done; drawings dark; drawings sv "--ez sv true"
 show use sv "--ez sv true"
 adb logcat -d | grep -E "FATAL|AndroidRuntime" | head -40 || true
