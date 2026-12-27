@@ -2,11 +2,20 @@
    the store page and web apps at once, installed Android apps with their next version.
    An app's own stylesheet only places things and adds what no other app has. It uses the names below, never its own colours.
 
-   The style: calm and technical. Thin lines, nearly square corners, no shadows. Orange is the only accent and marks
-   what is chosen, active or the main thing to press; it is never decoration. Red is for errors, debts and deleting.
+   The style: calm and technical. Thin lines, nearly square corners, no shadows. Each app has one accent colour of its
+   own, which marks what is chosen, active or the main thing to press; it is never decoration. Red is for errors, debts and deleting.
    Space Grotesk for headings and names, Inter for text, DM Mono for numbers and small labels.
 
    <html data-theme="light"> or "dark" is set by shared/theme.js. */
+
+/* ── Each app's accent: <html data-app="plants">. Light mode, dark mode. Without a name: orange ── */
+:root { --accent-light: #F07D00; --accent-dark: #FF961F; }            /* the store and Split */
+[data-app="split"] { --accent-light: #F07D00; --accent-dark: #FF961F; }
+[data-app="plants"] { --accent-light: #2F9E4B; --accent-dark: #57C873; }
+[data-app="live"] { --accent-light: #1C8FE0; --accent-dark: #4DB1FA; }
+[data-app="media"] { --accent-light: #E0559B; --accent-dark: #F584B8; }
+:root, [data-app] { --accent: var(--accent-light); --on-accent: #0B0B0C; --ring: color-mix(in srgb, var(--accent) 26%, transparent); }
+:root[data-theme="dark"], [data-theme="dark"] [data-app] { --accent: var(--accent-dark); }
 
 /* ── Colours ── */
 :root {
@@ -15,7 +24,6 @@
   --line: #E2E3E6;          /* dividers */
   --line-strong: #85888F;   /* outlines of buttons and fields */
   --text: #0B0B0C; --muted: #5A5D66;
-  --accent: #F07D00; --on-accent: #0B0B0C; --ring: rgb(240 125 0 / .22);
   --plus: #0A6B22; --minus: #C4161C;
 }
 :root[data-theme="dark"] {
@@ -24,7 +32,6 @@
   --line: #2C2D31;
   --line-strong: #6B6E76;
   --text: #F3F3F4; --muted: #A0A2AA;
-  --accent: #FF961F; --on-accent: #0B0B0C; --ring: rgb(255 150 31 / .3);
   --plus: #5FCE7B; --minus: #FF6B6B;
 }
 /* ── Type, corners and sizes ── */

@@ -24,8 +24,9 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 
 - Edits to the live site can be published without asking each time. New accounts, services and repos: ask first.
 - Low risk, so test lightly: one quick check of what changed, then push. Keep `npm test` passing, since it covers the money logic.
-- Look: calm and technical, light and dark. Thin lines, nearly square corners, no shadows. Black and white with one accent, orange, only for what is chosen, active or the main thing to press. Space Grotesk for headings, Inter for text, DM Mono for numbers. Few choices per screen; explanations short.
+- Look: calm and technical, light and dark. Thin lines, nearly square corners, no shadows. Black and white with one accent per app, only for what is chosen, active or the main thing to press: Split orange, Plants green, Live blue, Media pink. A web app picks its own with `<html data-app="plants">`; the colours are at the top of `design.css`. Space Grotesk for headings, Inter for text, DM Mono for numbers. Few choices per screen; explanations short.
 - That look lives in one place, `docs/shared/` (`design.css`, `theme.js`, fonts). The store page and every web app load it; an app's own stylesheet only places things and never sets its own colours. Change the look there. New apps start from it. Media is native Kotlin and keeps its own copy of the colours, so change that by hand.
 - Installed Android apps carry a copy of `docs/shared/`: after changing it, raise each app's version too. An app's `sw.js` lists the shared files, so they work offline.
+- Several Claude sessions work in this repo, each on its own app. Stay in your app's folder. In shared files (`docs/apps.js`, `docs/shared/`, `README.md`, `CLAUDE.md`) change only your own lines, commit files by name, and rebase on `origin/main` before pushing.
 - New version: raise the number and date in `docs/dela/version.json` and update the news text in `docs/apps.js`. The Android app then offers the update.
 - The Android signing key is an Actions secret, with a backup on the owner's main PC. Never replace it: new versions could no longer be installed over the old one.
