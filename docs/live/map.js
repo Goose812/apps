@@ -43,7 +43,13 @@ export function flat(center, scale, w, h) {
     sees: ([a, b, c, d]) => c > center.lon - w / 2 / scale / k && a < center.lon + w / 2 / scale / k && d > center.lat - h / 2 / scale && b < center.lat + h / 2 / scale,
   };
 }
-function trace(ctx, p, lines, close) {
+const up = (lat) => Math.log(Math.tan((45 + lat / 2) * RAD)) / RAD;
+/** The big map: Mercator, so it can go from a town to the whole world. `z`: pixels for one degree east. */
+export function mercator({ lat, lon, z }, w, h) {
+  const mid = up(lat), from = (x, y) => ({ lon: lon + (x - w / 2) / z, lat: (Math.atan(Math.exp((mid - (y - h / 2) / z) * RAD)) / RAD - 45) * 2 }), a = from(0, 0), b = from(w, h);
+  return { to: (x, y) => [w / 2 + (x - lon) * z, h / 2 - (up(y) - mid) * z], from, sees: ([west, south, east, north]) => east > a.lon && west < b.lon && north > b.lat && south < a.lat };
+}
+export function trace(ctx, p, lines, close) {
   ctx.beginPath();
   for (const l of lines) {
     if (l.box && !p.sees(l.box)) continue;
@@ -59,6 +65,19 @@ export function drawLand(ctx, p, c, { borders = true } = {}) {
   trace(ctx, p, map.lakes, true); ctx.fillStyle = c.bg; ctx.fill(); ctx.strokeStyle = c.line; ctx.lineWidth = 0.8; ctx.stroke();
   if (borders) { trace(ctx, p, map.borders); ctx.setLineDash([3, 3]); ctx.strokeStyle = c.strong; ctx.lineWidth = 0.7; ctx.stroke(); ctx.setLineDash([]); }
   trace(ctx, p, map.coast); ctx.strokeStyle = c.strong; ctx.lineWidth = 0.9; ctx.stroke();
+}
+
+const EUROPE = [-25, 34, 45, 72]; // where the fine lines are, see make_map.py
+/** The same, with the rest of the world around it. */
+export function drawWorld(ctx, p, c, w, h, fine) {
+  if (!map) return;
+  const [a, b] = p.to(EUROPE[0], EUROPE[3]), [x, y] = p.to(EUROPE[2], EUROPE[1]), inside = fine && a <= 0 && b <= 0 && x >= w && y >= h;
+  if (!inside) {
+    ctx.save();
+    if (fine) { ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(a, b, x - a, y - b); ctx.clip('evenodd'); }
+    trace(ctx, p, map.world, true); ctx.fillStyle = c.surface; ctx.fill(); ctx.strokeStyle = c.strong; ctx.lineWidth = 0.7; ctx.stroke(); ctx.restore();
+  }
+  if (fine) drawLand(ctx, p, c);
 }
 
 /** Town names that don't run into each other. `taken`: boxes to stay clear of. */
@@ -161,6 +180,12 @@ export function drawPlane(ctx, x, y, plane, color, size = 1) {
     ctx.closePath(); ctx.fillStyle = color; ctx.fill();
   }
   ctx.restore();
+}
+/** A hull that points where the ship is heading, or a small square for one that lies still. */
+export function drawShip(ctx, x, y, ship, c, color, size = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(size, size); ctx.beginPath();
+  if (ship.still) ctx.rect(-2.5, -2.5, 5, 5); else { ctx.rotate((ship.track ?? 0) * RAD); ctx.moveTo(0, -9); ctx.quadraticCurveTo(4, -4, 3.6, 7); ctx.lineTo(-3.6, 7); ctx.quadraticCurveTo(-4, -4, 0, -9); ctx.closePath(); }
+  ctx.fillStyle = c.bg; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
 }
 /** Thin circles that show how far away things are. */
 export function drawRings(ctx, p, me, c, list, label) {

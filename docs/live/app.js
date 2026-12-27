@@ -9,11 +9,14 @@ import { setTheme, onSystemTheme } from '../shared/theme.js';
 import weather from './topics/weather.js';
 import aurora from './topics/aurora.js';
 import alerts, { status, headline } from './topics/alerts.js';
-import flights from './topics/flights.js';
+import map from './topics/map.js';
+import sky from './topics/sky.js';
+import power from './topics/power.js';
 
 // What the first screen shows, in order. A new topic is one more file in topics/ and its name here.
-//   title, place (needs one), tile and page (the sources each uses), card(c) for the first screen, view(c) for its own page, draw(c, root) for its canvases
-const topics = [weather, aurora, alerts, flights];
+//   title, place (needs one), tile and page (the sources each uses, or a function that says), card(c) for the first screen, view(c) for its own page,
+//   draw(c, root) for its canvases, shown(c) when it isn't for every place, redraw(c) when it can paint without a new page
+const topics = [weather, aurora, alerts, map, sky, power];
 
 /* ── Basics ─────────────────────────────────────────────────── */
 
@@ -34,6 +37,7 @@ const locale = () => (state.lang === 'sv' ? 'sv-SE' : 'en-GB');
 const show = (at, options, zone) => { try { return new Date(at).toLocaleString(locale(), { ...options, timeZone: zone }); } catch { return new Date(at).toLocaleString(locale(), options); } };
 const clock = (at, zone) => show(at, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, zone);
 const day = (at, zone) => show(at, { weekday: 'short' }, zone).replace(/^./, (x) => x.toUpperCase());
+const date = (at, zone) => show(at, { day: 'numeric', month: 'long' }, zone);
 const dateOf = (at) => new Date(at).toDateString();
 /** "18:05" today, otherwise with the day. */
 const moment = (at) => (dateOf(at) === dateOf(Date.now()) ? clock(at) : `${show(at, Math.abs(at - Date.now()) < 6 * 864e5 ? { weekday: 'short' } : { day: 'numeric', month: 'short' })} ${clock(at)}`);
@@ -42,13 +46,26 @@ const deg = (v) => `${String(Math.round(v)).replace(/^-0$/, '0').replace('-', '�
 const link = (url, text) => h`<a class="link inline" href="${url}" target="_blank" rel="noopener">${text}</a>`;
 const again = (id) => h`<button class="btn outline small" data-a="again" data-v="${id}">${t('retry')}</button>`;
 
+/** The place, with its price area. The same object until something changes. */
+let standing = {};
+function spot() {
+  if (!state.place) return null;
+  if (standing.from !== state.place || standing.area !== state.area) standing = { from: state.place, area: state.area, place: { ...state.place, area: state.area ?? core.powerArea(state.place) } };
+  return standing.place;
+}
+const now = () => topics.find((x) => x.id === where());
+const redraw = () => { const x = now(); if (x?.redraw) x.redraw(context()); else if (where() === '') render(); };
+const listOf = (v, c) => (typeof v === 'function' ? v(c) : v);
+const onHome = (c) => topics.filter((x) => !state.hidden.includes(x.id) && (c.place || !x.place) && (!x.shown || x.shown(c)));
+
 /** Everything a topic needs to know, made anew for each drawing. */
 function context() {
-  const root = $('#app'), side = parseFloat(getComputedStyle(root).paddingLeft) * 2, place = state.place;
+  const root = $('#app'), side = parseFloat(getComputedStyle(root).paddingLeft) * 2, place = spot();
   return {
     lang: state.lang, now: Date.now(), native: !!native, apple: isApple, apk: APK, place, width: Math.max(240, Math.floor(root.clientWidth - side)),
     nearSweden: !!place && place.lat > 54.5 && place.lat < 69.5 && place.lon > 9 && place.lon < 25,
-    t, clock, day, moment, n, deg, link, again, hour: (at, zone) => Number(clock(at, zone).slice(0, 2)),
+    t, clock, day, date, dayAt: (at, zone) => show(at, { dateStyle: 'short' }, zone), moment, n, deg, link, again, hour: (at, zone) => Number(clock(at, zone).slice(0, 2)),
+    layers: state.layers ?? (native ? ['rain', 'planes'] : ['rain', 'ships']), set(change) { Object.assign(state, change); store.save(state); render(); refresh(); }, redraw,
     entry: (id) => feed.get(id, place), fresh: (id) => feed.fresh(id, place),
     /** When something came, or that its source can't be reached. Shown with every piece of data. */
     stamp(id) {
@@ -71,7 +88,7 @@ const titleOf = (x, c) => t(typeof x.title === 'function' ? x.title(c) : x.title
 const segment = (action, options, current) => h`<div class="segment" role="group">${options.map(([v, label]) => h`<button type="button" data-a="${action}" data-v="${v}" aria-pressed="${String(v === current)}">${label}</button>`)}</div>`;
 
 function home(c) {
-  const s = status(c), list = topics.filter((x) => c.place || !x.place);
+  const s = status(c), list = onHome(c);
   const alarm = s.mine.length > 0 && h`<a class="banner" href="#/alerts">${icon.alert}<span><strong>${headline(c, s)}</strong>${s.mine[0].text[c.lang].slice(0, 140)}${s.mine[0].text[c.lang].length > 140 && '…'}</span></a>`;
   return h`${top(false, h`<a href="#/settings">${t('settings')}</a>`)}<main>${alarm}
     ${c.place ? h`<h1 class="where"><a href="#/place">${c.place.name}${icon.pin}</a></h1>`
@@ -104,13 +121,16 @@ function installPage() {
 const CC = 'https://creativecommons.org/licenses/by/4.0/';
 function settingsPage() {
   const list = [
-    ['https://open-meteo.com/', 'srcWeather', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`], ['https://www.geonames.org/', 'srcGeo', link(CC, 'CC BY 4.0')], ['https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning', 'srcSmhi', t('smhiSource')],
+    ['https://open-meteo.com/', 'srcWeather', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`], ['https://www.geonames.org/', 'srcGeo', link(CC, 'CC BY 4.0')], ['https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning', 'srcSmhi', h`${link(CC, 'CC BY 4.0')}. ${t('smhiRest')} ${t('smhiSource')}`],
     ['https://www.swpc.noaa.gov/', 'srcNoaa', t('noaaNote')], ['https://www.sverigesradio.se/vma', 'srcSr'], ['https://www.krisinformation.se/', 'srcKris'], ['https://polisen.se/aktuellt/polisens-nyheter/', 'srcPolice'],
+    ['https://atmosphere.copernicus.eu/', 'srcAir', t('airSource')], ['https://www.elprisetjustnu.se', 'srcPower'], ['https://celestrak.org/', 'srcOrbit', t('meteorSource')], ['https://www.digitraffic.fi/en/marine-traffic/', 'srcShips', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`],
+    ['https://www.havochvatten.se/badplatser-och-badvatten.html', 'srcBathing'], ['https://earthquake.usgs.gov/', 'srcQuakes'], ['https://www.mcf.se/', 'srcBan'],
     ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.naturalearthdata.com/', 'srcMap'],
   ];
   return h`${top(true)}<main><div class="hero"><h1>${t('settings')}</h1></div>
     <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska']], state.lang)}
     <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('lightMode')], ['dark', t('darkMode')]], state.theme)}
+    <p class="label field">${t('firstScreen')}</p><div class="chips" role="group">${topics.map((x) => h`<button data-a="tile" data-v="${x.id}" aria-pressed="${String(!state.hidden.includes(x.id))}">${titleOf(x, context())}</button>`)}</div><p class="note">${t('firstScreenNote')}</p>
     <div class="stack"><a class="link" href="#/place">${t('choosePlace')}</a>${!installed() && h`<a class="link" href="#/install">${t('putOnPhone')}</a>`}</div>
     <h2>${t('official')}</h2><p class="muted">${t('officialText')}</p>
     <h2>${t('sources')}</h2><p class="muted">${t('sourcesText')}</p><ul class="credits">${list.map(([url, key, note]) => h`<li>${link(url, t(key))}${note && h`<small>${note}</small>`}</li>`)}</ul></main>`;
@@ -118,7 +138,7 @@ function settingsPage() {
 
 /* ── Drawing the right screen ───────────────────────────────── */
 
-const where = () => location.hash.split('/')[1] || '';
+const where = () => { const a = location.hash.split('/')[1] || ''; return a === 'flights' ? 'map' : a; }; // its old name
 let last = '';
 function render() {
   const a = where(), c = context(), topic = topics.find((x) => x.id === a), root = $('#app');
@@ -133,15 +153,15 @@ function render() {
     if (key) root.querySelector(key)?.focus({ preventScroll: true });
   }
   if (!maps.ready()) maps.load().then(() => { fixCounty(); render(); }, () => {});
-  for (const x of topic ? [topic] : a === '' ? topics.filter((x) => c.place || !x.place) : []) x.draw(c, topic ? root : root.querySelector(`.tile[href="#/${x.id}"]`));
+  for (const x of topic ? [topic] : a === '' ? onHome(c) : []) x.draw(c, topic ? root : root.querySelector(`.tile[href="#/${x.id}"]`));
 }
 
 /** Asks the sources that this screen uses. Each waits until its next answer is due. */
 function refresh() {
   if (document.hidden) return;
-  const a = where(), topic = topics.find((x) => x.id === a);
-  if (topic) for (const id of topic.page) feed.want(id, state.place);
-  else if (a === '') for (const x of topics) for (const id of x.tile) feed.want(id, state.place, { every: x.tileEvery });
+  const topic = now(), c = context();
+  if (topic) for (const id of listOf(topic.page, c)) feed.want(id, c.place);
+  else if (where() === '') { if (!onHome(c).includes(alerts)) feed.want('vma', c.place); for (const x of onHome(c)) for (const id of listOf(x.tile, c)) feed.want(id, c.place, { every: x.tileEvery }); } // alerts always: one near you is shown on top
 }
 
 /* ── Places ─────────────────────────────────────────────────── */
@@ -155,7 +175,7 @@ function fixCounty() {
 function choose(place) {
   state.place = { name: place.name, lat: place.lat, lon: place.lon };
   state.recent = [{ ...state.place }, ...state.recent.filter((p) => p.name !== place.name)].slice(0, 4);
-  finder = { text: '', list: null, note: '' };
+  finder = { text: '', list: null, note: '' }; state.area = null;
   fixCounty(); store.save(state);
   if (where()) location.hash = '#/'; else { render(); refresh(); }
 }
@@ -173,9 +193,10 @@ async function find(text) {
 const actions = {
   lang({ v }) { state.lang = v; store.save(state); render(); },
   theme({ v }) { state.theme = v; store.save(state); render(); },
-  again({ v }) { feed.want(v, state.place, { force: true }).then(render); },
+  again({ v }) { feed.want(v, spot(), { force: true }).then(render); },
   found({ v }) { choose(finder.list[v]); },
   recent({ v }) { choose(state.recent[v]); },
+  tile({ v }) { state.hidden = state.hidden.includes(v) ? state.hidden.filter((x) => x !== v) : [...state.hidden, v]; store.save(state); render(); },
   copyLink() { navigator.clipboard.writeText(location.href).then(() => toast(t('copied')), () => toast(location.href)); },
   locate() {
     const say = (text) => { const el = $('#geo'); if (el) el.textContent = text; };
@@ -195,10 +216,10 @@ const actions = {
 
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]'); if (!el) return;
-  const topic = topics.find((x) => x.id === where());
+  const topic = now();
   if (actions[el.dataset.a]) actions[el.dataset.a](el.dataset); else topic?.actions?.[el.dataset.a]?.call(topic, el.dataset, context());
 });
-document.addEventListener('input', (e) => { if (e.target.id === 'find') { clearTimeout(searchTimer); const { value } = e.target; searchTimer = setTimeout(() => find(value), 350); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'when') return map.slide(Number(e.target.value), context()); if (e.target.id === 'find') { clearTimeout(searchTimer); const { value } = e.target; searchTimer = setTimeout(() => find(value), 350); } });
 document.addEventListener('toggle', (e) => { const k = e.target.dataset?.k; if (k) { if (e.target.open) opened.add(k); else opened.delete(k); } }, true);
 // Values in the charts: follow the finger or the mouse.
 for (const type of ['pointermove', 'pointerdown']) document.addEventListener(type, (e) => {
@@ -213,14 +234,14 @@ let shown = location.hash;
 addEventListener('hashchange', () => { render(); if (location.hash !== shown) scrollTo(0, 0); shown = location.hash; refresh(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); refresh(); } });
 addEventListener('online', refresh);
-let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width || where() === 'flights') { width = innerWidth; render(); } });
+let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width || where() === 'map') { width = innerWidth; render(); } });
 onSystemTheme(render);
 
-feed.begin({ native, changed(id) { if (id === 'planes') flights.news(context()); if (!['place', 'settings', 'install'].includes(where())) render(); } });
+feed.begin({ native, changed(id) { map.news(id, context()); if (!['place', 'settings', 'install'].includes(where())) render(); } });
 fixCounty(); render(); refresh();
 document.fonts?.ready.then(render);
 setInterval(refresh, 5000);
-setInterval(() => { if (!document.hidden && !['place', 'flights'].includes(where())) render(); }, 60000); // so nothing old is shown as new
+setInterval(() => { if (!document.hidden && where() !== 'place') render(); }, 60000); // so nothing old is shown as new
 
 if (native) {
   native.addListener('App', 'backButton', () => { if (where() === '') native.nativePromise('App', 'minimizeApp', {}); else location.hash = '#/'; });

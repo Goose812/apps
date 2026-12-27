@@ -98,7 +98,7 @@ export function readWeather(d) {
   return {
     zone: d.timezone,
     now: { t: time(c.time, 'time'), temp: c.temperature_2m, feels: num(c.apparent_temperature), code: c.weather_code, day: c.is_day === 1, wind: num(c.wind_speed_10m), gust: num(c.wind_gusts_10m), from: num(c.wind_direction_10m) },
-    hours: H.time.map((t, i) => ({ t: t * 1000, temp: num(H.temperature_2m[i]), rain: num(H.precipitation[i]), code: H.weather_code[i], day: H.is_day[i] === 1, cloud: num(H.cloud_cover[i]), wind: num(H.wind_speed_10m[i]) })).filter((x) => x.temp !== null),
+    hours: H.time.map((t, i) => ({ t: t * 1000, temp: num(H.temperature_2m[i]), rain: num(H.precipitation[i]), code: H.weather_code[i], day: H.is_day[i] === 1, cloud: num(H.cloud_cover[i]), wind: num(H.wind_speed_10m[i]), dew: num(H.dew_point_2m?.[i]), ground: num(H.soil_temperature_0cm?.[i]), snow: num(H.snow_depth?.[i]) })).filter((x) => x.temp !== null),
     days: D.time.map((t, i) => ({ t: t * 1000, code: D.weather_code[i], low: num(D.temperature_2m_min[i]), high: num(D.temperature_2m_max[i]), rain: num(D.precipitation_sum[i]), rise: D.sunrise[i] * 1000, set: D.sunset[i] * 1000 })).filter((x) => x.low !== null && x.high !== null),
   };
 }
@@ -114,6 +114,78 @@ export function change(hours, now) {
   const snowy = (x) => ['snow', 'heavySnow', 'snowShowers'].includes(sky(x.code));
   if (first < 0) return { kind: wet(list[0]) ? 'wetAll' : 'dryAll' };
   return wet(list[0]) ? { kind: 'stops', at: list[first].t } : { kind: snowy(list[first]) ? 'snow' : 'rain', at: list[first].t };
+}
+
+/** The first stretch of the coming day when roads may be slippery: freezing rain, wet or snow around zero, water that freezes, or frost.
+    Our own estimate, and a cautious one. Null when nothing points to it. */
+export function slippery(hours, now) {
+  const all = hours.filter((x) => x.t > now - 7 * HOUR).slice(0, 31), wet = (x) => (x.rain ?? 0) >= 0.1; let run = null;
+  for (const [i, x] of all.entries()) {
+    if (x.t <= now - HOUR) continue;
+    const cold = x.temp <= 0.5 || (x.ground !== null && x.ground <= 0), before = all.slice(Math.max(0, i - 6), i);
+    const bad = sky(x.code) === 'ice' || (wet(x) && x.temp <= 1) || (cold && before.some((o) => wet(o) && o.temp > -1)) || (x.ground !== null && x.dew !== null && x.ground < -0.5 && x.dew > x.ground && x.temp < 2);
+    if (bad) { run ??= { from: x.t }; run.to = x.t + HOUR; } else if (run) break;
+  }
+  return run;
+}
+
+/* ── Air, pollen and sun ────────────────────────────────────── */
+
+const POLLEN = ['alder', 'birch', 'grass', 'mugwort', 'ragweed'];
+export function readAir(d) {
+  need(Array.isArray(d?.hourly?.time) && d.hourly.time.length > 23, 'air');
+  const H = d.hourly;
+  return H.time.map((t, i) => ({ t: t * 1000, air: num(H.european_aqi?.[i]), uv: num(H.uv_index?.[i]), pollen: Object.fromEntries(POLLEN.map((k) => [k, num(H[`${k}_pollen`]?.[i])])) }));
+}
+/** The European air quality index in its own steps: 0 good, fair, moderate, poor, very poor, 5 extremely poor. */
+export const airLevel = (v) => [20, 40, 60, 80, 100].filter((x) => v > x).length;
+/** 0 none, 1 low, 2 moderate, 3 high, 4 very high: the limits Swedish pollen reports use, for a day's mean. */
+export const pollenLevel = (kind, v) => (v < 1 ? 0 : v <= 10 ? 1 : v <= (kind === 'grass' || kind === 'mugwort' || kind === 'ragweed' ? 30 : 100) ? 2 : v <= (kind === 'grass' || kind === 'mugwort' || kind === 'ragweed' ? 100 : 1000) ? 3 : 4);
+/** 0 low (nothing needed), 1 moderate, 2 high, 3 very high: WHO's steps. */
+export const uvLevel = (v) => [3, 6, 8].filter((x) => Math.round(v) >= x).length;
+/** The coming day: the air now, the strongest sun and each pollen's mean. */
+export function airToday(list, now) {
+  const next = coming(list, now, 24); if (!next.length) return null;
+  const mean = (k) => { const v = next.map((x) => x.pollen[k]).filter((x) => x !== null); return v.length > 11 ? v.reduce((a, b) => a + b) / v.length : null; };
+  const uv = next.reduce((a, x) => (x.uv !== null && (!a || x.uv > a.uv) ? x : a), null);
+  return { air: next[0].air, uv: uv && { v: uv.uv, t: uv.t }, pollen: POLLEN.map((k) => ({ kind: k, v: mean(k) })).filter((x) => x.v !== null).map((x) => ({ ...x, level: pollenLevel(x.kind, x.v) })).filter((x) => x.level > 0).sort((a, b) => b.level - a.level || b.v - a.v) };
+}
+
+/* ── Fire in the woods ──────────────────────────────────────── */
+
+/** SMHI's forecast, day by day: 1 very small to 5 very large, 6 extremely large (5E). Outside the season there is none. */
+export function readFire(d) {
+  need(Array.isArray(d?.timeSeries), 'fire risk');
+  return d.timeSeries.map((x) => ({ t: time(x.validTime, 'fire time'), level: x.parameters?.find((p) => p.name === 'fwiindex')?.values?.[0] })).filter((x) => { need(typeof x.level === 'number', 'fire level'); return x.level >= 1 && x.level <= 6; });
+}
+/** Is there a ban on fires? `none` only when the answer plainly says so; anything else is shown with the authority's own words. */
+export function readBan(d) {
+  const b = d?.fireProhibition; need(typeof b?.status === 'string' && b.status, 'fire ban');
+  return { none: b.statusCode === 2 && /^inget/i.test(b.status), status: b.status, text: b.statusMessage ?? '', by: b.authority ?? '', url: /^https:\/\/([\w-]+\.)+se\//.test(b.url ?? '') ? b.url : null };
+}
+
+/* ── Electricity ────────────────────────────────────────────── */
+
+/** Which of Sweden's four price areas a place is probably in. The borders follow the grid and not the counties, so this is a guess that can be changed. */
+export function powerArea({ county, lat }) {
+  if (!county) return null;
+  if (county === '25' || (county === '24' && lat > 64.6)) return 'SE1';
+  if (['24', '23', '22'].includes(county) || (county === '21' && lat > 61.05)) return 'SE2';
+  if (['12', '10', '07'].includes(county) || (county === '08' && lat < 57) || (county === '13' && lat < 56.8)) return 'SE4';
+  return 'SE3';
+}
+/** Öre for a kilowatt hour, hour by hour (the source has quarters). */
+export function readPower(list) {
+  need(Array.isArray(list) && list.length > 20, 'prices');
+  const hours = new Map();
+  for (const x of list) { need(num(x.SEK_per_kWh) !== null, 'price'); const t = Math.floor(time(x.time_start, 'price time') / HOUR) * HOUR; hours.set(t, [...(hours.get(t) ?? []), x.SEK_per_kWh * 100]); }
+  return [...hours].map(([t, v]) => ({ t, ore: v.reduce((a, b) => a + b) / v.length }));
+}
+/** The cheapest stretch of `n` hours from now on. */
+export function cheapest(hours, now, n = 3) {
+  const list = hours.filter((x) => x.t > now - HOUR); let best = null;
+  for (let i = 0; i + n <= list.length; i++) { if (list[i + n - 1].t - list[i].t !== (n - 1) * HOUR) continue; const ore = list.slice(i, i + n).reduce((a, x) => a + x.ore, 0) / n; if (!best || ore < best.ore) best = { from: list[i].t, to: list[i].t + n * HOUR, ore }; }
+  return best;
 }
 
 /* ── Warnings (SMHI) ────────────────────────────────────────── */
@@ -286,6 +358,64 @@ export function readOval(d) {
   const grid = new Uint8Array(360 * 181);
   for (const [lon, lat, v] of d.coordinates) grid[(lat + 90) * 360 + (lon % 360)] = Math.max(0, Math.min(100, v));
   return { grid, for: time(d['Forecast Time'], 'oval time') };
+}
+
+/* ── Rain radar (SMHI) ──────────────────────────────────────── */
+
+export const RADAR = { url: 'https://opendata-download-radar.smhi.se/api/version/latest/area/sweden/product/comp', w: 471, h: 887, x: 126648, y: 7771253, step: 2014.958 };
+/** When the newest picture was taken. */
+export function readRadar(d) {
+  const f = d?.lastFiles?.find((x) => x.formats?.some((o) => o.key === 'png')); need(/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(f?.valid ?? ''), 'radar');
+  return time(`${f.valid.replace(' ', 'T')}Z`, 'radar time');
+}
+export function radarUrl(t) { const [y, m, d, h, i] = new Date(t).toISOString().split(/[-T:]/); return `${RADAR.url}/${y}/${m}/${d}/radar_${y.slice(2)}${m}${d}${h}${i}.png`; }
+/** One dot of the picture: 0 nothing, 1 very light rain to 5 very heavy, -1 no radar there. The colours were compared with SMHI's own values. */
+export function radarLevel(r, g, b, a) {
+  if (a > 0 && a < 30 && r === 0) return -1;      // SMHI darkens what the radars don't reach
+  if (a < 255 || (r === g && g === b)) return 0;  // dry, the logo, or echoes too weak to be rain
+  if (b === 255 && r === 0) return 1;
+  if (r === 0 && b === 0) return 2;
+  if ((r === 10 && b === 10) || (r === 255 && b === 15 && g > 200)) return 3;
+  return r === 255 && b === 0 && g >= 120 ? 4 : 5;
+}
+/** A place in SWEREF 99 TM, the flat map the picture is drawn on: [east, north] in metres. */
+export function sweref(lat, lon) {
+  const e2 = 0.00669438002290, n = 0.00167922039463, A = 6367449.14577, f = lat * RAD, s = Math.sin(f), e = Math.sqrt(e2);
+  const q = Math.asinh(Math.tan(f)) - e * Math.atanh(e * s), l = (lon - 15) * RAD, x = Math.atan2(Math.sinh(q), Math.cos(l)), y = Math.atanh(Math.sin(l) / Math.cosh(q));
+  const b = [n / 2 - 2 / 3 * n * n, 13 / 48 * n * n]; let N = x, E = y;
+  b.forEach((v, i) => { const k = 2 * (i + 1); N += v * Math.sin(k * x) * Math.cosh(k * y); E += v * Math.cos(k * x) * Math.sinh(k * y); });
+  return [500000 + 0.9996 * A * E, 0.9996 * A * N];
+}
+
+/* ── Ships, earthquakes and bathing places ──────────────────── */
+
+export function readShips(d) {
+  need(Array.isArray(d?.features), 'ships');
+  const now = time(d.dataUpdatedTime, 'ship time');
+  return d.features.filter((x) => num(x.geometry?.coordinates?.[1]) !== null && now - (x.properties.timestampExternal ?? 0) < 20 * 60e3).map(({ mmsi, geometry: { coordinates: [lon, lat] }, properties: p }) => ({
+    id: String(mmsi), lat, lon, at: p.timestampExternal, speed: p.sog < 102 ? p.sog * 1.852 : null, track: p.heading < 360 ? p.heading : p.cog < 360 ? p.cog : null, still: p.navStat === 1 || p.navStat === 5 || !(p.sog >= 0.5),
+  }));
+}
+const shipKind = (t) => (t === 30 ? 'fishing' : t === 50 ? 'pilot' : t === 51 ? 'rescue' : [31, 32, 52].includes(t) ? 'tug' : t === 36 || t === 37 ? 'pleasure' : t >= 40 && t < 50 ? 'fast' : t >= 60 && t < 70 ? 'passenger' : t >= 70 && t < 80 ? 'cargo' : t >= 80 && t < 90 ? 'tanker' : 'ship');
+export function readShip(d) {
+  need(d?.mmsi, 'ship');
+  return { name: niceModel(String(d.name ?? '').trim()), kind: shipKind(d.shipType), to: String(d.destination ?? '').replace(/[^\p{L}\p{N} .>/-]/gu, '').trim(), long: (d.referencePointA ?? 0) + (d.referencePointB ?? 0) };
+}
+export function readQuakes(d) {
+  need(Array.isArray(d?.features), 'earthquakes');
+  return d.features.filter((x) => x.properties?.type === 'earthquake' && num(x.properties.mag) !== null && num(x.geometry?.coordinates?.[1]) !== null)
+    .map(({ id, properties: p, geometry: { coordinates: [lon, lat, deep] } }) => ({ id, lat, lon, deep: num(deep), size: p.mag, where: String(p.place ?? ''), t: p.time, url: safeLink(p.url, 'earthquake.usgs.gov') }));
+}
+/** One bathing place: advice against bathing, the last sample, and the water's temperature now when there is a forecast. */
+export function readBathing(d, hour) {
+  need(d?.bathingWater?.id && Array.isArray(d.adviceAgainstBathing) && Array.isArray(d.results), 'bathing place');
+  const last = [...d.results].filter((x) => x.takenAt).sort((a, b) => Date.parse(b.takenAt) - Date.parse(a.takenAt))[0], temps = (d.waterTemperature ?? []).map((x) => [Number(x.measHour), Number(x.waterTemp)]).filter(([h, v]) => Number.isFinite(h) && Number.isFinite(v));
+  const classed = d.profile?.lastFourClassifications?.filter((x) => x.qualityClassId >= 1 && x.qualityClassId <= 4).sort((a, b) => b.year - a.year)[0], away = ([h]) => Math.min(Math.abs(h - hour), 24 - Math.abs(h - hour));
+  return {
+    name: d.bathingWater.name, town: d.bathingWater.municipality?.name ?? '', advice: [...d.adviceAgainstBathing, ...(d.abnormalSituations ?? [])].map((x) => ({ why: x.typeIdText ?? '', text: x.description ?? '', from: Date.parse(x.startsAt) || null })),
+    water: temps.length ? temps.sort((a, b) => away(a) - away(b))[0][1] : null, quality: classed ? { text: classed.qualityClassIdText, year: classed.year } : null,
+    sample: last ? { t: Date.parse(last.takenAt), text: last.sampleAssessIdText ?? '', temp: Number(last.waterTemp) || null, algae: last.algalIdText ?? '', bloom: !!last.algalIdText && !/^ingen/i.test(last.algalIdText) } : null,
+  };
 }
 
 /* ── Planes ─────────────────────────────────────────────────── */

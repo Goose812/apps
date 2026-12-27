@@ -12,9 +12,9 @@ export function begin(options) {
   for (const [key, e] of Object.entries(loadAnswers())) if (sources[key.split('@')[0]] && e?.data && Date.now() - e.at >= 0) entries.set(key, { data: e.data, at: e.at });
 }
 
-const keyOf = (id, place) => { const n = sources[id].needs; return n === 'place' ? `${id}@${place.lat},${place.lon}` : n === 'county' ? `${id}@${place.county}` : id; };
+const keyOf = (id, place) => { const { needs: n, key } = sources[id]; return key ? `${id}@${key(place)}` : n === 'place' ? `${id}@${place.lat},${place.lon}` : n === 'county' ? `${id}@${place.county}` : id; };
 /** Can this source be used here and now? */
-export const usable = (id, place) => { const s = sources[id]; return (!s.appOnly || !!native) && (!s.needs || (s.needs === 'county' ? !!place?.county : !!place)); };
+export const usable = (id, place) => { const s = sources[id]; return (!s.appOnly || !!native) && (!s.when || s.when()) && (!s.needs || (s.needs === 'place' ? !!place : !!place?.[s.needs])); };
 
 /** { data, at, error, busy }. Data that is too old to show is left out. */
 export function get(id, place) {
@@ -33,14 +33,14 @@ export async function want(id, place, { force = false, every } = {}) {
   if (e.error && now - e.tried < (force ? 5e3 : e.error === 'limit' ? 15 * MIN : (s.retry ?? 1) * MIN)) return;
   entries.set(key, { ...e, busy: true });
   let next;
-  try { next = { data: s.read(await ask(s.url(place), s.native)), at: Date.now() }; }
+  try { next = { data: s.read(await ask(s.url(place), s.native, s)), at: Date.now() }; }
   catch (err) { console.info(`${id}: ${err.message}`); next = { data: e.data, at: e.at, error: err.message === '429' ? 'limit' : 'down', tried: Date.now() }; }
   entries.set(key, next);
   if (!next.error && s.save !== false) keep();
   changed(id);
 }
 
-export async function ask(url, viaApp) {
+export async function ask(url, viaApp, { headers, text } = {}) {
   if (viaApp && native) {
     // Waits at most this long, also if the phone's own request never comes back.
     const r = await Promise.race([
@@ -50,9 +50,9 @@ export async function ask(url, viaApp) {
     if (r.status !== 200) throw new Error(String(r.status));
     return typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
   }
-  const r = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(25000) });
+  const r = await fetch(url, { cache: 'no-cache', headers, signal: AbortSignal.timeout(25000) });
   if (!r.ok) throw new Error(String(r.status));
-  return r.json();
+  return text ? r.text() : r.json();
 }
 
 /** Saves the newest answer of each source and forgets the rest. */

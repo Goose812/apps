@@ -1,6 +1,7 @@
 // Weather: now, the coming day and week, and SMHI's warnings.
 import * as core from '../core.js';
 import * as maps from '../map.js';
+import { when } from '../layers/warnings.js';
 import { h, weatherIcon, levelIcon, dayCurve } from '../ui.js';
 
 const WORD = { fog: 'fogSky', rain: 'rainSky', snow: 'snowSky' };
@@ -14,10 +15,30 @@ export function hourList(c, w) {
   });
 }
 
-const when = (c, w) => [w.from && w.from > c.now && c.t('fromT', { t: c.moment(w.from) }), w.to && c.t('until', { t: c.moment(w.to) })].filter(Boolean).join(', ');
 const warning = (c, w, here) => h`<li><details data-k="w${w.id}"><summary class="item">${levelIcon(w.level, core.LEVELS[w.level].color)}<span><strong>${w.name[c.lang]}</strong>
   <small>${c.t(w.level)}, ${w.area[c.lang]}${when(c, w) && h`, ${when(c, w)}`}</small></span></summary>
   <div class="more">${w.texts.map((x) => h`<h3>${x.title[c.lang]}</h3><p>${x.text[c.lang].trim()}</p>`)}${w.published && h`<p class="note">${c.t('published', { t: c.moment(w.published) })}</p>`}</div></details></li>`;
+
+const between = (c, w, s) => c.t('fromTo', { a: c.moment(s.from), b: c.dayAt(s.to, w.zone) === c.dayAt(s.from, w.zone) ? c.clock(s.to, w.zone) : c.moment(s.to) });
+/** Roads that may be slippery, said only when it starts within 18 hours. */
+const slip = (c, w) => { const s = core.slippery(w.hours, c.now); return s && s.from < c.now + 18 * 3600e3 ? s : null; };
+
+function air(c, w) {
+  const e = c.entry('air'), a = e.data && core.airToday(e.data, c.now); if (!a) return h`<h2>${c.t('airTitle')}</h2>${c.stamp('air')}`;
+  const uv = a.uv && core.uvLevel(a.uv.v);
+  return h`<h2>${c.t('airTitle')}</h2><ul class="list plain">${a.air !== null && h`<li><span>${c.t('airQuality')}</span><strong>${c.t(`air${core.airLevel(a.air)}`)}</strong></li>`}
+      ${a.pollen.length ? a.pollen.map((p) => h`<li><span>${c.t(p.kind)}</span><strong>${c.t(`pollen${p.level}`)}</strong></li>`) : h`<li><span>${c.t('pollen')}</span><strong>${c.t('pollen0')}</strong></li>`}
+      ${a.uv && h`<li><span>${c.t('uv')}</span><strong>${c.t(`uv${uv}`)}${uv > 0 && h`<small>${c.t('uvAt', { n: Math.round(a.uv.v), t: c.clock(a.uv.t, w?.zone) })}</small>`}</strong></li>`}</ul>
+    <p class="note">${c.t('airNote')}</p>${c.stamp('air')}`;
+}
+/** The risk of fire in the woods, in the season, and any ban on fires. */
+function fire(c) {
+  const e = c.entry('fire'), days = (e.data ?? []).filter((x) => x.t > c.now - 14 * 3600e3), b = c.entry('ban'), ban = b.data;
+  if (!days.length && !(ban && !ban.none)) return '';
+  return h`<h2>${c.t('fire')}</h2>${days.length > 0 && h`<p>${c.t('fireToday', { x: c.t(`fire${days[0].level}`) })} ${days.length > 1 && c.t('fireNext', { x: c.t(`fire${Math.max(...days.slice(1).map((x) => x.level))}`) })}</p>${c.stamp('fire')}`}
+    ${ban ? h`${ban.none ? c.fresh('ban') && h`<p>${c.t('noBan')}</p>` : h`<div class="alarm"><p><strong>${ban.status}</strong></p><p>${ban.text}</p><p class="note">${ban.by}${ban.url && h` ${c.link(ban.url, c.t('moreAt', { x: new URL(ban.url).hostname }))}`}</p></div>`}${c.stamp('ban')}` : c.native ? c.stamp('ban') : ''}
+    <p class="note">${c.t('banNote')} ${c.link('https://www.krisinformation.se/', 'Krisinformation.se')}</p>`;
+}
 
 /** The worst warning for the place, for the first screen. */
 export function worst(c) {
@@ -37,7 +58,7 @@ function warnings(c) {
 }
 
 export default {
-  id: 'weather', title: 'weather', place: true, tile: ['weather', 'warnings'], page: ['weather', 'warnings'],
+  id: 'weather', title: 'weather', place: true, tile: ['weather', 'warnings'], page: ['weather', 'warnings', 'air', 'fire', 'ban'],
 
   card(c) {
     const e = c.entry('weather'), w = e.data; if (!w) return { line: c.stamp('weather') };
@@ -45,18 +66,19 @@ export default {
     return {
       wide: true,
       head: h`<span class="temp">${c.deg(w.now.temp)}</span><span class="sky">${weatherIcon(core.sky(w.now.code), w.now.day)}${word(c, w.now.code)}</span>`,
-      line: h`${bad && h`<span class="flag">${levelIcon(bad.level, core.LEVELS[bad.level].color)}${bad.name[c.lang]}</span>`}${bad && !c.fresh('warnings') && c.stamp('warnings')}${e.error ? h` ${c.stamp('weather')}` : !bad && next(c, w)}`,
+      line: h`${bad && h`<span class="flag">${levelIcon(bad.level, core.LEVELS[bad.level].color)}${bad.name[c.lang]}</span>`}${bad && !c.fresh('warnings') && c.stamp('warnings')}${e.error ? h` ${c.stamp('weather')}` : !bad && `${next(c, w)} ${slip(c, w) ? c.t('slippery') : ''}`}`,
       pic: dayCurve(hourList(c, w), c.width, { H: 64, plain: true }),
     };
   },
 
   view(c) {
-    const e = c.entry('weather'), w = e.data; if (!w) return h`${c.stamp('weather')}${warnings(c)}`;
+    const e = c.entry('weather'), w = e.data; if (!w) return h`${c.stamp('weather')}${air(c)}${fire(c)}${warnings(c)}`;
     const hours = hourList(c, w), d = w.days[0], low = Math.min(...w.days.map((x) => x.low)), span = Math.max(1, Math.max(...w.days.map((x) => x.high)) - low);
-    const long = d.set - d.rise, sun = long > 0 && long < 86000e3 ? h`${c.clock(d.rise, w.zone)}–${c.clock(d.set, w.zone)}` : c.t(core.sunHeight(d.t + 12 * 3600e3, c.place) > 0 ? 'allSun' : 'noSun');
+    const ice = slip(c, w), snow = core.coming(w.hours, c.now, 1)[0]?.snow; const long = d.set - d.rise, sun = long > 0 && long < 86000e3 ? h`${c.clock(d.rise, w.zone)}–${c.clock(d.set, w.zone)}` : c.t(core.sunHeight(d.t + 12 * 3600e3, c.place) > 0 ? 'allSun' : 'noSun');
     return h`<div class="hero nowline"><span class="temp">${c.deg(w.now.temp)}</span><span class="sky">${weatherIcon(core.sky(w.now.code), w.now.day)}<span>${word(c, w.now.code)}${w.now.feels !== null && h`<small>${c.t('feels', { n: c.deg(w.now.feels) })}</small>`}</span></span></div>
       <dl class="facts"><div><dt>${c.t('wind')}</dt><dd>${c.n(w.now.wind)} m/s${w.now.gust !== null && h` <small>${c.t('gusts', { n: c.n(w.now.gust) })}</small>`}</dd></div>
-        <div><dt>${c.t('sun')}</dt><dd>${sun}</dd></div></dl>
+        <div><dt>${c.t('sun')}</dt><dd>${sun}</dd></div>${snow >= 0.01 && h`<div><dt>${c.t('snowDepth')}</dt><dd>${c.n(Math.round(snow * 100))} cm</dd></div>`}</dl>
+      ${ice && h`<div class="tipbox"><strong>${c.t('slippery')}</strong><p>${between(c, w, ice)}. ${c.t('slipperyNote')}</p></div>`}
       <h2>${c.t('next24')}</h2><p class="muted">${next(c, w)}</p>
       <figure><output class="tip" aria-live="off"></output>${dayCurve(hours, c.width, { label: c.t('next24') })}${hours.some((o) => o.rain >= 0.1) && h`<figcaption>${c.t('rainPanel')}</figcaption>`}</figure>
       <details class="fold" data-k="hours"><summary>${c.t('hourly')}</summary><table><thead><tr><th>${c.t('time')}</th><th></th><th>°C</th><th>mm</th><th>m/s</th></tr></thead>
@@ -64,7 +86,7 @@ export default {
       <h2>${c.t('days')}</h2><ul class="list days">${w.days.map((x, i) => h`<li><span>${i ? c.day(x.t + 12 * 3600e3, w.zone) : c.t('today')}</span><span title="${word(c, x.code)}">${weatherIcon(core.sky(x.code), true)}</span>
         <span class="num">${c.deg(x.low)}</span><span class="range"><i data-left="${Math.round((x.low - low) / span * 100)}" data-width="${Math.max(4, Math.round((x.high - x.low) / span * 100))}"></i></span><span class="num">${c.deg(x.high)}</span>
         <span class="num wet">${x.rain >= 0.1 ? h`${c.n(x.rain, x.rain < 10 ? 1 : 0)} mm` : ''}</span></li>`)}</ul>
-      ${c.stamp('weather')}<p class="note">${c.link('https://open-meteo.com/', c.t('srcWeather'))}</p>${warnings(c)}`;
+      ${c.stamp('weather')}<p class="note">${c.link('https://open-meteo.com/', c.t('srcWeather'))}</p>${air(c, w)}${fire(c)}${warnings(c)}`;
   },
 
   draw(c, root) {

@@ -12,7 +12,11 @@ const real = { alerts: [JSON.parse(JSON.stringify(vma.alerts[0]).replaceAll('TES
 const weather = sample('weather'), clear = structuredClone(weather); clear.hourly.cloud_cover = clear.hourly.cloud_cover.map((_, i) => (i % 7 ? 12 : 55));
 const strong = sample('activity').map((x) => ({ ...x, kp: Math.min(9, x.kp + 2.3) }));
 
+const file = (name) => readFileSync(new URL(`./live/${name}`, import.meta.url));
 const answers = {
+  'air-quality-api.open-meteo.com': sample('air'), 'www.elprisetjustnu.se': (u) => sample(u.includes('12-28') ? 'power-next' : 'power'), 'celestrak.org': file('orbit.csv'),
+  'opendata-download-radar.smhi.se': (u) => (u.endsWith('.png') ? file('radar.png') : { lastFiles: [{ valid: '2026-12-27 18:15', formats: [{ key: 'png' }] }] }), 'opendata-download-metfcst.smhi.se': sample('fire'),
+  'meri.digitraffic.fi': (u) => sample(u.includes('/vessels/') ? 'ship' : 'ships'), 'earthquake.usgs.gov': sample('quakes'), 'gw.havochvatten.se': sample('bathing'), 'api.msb.se': sample('ban'),
   'api.open-meteo.com': weather, 'geocoding-api.open-meteo.com': { results: [{ name: 'Umeå', latitude: 63.82842, longitude: 20.25972, country: 'Sverige', admin1: 'Västerbottens län', admin2: 'Umeå kommun' }, { name: '<b>Holmsund</b>', latitude: 63.7, longitude: 20.36, country: 'Sverige' }] },
   'opendata-download-warnings.smhi.se': sample('warnings'), 'vmaapi.sr.se': { timestamp: 'x', alerts: [] }, 'polisen.se': sample('police'), 'vrs-standing-data.adsb.lol': sample('route'),
   'services.swpc.noaa.gov/products': sample('activity'),
@@ -20,7 +24,7 @@ const answers = {
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
 let down = [], changed = {}, asked = [];
-const answerFor = (url) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : changed[key] ?? answers[key]; };
+const answerFor = (url) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : ((a) => (typeof a === 'function' ? a(url) : a))(changed[key] ?? answers[key]); };
 
 const b = await open();
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 14).join('\n      ')); await b.shot(`live-fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
@@ -30,6 +34,18 @@ const noSideScroll = async () => assert.equal(await b.js('document.documentEleme
 const drawn = (sel) => b.js(`(()=>{const c=document.querySelector('${sel}');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n/(d.length/4)})()`);
 const go = async (hash, wait = 350) => { await b.js(`location.hash='${hash}'`); await b.sleep(wait); };
 
+/** Taps the first thing of a layer that can be seen, found the way a finger would: by trying around the middle of the map until the sheet opens. */
+async function tap(layer) {
+  const m = await b.js("(()=>{const r=document.querySelector('#map').getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}})()"), points = []; for (let i = 0; i < 26; i++) for (let j = 0; j < 26; j++) points.push([m.x + (i + 0.5) * m.w / 26, m.y + (j + 0.5) * m.h / 26]);
+  const mid = [m.x + m.w / 2, m.y + m.h / 2]; points.sort((p, q) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) - Math.hypot(q[0] - mid[0], q[1] - mid[1]));
+  for (const [x, y] of points) {
+    if (x > m.x + m.w - 60 && y > m.y + m.h - 160) continue; // the buttons
+    for (const type of ['mousePressed', 'mouseReleased']) await b.cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    if (await b.js("!!document.querySelector('#sheet [data-a=unpick]')")) { await b.sleep(500); return; }
+  }
+  throw new Error(`nothing to tap in ${layer}`);
+}
+
 // Each start: a fixed clock, and in the app a stand-in for Capacitor that answers with the same samples.
 let script;
 async function start({ app = false, saved = { place, recent: [place] }, keep = false, later = 0 } = {}) {
@@ -38,14 +54,14 @@ async function start({ app = false, saved = { place, recent: [place] }, keep = f
   script = (await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
     if (location.protocol.startsWith('http')) { const Real = Date, off = ${now} - Real.now(); globalThis.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } };
     ${keep ? '' : 'if (!sessionStorage.kept) { localStorage.clear(); sessionStorage.kept = 1; }'} ${saved && !keep ? `localStorage.setItem('live.v1', ${JSON.stringify(JSON.stringify(saved))});` : ''}
-    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener() {}, async nativePromise(plugin, method, o) { if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
+    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener() {}, async nativePromise(plugin, method, o) { if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se', 'api.msb.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
   if (!keep) await b.js('sessionStorage.clear()').catch(() => {});
   asked = []; await b.goto(`live/?${Math.random()}`); await b.sleep(900);
 }
 b.on('Fetch.requestPaused', ({ requestId, request }) => {
-  const a = request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url);
-  const headers = [{ name: 'access-control-allow-origin', value: '*' }, { name: 'content-type', value: 'application/json' }];
-  (a ? b.cdp('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: headers, body: Buffer.from(JSON.stringify(a)).toString('base64') }) : b.cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' })).catch(() => {});
+  const a = request.method === 'OPTIONS' ? {} : request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url);
+  const headers = [{ name: 'access-control-allow-origin', value: '*' }, { name: 'access-control-allow-headers', value: '*' }, { name: 'content-type', value: Buffer.isBuffer(a) ? 'image/png' : 'application/json' }];
+  (a ? b.cdp('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: headers, body: (Buffer.isBuffer(a) ? a : Buffer.from(JSON.stringify(a))).toString('base64') }) : b.cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' })).catch(() => {});
 });
 
 try {
@@ -53,12 +69,12 @@ try {
   await b.size(390, 844); await b.scheme('light');
 
   await step('first start: alerts at once, the rest after choosing a place', async () => {
-    await start({ saved: null }); await has("What's happening around you", 'No alerts in Sweden', 'Checked 19:2'); await hasNot('Planes nearby'); await noSideScroll(); await b.shot('live-1-start');
+    await start({ saved: null }); await has("What's happening around you", 'No alerts in Sweden', 'Checked 19:2'); await hasNot('Electricity', 'Rain and ships'); await noSideScroll(); await b.shot('live-1-start');
     assert.ok(!asked.some((u) => /open-meteo|polisen/.test(u)), 'asked for a place before there was one');
   });
   await step('search for a place', async () => {
     await b.click('a', 'Choose a place'); await b.type('#find', 'Umeå'); await b.sleep(900); await has('<b>Holmsund</b>', 'Use my location', 'rounded'); await b.shot('live-2-place');
-    await b.click('button', 'Umeå'); await b.sleep(900); await has('Umeå', 'Weather', 'Northern lights', 'Needs the Android app');
+    await b.click('button', 'Umeå'); await b.sleep(900); await has('Umeå', 'Weather', 'Northern lights', 'Rain and ships', "Tonight's sky", 'Electricity');
     assert.ok(asked.some((u) => u.includes('latitude=63.85&longitude=20.25&'))); assert.ok(!asked.some((u) => /63\.8284|20\.2597/.test(u)), 'sent the exact place');
   });
   await step('the phone\'s location is rounded and named after the nearest town', async () => {
@@ -69,15 +85,39 @@ try {
 
   await step('first screen', async () => { await start(); await has('Umeå', 'Weather', 'Black ice', 'Northern lights', 'No alerts in Sweden'); assert.ok(await drawn('[href="#/aurora"] canvas') > 0.3); assert.ok(await drawn('[href="#/alerts"] canvas') > 0.1); await noSideScroll(); await b.shot('live-3-home', true); });
   await step('weather', async () => {
-    await b.click('.tile', 'Weather'); await b.sleep(300); await has('Next 24 hours', 'Coming days', 'Warnings from SMHI', 'Updated 19:2', 'Weather data by Open-Meteo.com'); await noSideScroll(); await b.shot('live-4-weather', true);
+    await b.click('.tile', 'Weather'); await b.sleep(300); await has('Next 24 hours', 'Coming days', 'Warnings from SMHI', 'Updated 19:2', 'Weather data by Open-Meteo.com', 'Air, pollen and sun', 'Air quality', 'Snow depth'); await hasNot('Fire in the woods'); await noSideScroll(); await b.shot('live-4-weather', true);
     await b.click('summary', 'Hour by hour'); assert.ok((await b.js('document.querySelectorAll("tbody tr").length')) >= 24);
     await b.click('.hit:nth-of-type(8)').catch(() => {}); await b.click('summary', 'Elsewhere'); await b.click('.fold summary.item'); await noSideScroll(); await b.shot('live-4-weather-open', true);
   });
   await step('northern lights', async () => { await go('#/aurora', 900); await has('Tonight', 'Right now', 'Coming days', 'enough here'); assert.ok(await drawn('.globe') > 0.5); await noSideScroll(); await b.shot('live-5-aurora', true); });
   await step('alerts, all quiet', async () => { await go('#/alerts', 700); await has('No alerts in Sweden', 'Checked 19:2', 'Not a replacement', 'Emergency: 112', 'Police reports', 'Västerbotten County', 'shows here in the Android app'); await noSideScroll(); await b.shot('live-6-alerts', true); });
-  await step('planes say plainly that they need the Android app', async () => { await go('#/flights'); await has('Needs the Android app', "don't answer web pages"); assert.ok(!asked.some((u) => u.includes('api.adsb.lol'))); await noSideScroll(); await b.shot('live-7-flights-web', true); });
+  await step('map: rain and ships, and planes say plainly that they need the Android app', async () => {
+    await go('#/map', 1500); await has('Rain', 'Grey: no radar', '19:15', 'ships within 200 km', 'Updated 19:2'); await hasNot("don't answer web pages"); assert.ok(await drawn('#map') > 0.3); await noSideScroll(); await b.shot('live-7-map');
+    await b.click('button[data-a="play"]'); await b.sleep(700); assert.notEqual(await b.js('document.querySelector("#whenText").textContent'), '19:15'); await b.sleep(4500); assert.equal(await b.js('document.querySelector("#whenText").textContent'), '19:15');
+    await b.click('[data-v="planes"]'); await has("don't answer web pages"); assert.ok(!asked.some((u) => u.includes('api.adsb.lol')));
+    await tap('ships'); await has('GOOTEBORG', 'Cargo ship', 'bound for SEROR'); await b.shot('live-7-ship'); await b.click('#sheet button'); await b.click('[data-v="planes"]');
+  });
+  await step('map: warnings, earthquakes and bathing', async () => {
+    await b.click('[data-v="ships"]'); await b.click('[data-v="warnings"]'); await b.sleep(400); await has('warnings in Sweden'); await b.shot('live-7-warnings');
+    await b.click('[data-v="warnings"]'); await b.click('[data-v="quakes"]'); await b.sleep(600); await has('earthquakes of magnitude 4.5', 'The strongest was'); await tap('quakes'); await has('Magnitude', 'Depth', 'More at USGS'); await b.shot('live-7-quakes'); await b.click('#sheet button');
+    await b.click('[data-v="quakes"]'); await b.click('[data-v="rain"]'); await b.click('[data-v="bathing"]'); await b.sleep(700); await tap('bathing'); await has('Last sample', 'The sample said'); await noSideScroll(); await b.shot('live-7-bathing');
+    await b.click('#sheet button'); await b.click('[data-v="bathing"]'); await has('Nothing is switched on'); await b.click('[data-v="rain"]'); await b.click('[data-v="ships"]');
+  });
+  await step('tonight\'s sky', async () => { await go('#/sky'); await has('The moon', 'gibbous', 'New moon', 'Space station', 'Quadrantids', 'Dark from'); await noSideScroll(); await b.shot('live-7-sky', true); });
+  await step('electricity', async () => { await go('#/power'); await has('öre/kWh', 'Cheapest', 'SE2', 'before tax'); assert.equal(await b.js('document.querySelector("[data-v=SE2]").ariaPressed'), 'true'); asked = []; await b.click('button', 'SE3'); await b.sleep(400); assert.ok(asked.some((u) => u.endsWith('12-27_SE3.json')) && asked.some((u) => u.endsWith('12-28_SE3.json'))); await noSideScroll(); await b.shot('live-7-power', true); await b.click('button', 'SE2'); });
+  await step('choose what is on the first screen', async () => {
+    await go('#/settings'); await b.click('button', 'Electricity'); await b.click('button', 'Alerts'); await go('#/'); await has('Weather', "Tonight's sky"); await hasNot('Electricity', 'No alerts');
+    changed = { 'vmaapi.sr.se': real }; await b.js("sessionStorage.kept = 1"); await start({ keep: true, later: 10 * 60e3 }); await has('Alert in your county'); changed = {};
+    await go('#/settings'); await b.click('button', 'Electricity'); await b.click('button', 'Alerts'); await start();
+  });
   await step('settings and sources', async () => { await go('#/settings'); await has('Sources', 'CC BY 4.0', 'får inte modifieras', 'Open Database License'); await noSideScroll(); await b.shot('live-8-settings', true); });
 
+  await step('a warm and dry summer: fire risk, a ban, pollen and sun', async () => {
+    const air = sample('air'), n = air.hourly.time.length; air.hourly.birch_pollen = Array(n).fill(240); air.hourly.uv_index = Array(n).fill(6.4);
+    const fire = { timeSeries: [0, 1, 2].map((i) => ({ validTime: `2026-12-${27 + i}T12:00:00Z`, parameters: [{ name: 'fwiindex', values: [4 + (i > 0)] }] })) }, ban = sample('ban'); Object.assign(ban.fireProhibition, { status: 'Eldningsförbud', statusCode: 1, statusMessage: 'Det är förbjudet att elda.' });
+    changed = { 'air-quality-api.open-meteo.com': air, 'opendata-download-metfcst.smhi.se': fire, 'api.msb.se': ban }; await start({ app: true }); await go('#/weather', 700);
+    await has('Birch pollen', 'High', 'protect your skin', 'The risk is large today', 'At most very large', 'Det är förbjudet att elda'); await hasNot('No fire ban'); await noSideScroll(); await b.shot('live-9-summer', true); changed = {};
+  });
   await step('an active alert is on top everywhere it matters', async () => {
     changed = { 'vmaapi.sr.se': real }; await start(); await has('Alert in your county', 'Dorotea'); await hasNot('No alerts'); await b.shot('live-9-alert-home');
     await b.click('.banner'); await b.sleep(300); await has('Alert in your county', 'This is an example of a real IPA', 'Sent 18:40'); await hasNot('No alerts'); await noSideScroll(); await b.shot('live-9-alert', true);
@@ -95,17 +135,16 @@ try {
     await go('#/weather'); await has("Couldn't reach SMHI just now", 'may have changed'); await hasNot('No warnings');
     changed = {}; down = [];
   });
-  await step('everything down at the first start', async () => { down = Object.keys(answers).map((k) => k.split('/')[0]); await start(); await has("Couldn't reach Open-Meteo", "Couldn't reach NOAA", "Can't check for alerts"); for (const p of ['weather', 'aurora', 'alerts']) { await go(`#/${p}`); await noSideScroll(); await hasNot('No alerts', 'No warnings'); } down = []; });
+  await step('everything down at the first start', async () => { down = Object.keys(answers).map((k) => k.split('/')[0]); await start(); await has("Couldn't reach Open-Meteo", "Couldn't reach NOAA", "Can't check for alerts", "Couldn't reach Elpriset just nu.se"); for (const p of ['weather', 'aurora', 'alerts', 'map', 'sky', 'power']) { await go(`#/${p}`); await noSideScroll(); await hasNot('No alerts', 'No warnings', 'No ships'); if (p === 'map') { await has("Couldn't reach SMHI", "Couldn't reach Fintraffic"); await b.shot('live-11-map-down'); } } down = []; });
 
   // Inside the Android app, with a clear night and more activity
   changed = { 'api.open-meteo.com': clear, 'services.swpc.noaa.gov/products': strong };
   await step('app: planes on the map, tap one', async () => {
     await start({ app: true }); await has('planes nearby', 'Nearest'); await b.shot('live-12-app-home', true);
-    await go('#/flights', 900); await has('Tap a plane', 'planes within 250 km'); await noSideScroll(); await b.shot('live-13-map');
-    const { x, y } = await b.js(`(async()=>{const c=document.querySelector('#planes'),r=c.getBoundingClientRect(),core=await import('./core.js'),p=core.readPlanes(${JSON.stringify(answers['api.adsb.lol'])}).map(q=>({q,d:core.distance(q,{lat:63.85,lon:20.25})})).sort((a,b)=>a.d-b.d)[0].q,s=Math.max(60,c.clientWidth/2/(110/111.2));return{x:r.x+r.width/2+(p.lon-20.25)*Math.cos(63.85*Math.PI/180)*s,y:r.y+r.height/2-(p.lat-63.85)*s}})()`);
-    for (const type of ['mousePressed', 'mouseReleased']) await b.cdp('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+    await go('#/flights', 1200); await has('planes within 250 km', 'Rain'); await noSideScroll(); await b.shot('live-13-map');
+    await tap('planes');
     await b.sleep(500); await has('Height', 'Speed', 'From you', 'Copenhagen'); await b.shot('live-13-plane');
-    await b.click('.tools button'); await b.sleep(200); await b.shot('live-13-zoom'); await b.click('#sheet button'); await has('Tap a plane');
+    await b.click('.tools button'); await b.sleep(200); await b.shot('live-13-zoom'); await b.click('#sheet button'); await has('planes within 250 km');
     const calls = await b.js('askedNative.filter((u) => u.includes("api.adsb.lol")).length'); assert.ok(calls <= 2, `asked for planes ${calls} times`);
   });
   await step('app: news from the authorities', async () => { await go('#/alerts', 700); await has('From the authorities', 'Kraftiga explosioner i Serbien'); });
@@ -114,14 +153,14 @@ try {
   await b.scheme('dark');
   await step('Swedish and dark', async () => {
     await start({ app: true, saved: { place, recent: [], lang: 'sv' } }); await has('Väder', 'Norrsken', 'Larm', 'flygplan i närheten'); await b.shot('live-20-home-dark', true);
-    for (const [p, w] of [['weather', 'Kommande dygnet'], ['aurora', 'I natt'], ['alerts', 'Ersätter inte'], ['flights', 'Tryck på ett plan'], ['settings', 'Källor'], ['install', 'Installera']]) { await go(`#/${p}`, 800); await has(w); await noSideScroll(); await b.shot(`live-21-${p}-dark`, p !== 'flights'); }
+    for (const [p, w] of [['weather', 'Kommande dygnet'], ['aurora', 'I natt'], ['alerts', 'Ersätter inte'], ['map', 'Regn'], ['sky', 'Månen'], ['power', 'Elområde'], ['settings', 'Källor'], ['install', 'Installera']]) { await go(`#/${p}`, 800); await has(w); await noSideScroll(); await b.shot(`live-21-${p}-dark`, p !== 'map'); }
   });
-  await step('small phone', async () => { await b.size(320, 640); for (const p of ['', 'weather', 'aurora', 'alerts', 'flights', 'place', 'settings', 'install']) { await go(`#/${p}`, 500); await noSideScroll(); await b.shot(`live-30-small-${p || 'home'}`); } });
-  await step('computer', async () => { await b.size(1280, 800, 1); await b.scheme('light'); await go('#/'); await noSideScroll(); await b.shot('live-31-desktop'); await go('#/flights', 700); await b.shot('live-31-desktop-map'); });
+  await step('small phone', async () => { await b.size(320, 640); for (const p of ['', 'weather', 'aurora', 'alerts', 'map', 'sky', 'power', 'place', 'settings', 'install']) { await go(`#/${p}`, 500); await noSideScroll(); await b.shot(`live-30-small-${p || 'home'}`); } });
+  await step('computer', async () => { await b.size(1280, 800, 1); await b.scheme('light'); await go('#/'); await noSideScroll(); await b.shot('live-31-desktop'); await go('#/map', 900); await b.shot('live-31-desktop-map'); });
   changed = {}; await b.size(390, 844);
   await step('installable, and starts without a connection', async () => {
     await start(); await b.sleep(1200); assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []);
-    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/flights.js', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
+    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
   });
   await step('no errors', async () => assert.deepEqual(b.errors.filter((e) => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), []));
 } finally { await b.close(); }

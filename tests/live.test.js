@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as core from '../docs/live/core.js';
+import * as astro from '../docs/live/astro.js';
 import { texts } from '../docs/live/text.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -88,6 +89,57 @@ test('weather, planes, routes and places', () => {
   assert.equal(core.readRoute(sample('route')).to.code, 'ARN'); assert.deepEqual(core.readPlaces({}), []);
   assert.deepEqual(core.roundPlace(63.8512, 20.2527), { lat: 63.85, lon: 20.25 }); assert.equal(core.compass(core.bearing(stockholm, kiruna)), 0);
   assert.equal(core.readNews([{ headline: 'x', web: 'javascript:alert(1)' }])[0].url, 'https://krisinformation.se');
+});
+
+test('air, pollen, sun and slippery roads', () => {
+  const air = core.readAir(sample('air')), a = core.airToday(air, NOW); assert.equal(typeof a.air, 'number'); assert.deepEqual(a.pollen, []); assert.throws(() => core.readAir({ error: true }));
+  assert.deepEqual([10, 20, 21, 55, 101].map(core.airLevel), [0, 0, 1, 2, 5]); assert.deepEqual([0, 5, 50, 500, 5000].map((v) => core.pollenLevel('birch', v)), [0, 1, 2, 3, 4]); assert.equal(core.pollenLevel('grass', 50), 3);
+  assert.deepEqual([2.4, 2.5, 6, 8].map(core.uvLevel), [0, 1, 2, 3]);
+  const hours = (f) => Array.from({ length: 30 }, (_, i) => ({ t: NOW + i * 36e5, temp: 5, rain: 0, code: 3, dew: 0, ground: 4, ...f(i) }));
+  assert.equal(core.slippery(hours(() => ({})), NOW), null);
+  assert.deepEqual(core.slippery(hours((i) => (i === 4 ? { code: 66, rain: 0.4 } : {})), NOW), { from: NOW + 4 * 36e5, to: NOW + 5 * 36e5 }, 'freezing rain');
+  assert.equal(core.slippery(hours((i) => (i < 3 ? { rain: 1 } : i > 4 ? { temp: -2, ground: -1, dew: -5 } : {})), NOW).from, NOW + 5 * 36e5, 'wet, and then it freezes');
+  assert.equal(core.slippery(hours(() => ({ temp: -12, ground: -10, dew: -20 })), NOW), null, 'dry cold is not slippery');
+});
+
+test('fire risk and bans on fires', () => {
+  assert.deepEqual(core.readFire(sample('fire')), [], 'no forecast outside the season'); assert.throws(() => core.readFire({}));
+  const day = (v) => ({ timeSeries: [{ validTime: '2026-07-01T12:00:00Z', parameters: [{ name: 'fwiindex', values: [v] }] }] }); assert.equal(core.readFire(day(5))[0].level, 5); assert.throws(() => core.readFire(day('x')));
+  assert.equal(core.readBan(sample('ban')).none, true);
+  for (const status of [{ status: 'Eldningsförbud', statusCode: 1 }, { status: 'Skärpt eldningsförbud', statusCode: 2 }, { status: 'Inget eldningsförbud', statusCode: 1 }]) assert.equal(core.readBan({ fireProhibition: status }).none, false, 'only a plain no counts as no');
+  assert.throws(() => core.readBan({})); assert.equal(core.readBan({ fireProhibition: { status: 'x', url: 'javascript:alert(1)' } }).url, null);
+});
+
+test('electricity: hours, areas and the cheapest stretch', () => {
+  const list = [...core.readPower(sample('power')), ...core.readPower(sample('power-next'))]; assert.equal(list.length, 48);
+  const best = core.cheapest(list, NOW); assert.equal(best.to - best.from, 3 * 36e5); assert.ok(best.from > NOW - 36e5);
+  const flat = [5, 4, 1, 1, 1, 9].map((ore, i) => ({ t: NOW + i * 36e5, ore })); assert.equal(core.cheapest(flat, NOW).from, NOW + 2 * 36e5); assert.equal(core.cheapest(flat.filter((_, i) => i !== 3), NOW)?.from, NOW, 'a missing hour is not passed over');
+  assert.throws(() => core.readPower({})); assert.deepEqual([['25', 67.8], ['24', 63.8], ['01', 59.3], ['12', 55.6]].map(([county, lat]) => core.powerArea({ county, lat })), ['SE1', 'SE2', 'SE3', 'SE4']); assert.equal(core.powerArea({ lat: 60 }), null);
+});
+
+test('radar: where it is, what the colours mean, and where it does not reach', () => {
+  const [e, n] = core.sweref(59.329323, 18.068581); assert.ok(Math.hypot(e - 674571, n - 6580743) < 100);
+  assert.equal(new Date(core.readRadar(sample('radar'))).getUTCMinutes() % 5, 0); assert.throws(() => core.readRadar({})); assert.match(core.radarUrl(Date.parse('2026-12-27T19:05:00Z')), /2026\/12\/27\/radar_2612271905\.png$/);
+  assert.deepEqual([[0, 0, 0, 0], [0, 0, 0, 15], [181, 181, 181, 255], [0, 100, 255, 255], [0, 150, 0, 255], [10, 200, 10, 255], [255, 150, 0, 255], [255, 0, 0, 255]].map((x) => core.radarLevel(...x)), [0, -1, 0, 1, 2, 3, 4, 5]);
+});
+
+test('ships, earthquakes and bathing places', () => {
+  const s = core.readShips(sample('ships')); assert.ok(s.length > 20 && s.every((x) => x.lat > 55 && x.id)); assert.throws(() => core.readShips({}));
+  assert.equal(core.readShip(sample('ship')).kind, 'cargo'); assert.equal(core.readShip({ mmsi: 1, destination: '<img>' }).to, 'img>');
+  const q = core.readQuakes(sample('quakes')); assert.ok(q[0].size >= 4.5 && q[0].url.startsWith('https://earthquake.usgs.gov/'));
+  const b = core.readBathing(sample('bathing'), 12); assert.ok(b.name); assert.throws(() => core.readBathing({}, 12));
+  const places = read('../docs/live/bathing.json').places; assert.ok(places.length > 2000 && places.every(([id, name, x, y]) => /^SE\w+$/.test(id) && name && x > 9000 && x < 26000 && y > 54000 && y < 70000));
+});
+
+test('the sky: the space station, moon, dark hours and meteor showers', () => {
+  const orbit = astro.readOrbit(readFileSync(new URL('./live/orbit.csv', import.meta.url), 'utf8')), at = astro.follow(orbit);
+  for (const [t, r] of sample('orbit-check')) assert.ok(Math.hypot(...at(t).map((v, i) => v - r[i])) < 0.05, 'the same path as the reference (python sgp4)');
+  assert.throws(() => astro.readOrbit('Invalid query'));
+  // New moon 7 January 2027 at 20:24 and full moon 22 January at 12:17 (UTC)
+  const near = (t, goal) => Math.abs(((astro.moonPhase(Date.parse(t)).phase - goal + 1.5) % 1) - 0.5) < 0.004; assert.ok(near('2027-01-07T20:24:00Z', 0)); assert.ok(near('2027-01-22T12:17:00Z', 0.5));
+  assert.equal(astro.night(Date.parse('2026-06-21T20:00:00Z'), kiruna), null, 'midnight sun'); assert.ok(astro.night(NOW, stockholm).dark);
+  assert.equal(astro.showers(NOW, stockholm)[0].id, 'quadrantids');
+  for (const p of astro.passes(orbit, stockholm, NOW, 10 * 864e5)) assert.ok(p.up >= 10 && p.to > p.from);
 });
 
 test('both languages have the same words', () => {

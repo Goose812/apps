@@ -33,14 +33,14 @@ export const apps = [
     name: 'Live', path: 'live/', icon: 'live/icons/icon.svg',
     android: 'https://github.com/Goose812/apps/releases/download/live/live.apk',
     en: {
-      line: 'Weather, northern lights, alerts and planes.',
-      text: 'What is happening around you right now, in one place. Your position is rounded before it is used. No account and no ads. Planes only work in the Android app.',
-      news: 'First version. Choose a place and tap anything on the first screen to see more.',
+      line: 'Weather, northern lights, alerts and a live map.',
+      text: 'What is happening around you right now, in one place. Your position is rounded before it is used. No account and no ads. Planes and fire bans only work in the Android app.',
+      news: 'New: one big map with rain radar, ships, planes, warnings, bathing places and earthquakes. Tonight\'s sky, electricity prices, air and pollen, slippery roads, and you choose what is on the first screen.',
     },
     sv: {
-      line: 'Väder, norrsken, larm och flygplan.',
-      text: 'Vad som händer runt dig just nu, på ett ställe. Din position avrundas innan den används. Inget konto och ingen reklam. Flygplan fungerar bara i Android-appen.',
-      news: 'Första versionen. Välj en plats och tryck på något på första skärmen för att se mer.',
+      line: 'Väder, norrsken, larm och en levande karta.',
+      text: 'Vad som händer runt dig just nu, på ett ställe. Din position avrundas innan den används. Inget konto och ingen reklam. Flygplan och eldningsförbud fungerar bara i Android-appen.',
+      news: 'Nytt: en stor karta med regnradar, fartyg, flygplan, varningar, badplatser och jordbävningar. Himlen i natt, elpriser, luft och pollen, halka, och du väljer vad som visas på första sidan.',
     },
   },
   {
