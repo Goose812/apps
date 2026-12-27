@@ -1,8 +1,11 @@
 // Two phones sharing a group, against Firebase's test server. Run with `npm test` in firebase/.
+// `REAL=1 node tests/share.e2e.mjs` uses the real project instead: run it after publishing new rules. It deletes its group at the end.
 import assert from 'node:assert/strict';
 import { open } from './browser.mjs';
+import { config } from '../docs/dela/config.js';
 
-const change = {
+const real = !!process.env.REAL;
+const change = real ? {} : {
   'dela/config.js': (s) => s.replace(/projectId: '[^']*'/, "projectId: 'demo-split', emulator: true").replace(/apiKey: '[^']*'/, "apiKey: 'test'"),
   'dela/index.html': (s) => s.replace("connect-src 'self'", "connect-src 'self' http://127.0.0.1:8080 http://127.0.0.1:9099"),
 };
@@ -17,7 +20,19 @@ const state = async (p) => JSON.parse(await p.js('localStorage.getItem("dela.v1"
 const net = (p, on) => p.cdp('Network.emulateNetworkConditions', { offline: !on, latency: 0, downloadThroughput: on ? -1 : 0, uploadThroughput: on ? -1 : 0 });
 const add = async (p, title, amount) => { await p.click('.dock a'); await p.type('[data-f="amount"]', amount); await p.type('[data-f="title"]', title); await p.click('.dock button'); };
 const noSideScroll = async (p) => assert.equal(await p.js('document.documentElement.scrollWidth - innerWidth'), 0, 'page scrolls sideways');
-let code;
+let code, outsider;
+/** Someone who isn't in the group but knows its id and the app's settings. Returns the status of each attempt. */
+const tryAsOutsider = async (id) => {
+  outsider ??= await (await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${config.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"returnSecureToken":true}' })).json();
+  const at = `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/`, headers = { authorization: `Bearer ${outsider.idToken}`, 'content-type': 'application/json' };
+  const body = JSON.stringify({ fields: { name: { stringValue: 'x' } } });
+  return Promise.all([
+    ...['groups', 'invites', `groups/${id}`, `groups/${id}/entries`, `groups/${id}/phones`].flatMap((p) => [fetch(at + p, { headers }), fetch(at + p)]),
+    fetch(`${at}groups/${id}`, { method: 'PATCH', headers, body }), fetch(`${at}groups/${id}/entries/x`, { method: 'PATCH', headers, body }),
+    fetch(`${at}groups/${id}/phones/${outsider.localId}`, { method: 'PATCH', headers, body: JSON.stringify({ fields: { member: { nullValue: null }, code: { nullValue: null } } }) }),
+    fetch(`${at}groups/${id}`, { method: 'DELETE', headers }),
+  ].map(async (r) => (await r).status));
+};
 
 try {
   for (const p of [a, b]) { await p.size(390, 844); await p.scheme('light'); await p.goto('dela/'); }
@@ -32,6 +47,10 @@ try {
     await a.click('.dock button'); await until(a, 'Code for Mountain trip', 'This phone', 'Alex');
     code = await a.js('document.querySelector(".code").textContent'); assert.match(code, /^[2-9A-Z]{4}-[2-9A-Z]{4}$/);
     await a.shot('s3-code'); await noSideScroll(a);
+  });
+
+  if (real) await step('an outsider is refused everything', async () => {
+    const got = await tryAsOutsider((await state(a))[0].id); assert.deepEqual([...new Set(got)], [403], String(got));
   });
 
   await step('a wrong code gets nothing', async () => {
@@ -108,8 +127,7 @@ try {
     assert.equal((await state(b)).length, 0);
     await a.goto('dela/?t'); await a.sleep(800); await until(a, 'Ski trip'); await a.click('a.item'); await a.click('.top a', 'Edit'); await a.click('button', 'Leave group'); await until(a, 'only phone in the group'); await a.click('dialog button', 'Leave group');
     await until(a, 'Share costs, keep it simple');
-    const left = await (await fetch('http://127.0.0.1:8080/v1/projects/demo-split/databases/(default)/documents/groups', { headers: { authorization: 'Bearer owner' } })).json();
-    assert.deepEqual(left, {});
+    if (!real) assert.deepEqual(await (await fetch('http://127.0.0.1:8080/v1/projects/demo-split/databases/(default)/documents/groups', { headers: { authorization: 'Bearer owner' } })).json(), {});
   });
 
   await step('no errors in the console', async () => assert.deepEqual([...a.errors, ...b.errors].filter((e) => !/ERR_INTERNET_DISCONNECTED|Failed to fetch|status of 40[03]|status of 409|ERR_ABORTED|cleardot\.gif/.test(e)), []));

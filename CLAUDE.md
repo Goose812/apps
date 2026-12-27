@@ -2,7 +2,7 @@
 
 Read `README.md` for how the project is laid out. This repo is **public**: no names, email addresses, PC paths, keys or real family data in it.
 
-## Where things stand (2026-12-26)
+## Where things stand (2026-12-27)
 
 - Live: https://goose812.github.io/apps/ (GitHub Pages serves `docs/` from `main`; a push is live after about a minute).
 - First app: **Split** (called Dela before 0.5), cost splitting, modelled on Settle Up's features without the ads. English is the default language, Swedish a choice.
@@ -15,7 +15,7 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - No logins: each phone signs in silently (Firebase anonymous), and an 8 character code that works for a day lets it into a group. The owner prefers this for shared apps in general.
 - Groups stay on the phone until someone taps Share. Firebase isn't loaded before that.
 - Every phone keeps a full copy. `g.out` marks what hasn't been sent yet; `core.merge` brings in the rest. The last change to an expense wins.
-- `firebase/firestore.rules` is what protects the data. After changing it: run the tests, then paste it in the Firebase console (Firestore, Rules, Publish). It is not published by a push.
+- `firebase/firestore.rules` is what protects the data. After changing it: run the tests, paste it in the Firebase console (Firestore, Rules, Publish), then run `REAL=1 node tests/share.e2e.mjs`. It is not published by a push.
 - Keep the project on the free Spark plan, and don't turn on automatic clean-up of anonymous accounts: phones would lose their groups.
 - The `firebaseConfig` is not secret. Service account files and private keys are, and are never pasted or committed.
 
