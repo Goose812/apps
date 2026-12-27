@@ -1,6 +1,6 @@
 // What the app asks others for: names from iNaturalist (and GBIF), text and pictures from Wikipedia. They only get the plant's name.
 // Pl@ntNet gets a photo, and only from identify().
-import { sameWord, shorten, plainText } from './core.js';
+import { fold, sameWord, shorten, plainText, tidyNames } from './core.js';
 
 const LANGS = ['en', 'sv', 'de'];
 
@@ -18,7 +18,7 @@ export async function search(text, lang, signal) {
   const found = await get(query('https://api.inaturalist.org/v1/taxa/autocomplete', { q: text, taxon_id: 47126, locale: lang, per_page: 12, is_active: true }), signal);
   const list = (found?.results ?? []).filter((r) => ['genus', 'species', 'hybrid', 'subspecies', 'variety', 'genushybrid'].includes(r.rank)).map((r) => {
     const p = r.default_photo, open = p?.license_code && /^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\//.test(p.square_url ?? '');
-    return { latin: r.name, name: r.preferred_common_name ?? '', inat: r.id, wiki: r.wikipedia_url?.match(/^https?:\/\/en\.wikipedia\.org\/wiki\/(.+)$/)?.[1] ?? '',
+    return { latin: r.name, name: r.preferred_common_name ?? '', matched: r.matched_term ?? '', inat: r.id, wiki: r.wikipedia_url?.match(/^https?:\/\/en\.wikipedia\.org\/wiki\/(.+)$/)?.[1] ?? '',
       thumb: open ? p.square_url : '', credit: open ? p.attribution : '' };
   });
   if (list.length) return list;
@@ -26,6 +26,18 @@ export async function search(text, lang, signal) {
   const more = await get(query('https://api.gbif.org/v1/species/search', { q: text, qField: 'VERNACULAR', datasetKey: 'd7dddbf4-2cf0-4f39-9b2a-bb099caae36c', highertaxonKey: 6, status: 'ACCEPTED', limit: 8 }), signal);
   return (more?.results ?? []).filter((r) => r.canonicalName).map((r) => ({
     latin: r.canonicalName, name: r.vernacularNames?.find((v) => sameWord(v.vernacularName, text))?.vernacularName ?? '', inat: null, wiki: '', thumb: '', credit: '' }));
+}
+
+/** All names a plant goes by, for one or more numbers from iNaturalist: { number: { en, sv, de, old } }. old: earlier Latin names. */
+export async function names(ids, signal) {
+  const r = await get(`https://api.inaturalist.org/v1/taxa/${ids.join(',')}?all_names=true`, signal), out = {};
+  for (const x of r?.results ?? []) out[x.id] = tidyNames(x.names, x.name);
+  return out;
+}
+
+/** The number iNaturalist has for a Latin name, also an older one. Null when it doesn't know the plant. */
+export async function numberOf(latin) {
+  return (await search(latin, 'en')).find((r) => r.inat && [r.latin, r.matched].some((n) => fold(n) === fold(latin)))?.inat ?? null;
 }
 
 const summary = async (lang, title) => {
@@ -103,11 +115,11 @@ async function plantnet(path, options, signal) {
   } finally { clearTimeout(limit); signal?.removeEventListener('abort', end); }
 }
 
-/** Sends one photo to Pl@ntNet: [{ latin, name (English), score 0 to 1 }], the likeliest first. Empty when it sees no plant. */
+/** Sends one photo to Pl@ntNet: [{ latin, names (English), score 0 to 1 }], the likeliest first. Empty when it sees no plant. */
 export async function identify(photo, signal) {
   const body = new FormData();
   body.append('images', photo, 'plant.jpg'); body.append('organs', 'auto');
   const r = await plantnet('identify/all', { method: 'POST', body, query: { 'nb-results': 5 } }, signal);
-  return (Array.isArray(r?.results) ? r.results : []).map((x) => ({ latin: String(x.species?.scientificNameWithoutAuthor ?? '').slice(0, 120), name: String(x.species?.commonNames?.[0] ?? '').slice(0, 120), score: Number(x.score) || 0 }))
+  return (Array.isArray(r?.results) ? r.results : []).map((x) => ({ latin: String(x.species?.scientificNameWithoutAuthor ?? '').slice(0, 120), names: (x.species?.commonNames ?? []).slice(0, 8).map((n) => String(n).slice(0, 120)), score: Number(x.score) || 0 }))
     .filter((x, i) => x.latin && (i === 0 || x.score >= 0.02));
 }

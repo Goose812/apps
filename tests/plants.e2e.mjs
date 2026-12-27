@@ -49,9 +49,9 @@ try {
   });
 
   await step('a plant without a card says so', async () => {
-    await b.click('.top a'); await b.click('.dock a'); await b.type('#q', 'Monstera adansonii'); await until('document.querySelectorAll("#results .item").length > 0 && !document.querySelector("#results").innerText.includes("Searching")', 'results');
-    await b.click('#results a.item', 'Monstera adansonii'); await until('!document.body.innerText.includes("Getting text")', 'the text');
-    await has('no care card', "don't know if it's poisonous", 'Shortened from Wikipedia'); assert.ok(!(await b.text()).includes('Harmful')); await b.shot('plants-7-nocard', true);
+    await b.click('.top a'); await b.click('.dock a'); await b.type('#q', 'Monstera obliqua'); await until('document.querySelectorAll("#results .item").length > 0 && !document.querySelector("#results").innerText.includes("Searching")', 'results');
+    await b.click('#results a.item', 'Monstera obliqua'); await until('!document.body.innerText.includes("Getting text")', 'the text');
+    await has('no care card', 'NC State Extension', "don't know if it's poisonous", 'Shortened from Wikipedia'); assert.ok(!(await b.text()).includes('Harmful')); await b.shot('plants-7-nocard', true);
   });
 
   await step('add without a search or a connection, and choose the kind later', async () => {
@@ -126,8 +126,8 @@ try {
     const [code, body] = answer;
     await b.cdp('Fetch.fulfillRequest', { requestId, responseCode: code, responseHeaders: [{ name: 'access-control-allow-origin', value: '*' }, { name: 'content-type', value: 'application/json' }], body: Buffer.from(JSON.stringify(body)).toString('base64') });
   });
-  const plant = (latin, score, name) => ({ score, species: { scientificNameWithoutAuthor: latin, scientificName: `${latin} L.`, commonNames: name ? [name] : [] } });
-  const found = { results: [plant('Sansevieria trifasciata', 0.8123, 'Snake Plant'), plant('Dracaena trifasciata', 0.1, 'Snake Plant'), plant('Monstera adansonii', 0.05), plant('Ficus lyrata', 0.001)] };
+  const plant = (latin, score, name) => ({ score, species: { scientificNameWithoutAuthor: latin, scientificName: `${latin} L.`, commonNames: name ? [name].flat() : [] } });
+  const found = { results: [plant('Sansevieria trifasciata', 0.8123, 'Snake Plant'), plant('Dracaena trifasciata', 0.1, 'Snake Plant'), plant('Monstera obliqua', 0.05), plant('Ficus lyrata', 0.001)] };
 
   await step('identify: no key, and a wrong key refused by Pl@ntNet itself', async () => {
     await b.js("location.hash='#/add'"); await b.sleep(100); await b.click('a.btn', 'Identify from a photo'); await has('One plant, up close'); await noSideScroll(); await b.shot('plants-13-empty');
@@ -143,7 +143,7 @@ try {
     answer = [200, found]; await b.click('.dock button', 'Identify'); await until('document.querySelectorAll(".item img.thumb").length === 2', 'pictures, also for a plant with an older name'); await b.sleep(800);
     assert.equal(asked.length, 1); assert.match(asked[0], /^POST https:\/\/my-api\.plantnet\.org\/v2\/identify\/all\?api-key=test-key&nb-results=5$/);
     const sent = await b.js('window.sent'); assert.deepEqual(sent.map((x) => x[0]), ['images', 'organs']); assert.equal(sent[0][1], 'image/jpeg'); assert.ok(sent[0][2] < 1e6);
-    await has('Snake plant', 'Dracaena trifasciata', '81%', 'Monstera adansonii', '5%', 'These are guesses', 'Identified by Pl@ntNet');
+    await has('Snake plant', 'Dracaena trifasciata', '81%', 'Monstera obliqua', '5%', 'These are guesses', 'Identified by Pl@ntNet');
     assert.equal(await b.js('document.querySelectorAll(".item").length'), 2, 'the same plant twice, or one that is hardly likely'); await noSideScroll(); await b.shot('plants-14-found', true);
     await b.click('a.item', 'Snake plant'); await b.sleep(200); await b.click('.top a'); await has('It could be'); await b.click('a.item', 'Snake plant'); await b.sleep(200);
     await b.click('.dock a'); await until('!!document.querySelector(".pick img")', 'the photo in the form'); await b.click('.dock button'); await b.sleep(400);
@@ -154,8 +154,20 @@ try {
     await until('!!document.querySelector(".photo img") && !document.body.innerText.includes("Getting text")', 'the text'); await b.sleep(400); await b.click('a', 'Change the kind'); await b.click('a.btn', 'Identify from a photo'); await until('!!document.querySelector(".pick img")', 'its own photo'); asked.length = 0;
     for (const [a, want] of [[[401, {}], 'needs a new one'], [[429, {}], 'Try again tomorrow'], [[500, {}], 'had a problem'], ['none', 'No answer from Pl@ntNet']]) { answer = a; await b.click('.dock button'); await b.sleep(250); await has(want); }
     answer = [404, { message: 'Species not found' }]; await b.click('.dock button'); await b.sleep(250); await has('No plant found in the photo', 'Search by name instead');
-    await photo('#shot'); await b.sleep(900); answer = [200, found]; await b.click('.dock button'); await b.sleep(400); await b.click('a.item', 'Monstera adansonii'); await until('!document.body.innerText.includes("Getting text")', 'the text');
-    await b.click('.dock button', 'This is my plant'); await b.sleep(300); await has('Snake plant', 'Monstera adansonii', 'no care card');
+    await photo('#shot'); await b.sleep(900); answer = [200, found]; await b.click('.dock button'); await b.sleep(400); await b.click('a.item', 'Monstera obliqua'); await until('!document.body.innerText.includes("Getting text")', 'the text');
+    await b.click('.dock button', 'This is my plant'); await b.sleep(300); await has('Snake plant', 'Monstera obliqua', 'no care card');
+  });
+
+  await step('identify: every name of a plant, before and after it is added, also offline', async () => {
+    await b.js("location.hash='#/add'"); await b.sleep(100); await b.click('a.btn', 'Identify from a photo'); await photo('#shot'); await until('!!document.querySelector(".pick img")', 'the photo');
+    answer = [200, { results: [plant('Heptapleurum actinophyllum', 0.7, ['Queensland Umbrella-tree', 'Octopus-tree']), plant('Coffea arabica', 0.2, 'Coffee')] }]; await b.click('.dock button', 'Identify');
+    await until('document.querySelectorAll(".item img.thumb").length === 2', 'pictures'); await has('Australian umbrella tree', 'Also called', 'Octopus tree', 'Coffee plant'); await noSideScroll(); await b.shot('plants-15-names', true);
+    await b.click('a.item', 'Australian umbrella tree'); await until('!!document.querySelector(".photo img")', 'the picture'); const names = ['Octopus tree', 'Queensland umbrella tree', 'Australian Cabbage Tree', 'Older Latin names', 'Schefflera actinophylla', 'Not below 16', 'Poisonous']; await has(...names); await b.shot('plants-15-umbrella', true);
+    const also = (await b.js('document.querySelector(".also").textContent')).replace('Also called: ', '').toLowerCase().replaceAll('-', ' ').split(', '); assert.equal(new Set(also).size, also.length, 'a name twice');
+    await b.click('.dock a'); await b.click('.dock button'); await b.sleep(400); await offline(true); await b.goto('plants/?names'); await b.click('a.item', 'Australian umbrella tree'); await b.sleep(200); await has(...names); await offline(false);
+    await b.click('.top a', 'Edit'); await b.click('button', 'Remove plant'); await b.click('dialog button', 'Remove'); await b.sleep(300);
+    await b.js("location.hash='#/look/Coffea%20arabica'"); await until('!!document.querySelector(".photo img")', 'the picture'); await has('Coffee plant', 'Keep the soil slightly moist', '1.2–1.8 m', 'caffeine', 'Arabian coffee'); await b.shot('plants-15-coffee', true);
+    await b.js("location.hash='#/add'"); await b.sleep(100); await b.type('#q', 'cafeto'); await until('document.body.innerText.includes("Cafeto,")', 'the name that matched');
   });
 
   await step('identify: tidy up', async () => {

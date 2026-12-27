@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { cards, sourcesOf } from '../docs/plants/care.js';
-import { cardFor, findCards, readBackup, shorten, plainText } from '../docs/plants/core.js';
+import { cardFor, findCards, readBackup, shorten, plainText, tidyNames } from '../docs/plants/core.js';
 import { texts } from '../docs/plants/text.js';
 
 test('every care card is whole, and every claim about poison has a source', () => {
@@ -17,7 +17,7 @@ test('every care card is whole, and every claim about poison has a source', () =
     assert.ok([null, 'no', 'skin', 'yes', 'bad'].includes(c.people) && [null, 'no', 'yes', 'bad'].includes(c.pets), c.latin);
     if (c.people) assert.ok(c.from.nc || c.from.alberta, c.latin);
     if (c.people === 'no') assert.ok(c.from.alberta, `${c.latin}: safe for people needs the poison service`);
-    if (c.pets) assert.ok(c.from.aspca || c.from.nc, c.latin);
+    if (c.pets) assert.ok(c.from.aspca || c.from.nc || c.from.food, c.latin);
     for (const [, what, url] of sourcesOf(c)) { assert.ok(url.startsWith('https://')); assert.ok(texts.en[`source${what[0].toUpperCase()}${what.slice(1)}`], what); }
   }
 });
@@ -49,8 +49,17 @@ test('a card only covers other species when it says so', () => {
   assert.equal(cardFor(cards, 'Phalaenopsis amabilis').latin, 'Phalaenopsis');
   assert.equal(cardFor(cards, 'Alocasia x amazonica').latin, 'Alocasia × amazonica');
   assert.equal(cardFor(cards, 'Euphorbia tirucalli'), null);
-  assert.equal(cardFor(cards, 'Monstera adansonii'), null);
+  assert.equal(cardFor(cards, 'Monstera obliqua'), null);
+  assert.equal(cardFor(cards, 'Schefflera actinophylla').latin, 'Heptapleurum actinophyllum');
+  assert.equal(cardFor(cards, 'Citrus × limon').latin, 'Citrus');
   assert.equal(cardFor(cards, ''), null);
+});
+
+test('names from iNaturalist: our languages, no doubles, and only earlier names of the plant itself', () => {
+  const n = (name, locale, position, is_valid = true) => ({ name, locale, position, is_valid });
+  assert.deepEqual(tidyNames([n('Umbrella-Tree', 'en', 3), n('umbrella tree', 'en', 1), n('Octopus Tree', 'en', 0), n('Wrong', 'en', 2, false), n('Palmaralia', 'sv', 0), n('傘樹', 'zh', 0), n('Coffea arabica', 'sci', 0), n('Coffea moka', 'sci', 2, false), n('Coffea arabica mokka', 'sci', 1, false)], 'Coffea arabica'),
+    { en: ['Octopus Tree', 'umbrella tree'], sv: ['Palmaralia'], de: [], old: ['Coffea moka'] });
+  assert.deepEqual(tidyNames(undefined, 'x'), { en: [], sv: [], de: [], old: [] });
 });
 
 test('text from others is trimmed and has no markup', () => {
@@ -61,10 +70,11 @@ test('text from others is trimmed and has no markup', () => {
 
 test('a backup keeps what the app knows and nothing else', () => {
   const pic = 'data:image/jpeg;base64,AAAA';
-  const file = { app: 'plants', plants: [{ id: 'a', name: ' Monty ', room: 'Hall', latin: 'Monstera deliciosa', evil: 1, info: { en: { title: 'M', text: 'x', url: 'javascript:alert(1)' }, sv: { title: 'M', text: 'y', url: 'https://sv.wikipedia.org/wiki/M' } } }, { name: '' }],
+  const file = { app: 'plants', plants: [{ id: 'a', name: ' Monty ', room: 'Hall', latin: 'Monstera deliciosa', evil: 1, names: { en: ['Monstera', 5], old: 'x', zz: ['y'] }, info: { en: { title: 'M', text: 'x', url: 'javascript:alert(1)' }, sv: { title: 'M', text: 'y', url: 'https://sv.wikipedia.org/wiki/M' } } }, { name: '' }],
     photos: { a: { full: pic, thumb: pic }, 'a/w': { full: 'data:text/html;base64,AAAA', thumb: pic } } };
   const { plants, photos } = readBackup(JSON.stringify(file), () => 'new');
   assert.equal(plants.length, 1); assert.equal(plants[0].name, 'Monty'); assert.equal(plants[0].id, 'new'); assert.ok(!('evil' in plants[0]));
+  assert.deepEqual(plants[0].names, { en: ['Monstera'], sv: [], de: [], old: [] });
   assert.deepEqual(Object.keys(plants[0].info), ['sv']); assert.deepEqual(Object.keys(photos), ['new']);
   assert.throws(() => readBackup('{"app":"dela","groups":[]}', () => 'x')); assert.throws(() => readBackup('nope', () => 'x'));
 });

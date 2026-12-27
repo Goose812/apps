@@ -13,6 +13,16 @@ export function cardFor(cards, latin) {
 
 export const cardNames = (c) => [...c.en, ...c.sv, ...c.de, c.latin, ...c.old];
 
+/** Without doubles: "Umbrella-Tree" and "umbrella tree" are the same name. */
+export const uniqueNames = (list) => { const seen = new Set(); return list.filter((n) => { const k = fold(n).replaceAll(' ', ''); return k && !seen.has(k) && seen.add(k); }); };
+
+/** iNaturalist's list of names, kept to our languages and to earlier Latin names of the plant itself. */
+export function tidyNames(list, latin) {
+  const pick = (locale, ok) => uniqueNames((Array.isArray(list) ? list : []).filter((n) => n?.locale === locale && typeof n.name === 'string' && ok(n)).sort((a, b) => a.position - b.position).map((n) => n.name.trim().slice(0, 120))).slice(0, 8);
+  const own = (n) => n.is_valid !== false;
+  return { en: pick('en', own), sv: pick('sv', own), de: pick('de', own), old: pick('sci', (n) => !own(n) && n.name !== latin && n.name.trim().split(/\s+/).length <= 2).slice(0, 4) };
+}
+
 /** Cards with a name that starts with the text first, then those that have it somewhere. */
 export function findCards(cards, text) {
   const q = fold(text), tight = q.replaceAll(' ', '');
@@ -41,7 +51,8 @@ const link = (v) => (typeof v === 'string' && /^https:\/\//.test(v) ? v.slice(0,
 export function cleanPlant(p, id) {
   if (!p || typeof p !== 'object' || !text(p.name, 80).trim()) return null;
   const out = { id, name: text(p.name, 80).trim(), room: text(p.room, 60), notes: text(p.notes, 4000), created: Number(p.created) || 0, latin: text(p.latin, 120), common: text(p.common, 120),
-    inat: Number.isInteger(p.inat) ? p.inat : null, wiki: text(p.wiki, 300), info: null, credit: null };
+    inat: Number.isInteger(p.inat) ? p.inat : null, wiki: text(p.wiki, 300), info: null, credit: null, names: null };
+  if (p.names && typeof p.names === 'object') out.names = Object.fromEntries(['en', 'sv', 'de', 'old'].map((l) => [l, (Array.isArray(p.names[l]) ? p.names[l] : []).slice(0, 12).map((n) => text(n, 120)).filter(Boolean)]));
   if (p.info && typeof p.info === 'object') {
     out.info = {};
     for (const l of ['en', 'sv', 'de']) { const s = p.info[l]; if (s && link(s.url)) out.info[l] = { title: text(s.title, 200), text: text(s.text, 1000), url: link(s.url) }; }

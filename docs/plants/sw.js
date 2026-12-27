@@ -1,7 +1,7 @@
 // The whole app is saved on the phone and starts from there, so a slow or missing connection never stops it. All files of a version
 // are saved together or not at all: old and new never mix. Raise VERSION with version.json; the next start after that is the new one.
 // Plants and photos are in store.js, not here.
-const VERSION = '0.4', CACHE = `plants-${VERSION}`;
+const VERSION = '0.5', CACHE = `plants-${VERSION}`;
 const FILES = ['../shared/design.css', '../shared/theme.js', '../shared/fonts/inter-400-700-latin.woff2',
   '../shared/fonts/space-grotesk-400-700-latin.woff2', '../shared/fonts/dm-mono-400-latin.woff2', './', 'index.html', 'style.css', 'app.js', 'care.js', 'core.js', 'sources.js', 'store.js', 'text.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

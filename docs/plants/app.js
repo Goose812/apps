@@ -1,5 +1,5 @@
 import { cards, sourcesOf } from './care.js';
-import { cardFor, findCards, fold, readBackup } from './core.js';
+import { cardFor, findCards, fold, readBackup, uniqueNames } from './core.js';
 import * as sources from './sources.js';
 import * as store from './store.js';
 import { texts } from './text.js';
@@ -134,7 +134,7 @@ async function start() {
 /* ── What is known about a kind of plant ────────────────────── */
 
 function kindOf(latin) {
-  if (!species.has(latin)) species.set(latin, { latin, common: '', inat: null, wiki: '', info: null, credit: null, pic: null, state: '' });
+  if (!species.has(latin)) species.set(latin, { latin, common: '', inat: null, wiki: '', info: null, credit: null, names: null, heard: [], pic: null, state: '' });
   return species.get(latin);
 }
 
@@ -151,6 +151,31 @@ function learn(s) {
     } catch (e) { console.warn(e); s.state = 'failed'; }
   })();
   return s.work;
+}
+
+/** iNaturalist's names, with the English ones Pl@ntNet had besides. */
+const withHeard = (s, n) => (n ? { ...n, en: uniqueNames([...n.en, ...s.heard]).slice(0, 12) } : null);
+
+/** Every name the plant goes by. Asked for once until the app closes; true when something new is known. */
+function learnNames(s) {
+  return s.asking ??= (async () => {
+    try {
+      s.inat ??= await sources.numberOf(s.latin);
+      if (s.inat) s.names = withHeard(s, (await sources.names([s.inat]))[s.inat]);
+    } catch (e) { console.warn(e); }
+    return Boolean(s.names);
+  })();
+}
+/** The same for a plant you have, kept with it so it also works offline. */
+async function addNames(p) {
+  const s = kindOf(p.latin);
+  s.inat ??= p.inat;
+  if (!(s.names || await learnNames(s))) return;
+  const now = findPlant(p.id);
+  if (!now || now.names || now.latin !== s.latin) return;
+  now.names = s.names;
+  store.save(now, {}).catch((e) => console.warn(e));
+  if (location.hash === `#/p/${p.id}`) render();
 }
 
 /** Fills in a saved plant that was added without a connection, or before its text had arrived. */
@@ -170,10 +195,23 @@ async function complete(p) {
   if (location.hash === `#/p/${p.id}`) render();
 }
 
-const kindFields = (s) => ({ latin: s.latin, common: s.common, inat: s.inat, wiki: s.wiki, info: s.info, credit: s.credit });
+const kindFields = (s) => ({ latin: s.latin, common: s.common, inat: s.inat, wiki: s.wiki, info: s.info, credit: s.credit, names: s.names });
 const nameFor = (latin, common) => { const c = cardFor(cards, latin); return c && isExact(c, latin) ? c[lang()][0] : common ? capital(common) : latin; };
 const isExact = (c, latin) => [c.latin, ...c.old].some((n) => fold(n) === fold(latin));
 const samePlant = (a, b) => { const c = cardFor(cards, b); return fold(a) === fold(b) || Boolean(c && isExact(c, a) && isExact(c, b)); }; // also under an older name
+
+/** What else it is called: in your language, then in English, without the name already shown. */
+function otherNames(latin, names, shown) {
+  const c = cardFor(cards, latin), card = c && isExact(c, latin) ? c : null, seen = uniqueNames([shown, latin]).length;
+  const all = [...new Set([lang(), 'en'])].flatMap((l) => [...(card?.[l] ?? []), ...(names?.[l] ?? [])]);
+  return uniqueNames([shown, latin, ...all]).slice(seen).map(capital);
+}
+/** Under the title of a plant */
+function alsoCalled(s, shown) {
+  const also = otherNames(s.latin, s.names, shown), c = cardFor(cards, s.latin);
+  const old = uniqueNames([s.latin, ...(c && isExact(c, s.latin) ? [c.latin, ...c.old] : []), ...(s.names?.old ?? [])]).slice(1).filter((n) => n.includes(' ')).slice(0, 4);
+  return h`${also.length > 0 && h`<p class="also">${t('also', { names: also.slice(0, 12).join(', ') })}</p>`}${old.length > 0 && h`<p class="also">${t('oldLatin')} <i lang="la">${old.join(', ')}</i></p>`}`;
+}
 
 /* ── Screens ────────────────────────────────────────────────── */
 
@@ -209,7 +247,7 @@ function searchScreen(id) {
 }
 
 function results(id) {
-  const row = (r) => h`<li><a class="item" href="${lookHref(r.latin, id)}">${r.thumb !== undefined && thumb(r.thumb)}<span><strong>${nameFor(r.latin, r.name)}</strong><small><i lang="la">${r.latin}</i></small></span></a></li>`;
+  const row = (r) => h`<li><a class="item" href="${lookHref(r.latin, id)}">${r.thumb !== undefined && thumb(r.thumb)}<span><strong>${nameFor(r.latin, r.name)}</strong><small>${r.matched && !uniqueNames([nameFor(r.latin, r.name), r.latin]).some((n) => uniqueNames([n, r.matched]).length === 1) && `${capital(r.matched)}, `}<i lang="la">${r.latin}</i></small></span></a></li>`;
   const skip = !id && h`<div class="stack"><a class="link" href="#/new">${t('noSearch')}</a></div>`;
   const byPhoto = h`<div class="row gap"><a class="btn outline" href="${identifyHref(id)}">${t('identifyTitle')}</a></div>`;
   if (search.text.trim().length < 2) {
@@ -272,7 +310,10 @@ const wasFound = (latin, id) => shot?.id === (id ?? '') && shot.found.some((f) =
 function identifyScreen({ id }) {
   const s = shotFor(id), head = h`${top(id ? `#/add/${id}` : '#/add')}<main><div class="hero small"><h1>${t('identifyTitle')}</h1></div>`;
   const percent = (n) => n.toLocaleString(locale(), { style: 'percent' });
-  const row = (f) => h`<li><a class="item" href="${lookHref(f.latin, id)}">${thumb(f.thumb)}<span><strong>${nameFor(f.latin, kindOf(f.latin).common)}</strong><small><i lang="la">${f.latin}</i></small></span><span class="score">${percent(f.score)}</span></a></li>`;
+  const row = (f) => {
+    const s = kindOf(f.latin), name = nameFor(f.latin, s.common), also = otherNames(f.latin, s.names ?? { en: s.heard }, name).slice(0, 4);
+    return h`<li><a class="item" href="${lookHref(f.latin, id)}">${thumb(f.thumb)}<span><strong>${name}</strong><small><i lang="la">${f.latin}</i></small>${also.length > 0 && h`<small>${t('also', { names: also.join(', ') })}</small>`}</span><span class="score">${percent(f.score)}</span></a></li>`;
+  };
   const credits = s.found.filter((f) => f.thumb);
   return h`${head}<div class="pick">${thumb(s.url)}<div>${s.pic ? h`<button class="btn outline small" data-a="pickShot">${t('changePhoto')}</button>` : h`<p class="note">${t('shotTip')}</p>`}</div>
     <input type="file" id="shot" accept="image/*" hidden></div>
@@ -297,6 +338,9 @@ async function dress(mine) {
     s.inat ??= hit.inat; s.wiki ||= hit.wiki; if (hit.name) s.common = hit.name;
     Object.assign(f, { thumb: hit.thumb, credit: hit.credit });
   }));
+  const kinds = found.map((f) => kindOf(f.latin)).filter((s) => s.inat && !s.names);
+  const all = kinds.length ? await sources.names(kinds.map((s) => s.inat), mine.stop.signal).catch(() => ({})) : {};
+  for (const s of kinds) s.names = withHeard(s, all[s.inat]);
   if (mine.found === found) drawShot(mine);
 }
 
@@ -304,10 +348,12 @@ async function dress(mine) {
 
 function lookScreen(latin, id) {
   const s = kindOf(latin);
-  if (!s.state) learn(s).then(() => { if (route().latin === latin) render(); });
+  const again = () => { if (route().latin === latin) render(); };
+  if (!s.state) learn(s).then(again);
+  if (!s.names && !s.asking) learnNames(s).then((yes) => yes && again());
   const pic = urls.get(`look/${latin}`);
   return h`${top(wasFound(latin, id) ? identifyHref(id) : id ? `#/add/${id}` : '#/add')}<main>${photoBox(pic?.full, s.credit, s.state === 'busy')}
-    <div class="title"><h1>${nameFor(latin, s.common)}</h1><p class="latin"><i lang="la">${latin}</i></p></div>
+    <div class="title"><h1>${nameFor(latin, s.common)}</h1><p class="latin"><i lang="la">${latin}</i></p>${alsoCalled(s, nameFor(latin, s.common))}</div>
     ${careParts(latin)}${aboutParts(s)}${readMore(s)}</main>
     <div class="dock">${id ? h`<button class="btn wide" data-a="choose" data-id="${id}">${t('chooseThis')}</button>` : h`<a class="btn wide" href="#/new/${encodeURIComponent(latin)}">${t('addThis')}</a>`}</div>`;
 }
@@ -351,7 +397,7 @@ function aboutParts(s) {
 function readMore(s) {
   const page = s.info?.[lang()] ?? s.info?.en, c = cardFor(cards, s.latin);
   const list = [page && ['Wikipedia', 'summary', page.url],
-    ['iNaturalist', 'seen', s.inat ? `https://www.inaturalist.org/taxa/${s.inat}` : `https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(s.latin)}`], ...(c ? sourcesOf(c) : [])].filter(Boolean);
+    ['iNaturalist', 'seen', s.inat ? `https://www.inaturalist.org/taxa/${s.inat}` : `https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(s.latin)}`], ...(c ? sourcesOf(c) : [['NC State Extension', 'care', `https://plants.ces.ncsu.edu/find_a_plant/?q=${encodeURIComponent(s.latin)}`]])].filter(Boolean);
   return h`<h2>${t('readMore')}</h2><ul class="list">${list.map(([name, what, url]) => h`<li>${out(url, h`<strong>${name}</strong><small>${t(`source${capital(what)}`)}</small>`, 'item')}</li>`)}</ul>`;
 }
 
@@ -360,8 +406,9 @@ function readMore(s) {
 function plantScreen(p) {
   const own = urls.get(p.id), wiki = urls.get(`${p.id}/w`);
   if (p.latin && !p.info && kindOf(p.latin).state !== 'failed') complete(p);
+  if (p.latin && !p.names) addNames(p);
   return h`${top('#/', h`<a href="#/p/${p.id}/edit">${t('edit')}</a>`)}<main>${photoBox((own ?? wiki)?.full, own ? null : p.credit)}
-    <div class="title"><h1>${p.name}</h1>${p.latin && h`<p class="latin"><i lang="la">${p.latin}</i></p>`}${p.room && h`<p>${p.room}</p>`}</div>
+    <div class="title"><h1>${p.name}</h1>${p.latin && h`<p class="latin"><i lang="la">${p.latin}</i></p>`}${p.room && h`<p>${p.room}</p>`}${p.latin && alsoCalled(p, p.name)}</div>
     ${p.notes && h`<p class="notes">${p.notes}</p>`}
     ${p.latin ? h`${careParts(p.latin)}${aboutParts(p)}${readMore(p)}<div class="stack"><a class="link" href="#/add/${p.id}">${t('changeKind')}</a></div>`
       : h`<h2>${t('care')}</h2><p>${t('noKindText')}</p><div class="row gap"><a class="btn" href="#/add/${p.id}">${t('chooseKind')}</a></div>`}</main>`;
@@ -462,6 +509,7 @@ const actions = {
 
   again({ latin }) {
     const { p } = route(), s = kindOf(latin);
+    s.asking = null;
     if (p) { complete(p); render(); } else { s.state = ''; render(); }
   },
   pickShot() { $('#shot').click(); },
@@ -476,7 +524,8 @@ const actions = {
       for (const f of await sources.identify(pic.full, stop.signal)) {
         const c = cardFor(cards, f.latin), latin = c && isExact(c, f.latin) ? c.latin : f.latin;
         if (found.some((x) => x.latin === latin)) continue; // the same plant under an older name
-        if (lang() === 'en') kindOf(latin).common ||= f.name;
+        if (lang() === 'en') kindOf(latin).common ||= f.names[0] ?? '';
+        kindOf(latin).heard = f.names;
         found.push({ latin, score: f.score, thumb: '' });
       }
       if (!current()) return;
