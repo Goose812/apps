@@ -12,6 +12,7 @@ let plants = [];
 let broken = false;       // the phone's storage couldn't be opened
 let draft = null;         // the form being filled in
 let search = { text: '', state: '', found: [] };
+let shot = null;          // the photo being identified, and what it may be
 let busy = false;
 let toastTimer, searchTimer, installEvent;
 const species = new Map(); // what is known about a kind of plant, by Latin name, until the app closes
@@ -58,6 +59,7 @@ function ask(text, yes) {
   });
 }
 
+const identifyHref = (id) => `#/identify${id ? `/${id}` : ''}`;
 const findPlant = (id) => plants.find((p) => p.id === id);
 const go = (hash) => location.replace(hash);
 const lookHref = (latin, id) => `#/look/${encodeURIComponent(latin)}${id ? `/${id}` : ''}`;
@@ -117,11 +119,15 @@ function learn(s) {
   return s.work;
 }
 
-/** Fills in a saved plant that was added without a connection. */
+/** Fills in a saved plant that was added without a connection, or before its text had arrived. */
+const completing = new Set();
 async function complete(p) {
   const s = kindOf(p.latin);
+  if (completing.has(p.id)) return;
+  completing.add(p.id);
   s.wiki ||= p.wiki;
   await learn(s);
+  completing.delete(p.id);
   const now = findPlant(p.id);
   if (s.state === 'ok' && now && now.latin === s.latin && !now.info) {
     now.info = s.info; now.credit = s.credit;
@@ -133,6 +139,7 @@ async function complete(p) {
 const kindFields = (s) => ({ latin: s.latin, common: s.common, inat: s.inat, wiki: s.wiki, info: s.info, credit: s.credit });
 const nameFor = (latin, common) => { const c = cardFor(cards, latin); return c && isExact(c, latin) ? c[lang()][0] : common ? capital(common) : latin; };
 const isExact = (c, latin) => [c.latin, ...c.old].some((n) => fold(n) === fold(latin));
+const samePlant = (a, b) => { const c = cardFor(cards, b); return fold(a) === fold(b) || Boolean(c && isExact(c, a) && isExact(c, b)); }; // also under an older name
 
 /* ── Screens ────────────────────────────────────────────────── */
 
@@ -169,9 +176,10 @@ function searchScreen(id) {
 function results(id) {
   const row = (r) => h`<li><a class="item" href="${lookHref(r.latin, id)}">${r.thumb !== undefined && thumb(r.thumb)}<span><strong>${nameFor(r.latin, r.name)}</strong><small><i lang="la">${r.latin}</i></small></span></a></li>`;
   const skip = !id && h`<div class="stack"><a class="link" href="#/new">${t('noSearch')}</a></div>`;
+  const byPhoto = h`<div class="row gap"><a class="btn outline" href="${identifyHref(id)}">${t('identifyTitle')}</a></div>`;
   if (search.text.trim().length < 2) {
     const list = [...cards].sort((a, b) => a[lang()][0].localeCompare(b[lang()][0], locale()));
-    return h`<p class="note">${t('searchNote')}</p><h2>${t('common')}</h2><ul class="list">${list.map((c) => row({ latin: c.latin, name: '' }))}</ul>${skip}`;
+    return h`<p class="note">${t('searchNote')}</p>${byPhoto}<h2>${t('common')}</h2><ul class="list">${list.map((c) => row({ latin: c.latin, name: '' }))}</ul>${skip}`;
   }
   const own = findCards(cards, search.text), rows = own.map((c) => ({ latin: c.latin, name: '', thumb: '' }));
   for (const f of search.found) {
@@ -183,7 +191,7 @@ function results(id) {
   const status = search.state === 'busy' ? t('searching') : search.state === 'failed' ? t('offline') : !rows.length ? t('nothing') : '';
   return h`<p class="note" role="status">${status}</p>${rows.length > 0 && h`<ul class="list">${rows.map(row)}</ul>`}
     ${credits.length > 0 && h`<details><summary>${t('photoCredits')}</summary>${credits.map((r) => h`<p class="note"><i lang="la">${r.latin}</i>: ${r.credit}, iNaturalist</p>`)}</details>`}
-    ${search.state !== 'busy' && skip}`;
+    ${search.state === 'done' && !rows.length && byPhoto}${search.state !== 'busy' && skip}`;
 }
 
 function type(text) {
@@ -206,13 +214,78 @@ function type(text) {
 }
 function drawResults() { const el = $('#results'); if (el) el.innerHTML = results(route().id).s; }
 
+/* Finding a plant from a photo, with Pl@ntNet. Nothing is sent before someone taps Identify. */
+
+function dropShot() { if (!shot) return; shot.stop?.abort(); if (shot.url) URL.revokeObjectURL(shot.url); shot = null; }
+function setShot(pic) {
+  shot.stop?.abort();
+  if (shot.url) URL.revokeObjectURL(shot.url);
+  Object.assign(shot, { pic, url: URL.createObjectURL(pic.thumb), state: '', found: [], error: '' });
+}
+const drawShot = (mine) => { if (shot === mine && route().view === identifyScreen) render(); };
+
+/** The photo being identified, for a new plant or one you have. That one's own photo is suggested. */
+function shotFor(id) {
+  if (shot?.id === id) return shot;
+  dropShot();
+  const mine = shot = { id, pic: null, url: '', own: false, state: '', found: [], error: '' };
+  if (id && urls.has(id)) store.photo(id).then((pic) => { if (pic && shot === mine && !mine.pic) { setShot(pic); mine.own = true; drawShot(mine); } }).catch(() => {});
+  return mine;
+}
+const wasFound = (latin, id) => shot?.id === (id ?? '') && shot.found.some((f) => f.latin === latin);
+
+function identifyScreen({ id }) {
+  const s = shotFor(id), head = h`${top(id ? `#/add/${id}` : '#/add')}<main><div class="hero small"><h1>${t('identifyTitle')}</h1></div>`;
+  if (!settings.plantnet) return h`${head}<p>${t('needKey')}</p><div class="row gap"><a class="btn" href="#/key/identify${id ? `/${id}` : ''}">${t('addKey')}</a></div></main>`;
+  const percent = (n) => n.toLocaleString(locale(), { style: 'percent' });
+  const row = (f) => h`<li><a class="item" href="${lookHref(f.latin, id)}">${thumb(f.thumb)}<span><strong>${nameFor(f.latin, kindOf(f.latin).common)}</strong><small><i lang="la">${f.latin}</i></small></span><span class="score">${percent(f.score)}</span></a></li>`;
+  const credits = s.found.filter((f) => f.thumb);
+  return h`${head}<div class="pick">${thumb(s.url)}<div>${s.pic ? h`<button class="btn outline small" data-a="pickShot">${t('changePhoto')}</button>` : h`<p class="note">${t('shotTip')}</p>`}</div>
+    <input type="file" id="shot" accept="image/*" hidden></div>
+    ${s.state === 'done' ? h`${s.found.length ? h`<h2>${t('maybe')}</h2><ul class="list">${s.found.map(row)}</ul><p class="notice">${t('guess')}</p>` : h`<p class="notice" role="status">${t('noPlantSeen')}</p>`}
+      <p class="credit">${out('https://plantnet.org/', t('byPlantnet'), '')}</p>
+      ${credits.length > 0 && h`<details><summary>${t('photoCredits')}</summary>${credits.map((f) => h`<p class="note"><i lang="la">${f.latin}</i>: ${f.credit}, iNaturalist</p>`)}</details>`}
+      <div class="stack"><a class="link" href="#/add${id ? `/${id}` : ''}">${t('searchInstead')}</a></div>`
+    : s.pic && h`<p class="note" role="status">${s.state === 'busy' ? t('identifying') : t('sentTo')}</p>`}</main>
+    ${s.state !== 'done' && h`<div class="dock"><p class="error" role="alert">${s.error}</p>${s.pic ? h`<button class="btn wide" data-a="identify" ${s.state === 'busy' ? new Html('disabled') : ''}>${t('identify')}</button>`
+      : h`<button class="btn wide" data-a="pickShot">${t('takePhoto')}</button>`}</div>`}`;
+}
+
+const keyProblem = (e) => t({ badKey: 'keyBad', limit: 'keyLimit', noAnswer: navigator.onLine === false ? 'keyOffline' : 'keyNoAnswer' }[e.code] ?? 'identifyFail', { url: location.origin });
+
+/** Pictures and names in your language for what Pl@ntNet found. */
+async function dress(mine) {
+  const { found } = mine;
+  await Promise.all(found.map(async (f) => {
+    const hit = (await sources.search(f.latin, lang(), mine.stop.signal).catch(() => [])).find((r) => samePlant(r.latin, f.latin));
+    if (!hit) return;
+    const s = kindOf(f.latin);
+    s.inat ??= hit.inat; s.wiki ||= hit.wiki; if (hit.name) s.common = hit.name;
+    Object.assign(f, { thumb: hit.thumb, credit: hit.credit });
+  }));
+  if (mine.found === found) drawShot(mine);
+}
+
+function keyScreen({ from, id }) {
+  const back = from === 'identify' ? identifyHref(id) : '#/settings';
+  if (settings.plantnet) {
+    return h`${top(back)}<main><div class="hero small"><h1>${t('keyTitle')}</h1></div><p>${t('keySaved')}</p>
+      <div class="stack"><button class="link danger" data-a="removeKey">${t('removeKey')}</button></div></main>`;
+  }
+  return h`${top(back)}<main><div class="hero small"><h1>${t('keyTitle')}</h1></div><p>${t('keyText')}</p>
+    <ol class="steps"><li>${t('key1')} ${out('https://my.plantnet.org/', 'my.plantnet.org')}</li><li>${t('key2', { url: location.origin })}</li><li>${t('key3')}</li></ol>
+    <form id="keyform" novalidate autocomplete="off"><label class="field"><span>${t('key')}</span><input id="key" maxlength="200" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label><button hidden></button></form>
+    <p class="note">${t('keyNote')}</p></main>
+    <div class="dock"><p class="error" role="alert"></p><button class="btn wide" data-a="saveKey">${t('save')}</button></div>`;
+}
+
 /* One kind of plant, before it is added */
 
 function lookScreen(latin, id) {
   const s = kindOf(latin);
   if (!s.state) learn(s).then(() => { if (route().latin === latin) render(); });
   const pic = urls.get(`look/${latin}`);
-  return h`${top(id ? `#/add/${id}` : '#/add')}<main>${photoBox(pic?.full, s.credit, s.state === 'busy')}
+  return h`${top(wasFound(latin, id) ? identifyHref(id) : id ? `#/add/${id}` : '#/add')}<main>${photoBox(pic?.full, s.credit, s.state === 'busy')}
     <div class="title"><h1>${nameFor(latin, s.common)}</h1><p class="latin"><i lang="la">${latin}</i></p></div>
     ${careParts(latin)}${aboutParts(s)}${readMore(s)}</main>
     <div class="dock">${id ? h`<button class="btn wide" data-a="choose" data-id="${id}">${t('chooseThis')}</button>` : h`<a class="btn wide" href="#/new/${encodeURIComponent(latin)}">${t('addThis')}</a>`}</div>`;
@@ -265,7 +338,7 @@ function readMore(s) {
 
 function plantScreen(p) {
   const own = urls.get(p.id), wiki = urls.get(`${p.id}/w`);
-  if (p.latin && !p.info && !['busy', 'failed'].includes(kindOf(p.latin).state)) complete(p);
+  if (p.latin && !p.info && kindOf(p.latin).state !== 'failed') complete(p);
   return h`${top('#/', h`<a href="#/p/${p.id}/edit">${t('edit')}</a>`)}<main>${photoBox((own ?? wiki)?.full, own ? null : p.credit)}
     <div class="title"><h1>${p.name}</h1>${p.latin && h`<p class="latin"><i lang="la">${p.latin}</i></p>`}${p.room && h`<p>${p.room}</p>`}</div>
     ${p.notes && h`<p class="notes">${p.notes}</p>`}
@@ -273,8 +346,11 @@ function plantScreen(p) {
       : h`<h2>${t('care')}</h2><p>${t('noKindText')}</p><div class="row gap"><a class="btn" href="#/add/${p.id}">${t('chooseKind')}</a></div>`}</main>`;
 }
 
-const formDraft = (p, latin) => (p ? { id: p.id, name: p.name, room: p.room, notes: p.notes, photo: undefined, error: '' }
-  : { id: null, latin, name: latin ? nameFor(latin, kindOf(latin).common) : '', room: '', notes: '', photo: undefined, error: '' });
+function formDraft(p, latin) {
+  if (p) return { id: p.id, name: p.name, room: p.room, notes: p.notes, photo: undefined, error: '' };
+  const pic = latin && wasFound(latin) ? shot.pic : undefined; // the photo it was identified from
+  return { id: null, latin, name: latin ? nameFor(latin, kindOf(latin).common) : '', room: '', notes: '', photo: pic, photoUrl: pic && URL.createObjectURL(pic.thumb), error: '' };
+}
 
 function formScreen(d) {
   const p = d.id && findPlant(d.id);
@@ -314,6 +390,7 @@ function settingsScreen() {
     <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska'], ['de', 'Deutsch']], lang())}
     <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('light_')], ['dark', t('dark')]], settings.theme)}
     ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}
+    <h2>${t('identifyTitle')}</h2><p class="note">${t(settings.plantnet ? 'keySaved' : 'needKey')}</p><div class="row gap"><a class="btn outline" href="#/key">${t(settings.plantnet ? 'keyTitle' : 'addKey')}</a></div>
     <h2>${t('data')}</h2><p class="note">${t('dataText')}</p>
     <div class="row gap"><button class="btn outline" data-a="backup" ${busy ? new Html('disabled') : ''}>${busy ? t('working') : t('backup')}</button><button class="btn outline" data-a="pickRestore">${t('restore')}</button>
     <input type="file" id="restore" accept="application/json,.json" hidden></div>
@@ -327,6 +404,8 @@ function route() {
   if (a === 'settings') return { view: settingsScreen };
   if (a === 'install') return { view: installScreen };
   if (a === 'add') return { id: x, view: () => searchScreen(x) };
+  if (a === 'identify') return { id: x ?? '', view: identifyScreen };
+  if (a === 'key') return { from: x, id: y ?? '', view: keyScreen };
   if (a === 'look' && x) return { latin: x, id: y, view: () => lookScreen(x, y) };
   if (a === 'new') return { key: `new/${x ?? ''}`, draft: () => formDraft(null, x ?? ''), view: formScreen };
   if (a !== 'p') return { view: homeScreen };
@@ -342,7 +421,7 @@ function render() {
   if (r.key && !draft) draft = { ...r.draft(), key: r.key };
   document.documentElement.lang = lang();
   setTheme(settings.theme);
-  $('#app').innerHTML = r.view(draft).s;
+  $('#app').innerHTML = r.view(draft ?? r).s;
 }
 
 function showError(message) {
@@ -363,6 +442,45 @@ const actions = {
     const { p } = route(), s = kindOf(latin);
     if (p) { complete(p); render(); } else { s.state = ''; render(); }
   },
+  pickShot() { $('#shot').click(); },
+  async identify() {
+    const mine = shot;
+    if (!mine?.pic || mine.state === 'busy') return;
+    const { pic } = mine, stop = new AbortController();
+    Object.assign(mine, { state: 'busy', error: '', found: [], stop }); render();
+    const current = () => shot === mine && mine.pic === pic && mine.stop === stop && !stop.signal.aborted;
+    try {
+      const found = [];
+      for (const f of await sources.identify(pic.full, settings.plantnet, stop.signal)) {
+        const c = cardFor(cards, f.latin), latin = c && isExact(c, f.latin) ? c.latin : f.latin;
+        if (found.some((x) => x.latin === latin)) continue; // the same plant under an older name
+        if (lang() === 'en') kindOf(latin).common ||= f.name;
+        found.push({ latin, score: f.score, thumb: '' });
+      }
+      if (!current()) return;
+      Object.assign(mine, { state: 'done', found }); dress(mine);
+    } catch (e) { if (!current()) return; Object.assign(mine, { state: '', error: keyProblem(e) }); }
+    drawShot(mine);
+  },
+
+  async saveKey() {
+    const key = $('#key')?.value.trim(), hash = location.hash, say = (s) => { const el = $('.dock .error'); if (el) el.textContent = s; };
+    if (!key || busy) return key === '' && say(t('keyEmpty'));
+    const button = $('.dock button');
+    busy = true; button.disabled = true; say('');
+    let error = '';
+    try { await sources.checkKey(key); } catch (e) { error = e.code === 'limit' ? '' : keyProblem(e); } finally { busy = false; button.disabled = false; }
+    if (location.hash !== hash) return;
+    if (error) return say(error);
+    const { from, id } = route();
+    settings.plantnet = key; store.saveSettings(settings); toast(t('keySaved'));
+    go(from === 'identify' ? identifyHref(id) : '#/settings');
+  },
+  async removeKey() {
+    if (!(await ask(t('removeKeyAsk'), t('remove')))) return;
+    delete settings.plantnet; store.saveSettings(settings); render();
+  },
+
   pickPhoto() { $('#photo').click(); },
   removePhoto() { if (draft.photoUrl) URL.revokeObjectURL(draft.photoUrl); draft.photo = null; draft.photoUrl = ''; render(); },
 
@@ -391,9 +509,11 @@ const actions = {
   async choose({ id }) {
     const p = findPlant(id), s = kindOf(route().latin);
     if (!p) return go('#/');
-    const next = { ...p, ...kindFields(s) };
-    try { await store.save(next, { [`${id}/w`]: s.pic }); } catch (e) { return toast(saveError(e)); }
-    Object.assign(p, next); remember(`${id}/w`, s.pic);
+    const next = { ...p, ...kindFields(s) }, photos = { [`${id}/w`]: s.pic };
+    if (wasFound(s.latin, id) && !shot.own && !urls.has(id)) photos[id] = shot.pic; // it had no photo of its own
+    try { await store.save(next, photos); } catch (e) { return toast(saveError(e)); }
+    Object.assign(p, next);
+    for (const [key, pic] of Object.entries(photos)) remember(key, pic);
     search = { text: '', state: '', found: [] };
     go(`#/p/${id}`);
   },
@@ -453,13 +573,21 @@ async function newPhoto(file) {
   render();
 }
 
+async function newShot(file) {
+  const mine = shot;
+  let pic;
+  try { pic = await shrink(file); } catch { return toast(t('badPhoto')); }
+  if (!mine || shot !== mine) return;
+  setShot(pic); mine.own = false; drawShot(mine);
+}
+
 /* ── Events ─────────────────────────────────────────────────── */
 
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]');
   if (el) actions[el.dataset.a](el.dataset);
 });
-document.addEventListener('submit', (ev) => { ev.preventDefault(); if (ev.target.id === 'search') $('#q').blur(); else actions.save(); });
+document.addEventListener('submit', (ev) => { ev.preventDefault(); if (ev.target.id === 'search') $('#q').blur(); else if (ev.target.id === 'keyform') actions.saveKey(); else actions.save(); });
 document.addEventListener('input', (ev) => {
   const el = ev.target;
   if (el.id === 'q') type(el.value);
@@ -471,12 +599,14 @@ document.addEventListener('change', (ev) => {
   const [file] = ev.target.files ?? [];
   if (!file) return;
   if (ev.target.id === 'photo') newPhoto(file);
+  if (ev.target.id === 'shot') { newShot(file); ev.target.value = ''; }
   if (ev.target.id === 'restore') { restore(file); ev.target.value = ''; }
 });
 
 let shown = '';
 addEventListener('hashchange', () => {
   if (/^#?\/?$/.test(location.hash)) search = { text: '', state: '', found: [] };
+  if (!/^#\/(identify|key|look|new)/.test(location.hash)) dropShot();
   render();
   if (location.hash !== shown) scrollTo(0, 0);
   shown = location.hash;

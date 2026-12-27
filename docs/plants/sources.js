@@ -1,4 +1,5 @@
-// What the app asks others for: names from iNaturalist (and GBIF), text and pictures from Wikipedia. Only the plant's name is sent.
+// What the app asks others for: names from iNaturalist (and GBIF), text and pictures from Wikipedia. They only get the plant's name.
+// Pl@ntNet gets a photo, and only from identify().
 import { sameWord, shorten, plainText } from './core.js';
 
 const LANGS = ['en', 'sv', 'de'];
@@ -71,4 +72,35 @@ async function onePicture(file) {
   if (!res.ok) return null;
   const url = i.extmetadata.LicenseUrl?.value ?? '';
   return { blob: await res.blob(), credit: { by: by || 'Wikimedia Commons', licence, licenceUrl: /^https?:\/\//.test(url) ? url.replace(/^http:/, 'https:') : '', page: i.descriptionurl } };
+}
+
+const problem = (code) => Object.assign(new Error(code), { code });
+
+/** Errors have a code: badKey, limit, noAnswer or failed. The key is part of the address (Pl@ntNet's rule), so addresses are never logged. */
+async function plantnet(path, key, options, signal) {
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 45000), end = () => stop.abort();
+  signal?.addEventListener('abort', end);
+  try {
+    let res;
+    // A key that isn't allowed on this address gives no readable answer, just like no connection.
+    try { res = await fetch(query(`https://my-api.plantnet.org/v2/${path}`, { 'api-key': key, ...options.query }), { method: options.method, body: options.body, credentials: 'omit', signal: stop.signal }); } catch { throw problem('noAnswer'); }
+    if (res.status === 401) throw problem('badKey');
+    if (res.status === 403) throw problem('noAnswer');
+    if (res.status === 429) throw problem('limit');
+    if (res.status === 404 && options.method === 'POST') return null;
+    if (!res.ok) throw problem('failed');
+    return await res.json().catch(() => { throw problem('failed'); });
+  } finally { clearTimeout(limit); signal?.removeEventListener('abort', end); }
+}
+
+/** Throws when the key doesn't work here. Costs nothing of the daily limit. */
+export const checkKey = (key) => plantnet('quota/daily', key, { method: 'GET' });
+
+/** Sends one photo to Pl@ntNet: [{ latin, name (English), score 0 to 1 }], the likeliest first. Empty when it sees no plant. */
+export async function identify(photo, key, signal) {
+  const body = new FormData();
+  body.append('images', photo, 'plant.jpg'); body.append('organs', 'auto');
+  const r = await plantnet('identify/all', key, { method: 'POST', body, query: { 'nb-results': 5 } }, signal);
+  return (Array.isArray(r?.results) ? r.results : []).map((x) => ({ latin: String(x.species?.scientificNameWithoutAuthor ?? '').slice(0, 120), name: String(x.species?.commonNames?.[0] ?? '').slice(0, 120), score: Number(x.score) || 0 }))
+    .filter((x, i) => x.latin && (i === 0 || x.score >= 0.02));
 }

@@ -48,12 +48,12 @@ export const apps = [
     en: {
       line: 'Your plants, and how to care for them.',
       text: 'Keep a list of the plants you own with your own photos and notes. Look up light, water and temperature, and whether a plant is poisonous for people, cats or dogs. No account and no ads.',
-      news: 'First version, with care cards for 55 common houseplants. In English, Swedish and German.',
+      news: 'Identify a plant from a photo, with Pl@ntNet. It needs a free key, and the app shows how to get one.',
     },
     sv: {
       line: 'Dina växter, och hur du sköter dem.',
       text: 'Håll reda på växterna du har, med egna foton och anteckningar. Se vad de behöver av ljus, vatten och värme, och om de är giftiga för människor, katter eller hundar. Inget konto och ingen reklam.',
-      news: 'Första versionen, med skötselkort för 55 vanliga krukväxter. På svenska, engelska och tyska.',
+      news: 'Känn igen en växt från ett foto, med Pl@ntNet. Det behövs en gratis nyckel, och appen visar hur du får den.',
     },
   },
   {
