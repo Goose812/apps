@@ -1,4 +1,4 @@
-import { apps, words } from './apps.js';
+import { apps, words, lock } from './apps.js';
 import { setTheme, onSystemTheme } from './shared/theme.js';
 
 setTheme();
@@ -36,13 +36,26 @@ const page = (a, w) => {
     <p class="news"><b>${fill(w.news, { v: a.version, d })}</b>${a[lang].news}</p>`;
 };
 
+// A simple password, asked for once per browser. The apps themselves and their updates don't need it.
+const locked = () => localStorage.getItem('store.key') !== lock;
+const gate = (w) => `<h1>${w.title}</h1><form id="gate"><label class="field"><span>${w.password}</span>
+  <input type="password" autocomplete="current-password" autocapitalize="none" required></label>
+  <p class="minus" role="alert"></p><button class="btn">${w.enter}</button></form>`;
+async function unlock(e) {
+  e.preventDefault();
+  const typed = new TextEncoder().encode($('#gate input').value.trim().toLowerCase());
+  const key = [...new Uint8Array(await crypto.subtle.digest('SHA-256', typed))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  if (key === lock) { localStorage.setItem('store.key', key); render(); } else { $('#gate [role]').textContent = words[lang].wrong; $('#gate input').select(); }
+}
+
 // Only our own text from apps.js goes in here, never anything typed by a visitor.
 function render() {
-  const w = words[lang], a = apps.find((x) => `#${id(x)}` === location.hash);
+  const w = words[lang], shut = locked(), a = !shut && apps.find((x) => `#${id(x)}` === location.hash);
   document.documentElement.lang = lang;
   document.documentElement.dataset.app = a ? id(a) : '';
   document.title = a ? a.name : 'Apps';
   $('#lang').textContent = lang === 'sv' ? 'English' : 'Svenska';
+  if (shut) { $('#menu').innerHTML = ''; $('#main').innerHTML = gate(w); $('#gate').onsubmit = unlock; return; }
   $('#menu').ariaLabel = w.menu;
   $('#menu').innerHTML = [['#', w.all, !a], ...apps.map((x) => [`#${id(x)}`, x.name, x === a])]
     .map(([href, name, here]) => `<a href="${href}"${here ? ' aria-current="page"' : ''}>${name}</a>`).join('');

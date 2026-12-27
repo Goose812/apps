@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { open } from './browser.mjs';
 
-const b = await open();
+const testLock = '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'; // the password "test", only here
+const b = await open({ change: { 'apps.js': (s) => s.replace(/lock = '\w+'/, `lock = '${testLock}'`) } });
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 12).join('\n      ')); await b.shot(`fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
 const has = async (...list) => { const s = await b.text(); for (const x of list) assert.ok(s.toLowerCase().includes(x.toLowerCase()), `missing "${x}" in:\n${s}`); };
 const noSideScroll = async () => assert.equal(await b.js('document.documentElement.scrollWidth - innerWidth'), 0, 'page scrolls sideways');
@@ -130,7 +131,13 @@ try {
 
   // The storefront
   await b.size(390, 844);
-  await b.js('localStorage.clear()'); await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
+  await b.js('localStorage.clear()'); await b.goto('#media');
+  await step('the store asks for its password once', async () => {
+    await has('Password'); assert.ok(!(await b.text()).includes('Media')); await noSideScroll(); await b.shot('11-store-password');
+    await b.type('#gate input', 'wrong'); await b.click('.btn'); await b.sleep(200); await has('not the password');
+    await b.type('#gate input', ' Test '); await b.click('.btn'); await b.sleep(200); await has('Photos, videos and PDFs');
+  });
+  await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
   await step('storefront menu goes to each app and back', async () => {
     await b.click('#menu a', 'Media'); await has('Photos, videos and PDFs', 'Version'); await noSideScroll(); await b.shot('11-store-media');
     await b.click('#menu a', 'All apps'); await b.click('a.item', 'Split'); await has('Share costs, keep it simple', 'Version'); await noSideScroll(); await b.shot('11-store-split');

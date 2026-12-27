@@ -167,7 +167,7 @@ try {
     const { userAgent } = await b.cdp('Browser.getVersion');
     for (const [name, ua, want] of [['android', 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', 'Add to Home screen'], ['iphone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', 'Add to Home Screen, then Add']]) {
       await b.cdp('Network.setUserAgentOverride', { userAgent: ua, acceptLanguage: 'en-GB' });
-      await b.goto('?s#plants'); await b.sleep(300); await has('Plants', 'Install'); await noSideScroll(); await b.shot(`plants-12-store-${name}`);
+      await b.js(`import('/apps.js').then((m) => localStorage.setItem('store.key', m.lock))`); await b.goto('?s#plants'); await b.sleep(300); await has('Plants', 'Install'); await noSideScroll(); await b.shot(`plants-12-store-${name}`);
       await b.click('.btn', 'Install'); await b.sleep(500); await has('Install Plants'); if (name === 'iphone') await has(want); await noSideScroll(); await b.shot(`plants-12-install-${name}`);
     }
     await b.cdp('Network.setUserAgentOverride', { userAgent, acceptLanguage: 'en-GB' });

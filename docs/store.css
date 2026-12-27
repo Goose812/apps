@@ -24,3 +24,8 @@ h1 img { width: 52px; height: 52px; }
 .line ~ .row { margin-top: 28px; }
 .news { border-top: 1px solid var(--line); margin: 32px 0 64px; padding-top: 16px; font-size: 14px; color: var(--muted); }
 .news b { display: block; margin-bottom: 4px; font: 400 13px/1.5 var(--mono); color: var(--text); }
+
+/* Password */
+#gate { max-width: 360px; }
+#gate .field { margin-top: 0; }
+#gate p { min-height: 24px; margin: 8px 0; font-size: 14px; }

@@ -7,12 +7,12 @@ export const apps = [
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
-      news: 'A new look with an orange accent and clearer numbers. To see the same expenses on every phone, tap Share in a group and send the code.',
+      news: 'Invitations to a group now lead straight to installing Split.',
     },
     sv: {
       line: 'Dela på kostnader, enkelt.',
       text: 'Lägg in det ni betalar på resan eller hemma och se vem som är skyldig vad. Ingen reklam.',
-      news: 'Nytt utseende med orange accent och tydligare siffror. För att se samma utgifter på alla telefoner, tryck på Dela i en grupp och skicka koden.',
+      news: 'Inbjudningar till en grupp leder nu direkt till att installera Split.',
     },
   },
   {
@@ -85,12 +85,17 @@ export const apps = [
   },
 ];
 
+// The store page's password, as SHA-256 of it in small letters. It only keeps passers-by out: the code and downloads are public.
+export const lock = 'c2d37dd0575766e4deedf7ba072ad35b87e9223af01d2829a81960ba7164f606';
+
 export const words = {
   en: {
+    password: 'Password', enter: 'Continue', wrong: 'That is not the password.',
     title: 'Apps', all: 'All apps', menu: 'Menu', get: 'Download', open: 'Open', install: 'Install', iphone: 'Install on iPhone', android: 'Download for Android', androidOnly: 'Only for Android phones.', androidShort: 'Android only',
     androidNote: 'Open the file when it has downloaded. The first time, Android asks you to allow installs from your browser.', news: 'Version {v}, {d}',
   },
   sv: {
+    password: 'Lösenord', enter: 'Fortsätt', wrong: 'Det är inte lösenordet.',
     title: 'Appar', all: 'Alla appar', menu: 'Meny', get: 'Ladda ner', open: 'Öppna', install: 'Installera', iphone: 'Installera på iPhone', android: 'Ladda ner för Android', androidOnly: 'Bara för Android-telefoner.', androidShort: 'Bara Android',
     androidNote: 'Öppna filen när den har laddats ner. Första gången frågar Android om du vill tillåta installation från webbläsaren.', news: 'Version {v}, {d}',
   },
