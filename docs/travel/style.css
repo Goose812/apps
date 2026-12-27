@@ -1,0 +1,83 @@
+/* Only what is special for Travel. Colours, type, buttons, fields and lists: ../shared/design.css */
+#app { max-width: 600px; margin: 0 auto; padding: 0 var(--margin) calc(64px + env(safe-area-inset-bottom)); }
+
+/* Top bar */
+.top {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding-top: env(safe-area-inset-top); font-size: 15px;
+}
+.top a, .top button { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.top a:hover, .top button:hover, .top .brand { color: var(--text); }
+.top .brand { font: 600 18px/1 var(--head); }
+.top svg { width: 20px; height: 20px; margin-left: -6px; }
+
+.hero { padding: clamp(24px, 7vw, 48px) 0 clamp(20px, 5vw, 32px); }
+.hero.small { padding: 16px 0 20px; }
+.hero.small h1 { font-size: clamp(28px, 7.5vw, 40px); }
+.hero h1 small { display: block; font: 400 16px/1.4 var(--body); letter-spacing: 0; color: var(--muted); margin-bottom: 4px; }
+.gap { margin-top: 24px; }
+
+/* The form */
+.places { position: relative; }
+.place + .place { margin-top: 16px; }
+.place label { display: block; padding-right: 60px; }
+.place .list { margin-top: 8px; }
+.place .item { min-height: 60px; padding: 8px 0; }
+.swap { position: absolute; right: 0; top: 25px; width: 48px; height: 48px; display: grid; place-content: center; color: var(--muted); border: 1px solid var(--line-strong); border-radius: var(--r); }
+.swap:hover { color: var(--text); }
+.swap svg { width: 20px; height: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.two > * { min-width: 0; }
+input[type="time"] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+.error { color: var(--minus); font-weight: 500; min-height: 24px; margin: 12px 0; }
+.saved { display: flex; align-items: center; gap: 16px; }
+.saved .item { flex: 1; min-width: 0; }
+.saved .link { flex: none; color: var(--muted); font-size: 14px; }
+
+/* The trips */
+.days { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; margin-bottom: 8px; border-block: 1px solid var(--line); }
+.days p { text-align: center; }
+.days strong { display: block; font-weight: 500; }
+.days strong::first-letter { text-transform: uppercase; }
+.days small { color: var(--muted); font-size: 14px; }
+.step { flex: none; width: 48px; height: 48px; display: grid; place-content: center; }
+.step:disabled { opacity: .3; cursor: default; }
+.step svg { width: 22px; height: 22px; }
+.wait { padding: 32px 0; color: var(--muted); }
+.wait.minus { color: var(--minus); padding-bottom: 20px; }
+.trips .item { min-height: 80px; align-items: flex-start; }
+.trips .item strong.num { font: 400 20px/1.4 var(--mono); letter-spacing: -.03em; text-align: left; }
+.trips sup { font-size: 12px; margin-left: 4px; color: var(--muted); }
+.side { flex: none; text-align: right; }
+.side b { display: block; font-weight: 500; font-size: 15px; line-height: 28px; }
+.trips > li:has([aria-expanded="true"]) { border-left: 2px solid var(--accent); padding-left: 14px; }
+.open { padding: 4px 0 24px; }
+.legs { list-style: none; padding: 0; margin-bottom: 24px; }
+.legs li { padding: 10px 0; }
+.legs li + li { border-top: 1px dashed var(--line); }
+.legs p { display: flex; gap: 0 12px; align-items: baseline; }
+.legs small { color: var(--muted); font-size: 14px; }
+.legs small.minus, .item small.minus { color: var(--minus); }
+.legs small.plus { color: var(--plus); }
+.legs p > small { flex: none; }
+.legs .num { flex: none; width: 48px; font-size: 15px; }
+.legs .ride, .legs .walk p { display: block; padding: 4px 0 4px 60px; color: var(--muted); font-size: 14px; }
+.legs .ride b { font-weight: 500; color: var(--text); }
+.go .item { min-height: 52px; padding: 8px 0; }
+.go small { flex: none; text-align: right; }
+select { font-size: 15px; }
+.credits { margin-top: 48px; color: var(--muted); font-size: 13px; }
+.credits a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+
+.steps { padding-left: 30px; }
+.steps li { padding: 8px 0 8px 6px; }
+.steps li::marker { font-family: var(--mono); color: var(--muted); }
+
+#toast {
+  position: fixed; left: 50%; bottom: calc(32px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); z-index: 20;
+  display: flex; align-items: center; width: max-content; max-width: calc(100vw - 40px); min-height: 48px; padding: 10px 20px; font-size: 15px;
+  background: var(--text); color: var(--bg); border-radius: var(--r); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s;
+}
+#toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }

@@ -56,6 +56,19 @@ export const apps = [
       news: 'Första versionen, med skötselkort för 55 vanliga krukväxter. På svenska, engelska och tyska.',
     },
   },
+  {
+    name: 'Travel', path: 'travel/', icon: 'travel/icons/icon.svg',
+    en: {
+      line: 'Buses, trains and flights from one search.',
+      text: 'See when buses, trains and boats go, local ones too, in Sweden and the rest of Europe. For prices and tickets it takes you on to the right site. No account and no ads.',
+      news: 'First version. Search for a trip, tap it to see every part, and save the ones you make often.',
+    },
+    sv: {
+      line: 'Buss, tåg och flyg med en sökning.',
+      text: 'Se när bussar, tåg och båtar går, även lokala, i Sverige och resten av Europa. För priser och biljetter tar den dig vidare till rätt sida. Inget konto och ingen reklam.',
+      news: 'Första versionen. Sök en resa, tryck på den för att se alla delar och spara dem du gör ofta.',
+    },
+  },
 ];
 
 export const words = {

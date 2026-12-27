@@ -35,3 +35,12 @@ def leaf(name, size, scale=1.0):
     layer = layer.rotate(-45, Image.BICUBIC); im.paste(layer, (0, 0), layer)
     im.resize((size, size), Image.LANCZOS).save(OUT.parent.parent / "plants/icons" / name)
 leaf("icon-192.png", 192); leaf("icon-512.png", 512); leaf("apple-touch-icon.png", 180); leaf("icon-maskable-512.png", 512, 0.85)
+# Travel: two places and the way between them.
+def way(name, size, scale=1.0):
+    s = 2048; im = Image.new("RGB", (s, s), "#111111"); d = ImageDraw.Draw(im)
+    p = lambda v: s / 2 + (v - 256) * 4 * scale; w = 56 * scale; r = 184 * scale
+    d.arc([p(164) - w, p(136) - w, p(348) + w, p(320) + w], 180, 360, fill="#ffffff", width=round(2 * w))
+    for x, y in ((164, 330), (348, 300)): d.rectangle([p(x) - w, p(227), p(x) + w, p(y)], fill="#ffffff")
+    for x, y, colour in ((164, 348, "#ffffff"), (348, 322, "#35CFC5")): d.ellipse([p(x) - r, p(y) - r, p(x) + r, p(y) + r], fill=colour)
+    im.resize((size, size), Image.LANCZOS).save(OUT.parent.parent / "travel/icons" / name)
+way("icon-192.png", 192); way("icon-512.png", 512); way("apple-touch-icon.png", 180); way("icon-maskable-512.png", 512, 0.85)

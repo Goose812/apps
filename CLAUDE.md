@@ -14,6 +14,7 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - To start Live once in an emulator and open the planes: `gh workflow run live.yml -f try=true`.
 - Fourth app: **Plants** in `docs/plants/`, a plant book in English, Swedish and German. A web app only, installed from the browser on both kinds of phone. Everything stays on the phone (photos in IndexedDB).
 - Plants' care cards (`care.js`): own words, and a linked source for every fact. Say a plant is poisonous or safe only with a source, else leave it `null` (shown as unknown). When sources disagree, the careful one counts. A new file in the app also goes in its `sw.js`.
+- Fifth app: **Travel** in `docs/travel/`, trips by bus, train and boat from Transitous, with links onward for tickets and flights. A web app only, and no prices: nobody gives them out for free. Transitous asks for open source code, no business use and few searches, and its credits must stay on the page.
 - To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
 ## Sharing groups
