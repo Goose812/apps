@@ -16,6 +16,7 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - Plants' care cards (`care.js`): own words, and a linked source for every fact. Say a plant is poisonous or safe only with a source, else leave it `null` (shown as unknown). When sources disagree, the careful one counts. A new file in the app also goes in its `sw.js`.
 - Plants identifies photos with Pl@ntNet. The key is typed into the app and stays on that phone: never in the repo, a backup or a chat. A photo is sent only when someone taps Identify.
 - Fifth app: **Travel** in `docs/travel/`, trips by bus, train and boat from Transitous, with links onward for tickets and flights. A web app only, and no prices: nobody gives them out for free. Transitous asks for open source code, no business use and few searches, and its credits must stay on the page.
+- **Remote**, what the phone can do, an infrared remote and NFC tags. Native Kotlin in `remote/`, Android only, no internet access. `remote.apk` in the release `remote`. Read `remote/README.md` first: it says what the app may claim, and which code collections may be used.
 - To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
 ## Sharing groups
@@ -31,7 +32,7 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 
 - Edits to the live site can be published without asking each time. New accounts, services and repos: ask first.
 - Low risk, so test lightly: one quick check of what changed, then push. Keep `npm test` passing, since it covers the money logic.
-- Look: calm and technical, light and dark. Thin lines, nearly square corners, no shadows. Black and white with one accent per app, only for what is chosen, active or the main thing to press: Split orange, Plants green, Live blue, Media pink. A web app picks its own with `<html data-app="plants">`; the colours are at the top of `design.css`. Space Grotesk for headings, Inter for text, DM Mono for numbers. Few choices per screen; explanations short.
+- Look: calm and technical, light and dark. Thin lines, nearly square corners, no shadows. Black and white with one accent per app, only for what is chosen, active or the main thing to press: Split orange, Plants green, Live blue, Media pink, Remote violet. A web app picks its own with `<html data-app="plants">`; the colours are at the top of `design.css`. Space Grotesk for headings, Inter for text, DM Mono for numbers. Few choices per screen; explanations short.
 - That look lives in one place, `docs/shared/` (`design.css`, `theme.js`, fonts). The store page and every web app load it; an app's own stylesheet only places things and never sets its own colours. Change the look there. New apps start from it. Media is native Kotlin and keeps its own copy of the colours, so change that by hand.
 - Installed Android apps carry a copy of `docs/shared/`: after changing it, raise each app's version too. An app's `sw.js` lists the shared files, so they work offline.
 - Several Claude sessions work in this repo, each on its own app. Stay in your app's folder. In shared files (`docs/apps.js`, `docs/shared/`, `README.md`, `CLAUDE.md`) change only your own lines, commit files by name, and rebase on `origin/main` before pushing.

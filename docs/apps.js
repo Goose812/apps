@@ -69,6 +69,20 @@ export const apps = [
       news: 'Första versionen. Sök en resa, tryck på den för att se alla delar och spara dem du gör ofta.',
     },
   },
+  {
+    name: 'Remote', path: 'remote/', icon: 'remote/icon.svg', androidOnly: true,
+    android: 'https://github.com/Goose812/apps/releases/download/remote/remote.apk',
+    en: {
+      line: 'See what your phone can do, and do it.',
+      text: 'Shows what is built into the phone and lets you test it. Works as a remote for the TV on phones with an infrared transmitter, and reads and writes NFC tags. No account, no ads and no internet access.',
+      news: 'The first version. The phone can\'t hear whether the TV reacted, so the app asks you. Come back here for updates.',
+    },
+    sv: {
+      line: 'Se vad telefonen kan, och använd det.',
+      text: 'Visar vad som finns inbyggt i telefonen och låter dig testa det. Blir fjärrkontroll till tv:n i telefoner med infraröd sändare, och läser och skriver NFC-taggar. Inget konto, ingen reklam och ingen internetåtkomst.',
+      news: 'Den första versionen. Telefonen kan inte höra om tv:n reagerade, så appen frågar dig. Titta här efter uppdateringar.',
+    },
+  },
 ];
 
 export const words = {

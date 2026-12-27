@@ -15,6 +15,7 @@
 [data-app="live"] { --accent-light: #1C8FE0; --accent-dark: #4DB1FA; }
 [data-app="media"] { --accent-light: #E0559B; --accent-dark: #F584B8; }
 [data-app="travel"] { --accent-light: #0FA39B; --accent-dark: #35CFC5; }
+[data-app="remote"] { --accent-light: #8B6CF0; --accent-dark: #A78BFA; }
 :root, [data-app] { --accent: var(--accent-light); --on-accent: #0B0B0C; --ring: color-mix(in srgb, var(--accent) 26%, transparent); }
 :root[data-theme="dark"], [data-theme="dark"] [data-app] { --accent: var(--accent-dark); }
 

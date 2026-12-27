@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.kotlin/
+/screens/
+u.xml
+emulator.log
+remote.apk
+cert.txt
