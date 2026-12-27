@@ -1,0 +1,47 @@
+name: Live for Android
+on:
+  push:
+    branches: [main]
+    paths: ['docs/live/**', 'docs/shared/**', 'native/**', '.github/workflows/live.yml']
+  workflow_dispatch:
+    inputs:
+      try: { description: 'Start it once in an emulator', type: boolean, default: false }
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: native } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: cp live.config.json capacitor.config.json && npx cap add android && node prepare.mjs
+      - name: Build
+        env: # the same signing key as Split, under its old name
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/dela.p12
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$KEYSTORE_FILE"
+          (cd android && ./gradlew --no-daemon assembleRelease)
+          rm "$KEYSTORE_FILE"
+          cp android/app/build/outputs/apk/release/app-release.apk live.apk
+          "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs live.apk
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view live > /dev/null 2>&1 || gh release create live --latest=false --title Live
+          gh release upload live live.apk --clobber
+          gh release edit live --title "Live for Android" --notes "Always the newest version. Download live.apk and open it."
+      - name: Try it
+        if: inputs.try
+        run: bash try.sh live.apk io.github.goose812.live && bash try-live.sh
+      - uses: actions/upload-artifact@v7
+        if: inputs.try && !cancelled()
+        with: { name: start, path: 'native/*.png' }

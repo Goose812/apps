@@ -1,0 +1,31 @@
+{
+    "callsign": "SAS83M",
+    "number": "83M",
+    "airline_code": "SAS",
+    "airport_codes": "EKCH-ESSA",
+    "_airport_codes_iata": "CPH-ARN",
+    "_airports": [
+        {
+            "name": "Copenhagen Kastrup Airport",
+            "icao": "EKCH",
+            "iata": "CPH",
+            "location": "Copenhagen",
+            "countryiso2": "DK",
+            "lat": 55.617901,
+            "lon": 12.656,
+            "alt_feet": 17.0,
+            "alt_meters": 5.18
+        },
+        {
+            "name": "Stockholm-Arlanda Airport",
+            "icao": "ESSA",
+            "iata": "ARN",
+            "location": "Stockholm",
+            "countryiso2": "SE",
+            "lat": 59.651901,
+            "lon": 17.9186,
+            "alt_feet": 137.0,
+            "alt_meters": 41.76
+        }
+    ]
+}

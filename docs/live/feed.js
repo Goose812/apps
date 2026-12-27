@@ -1,0 +1,67 @@
+// Fetches the sources, remembers the answers and when they came.
+import { isFresh } from './core.js';
+import { sources } from './sources.js';
+import { loadAnswers, saveAnswers } from './store.js';
+
+const MIN = 60e3;
+const entries = new Map();   // key: { data, at, error, tried, busy }
+let native = null, changed = () => {};
+
+export function begin(options) {
+  ({ native, changed } = options);
+  for (const [key, e] of Object.entries(loadAnswers())) if (sources[key.split('@')[0]] && e?.data && Date.now() - e.at >= 0) entries.set(key, { data: e.data, at: e.at });
+}
+
+const keyOf = (id, place) => { const n = sources[id].needs; return n === 'place' ? `${id}@${place.lat},${place.lon}` : n === 'county' ? `${id}@${place.county}` : id; };
+/** Can this source be used here and now? */
+export const usable = (id, place) => { const s = sources[id]; return (!s.appOnly || !!native) && (!s.needs || (s.needs === 'county' ? !!place?.county : !!place)); };
+
+/** { data, at, error, busy }. Data that is too old to show is left out. */
+export function get(id, place) {
+  if (!usable(id, place)) return {};
+  const e = entries.get(keyOf(id, place)) ?? {};
+  return e.data && Date.now() - e.at > sources[id].keep * MIN ? { ...e, data: undefined } : e;
+}
+/** The source answered so recently that "nothing" can be trusted to mean nothing. */
+export const fresh = (id, place) => { return isFresh(get(id, place), Date.now(), (sources[id].fresh ?? sources[id].keep) * MIN); };
+
+/** Asks if it is time to. `force`: someone tapped Try again. */
+export async function want(id, place, { force = false, every } = {}) {
+  if (!usable(id, place)) return;
+  const s = sources[id], key = keyOf(id, place), e = entries.get(key) ?? {}, now = Date.now();
+  if (e.busy || (e.data && !e.error && now - e.at < (every ?? s.every) * MIN)) return;
+  if (e.error && now - e.tried < (force ? 5e3 : e.error === 'limit' ? 15 * MIN : MIN)) return;
+  entries.set(key, { ...e, busy: true });
+  let next;
+  try { next = { data: s.read(await ask(s.url(place), s.native)), at: Date.now() }; }
+  catch (err) { console.info(`${id}: ${err.message}`); next = { data: e.data, at: e.at, error: err.message === '429' ? 'limit' : 'down', tried: Date.now() }; }
+  entries.set(key, next);
+  if (!next.error && s.save !== false) keep();
+  changed(id);
+}
+
+export async function ask(url, viaApp) {
+  if (viaApp && native) {
+    // Waits at most this long, also if the phone's own request never comes back.
+    const r = await Promise.race([
+      native.nativePromise('CapacitorHttp', 'request', { url, method: 'GET', headers: { 'User-Agent': 'LiveApp/0.1', Accept: 'application/json' }, connectTimeout: 10000, readTimeout: 15000 }),
+      new Promise((_, no) => { setTimeout(() => no(new Error('timeout')), 26000); }),
+    ]);
+    if (r.status !== 200) throw new Error(String(r.status));
+    return typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
+  }
+  const r = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+/** Saves the newest answer of each source and forgets the rest. */
+function keep() {
+  const newest = {};
+  for (const [key, e] of entries) {
+    const id = key.split('@')[0];
+    if (!e.data || sources[id].save === false || Date.now() - e.at > sources[id].keep * MIN) continue;
+    if (!newest[id] || e.at > newest[id][1].at) newest[id] = [key, e];
+  }
+  saveAnswers(Object.fromEntries(Object.values(newest).map(([key, { data, at }]) => [key, { data, at }])));
+}

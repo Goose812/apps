@@ -1,0 +1,4 @@
+{
+  "appId": "io.github.goose812.live", "appName": "Live", "webDir": "../docs/live",
+  "android": { "includePlugins": ["@capacitor/app"] }
+}

@@ -30,10 +30,11 @@ export async function open({ lang = 'en-GB', change = {} } = {}) {
   const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === 'page');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => { ws.onopen = r; });
-  let n = 0; const waiting = new Map(); const errors = [];
+  let n = 0; const waiting = new Map(); const errors = []; const listeners = {};
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (d.id) { waiting.get(d.id)(d); waiting.delete(d.id); }
+    listeners[d.method]?.(d.params);
     if (d.method === 'Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.exception?.description ?? d.params.exceptionDetails.text);
     if (d.method === 'Log.entryAdded' && d.params.entry.level === 'error') errors.push(`${d.params.entry.text} ${d.params.entry.url ?? ''}`);
   };
@@ -43,7 +44,7 @@ export async function open({ lang = 'en-GB', change = {} } = {}) {
   await cdp('Network.setUserAgentOverride', { userAgent: (await cdp('Browser.getVersion')).userAgent, acceptLanguage: lang });
 
   const b = {
-    base, errors, cdp, sleep,
+    base, errors, cdp, sleep, on(method, fn) { listeners[method] = fn; },
     async size(width, height, scale = 2) { await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: width < 700 }); },
     async scheme(value) { await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }); },
     async goto(p) { await cdp('Page.navigate', { url: base + p }); await sleep(500); },

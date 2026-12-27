@@ -9,6 +9,9 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - The old name stays on purpose in the folder `docs/dela/`, the Android app id, the storage key `dela.v1`, the release `dela` and the file `dela.apk`: installed apps look there for updates and data.
 - The family has both iPhone and Android. Android: a real app, `split.apk` in the release `dela`, built by `.github/workflows/android.yml` on every push that touches `docs/dela/` or `native/`. iPhone: Add to Home Screen from Safari (no paid Apple membership).
 - Second app: **Media**, a gallery and editor for photos, videos and PDFs. Native Kotlin in `media/`, Android only, no internet access. `media.apk` in the release `media`, built by `.github/workflows/media.yml` on every push that touches it. Read `media/README.md` first.
+- Third app: **Live**, weather, northern lights, alerts (VMA) and planes, in `docs/live/`. Web and Android; `live.apk` in the release `live`, built by `.github/workflows/live.yml`. The sources of planes and Krisinformation refuse web pages, so those only work in the Android app. No relay server without asking the owner.
+- Live must never mislead: "no alerts" and "no warnings" only right after the source answered, always with the time. Terms, limits and credits of the sources are in `docs/live/sources.js` and on its settings page.
+- To start Live once in an emulator and open the planes: `gh workflow run live.yml -f try=true`.
 - To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
 ## Sharing groups

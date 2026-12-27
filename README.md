@@ -7,11 +7,14 @@ A storefront for small self-made apps, meant for GitHub Pages. Plain HTML, CSS a
   - `shared/`: the look of every app, in one place: colours, type, buttons, fields, lists and light or dark. Change `design.css` and all of them follow. The fonts are free to use (OFL, licences beside them).
   - `dela/`: Split, the cost splitting app. `core.js` money logic and merging, `app.js` screens, `text.js` English and Swedish, `store.js` the phone's own copy, `share.js` shared groups, `config.js` which Firebase project, `firebase.js` Firebase's own code (packed, don't edit).
   - `media/`: only the version number and icon of Media, which has no web version.
+  - `live/`: Live, weather, northern lights, alerts and planes. `sources.js` lists where everything comes from, `core.js` reads the answers and does the sums, `topics/` has one file for each part of the first screen, `feed.js` fetches and remembers, `map.js` draws the maps from `map.json`. A new source is an entry in `sources.js` and its host in `index.html`; a new part is a file in `topics/` and its name in `app.js`.
 - `media/`: Media, a gallery and editor for photos, videos and PDFs. An ordinary Android app in Kotlin with its own `README.md`. GitHub Actions builds it on every push that touches it and puts `media.apk` in the release `media`. Raise the number in `docs/media/version.json` for a new version.
 - `firebase/`: who can see what (`firestore.rules`) and its tests. `npm install`, then `npm test` (needs Java 21) tries the rules and two phones sharing a group. `npm run sdk` packs a new `docs/dela/firebase.js`.
 - `native/`: turns Split into an Android app (Capacitor). GitHub Actions builds it on every push that touches the app and puts `split.apk` in the release `dela`. Raise the number in `docs/dela/version.json` for a new version; the app then offers it. The signing key is kept outside the repo and as an Actions secret.
+- `native/` also makes Live's Android app, from `live.config.json` with its own workflow (`live.yml`), into the release `live`. It uses the same signing key.
 - `tests/`: `npm test` checks the money logic. `node tests/dela.e2e.mjs` clicks through everything in Chrome, and makes `screenshots/`.
-- `make_icons.py`: draws the app icons.
+  `node tests/live.e2e.mjs` does the same for Live, with the saved answers in `tests/live/`.
+- `make_icons.py`: draws the app icons. `make_map.py`: makes Live's map from Natural Earth's files.
 
 Look at it locally: `python -m http.server 4180 --bind 127.0.0.1 --directory docs`, then open http://localhost:4180
 

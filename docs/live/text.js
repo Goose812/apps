@@ -1,0 +1,86 @@
+// All words in the app, in both languages. {x} is filled in by t().
+const en = {
+  back: 'Back', settings: 'Settings', retry: 'Try again', now: 'Now', close: 'Close',
+  welcome: "What's happening around you", welcomeText: 'Weather, northern lights, alerts and planes, in one place.',
+  choosePlace: 'Choose a place', place: 'Place', usePhone: 'Use my location', finding: 'Finding you…', search: 'Search for a place', searchEx: 'Town or village', recent: 'Recent',
+  near: 'Near {x}', here: 'My location', noPlace: 'No place found.', searching: 'Searching…', searchFail: "Couldn't search. Check the connection and try again.",
+  geoDenied: 'The app may not use your location. Allow it in the phone\'s settings, or search for a place.', geoFail: "Couldn't find where you are. Search for a place instead.",
+  placeNote: 'Saved on this phone only, and rounded to a few kilometres. The rounded place goes to the services that need it.',
+  getting: 'Getting data from {x}…', updated: 'Updated {t}', cantReach: "Couldn't reach {x}.", old: "Couldn't reach {x} just now. This is from {t}.", limit: 'The free requests to {x} are used up for now. Try again later.',
+
+  weather: 'Weather', feels: 'Feels like {n}', wind: 'Wind', gusts: 'gusts {n}', sun: 'Sun', noSun: 'No sunrise today', allSun: 'The sun is up all day', next24: 'Next 24 hours', days: 'Coming days', today: 'Today', hourly: 'Hour by hour',
+  rainPanel: 'Rain or snow, mm', time: 'Time',
+  dryAll: 'Dry for the next 24 hours.', wetAll: 'Rain or snow for the next 24 hours.', stops: 'Dry from {t}.', rain: 'Rain from {t}.', snow: 'Snow from {t}.',
+  clear: 'Clear', mostlyClear: 'Mostly clear', partly: 'Partly cloudy', cloudy: 'Cloudy', fogSky: 'Fog', drizzle: 'Drizzle', rainSky: 'Rain', heavyRain: 'Heavy rain', showers: 'Showers', ice: 'Freezing rain', snowSky: 'Snow', heavySnow: 'Heavy snow', snowShowers: 'Snow showers', thunder: 'Thunder', unknown: 'Weather',
+  warnings: 'Warnings from SMHI', noWarnings: 'No warnings here right now.', warningsHere: 'Here', elsewhere: 'Elsewhere in Sweden ({n})', noElsewhere: 'No warnings in Sweden right now.', outside: 'SMHI only warns for Sweden and the seas around it.',
+  YELLOW: 'Yellow warning', ORANGE: 'Orange warning', RED: 'Red warning', MESSAGE: 'Message', until: 'until {t}', published: 'Published {t}', fromT: 'from {t}', smhiNote: 'The text is SMHI\'s own. It can differ in time from smhi.se, which always has the warnings in force.',
+  staleWarnings: 'These may have changed.',
+
+  aurora: 'Northern lights', southern: 'Southern lights', tonight: 'Tonight', chance0: 'Very unlikely', chance1: 'Small chance', chance2: 'Fair chance', chance3: 'Good chance', tooLight: 'Too light', tooLightText: 'The nights are too light for northern lights now.', unknownChance: 'No forecast', unknownText: 'There is no forecast for the coming night.',
+  tooFar: 'The activity is too low to reach here.', overcast: 'The sky is overcast all night.', cloudsSome: 'Clouds are likely to be in the way.', skyClear: 'The sky looks clear.', skySome: 'Some clouds.', skyMostly: 'Clouds much of the night.', skyUnknown: 'The cloud forecast is missing.',
+  best: 'Best {a}–{b}.', anyTime: 'Any time while it is dark.', lookNorth: 'Look north, away from lights.', lookSouth: 'Look south, away from lights.', lookUp: 'Look up, away from lights.', faint: 'It may only show in a camera.',
+  nightHours: 'Hour by hour tonight', chance: 'Chance', clouds: 'Clouds', ovalNow: 'Right now', ovalText: 'NOAA\'s forecast for {t}. The stronger the blue, the more likely northern lights overhead. They can be seen from far south of the band.',
+  threeDays: 'Coming days', activityText: 'Activity (Kp) from 0 to 9. Bars that reach the line are enough for your place, if it is dark and clear.', line: 'Enough here', dark: 'dark', light: 'light', kp: 'Activity {n}',
+
+  alerts: 'Alerts', noAlerts: 'No alerts in Sweden', noAlertsText: 'No important public announcement (VMA) right now.', checked: 'Checked {t} with Sveriges Radio', cantCheck: "Can't check for alerts", cantCheckText: "Sveriges Radio didn't answer, so there may be alerts you don't see here.", checking: 'Checking for alerts…',
+  alertHere: 'Alert where you are', alertCounty: 'Alert in your county', alertOther: 'Alert in Sweden', alertsN: '{n} alerts in Sweden', drill: 'Test of the warning system', everywhere: 'All of Sweden', sent: 'Sent {t}', changedAt: 'Changed {t}', noText: 'No text yet. Listen to Sveriges Radio P4.', onlySwedish: 'Only in Swedish so far.', mayBeOver: 'This may have changed or ended.',
+  official: 'Not a replacement for the official channels', officialText: 'This app shows alerts while it is open. It can\'t wake you or send notifications. In an emergency, listen to Sveriges Radio P4 and follow Krisinformation.se.', call112: 'Emergency: 112', call113: 'Information: 113 13', vmaPage: 'VMA at Sveriges Radio', krisPage: 'Krisinformation.se',
+  news: 'From the authorities', newsNote: 'Krisinformation.se, last 7 days, in Swedish.', noNews: 'Nothing new in the last 7 days.', newsApp: 'News from the authorities shows here in the Android app. Everyone can read it at Krisinformation.se.',
+  police: 'Police reports', policeNote: '{x}, in Swedish. Tap to read at polisen.se.', noPolice: 'No recent reports.', more: 'Show more',
+
+  flights: 'Planes', flightsApp: 'Needs the Android app', flightsAppText: 'The services with plane positions don\'t answer web pages, so this only works in the Android app.', flightsApple: 'On an iPhone or computer you can look at adsb.lol, where the positions come from.', openAdsb: 'Open adsb.lol', nearby: '{n} planes nearby', nearby1: '1 plane nearby', nearby0: 'No planes nearby', within: 'Within 100 km. Nearest {x}, {n} km away.', within0: 'None within 100 km right now.',
+  tapPlane: 'Tap a plane to see where it is going.', planesN: '{n} planes within {km} km', zoomIn: 'Zoom in', zoomOut: 'Zoom out', center: 'Back to my place', height: 'Height', speed: 'Speed', away: 'From you', climbing: 'climbing', sinking: 'descending', level: 'level', onGround: 'On the ground', to: '{a} to {b}', noRoute: 'Route not known', findingRoute: 'Looking up the route…', gone: 'This plane is no longer seen.', routeNote: 'The route is looked up from the flight number and can be wrong.', heli: 'Helicopter', plane: 'Aircraft', mapLabel: 'Map of planes around you',
+  dirs: 'north,northeast,east,southeast,south,southwest,west,northwest',
+
+  language: 'Language', appearance: 'Appearance', auto: 'Automatic', lightMode: 'Light', darkMode: 'Dark',
+  sources: 'Sources', sourcesText: 'All data is free and open. The app fetches it straight from these, without a server of ours in between.',
+  srcWeather: 'Weather data by Open-Meteo.com', srcGeo: 'Place search by Open-Meteo, from GeoNames', srcSmhi: 'Warnings from SMHI', srcNoaa: 'Northern lights: NOAA Space Weather Prediction Center', srcSr: 'Alerts (VMA) from Sveriges Radio', srcKris: 'News from Krisinformation.se', srcPolice: 'Police reports from Polisen', srcAdsb: 'Planes and routes from adsb.lol', srcMap: 'Map: Natural Earth',
+  noaaNote: 'The chance is our own estimate, from NOAA\'s activity forecast and the clouds.', smhiSource: 'The content may not be modified: "Denna information får inte modifieras till innehållet."', adsbNote: 'Contains information from adsb.lol, made available under the Open Database License.', shortened: 'Rounded and drawn by us.',
+  putOnPhone: 'Install Live', installedText: 'Live is installed. You find it among your other apps.', start: 'Start',
+  apple1: 'Open this page in Safari.', apple2: 'Tap the Share button. On newer iPhones it can be under the three dots.', apple3: 'Choose Add to Home Screen, then Add.',
+  appleNote: 'Planes only work in the Android app. Everything else is here.', download: 'Download for Android', update: 'Get version {v}',
+  androidNote: 'Open the file when it has downloaded. The first time, Android asks you to allow installs from your browser.', copyLink: 'Copy link', copied: 'Copied',
+};
+const sv = {
+  back: 'Tillbaka', settings: 'Inställningar', retry: 'Försök igen', now: 'Nu', close: 'Stäng',
+  welcome: 'Vad som händer runt dig', welcomeText: 'Väder, norrsken, larm och flygplan på ett ställe.',
+  choosePlace: 'Välj en plats', place: 'Plats', usePhone: 'Använd min plats', finding: 'Letar efter dig…', search: 'Sök efter en plats', searchEx: 'Stad eller by', recent: 'Senaste',
+  near: 'Nära {x}', here: 'Min plats', noPlace: 'Ingen plats hittades.', searching: 'Söker…', searchFail: 'Kunde inte söka. Kolla uppkopplingen och försök igen.',
+  geoDenied: 'Appen får inte använda din plats. Tillåt det i telefonens inställningar, eller sök efter en plats.', geoFail: 'Kunde inte hitta var du är. Sök efter en plats i stället.',
+  placeNote: 'Sparas bara på den här telefonen, och avrundas till några kilometer. Den avrundade platsen skickas till de tjänster som behöver den.',
+  getting: 'Hämtar från {x}…', updated: 'Uppdaterat {t}', cantReach: 'Kunde inte nå {x}.', old: 'Kunde inte nå {x} just nu. Det här är från {t}.', limit: 'De fria frågorna till {x} är slut för tillfället. Försök igen senare.',
+
+  weather: 'Väder', feels: 'Känns som {n}', wind: 'Vind', gusts: 'byar {n}', sun: 'Sol', noSun: 'Ingen soluppgång i dag', allSun: 'Solen är uppe hela dygnet', next24: 'Kommande dygnet', days: 'Kommande dagar', today: 'I dag', hourly: 'Timme för timme',
+  rainPanel: 'Regn eller snö, mm', time: 'Tid',
+  dryAll: 'Uppehåll det kommande dygnet.', wetAll: 'Regn eller snö det kommande dygnet.', stops: 'Uppehåll från {t}.', rain: 'Regn från {t}.', snow: 'Snö från {t}.',
+  clear: 'Klart', mostlyClear: 'Mest klart', partly: 'Halvklart', cloudy: 'Mulet', fogSky: 'Dimma', drizzle: 'Duggregn', rainSky: 'Regn', heavyRain: 'Kraftigt regn', showers: 'Regnskurar', ice: 'Underkylt regn', snowSky: 'Snö', heavySnow: 'Kraftigt snöfall', snowShowers: 'Snöbyar', thunder: 'Åska', unknown: 'Väder',
+  warnings: 'Varningar från SMHI', noWarnings: 'Inga varningar här just nu.', warningsHere: 'Här', elsewhere: 'På andra håll i Sverige ({n})', noElsewhere: 'Inga varningar i Sverige just nu.', outside: 'SMHI varnar bara för Sverige och haven runt omkring.',
+  YELLOW: 'Gul varning', ORANGE: 'Orange varning', RED: 'Röd varning', MESSAGE: 'Meddelande', until: 'till {t}', published: 'Publicerad {t}', fromT: 'från {t}', smhiNote: 'Texten är SMHI:s egen. Den kan skilja sig i tid från smhi.se, som alltid har de varningar som gäller.',
+  staleWarnings: 'De kan ha ändrats.',
+
+  aurora: 'Norrsken', southern: 'Sydsken', tonight: 'I natt', chance0: 'Mycket osannolikt', chance1: 'Liten chans', chance2: 'Rätt god chans', chance3: 'God chans', tooLight: 'För ljust', tooLightText: 'Nätterna är för ljusa för norrsken nu.', unknownChance: 'Ingen prognos', unknownText: 'Det finns ingen prognos för den kommande natten.',
+  tooFar: 'Aktiviteten är för låg för att nå hit.', overcast: 'Det är helt mulet hela natten.', cloudsSome: 'Moln är troligen i vägen.', skyClear: 'Himlen ser klar ut.', skySome: 'Några moln.', skyMostly: 'Moln stora delar av natten.', skyUnknown: 'Molnprognosen saknas.',
+  best: 'Bäst {a}–{b}.', anyTime: 'När som helst medan det är mörkt.', lookNorth: 'Titta norrut, bort från ljus.', lookSouth: 'Titta söderut, bort från ljus.', lookUp: 'Titta upp, bort från ljus.', faint: 'Kanske syns det bara i en kamera.',
+  nightHours: 'Timme för timme i natt', chance: 'Chans', clouds: 'Moln', ovalNow: 'Just nu', ovalText: 'NOAA:s prognos för {t}. Ju starkare blått, desto troligare med norrsken rakt ovanför. Det kan synas från långt söder om bandet.',
+  threeDays: 'Kommande dagar', activityText: 'Aktivitet (Kp) från 0 till 9. Staplar som når linjen räcker för din plats, om det är mörkt och klart.', line: 'Räcker här', dark: 'mörkt', light: 'ljust', kp: 'Aktivitet {n}',
+
+  alerts: 'Larm', noAlerts: 'Inga larm i Sverige', noAlertsText: 'Inget viktigt meddelande till allmänheten (VMA) just nu.', checked: 'Kollat {t} med Sveriges Radio', cantCheck: 'Kan inte kolla larm', cantCheckText: 'Sveriges Radio svarade inte, så det kan finnas larm som inte syns här.', checking: 'Kollar larm…',
+  alertHere: 'Larm där du är', alertCounty: 'Larm i ditt län', alertOther: 'Larm i Sverige', alertsN: '{n} larm i Sverige', drill: 'Test av varningssystemet', everywhere: 'Hela Sverige', sent: 'Skickat {t}', changedAt: 'Ändrat {t}', noText: 'Ingen text ännu. Lyssna på Sveriges Radio P4.', onlySwedish: 'Bara på svenska än så länge.', mayBeOver: 'Det kan ha ändrats eller vara över.',
+  official: 'Ersätter inte de officiella kanalerna', officialText: 'Appen visar larm medan den är öppen. Den kan inte väcka dig eller skicka notiser. I ett nödläge, lyssna på Sveriges Radio P4 och följ Krisinformation.se.', call112: 'Nödläge: 112', call113: 'Information: 113 13', vmaPage: 'VMA hos Sveriges Radio', krisPage: 'Krisinformation.se',
+  news: 'Från myndigheterna', newsNote: 'Krisinformation.se, senaste 7 dagarna.', noNews: 'Inget nytt de senaste 7 dagarna.', newsApp: 'Nyheter från myndigheterna visas här i Android-appen. Alla kan läsa dem på Krisinformation.se.',
+  police: 'Polisens händelser', policeNote: '{x}. Tryck för att läsa på polisen.se.', noPolice: 'Inga nya händelser.', more: 'Visa fler',
+
+  flights: 'Flygplan', flightsApp: 'Kräver Android-appen', flightsAppText: 'Tjänsterna med flygplanens positioner svarar inte webbsidor, så det här fungerar bara i Android-appen.', flightsApple: 'På iPhone eller dator kan du titta på adsb.lol, där positionerna kommer från.', openAdsb: 'Öppna adsb.lol', nearby: '{n} flygplan i närheten', nearby1: '1 flygplan i närheten', nearby0: 'Inga flygplan i närheten', within: 'Inom 100 km. Närmast {x}, {n} km bort.', within0: 'Inga inom 100 km just nu.',
+  tapPlane: 'Tryck på ett plan för att se vart det är på väg.', planesN: '{n} flygplan inom {km} km', zoomIn: 'Zooma in', zoomOut: 'Zooma ut', center: 'Tillbaka till min plats', height: 'Höjd', speed: 'Fart', away: 'Från dig', climbing: 'stiger', sinking: 'sjunker', level: 'plan höjd', onGround: 'På marken', to: '{a} till {b}', noRoute: 'Okänd rutt', findingRoute: 'Letar upp rutten…', gone: 'Planet syns inte längre.', routeNote: 'Rutten slås upp med flygnumret och kan vara fel.', heli: 'Helikopter', plane: 'Flygplan', mapLabel: 'Karta med flygplan runt dig',
+  dirs: 'norrut,nordost,österut,sydost,söderut,sydväst,västerut,nordväst',
+
+  language: 'Språk', appearance: 'Utseende', auto: 'Automatiskt', lightMode: 'Ljust', darkMode: 'Mörkt',
+  sources: 'Källor', sourcesText: 'All data är fri och öppen. Appen hämtar den direkt från källorna, utan någon server från oss emellan.',
+  srcWeather: 'Väderdata från Open-Meteo.com', srcGeo: 'Platssökning från Open-Meteo, med GeoNames', srcSmhi: 'Varningar från SMHI', srcNoaa: 'Norrsken: NOAA Space Weather Prediction Center', srcSr: 'Larm (VMA) från Sveriges Radio', srcKris: 'Nyheter från Krisinformation.se', srcPolice: 'Händelser från Polisen', srcAdsb: 'Flygplan och rutter från adsb.lol', srcMap: 'Karta: Natural Earth',
+  noaaNote: 'Chansen är vår egen uppskattning, från NOAA:s aktivitetsprognos och molnen.', smhiSource: '"Denna information får inte modifieras till innehållet."', adsbNote: 'Innehåller information från adsb.lol, tillgänglig under Open Database License.', shortened: 'Avrundat och ritat av oss.',
+  putOnPhone: 'Installera Live', installedText: 'Live är installerad. Du hittar den bland dina andra appar.', start: 'Börja',
+  apple1: 'Öppna den här sidan i Safari.', apple2: 'Tryck på Dela-knappen. På nyare iPhone kan den ligga under de tre prickarna.', apple3: 'Välj Lägg till på hemskärmen och sedan Lägg till.',
+  appleNote: 'Flygplan fungerar bara i Android-appen. Allt annat finns här.', download: 'Ladda ner för Android', update: 'Hämta version {v}',
+  androidNote: 'Öppna filen när den har laddats ner. Första gången frågar Android om du vill tillåta installation från webbläsaren.', copyLink: 'Kopiera länk', copied: 'Kopierat',
+};
+export const texts = { en, sv };

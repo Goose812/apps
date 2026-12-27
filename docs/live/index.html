@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-app="live">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live</title>
+  <meta name="description" content="Weather, northern lights, alerts and planes, live.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://goose812.github.io https://api.open-meteo.com https://geocoding-api.open-meteo.com https://opendata-download-warnings.smhi.se https://services.swpc.noaa.gov https://vmaapi.sr.se https://polisen.se https://vrs-standing-data.adsb.lol; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="Live">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../shared/design.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
