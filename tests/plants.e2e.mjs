@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { open } from './browser.mjs';
 
-const b = await open();
+let keyFile = ''; // Pl@ntNet's key, never the real one
+const b = await open({ change: { 'plants/plantnet-key.txt': () => keyFile } });
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 12).join('\n      ')); await b.shot(`plants-fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
 const has = async (...list) => { const s = await b.text(); for (const x of list) assert.ok(s.toLowerCase().includes(x.toLowerCase()), `missing "${x}" in:\n${s}`); };
 const until = async (code, what) => { for (let i = 0; i < 60; i++) { if (await b.js(code)) return; await b.sleep(250); } throw new Error(`waited too long for ${what}\n${await b.text()}`); };
@@ -107,26 +108,19 @@ try {
   const plant = (latin, score, name) => ({ score, species: { scientificNameWithoutAuthor: latin, scientificName: `${latin} L.`, commonNames: name ? [name] : [] } });
   const found = { results: [plant('Sansevieria trifasciata', 0.8123, 'Snake Plant'), plant('Dracaena trifasciata', 0.1, 'Snake Plant'), plant('Monstera adansonii', 0.05), plant('Ficus lyrata', 0.001)] };
 
-  await step('identify: a wrong key is refused by Pl@ntNet itself', async () => {
-    await b.js("location.hash='#/add'"); await b.sleep(100); await b.click('a.btn', 'Identify from a photo'); await has('needs a free key'); await noSideScroll(); await b.shot('plants-13-nokey');
-    await b.click('a.btn', 'Add key'); await has('my.plantnet.org', 'Authorized domains', b.base.slice(0, -1)); await noSideScroll(); await b.shot('plants-13-key');
-    await b.click('.dock button'); await has('Paste the key first');
-    await b.type('#key', 'wrong'); await b.click('.dock button'); await until('document.body.innerText.includes("know this key")', 'the refusal');
-    assert.ok(!(await b.js('String(localStorage["plants.v1"])')).includes('wrong'));
+  await step('identify: no key, and a wrong key refused by Pl@ntNet itself', async () => {
+    await b.js("location.hash='#/add'"); await b.sleep(100); await b.click('a.btn', 'Identify from a photo'); await has('One plant, up close'); await noSideScroll(); await b.shot('plants-13-empty');
+    await photo('#shot'); await until('!!document.querySelector(".pick img")', 'the photo'); await b.click('.dock button'); await b.sleep(300); await has('no key');
+    keyFile = 'wrong'; await b.click('.dock button'); await until('document.body.innerText.includes("needs a new one")', 'the refusal'); await b.shot('plants-13-refused');
   });
   await b.cdp('Fetch.enable', { patterns: [{ urlPattern: 'https://my-api.plantnet.org/*' }] });
-
-  await step('identify: a good key is saved, on this phone only', async () => {
-    answer = 'none'; await b.click('.dock button'); await b.sleep(200); await has('No answer from Pl@ntNet');
-    answer = [200, {}]; await b.type('#key', ' secret-key '); await b.click('.dock button'); await b.sleep(300);
-    assert.equal(JSON.parse(await b.js('localStorage["plants.v1"]')).plantnet, 'secret-key'); await has('One plant, up close');
-  });
+  keyFile = ' test-key\n';
 
   await step('identify: the photo is sent only after a tap, and becomes the photo of the plant', async () => {
     asked.length = 0; await b.js('window.sent=[];window.add=FormData.prototype.append;FormData.prototype.append=function(...a){window.sent.push([a[0],a[1].type??a[1],a[1].size]);return window.add.apply(this,a)}');
-    await b.shot('plants-14-empty'); await photo('#shot'); await until('!!document.querySelector(".pick img")', 'the photo'); await b.sleep(300); assert.deepEqual(asked, []); await has('sent to Pl@ntNet'); await b.shot('plants-14-photo');
+    await b.js("location.hash='#/add'"); await b.sleep(100); await b.click('a.btn', 'Identify from a photo'); await photo('#shot'); await until('!!document.querySelector(".pick img")', 'the photo'); await b.sleep(300); assert.deepEqual(asked, []); await has('sent to Pl@ntNet'); await b.shot('plants-14-photo');
     answer = [200, found]; await b.click('.dock button', 'Identify'); await until('document.querySelectorAll(".item img.thumb").length === 2', 'pictures, also for a plant with an older name'); await b.sleep(800);
-    assert.equal(asked.length, 1); assert.match(asked[0], /^POST https:\/\/my-api\.plantnet\.org\/v2\/identify\/all\?api-key=secret-key&nb-results=5$/);
+    assert.equal(asked.length, 1); assert.match(asked[0], /^POST https:\/\/my-api\.plantnet\.org\/v2\/identify\/all\?api-key=test-key&nb-results=5$/);
     const sent = await b.js('window.sent'); assert.deepEqual(sent.map((x) => x[0]), ['images', 'organs']); assert.equal(sent[0][1], 'image/jpeg'); assert.ok(sent[0][2] < 1e6);
     await has('Snake plant', 'Dracaena trifasciata', '81%', 'Monstera adansonii', '5%', 'These are guesses', 'Identified by Pl@ntNet');
     assert.equal(await b.js('document.querySelectorAll(".item").length'), 2, 'the same plant twice, or one that is hardly likely'); await noSideScroll(); await b.shot('plants-14-found', true);
@@ -136,18 +130,14 @@ try {
   });
 
   await step('identify: a plant you have, with its own photo', async () => {
-    await until('!document.querySelector("#toast.on")', 'the message to go'); await until('!!document.querySelector(".photo img") && !document.body.innerText.includes("Getting text")', 'the text'); await b.sleep(400); await b.click('a', 'Change the kind'); await b.click('a.btn', 'Identify from a photo'); await until('!!document.querySelector(".pick img")', 'its own photo'); asked.length = 0;
-    for (const [a, want] of [[[401, {}], "know this key"], [[429, {}], 'Try again tomorrow'], [[500, {}], 'had a problem'], ['none', 'No answer from Pl@ntNet']]) { answer = a; await b.click('.dock button'); await b.sleep(250); await has(want); }
+    await until('!!document.querySelector(".photo img") && !document.body.innerText.includes("Getting text")', 'the text'); await b.sleep(400); await b.click('a', 'Change the kind'); await b.click('a.btn', 'Identify from a photo'); await until('!!document.querySelector(".pick img")', 'its own photo'); asked.length = 0;
+    for (const [a, want] of [[[401, {}], 'needs a new one'], [[429, {}], 'Try again tomorrow'], [[500, {}], 'had a problem'], ['none', 'No answer from Pl@ntNet']]) { answer = a; await b.click('.dock button'); await b.sleep(250); await has(want); }
     answer = [404, { message: 'Species not found' }]; await b.click('.dock button'); await b.sleep(250); await has('No plant found in the photo', 'Search by name instead');
     await photo('#shot'); await b.sleep(900); answer = [200, found]; await b.click('.dock button'); await b.sleep(400); await b.click('a.item', 'Monstera adansonii'); await until('!document.body.innerText.includes("Getting text")', 'the text');
     await b.click('.dock button', 'This is my plant'); await b.sleep(300); await has('Snake plant', 'Monstera adansonii', 'no care card');
   });
 
-  await step('identify: the key is not in the backup, and can be removed', async () => {
-    await b.js("location.hash='#/settings'"); await b.sleep(100); await b.js('window.file=null'); await b.click('button', 'Save backup'); await until('!!window.file', 'the backup');
-    assert.ok(!(await b.js('window.saved.text()')).includes('secret-key'));
-    await b.shot('plants-15-settings', true); await b.click('a.btn', 'Key for Pl@ntNet'); await b.click('button', 'Remove key'); await b.click('dialog button', 'Remove'); await b.sleep(100); await has('Authorized domains');
-    assert.ok(!(await b.js('localStorage["plants.v1"]')).includes('secret-key'));
+  await step('identify: tidy up', async () => {
     await b.js("location.hash=''"); await b.sleep(150); await b.click('a.item', 'Snake plant'); await b.click('.top a', 'Edit'); await b.click('button', 'Remove plant'); await b.click('dialog button', 'Remove'); await b.sleep(200);
   });
   await step('no errors in the console', async () => assert.deepEqual(realErrors(), []));
@@ -160,13 +150,12 @@ try {
       await b.click('.top a'); await b.click('a.item', 'Monty'); await b.sleep(150); await has(card, 'Wikipedia'); await noSideScroll(); await b.shot(`plants-9-${l}-plant`, true);
       await b.js("location.hash='#/add'"); await b.sleep(150); await noSideScroll(); await b.shot(`plants-9-${l}-add`);
       await b.js("location.hash='#/new'"); await b.sleep(150); await noSideScroll();
-      await b.js("location.hash='#/key'"); await b.sleep(150); await noSideScroll(); await b.shot(`plants-9-${l}-key`, true);
     });
   }
   await b.js("location.hash='#/settings'"); await b.sleep(100); await b.click('.segment button', 'Dunkel');
   for (const l of ['Deutsch', 'Svenska', 'English']) {
     await b.size(320, 640); await b.js("location.hash='#/settings'"); await b.sleep(100); await b.click('button', l);
-    for (const go of ['', '#/settings', '#/add', '#/new', '#/install', '#/identify', '#/key', '#/look/Hippeastrum', '#/look/Spathiphyllum']) { await b.js(`location.hash='${go}'`); await b.sleep(150); await step(`fits a small phone: ${l} ${go}`, noSideScroll); }
+    for (const go of ['', '#/settings', '#/add', '#/new', '#/install', '#/identify', '#/look/Hippeastrum', '#/look/Spathiphyllum']) { await b.js(`location.hash='${go}'`); await b.sleep(150); await step(`fits a small phone: ${l} ${go}`, noSideScroll); }
   }
   await b.size(390, 844); await b.js("location.hash=''"); await b.sleep(150); await b.shot('plants-10-dark-home');
   await b.click('a.item', 'Monty'); await b.sleep(200); await b.shot('plants-10-dark-plant', true);

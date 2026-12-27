@@ -76,11 +76,21 @@ async function onePicture(file) {
 
 const problem = (code) => Object.assign(new Error(code), { code });
 
-/** Errors have a code: badKey, limit, noAnswer or failed. The key is part of the address (Pl@ntNet's rule), so addresses are never logged. */
-async function plantnet(path, key, options, signal) {
+/** The app's own key, the same for everyone and open for all to see. Read each time, so a new one works at once. */
+async function plantnetKey(signal) {
+  let res;
+  try { res = await fetch('plantnet-key.txt', { cache: 'no-cache', signal }); } catch { throw problem('noAnswer'); }
+  const key = res.ok ? (await res.text()).trim() : '';
+  if (!key) throw problem('noKey');
+  return key;
+}
+
+/** Errors have a code: noKey, badKey, limit, noAnswer or failed. */
+async function plantnet(path, options, signal) {
   const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 45000), end = () => stop.abort();
   signal?.addEventListener('abort', end);
   try {
+    const key = await plantnetKey(stop.signal);
     let res;
     // A key that isn't allowed on this address gives no readable answer, just like no connection.
     try { res = await fetch(query(`https://my-api.plantnet.org/v2/${path}`, { 'api-key': key, ...options.query }), { method: options.method, body: options.body, credentials: 'omit', signal: stop.signal }); } catch { throw problem('noAnswer'); }
@@ -93,14 +103,11 @@ async function plantnet(path, key, options, signal) {
   } finally { clearTimeout(limit); signal?.removeEventListener('abort', end); }
 }
 
-/** Throws when the key doesn't work here. Costs nothing of the daily limit. */
-export const checkKey = (key) => plantnet('quota/daily', key, { method: 'GET' });
-
 /** Sends one photo to Pl@ntNet: [{ latin, name (English), score 0 to 1 }], the likeliest first. Empty when it sees no plant. */
-export async function identify(photo, key, signal) {
+export async function identify(photo, signal) {
   const body = new FormData();
   body.append('images', photo, 'plant.jpg'); body.append('organs', 'auto');
-  const r = await plantnet('identify/all', key, { method: 'POST', body, query: { 'nb-results': 5 } }, signal);
+  const r = await plantnet('identify/all', { method: 'POST', body, query: { 'nb-results': 5 } }, signal);
   return (Array.isArray(r?.results) ? r.results : []).map((x) => ({ latin: String(x.species?.scientificNameWithoutAuthor ?? '').slice(0, 120), name: String(x.species?.commonNames?.[0] ?? '').slice(0, 120), score: Number(x.score) || 0 }))
     .filter((x, i) => x.latin && (i === 0 || x.score >= 0.02));
 }

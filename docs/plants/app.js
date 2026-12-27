@@ -8,6 +8,7 @@ import { setTheme, onSystemTheme } from '../shared/theme.js';
 /* ── Basics ─────────────────────────────────────────────────── */
 
 const settings = store.settings();
+if ('plantnet' in settings) { delete settings.plantnet; store.saveSettings(settings); } // 0.2 kept a key on each phone
 let plants = [];
 let broken = false;       // the phone's storage couldn't be opened
 let draft = null;         // the form being filled in
@@ -236,7 +237,6 @@ const wasFound = (latin, id) => shot?.id === (id ?? '') && shot.found.some((f) =
 
 function identifyScreen({ id }) {
   const s = shotFor(id), head = h`${top(id ? `#/add/${id}` : '#/add')}<main><div class="hero small"><h1>${t('identifyTitle')}</h1></div>`;
-  if (!settings.plantnet) return h`${head}<p>${t('needKey')}</p><div class="row gap"><a class="btn" href="#/key/identify${id ? `/${id}` : ''}">${t('addKey')}</a></div></main>`;
   const percent = (n) => n.toLocaleString(locale(), { style: 'percent' });
   const row = (f) => h`<li><a class="item" href="${lookHref(f.latin, id)}">${thumb(f.thumb)}<span><strong>${nameFor(f.latin, kindOf(f.latin).common)}</strong><small><i lang="la">${f.latin}</i></small></span><span class="score">${percent(f.score)}</span></a></li>`;
   const credits = s.found.filter((f) => f.thumb);
@@ -251,7 +251,7 @@ function identifyScreen({ id }) {
       : h`<button class="btn wide" data-a="pickShot">${t('takePhoto')}</button>`}</div>`}`;
 }
 
-const keyProblem = (e) => t({ badKey: 'keyBad', limit: 'keyLimit', noAnswer: navigator.onLine === false ? 'keyOffline' : 'keyNoAnswer' }[e.code] ?? 'identifyFail', { url: location.origin });
+const shotProblem = (e) => t({ noKey: 'keyNone', badKey: 'keyBad', limit: 'keyLimit', noAnswer: 'noAnswer' }[e.code] ?? 'identifyFail');
 
 /** Pictures and names in your language for what Pl@ntNet found. */
 async function dress(mine) {
@@ -264,19 +264,6 @@ async function dress(mine) {
     Object.assign(f, { thumb: hit.thumb, credit: hit.credit });
   }));
   if (mine.found === found) drawShot(mine);
-}
-
-function keyScreen({ from, id }) {
-  const back = from === 'identify' ? identifyHref(id) : '#/settings';
-  if (settings.plantnet) {
-    return h`${top(back)}<main><div class="hero small"><h1>${t('keyTitle')}</h1></div><p>${t('keySaved')}</p>
-      <div class="stack"><button class="link danger" data-a="removeKey">${t('removeKey')}</button></div></main>`;
-  }
-  return h`${top(back)}<main><div class="hero small"><h1>${t('keyTitle')}</h1></div><p>${t('keyText')}</p>
-    <ol class="steps"><li>${t('key1')} ${out('https://my.plantnet.org/', 'my.plantnet.org')}</li><li>${t('key2', { url: location.origin })}</li><li>${t('key3')}</li></ol>
-    <form id="keyform" novalidate autocomplete="off"><label class="field"><span>${t('key')}</span><input id="key" maxlength="200" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label><button hidden></button></form>
-    <p class="note">${t('keyNote')}</p></main>
-    <div class="dock"><p class="error" role="alert"></p><button class="btn wide" data-a="saveKey">${t('save')}</button></div>`;
 }
 
 /* One kind of plant, before it is added */
@@ -390,7 +377,6 @@ function settingsScreen() {
     <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska'], ['de', 'Deutsch']], lang())}
     <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('light_')], ['dark', t('dark')]], settings.theme)}
     ${!installed() && h`<div class="stack"><a class="link" href="#/install">${t('putOnPhone')}</a></div>`}
-    <h2>${t('identifyTitle')}</h2><p class="note">${t(settings.plantnet ? 'keySaved' : 'needKey')}</p><div class="row gap"><a class="btn outline" href="#/key">${t(settings.plantnet ? 'keyTitle' : 'addKey')}</a></div>
     <h2>${t('data')}</h2><p class="note">${t('dataText')}</p>
     <div class="row gap"><button class="btn outline" data-a="backup" ${busy ? new Html('disabled') : ''}>${busy ? t('working') : t('backup')}</button><button class="btn outline" data-a="pickRestore">${t('restore')}</button>
     <input type="file" id="restore" accept="application/json,.json" hidden></div>
@@ -405,7 +391,6 @@ function route() {
   if (a === 'install') return { view: installScreen };
   if (a === 'add') return { id: x, view: () => searchScreen(x) };
   if (a === 'identify') return { id: x ?? '', view: identifyScreen };
-  if (a === 'key') return { from: x, id: y ?? '', view: keyScreen };
   if (a === 'look' && x) return { latin: x, id: y, view: () => lookScreen(x, y) };
   if (a === 'new') return { key: `new/${x ?? ''}`, draft: () => formDraft(null, x ?? ''), view: formScreen };
   if (a !== 'p') return { view: homeScreen };
@@ -451,7 +436,7 @@ const actions = {
     const current = () => shot === mine && mine.pic === pic && mine.stop === stop && !stop.signal.aborted;
     try {
       const found = [];
-      for (const f of await sources.identify(pic.full, settings.plantnet, stop.signal)) {
+      for (const f of await sources.identify(pic.full, stop.signal)) {
         const c = cardFor(cards, f.latin), latin = c && isExact(c, f.latin) ? c.latin : f.latin;
         if (found.some((x) => x.latin === latin)) continue; // the same plant under an older name
         if (lang() === 'en') kindOf(latin).common ||= f.name;
@@ -459,26 +444,8 @@ const actions = {
       }
       if (!current()) return;
       Object.assign(mine, { state: 'done', found }); dress(mine);
-    } catch (e) { if (!current()) return; Object.assign(mine, { state: '', error: keyProblem(e) }); }
+    } catch (e) { if (!current()) return; Object.assign(mine, { state: '', error: shotProblem(e) }); }
     drawShot(mine);
-  },
-
-  async saveKey() {
-    const key = $('#key')?.value.trim(), hash = location.hash, say = (s) => { const el = $('.dock .error'); if (el) el.textContent = s; };
-    if (!key || busy) return key === '' && say(t('keyEmpty'));
-    const button = $('.dock button');
-    busy = true; button.disabled = true; say('');
-    let error = '';
-    try { await sources.checkKey(key); } catch (e) { error = e.code === 'limit' ? '' : keyProblem(e); } finally { busy = false; button.disabled = false; }
-    if (location.hash !== hash) return;
-    if (error) return say(error);
-    const { from, id } = route();
-    settings.plantnet = key; store.saveSettings(settings); toast(t('keySaved'));
-    go(from === 'identify' ? identifyHref(id) : '#/settings');
-  },
-  async removeKey() {
-    if (!(await ask(t('removeKeyAsk'), t('remove')))) return;
-    delete settings.plantnet; store.saveSettings(settings); render();
   },
 
   pickPhoto() { $('#photo').click(); },
@@ -587,7 +554,7 @@ document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-a]');
   if (el) actions[el.dataset.a](el.dataset);
 });
-document.addEventListener('submit', (ev) => { ev.preventDefault(); if (ev.target.id === 'search') $('#q').blur(); else if (ev.target.id === 'keyform') actions.saveKey(); else actions.save(); });
+document.addEventListener('submit', (ev) => { ev.preventDefault(); if (ev.target.id === 'search') $('#q').blur(); else actions.save(); });
 document.addEventListener('input', (ev) => {
   const el = ev.target;
   if (el.id === 'q') type(el.value);
@@ -606,7 +573,7 @@ document.addEventListener('change', (ev) => {
 let shown = '';
 addEventListener('hashchange', () => {
   if (/^#?\/?$/.test(location.hash)) search = { text: '', state: '', found: [] };
-  if (!/^#\/(identify|key|look|new)/.test(location.hash)) dropShot();
+  if (!/^#\/(identify|look|new)/.test(location.hash)) dropShot();
   render();
   if (location.hash !== shown) scrollTo(0, 0);
   shown = location.hash;
