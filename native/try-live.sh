@@ -23,8 +23,12 @@ tap "Use my location"; adb exec-out screencap -p > 1-permission.png
 tap "While using the app"; sleep 40; adb exec-out screencap -p > 2-location.png
 adb shell am force-stop io.github.goose812.live; adb shell am start -W -n io.github.goose812.live/.MainActivity > /dev/null; sleep 8
 tap "Near" || { echo "no location in the emulator: searching instead"; tap "Choose a place"; }
+# What this machine and the emulator get from the source of alerts, to compare with what the app says.
+curl -s -m 20 -o /dev/null -w "alerts from here: %{http_code} in %{time_total} s\n" https://vmaapi.sr.se/api/v3/alerts || true
+adb shell ping -c 2 -W 5 vmaapi.sr.se | tail -3 || true
 tap "" field; adb shell input text "Amsterdam"; sleep 6; adb shell input keyevent 111; sleep 2
 tap "Amsterdam"; sleep 12; adb exec-out screencap -p > 3-home.png
 adb shell input swipe 500 1900 500 500 400; sleep 3; adb exec-out screencap -p > 4-more.png
 tap "PLANES" || tap "Planes"
 sleep 12; adb exec-out screencap -p > 5-planes.png
+adb shell input keyevent 4; sleep 60; adb exec-out screencap -p > 6-a-minute-later.png

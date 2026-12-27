@@ -30,7 +30,7 @@ export async function want(id, place, { force = false, every } = {}) {
   if (!usable(id, place)) return;
   const s = sources[id], key = keyOf(id, place), e = entries.get(key) ?? {}, now = Date.now();
   if (e.busy || (e.data && !e.error && now - e.at < (every ?? s.every) * MIN)) return;
-  if (e.error && now - e.tried < (force ? 5e3 : e.error === 'limit' ? 15 * MIN : MIN)) return;
+  if (e.error && now - e.tried < (force ? 5e3 : e.error === 'limit' ? 15 * MIN : (s.retry ?? 1) * MIN)) return;
   entries.set(key, { ...e, busy: true });
   let next;
   try { next = { data: s.read(await ask(s.url(place), s.native)), at: Date.now() }; }

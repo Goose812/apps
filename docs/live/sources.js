@@ -3,6 +3,7 @@
 //   url(place)   where to ask. `place` is always the rounded one, and has `county`.
 //   read         turns the answer into what the app uses, or throws (core.js)
 //   every, keep  ask again after, and don't show anything older than, this many minutes
+//   retry        after a failure, ask again after this many minutes (1 when nothing is said)
 //   native       these refuse web pages or want the app's name: fetched by the Android app. `appOnly`: there is no other way
 //   needs        what must be known first: 'place' or 'county'
 //   save: false  too big, or useless later
@@ -19,7 +20,7 @@ export const sources = {
   warnings: { name: 'SMHI', every: 5, keep: 360, fresh: 10, read: core.readWarnings, url: () => 'https://opendata-download-warnings.smhi.se/ibww/api/version/1/warning.json' },
   activity: { name: 'NOAA', every: 30, keep: 720, read: core.readKp, url: () => 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json' },
   oval: { name: 'NOAA', every: 10, keep: 60, save: false, read: core.readOval, url: () => 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json' },
-  vma: { name: 'Sveriges Radio', every: 1, keep: 1440, fresh: 5, read: core.readVma, url: () => 'https://vmaapi.sr.se/api/v3/alerts' },
+  vma: { name: 'Sveriges Radio', every: 1, retry: 1 / 4, keep: 1440, fresh: 5, read: core.readVma, url: () => 'https://vmaapi.sr.se/api/v3/alerts' },
   news: { name: 'Krisinformation.se', every: 10, keep: 1440, fresh: 60, native: true, appOnly: true, read: core.readNews, url: () => 'https://api.krisinformation.se/v3/news?days=7' },
   police: { name: 'Polisen', needs: 'county', every: 10, keep: 720, native: true, read: (d) => core.readPolice(d).slice(0, 12), url: (p) => `https://polisen.se/api/events?locationname=${encodeURIComponent(core.COUNTIES[p.county][0])}` },
   // 500 free requests a day for each internet connection: one every 20 seconds lasts almost three hours. The planes are moved along in between.
