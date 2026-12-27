@@ -1,10 +1,9 @@
-// The storefront's content. A new app is one more entry here, plus its folder (with a version.json) and picture.
+// The storefront's content. A new app is one more entry here, plus its folder (with a version.json and an icon).
 // androidOnly: there is no web version to open, just the download.
 export const apps = [
   {
     name: 'Split', path: 'dela/', icon: 'dela/icons/icon.svg',
     android: 'https://github.com/Goose812/apps/releases/download/dela/split.apk',
-    shot: { en: 'img/dela-en.png', sv: 'img/dela-sv.png' },
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
@@ -19,7 +18,6 @@ export const apps = [
   {
     name: 'Media', path: 'media/', icon: 'media/icon.svg', androidOnly: true,
     android: 'https://github.com/Goose812/apps/releases/download/media/media.apk',
-    shot: { en: 'img/media.png', sv: 'img/media.png' },
     en: {
       line: 'Photos, videos and PDFs, all in one.',
       text: 'Browse, edit, convert and shrink files right on the phone. Makes a video small enough for the chat app you send it with. No account, no ads and no internet access.',
@@ -35,11 +33,11 @@ export const apps = [
 
 export const words = {
   en: {
-    title: 'Apps for the family', open: 'Open', install: 'Install', iphone: 'Install on iPhone', android: 'Download for Android', androidOnly: 'Only for Android phones.',
-    androidNote: 'Open the file when it has downloaded. The first time, Android asks you to allow installs from your browser.', news: 'Version {v}, {d}', shot: 'The app on a phone',
+    title: 'Apps for the family', all: 'All apps', menu: 'Menu', get: 'Download', open: 'Open', install: 'Install', iphone: 'Install on iPhone', android: 'Download for Android', androidOnly: 'Only for Android phones.', androidShort: 'Android only',
+    androidNote: 'Open the file when it has downloaded. The first time, Android asks you to allow installs from your browser.', news: 'Version {v}, {d}',
   },
   sv: {
-    title: 'Appar för familjen', open: 'Öppna', install: 'Installera', iphone: 'Installera på iPhone', android: 'Ladda ner för Android', androidOnly: 'Bara för Android-telefoner.',
-    androidNote: 'Öppna filen när den har laddats ner. Första gången frågar Android om du vill tillåta installation från webbläsaren.', news: 'Version {v}, {d}', shot: 'Appen på en telefon',
+    title: 'Appar för familjen', all: 'Alla appar', menu: 'Meny', get: 'Ladda ner', open: 'Öppna', install: 'Installera', iphone: 'Installera på iPhone', android: 'Ladda ner för Android', androidOnly: 'Bara för Android-telefoner.', androidShort: 'Bara Android',
+    androidNote: 'Öppna filen när den har laddats ner. Första gången frågar Android om du vill tillåta installation från webbläsaren.', news: 'Version {v}, {d}',
   },
 };

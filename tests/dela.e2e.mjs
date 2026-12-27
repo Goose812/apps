@@ -126,14 +126,14 @@ try {
   await b.click('.dock a'); await b.shot('9-new-dark');
   await b.size(1280, 800, 1); await b.click('.top a'); await b.shot('10-desktop');
 
-  // The storefront, and the pictures it shows
+  // The storefront
   await b.size(390, 844);
-  for (const [lang, name] of [['en', 'English'], ['sv', 'Svenska']]) {
-    await b.js("localStorage.clear(); location.hash='#/settings'; location.reload()"); await b.sleep(500);
-    await b.click('button', name); await b.click('.top a'); await b.click('button', lang === 'sv' ? 'Prova' : 'Try'); await b.click('a.item'); await b.sleep(150);
-    await b.shot(`img/dela-${lang}.png`);
-  }
   await b.js('localStorage.clear()'); await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
+  await step('storefront menu goes to each app and back', async () => {
+    await b.click('#menu a', 'Media'); await has('Photos, videos and PDFs', 'Version'); await noSideScroll(); await b.shot('11-store-media');
+    await b.click('#menu a', 'All apps'); await b.click('a.app', 'Split'); await has('Share costs, keep it simple', 'Version'); await noSideScroll(); await b.shot('11-store-split');
+    await b.size(320, 640); await noSideScroll(); await b.click('#menu a', 'All apps'); await noSideScroll(); await b.shot('11-store-small'); await b.size(390, 844);
+  });
   await step('one install button for the phone you are on', async () => {
     const { userAgent } = await b.cdp('Browser.getVersion');
     for (const [name, ua, want] of [['android', 'Mozilla/5.0 (Android 15; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0', 'Download for Android'], ['iphone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', 'Add to Home Screen']]) {

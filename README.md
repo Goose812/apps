@@ -9,7 +9,7 @@ A storefront for small self-made apps, meant for GitHub Pages. Plain HTML, CSS a
 - `media/`: Media, a gallery and editor for photos, videos and PDFs. An ordinary Android app in Kotlin with its own `README.md`. GitHub Actions builds it on every push that touches it and puts `media.apk` in the release `media`. Raise the number in `docs/media/version.json` for a new version.
 - `firebase/`: who can see what (`firestore.rules`) and its tests. `npm install`, then `npm test` (needs Java 21) tries the rules and two phones sharing a group. `npm run sdk` packs a new `docs/dela/firebase.js`.
 - `native/`: turns Split into an Android app (Capacitor). GitHub Actions builds it on every push that touches the app and puts `split.apk` in the release `dela`. Raise the number in `docs/dela/version.json` for a new version; the app then offers it. The signing key is kept outside the repo and as an Actions secret.
-- `tests/`: `npm test` checks the money logic. `node tests/dela.e2e.mjs` clicks through everything in Chrome, and makes `screenshots/` and the storefront's pictures.
+- `tests/`: `npm test` checks the money logic. `node tests/dela.e2e.mjs` clicks through everything in Chrome, and makes `screenshots/`.
 - `make_icons.py`: draws the app icons.
 
 Look at it locally: `python -m http.server 4180 --bind 127.0.0.1 --directory docs`, then open http://localhost:4180
