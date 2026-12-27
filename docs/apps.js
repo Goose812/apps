@@ -29,6 +29,20 @@ export const apps = [
       news: 'Samma nya utseende som de andra apparna, med rosa som egen färg. Titta här efter uppdateringar: appen har ingen internetåtkomst och kan inte säga till själv.',
     },
   },
+  {
+    name: 'Live', path: 'live/', icon: 'live/icons/icon.svg',
+    android: 'https://github.com/Goose812/apps/releases/download/live/live.apk',
+    en: {
+      line: 'Weather, northern lights, alerts and planes.',
+      text: 'What is happening around you right now, in one place. Your position is rounded before it is used. No account and no ads. Planes only work in the Android app.',
+      news: 'First version. Choose a place and tap anything on the first screen to see more.',
+    },
+    sv: {
+      line: 'Väder, norrsken, larm och flygplan.',
+      text: 'Vad som händer runt dig just nu, på ett ställe. Din position avrundas innan den används. Inget konto och ingen reklam. Flygplan fungerar bara i Android-appen.',
+      news: 'Första versionen. Välj en plats och tryck på något på första skärmen för att se mer.',
+    },
+  },
 ];
 
 export const words = {
