@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { cards, sourcesOf } from '../docs/plants/care.js';
 import { cardFor, findCards, readBackup, shorten, plainText } from '../docs/plants/core.js';
 import { texts } from '../docs/plants/text.js';
@@ -27,6 +28,14 @@ test('the same words in all three languages, with the same blanks', () => {
     assert.deepEqual(Object.keys(texts[l]).sort(), Object.keys(texts.en).sort());
     for (const k in texts.en) assert.equal(blanks(texts[l][k]), blanks(texts.en[k]), `${l} ${k}`);
   }
+});
+
+test('the saved copy of the app has every file and the right version', () => {
+  const read = (f) => readFileSync(new URL(`../docs/plants/${f}`, import.meta.url), 'utf8'), sw = read('sw.js');
+  assert.equal(sw.match(/VERSION = '(.+?)'/)[1], JSON.parse(read('version.json')).version, 'raise the version in sw.js too');
+  const files = [...sw.match(/FILES = \[([\s\S]*?)\]/)[1].matchAll(/'(.+?)'/g)].map((m) => m[1]);
+  for (const f of files) assert.ok(existsSync(new URL(`../docs/plants/${f}`, import.meta.url)), f);
+  for (const f of readdirSync(new URL('../docs/plants/', import.meta.url))) if (/\.(js|css|html)$/.test(f) && f !== 'sw.js') assert.ok(files.includes(f), `${f} is missing in sw.js`);
 });
 
 test('finds a card by any name', () => {

@@ -68,7 +68,7 @@ async function onePicture(file) {
   const i = r?.query?.pages?.[0]?.imageinfo?.[0], licence = plainText(i?.extmetadata?.LicenseShortName?.value);
   const by = shorten(plainText(i?.extmetadata?.Artist?.value), 80), free = /public domain|cc0/i.test(licence);
   if (!i?.thumburl || !licence || (!by && !free)) return null; // can't be credited, so it isn't used
-  const res = await fetch(i.thumburl, { credentials: 'omit' });
+  const res = await fetch(i.thumburl, { credentials: 'omit', signal: AbortSignal.timeout?.(20000) });
   if (!res.ok) return null;
   const url = i.extmetadata.LicenseUrl?.value ?? '';
   return { blob: await res.blob(), credit: { by: by || 'Wikimedia Commons', licence, licenceUrl: /^https?:\/\//.test(url) ? url.replace(/^http:/, 'https:') : '', page: i.descriptionurl } };

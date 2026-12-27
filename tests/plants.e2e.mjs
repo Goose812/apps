@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { open } from './browser.mjs';
 
 let keyFile = ''; // Pl@ntNet's key, never the real one
-const b = await open({ change: { 'plants/plantnet-key.txt': () => keyFile } });
+let down = false; // the site has a problem
+const b = await open({ change: { 'plants/plantnet-key.txt': () => keyFile, 'plants/care.js': (s) => { if (down) throw new Error('down'); return s; } } });
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 12).join('\n      ')); await b.shot(`plants-fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
 const has = async (...list) => { const s = await b.text(); for (const x of list) assert.ok(s.toLowerCase().includes(x.toLowerCase()), `missing "${x}" in:\n${s}`); };
 const until = async (code, what) => { for (let i = 0; i < 60; i++) { if (await b.js(code)) return; await b.sleep(250); } throw new Error(`waited too long for ${what}\n${await b.text()}`); };
@@ -65,11 +66,31 @@ try {
   });
 
   await step('still there after a restart, and offline', async () => {
-    const missing = await b.js(`(async()=>{const c=await caches.open('plants');const all=['index.html','app.js','care.js','core.js','sources.js','store.js','text.js','style.css','../shared/design.css','../shared/theme.js'];const o=[];for(const f of all)if(!await c.match(f))o.push(f);return o})()`);
+    const missing = await b.js(`(async()=>{const c=await caches.open((await caches.keys()).find((k)=>k.startsWith('plants-')));const all=['index.html','app.js','care.js','core.js','sources.js','store.js','text.js','style.css','../shared/design.css','../shared/theme.js'];const o=[];for(const f of all)if(!await c.match(f))o.push(f);return o})()`);
     assert.deepEqual(missing, []);
     await offline(true); await b.goto('plants/?again'); await has('Monty <b>big</b>', 'From grandma'); assert.equal(await b.js('[...document.querySelectorAll("img.thumb")].filter((i)=>i.naturalWidth===240).length'), 2);
     await b.click('a.item', 'From grandma'); await has('Shortened from Wikipedia'); assert.ok(await b.js('document.querySelector(".photo img").naturalWidth') > 300);
     await b.click('.top a'); await offline(false);
+  });
+
+  await step('starts from its saved copy when the site has a problem', async () => {
+    down = true; await b.goto('plants/?down'); await has('My plants', 'Monty <b>big</b>'); down = false;
+  });
+
+  await step('storage that stops answering gives a message, never a black screen, and loses nothing', async () => {
+    const { identifier } = await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'window.realOpen=IDBFactory.prototype.open;IDBFactory.prototype.open=()=>({})' });
+    await b.goto('plants/?stuck'); await has('One moment'); await until('document.body.innerText.includes("open your plants right now")', 'the message'); await b.shot('plants-8-stuck');
+    await b.cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier }); await b.click('button', 'Try again'); await b.sleep(700); await has('Monty <b>big</b>', 'From grandma');
+    await b.click('a.item', 'Monty'); await b.click('.top a', 'Edit'); await b.type('[data-f="notes"]', 'Repotted in May');
+    await b.js('window.tx=IDBDatabase.prototype.transaction;window.tries=0;IDBDatabase.prototype.transaction=function(...a){if(window.tries++)return window.tx.apply(this,a);return {objectStore:()=>({put(){},delete(){}}),abort(){}}}');
+    await b.click('.dock button'); await until('location.hash.split("/").length===3', 'a second try to save'); await has('Repotted in May'); // the first try was stuck
+    await b.js('IDBDatabase.prototype.transaction=window.tx'); await b.click('.top a');
+  });
+
+  await step('the phone\'s back button never leads into a finished form', async () => {
+    await b.click('.dock a'); await b.type('#q', 'fredskalla'); await b.sleep(200); await b.click('#results a.item', 'Peace lily'); await b.sleep(200); await b.click('.dock a'); await b.sleep(200); await b.type('[data-f="name"]', 'Extra'); await b.click('.dock button'); await b.sleep(500);
+    await has('Extra', 'Spathiphyllum'); await b.click('.top a', 'Edit'); await b.click('.dock button'); await b.sleep(400); await b.js('history.back()'); await b.sleep(300); await has('My plants', 'Extra');
+    await b.click('a.item', 'Extra'); await b.sleep(200); await b.click('.top a', 'Edit'); await b.click('button', 'Remove plant'); await b.click('dialog button', 'Remove'); await b.sleep(400); await has('My plants'); assert.ok(!(await b.js('document.querySelector("#app").innerText')).includes('Extra'));
   });
 
   await step('edit and remove the photo', async () => {

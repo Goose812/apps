@@ -10,7 +10,9 @@ import { setTheme, onSystemTheme } from '../shared/theme.js';
 const settings = store.settings();
 if ('plantnet' in settings) { delete settings.plantnet; store.saveSettings(settings); } // 0.2 kept a key on each phone
 let plants = [];
+let loading = true;       // the plants aren't read from the phone yet
 let broken = false;       // the phone's storage couldn't be opened
+let photosRead = false;   // which plants have a photo is known
 let draft = null;         // the form being filled in
 let search = { text: '', state: '', found: [] };
 let shot = null;          // the photo being identified, and what it may be
@@ -62,7 +64,29 @@ function ask(text, yes) {
 
 const identifyHref = (id) => `#/identify${id ? `/${id}` : ''}`;
 const findPlant = (id) => plants.find((p) => p.id === id);
-const go = (hash) => location.replace(hash);
+
+/* The screens behind this one, by their place in the browser's history, so the phone's own back button never leads into a finished form. */
+let at = history.state?.n ?? 0, replacing = false, onward = '';
+const trail = [];
+trail[at] = location.hash;
+const isHome = (hash) => /^#?\/?$/.test(hash ?? '');
+const go = (hash) => { if (location.hash !== hash) replacing = true; location.replace(hash); };
+/** Done here: back to that screen if it is behind this one, else to the start and on from there. */
+function finish(hash) {
+  const same = (x) => x !== undefined && (x === hash || (isHome(x) && isHome(hash)));
+  let to = at - 1;
+  while (to >= 0 && !same(trail[to])) to--;
+  if (to >= 0) return history.go(to - at);
+  to = at - 1;
+  while (to >= 0 && !(trail[to] !== undefined && isHome(trail[to]))) to--;
+  if (to < 0) return go(hash);
+  onward = hash; history.go(to - at);
+}
+function follow() {
+  if (history.state?.n != null) at = history.state.n; else { if (!replacing) at++; history.replaceState({ n: at }, ''); }
+  replacing = false; trail[at] = location.hash;
+}
+
 const lookHref = (latin, id) => `#/look/${encodeURIComponent(latin)}${id ? `/${id}` : ''}`;
 const saveError = (e) => { console.warn(e); return t(store.isFull(e) ? 'full' : 'saveFail'); };
 
@@ -76,7 +100,7 @@ async function shrink(blob) {
   try {
     const img = new Image();
     img.src = url;
-    await img.decode();
+    await Promise.race([img.decode(), new Promise((_, no) => { setTimeout(() => no(new Error('slow picture')), 20000); })]);
     const draw = (w, hgt, sx, sy, sw, sh) => {
       const c = Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(hgt)) });
       const x = c.getContext('2d');
@@ -93,9 +117,18 @@ function forget(key) { for (const u of Object.values(urls.get(key) ?? {})) URL.r
 function remember(key, pic) { forget(key); if (pic) urls.set(key, { thumb: URL.createObjectURL(pic.thumb), full: URL.createObjectURL(pic.full) }); }
 const pictureOf = (p) => urls.get(p.id) ?? urls.get(`${p.id}/w`);
 
+/** The plants first. A photo that can't be read is left out and doesn't stop the rest. */
 async function loadAll() {
+  photosRead = false;
   plants = await store.plants();
-  await Promise.all(plants.flatMap((p) => [p.id, `${p.id}/w`]).map(async (key) => remember(key, await store.photo(key))));
+  loading = broken = false;
+  if (!draft) render();
+  for (const key of plants.flatMap((p) => [p.id, `${p.id}/w`])) try { remember(key, await store.photo(key)); } catch (e) { console.warn(e); return; }
+  photosRead = true;
+}
+async function start() {
+  try { await loadAll(); } catch (e) { console.warn(e); loading = false; broken = true; }
+  if ((isHome(location.hash) || location.hash.startsWith('#/p/')) && !draft && !$('#ask').open) render();
 }
 
 /* ── What is known about a kind of plant ────────────────────── */
@@ -151,7 +184,8 @@ const out = (href, body, cls = 'link') => h`<a class="${cls}" href="${href}" tar
 
 function homeScreen() {
   const right = h`<a href="#/settings">${t('settings')}</a>`;
-  if (broken) return h`${top(null, right)}<main><div class="hero"><h1>${t('myPlants')}</h1><p class="minus" role="alert">${t('loadFail')}</p></div></main>`;
+  if (loading) return h`${top(null, right)}<main><div class="hero"><h1>${t('myPlants')}</h1><p role="status">${t('working')}</p></div></main>`;
+  if (broken) return h`${top(null, right)}<main><div class="hero"><h1>${t('myPlants')}</h1><p class="minus" role="alert">${t('loadFail')}</p></div><div class="row"><button class="btn" data-a="reload">${t('getInfo')}</button></div></main>`;
   if (!plants.length) {
     return h`${top(null, right)}<main><div class="hero"><h1>${t('welcome')}</h1><p>${t('welcomeText')}</p></div>
       <div class="row"><a class="btn" href="#/add">${t('addPlant')}</a></div>
@@ -393,7 +427,7 @@ function route() {
   if (a === 'identify') return { id: x ?? '', view: identifyScreen };
   if (a === 'look' && x) return { latin: x, id: y, view: () => lookScreen(x, y) };
   if (a === 'new') return { key: `new/${x ?? ''}`, draft: () => formDraft(null, x ?? ''), view: formScreen };
-  if (a !== 'p') return { view: homeScreen };
+  if (a !== 'p' || loading || broken) return { view: homeScreen };
   const p = findPlant(x);
   if (!p) return { view: () => h`${top('#/')}<main><div class="hero"><h1>${t('notFound')}</h1></div></main>` };
   if (y === 'edit') return { p, key: `edit/${x}`, draft: () => formDraft(p), view: formScreen };
@@ -406,7 +440,9 @@ function render() {
   if (r.key && !draft) draft = { ...r.draft(), key: r.key };
   document.documentElement.lang = lang();
   setTheme(settings.theme);
-  $('#app').innerHTML = r.view(draft ?? r).s;
+  let page;
+  try { page = r.view(draft ?? r); } catch (e) { console.warn(e); page = h`${top('#/')}<main><div class="hero"><p class="minus" role="alert">${t('screenFail')}</p></div></main>`; }
+  $('#app').innerHTML = page.s;
 }
 
 function showError(message) {
@@ -418,6 +454,7 @@ function showError(message) {
 /* ── What the buttons do ────────────────────────────────────── */
 
 const actions = {
+  reload() { location.reload(); },
   copyLink() { navigator.clipboard.writeText(location.href).then(() => toast(t('copied')), () => toast(location.href)); },
   lang({ v }) { settings.lang = v; store.saveSettings(settings); render(); },
   theme({ v }) { settings.theme = v; store.saveSettings(settings); render(); },
@@ -463,13 +500,14 @@ const actions = {
     const photos = {};
     if (d.photo !== undefined) photos[id] = d.photo;
     if (!old && s?.pic) photos[`${id}/w`] = s.pic;
-    busy = true;
-    try { await store.save(p, photos); } catch (e) { if (draft === d) showError(saveError(e)); return; } finally { busy = false; }
+    const button = $('.dock button');
+    busy = true; button.disabled = true;
+    try { await store.save(p, photos); } catch (e) { if (draft === d) showError(saveError(e)); return; } finally { busy = false; button.disabled = false; }
     if (old) Object.assign(old, p); else plants.push(p);
     for (const [key, pic] of Object.entries(photos)) remember(key, pic);
     store.keep();
     if (!old) search = { text: '', state: '', found: [] };
-    go(`#/p/${id}`);
+    finish(`#/p/${id}`);
   },
 
   /** Gives a plant you already have its kind, or another one. */
@@ -477,12 +515,12 @@ const actions = {
     const p = findPlant(id), s = kindOf(route().latin);
     if (!p) return go('#/');
     const next = { ...p, ...kindFields(s) }, photos = { [`${id}/w`]: s.pic };
-    if (wasFound(s.latin, id) && !shot.own && !urls.has(id)) photos[id] = shot.pic; // it had no photo of its own
+    if (wasFound(s.latin, id) && !shot.own && photosRead && !urls.has(id)) photos[id] = shot.pic; // it had no photo of its own
     try { await store.save(next, photos); } catch (e) { return toast(saveError(e)); }
     Object.assign(p, next);
     for (const [key, pic] of Object.entries(photos)) remember(key, pic);
     search = { text: '', state: '', found: [] };
-    go(`#/p/${id}`);
+    finish(`#/p/${id}`);
   },
 
   async remove() {
@@ -491,7 +529,7 @@ const actions = {
     try { await store.remove(p.id); } catch (e) { return toast(saveError(e)); }
     plants = plants.filter((x) => x.id !== p.id);
     forget(p.id); forget(`${p.id}/w`);
-    go('#/'); toast(t('removed'));
+    finish('#/'); toast(t('removed'));
   },
 
   async backup() {
@@ -551,6 +589,8 @@ async function newShot(file) {
 /* ── Events ─────────────────────────────────────────────────── */
 
 document.addEventListener('click', (ev) => {
+  const back = ev.target.closest('.top > a');
+  if (back && at > 0 && trail[at - 1] !== undefined && (trail[at - 1] === back.hash || (isHome(trail[at - 1]) && isHome(back.hash)))) { ev.preventDefault(); return history.back(); }
   const el = ev.target.closest('[data-a]');
   if (el) actions[el.dataset.a](el.dataset);
 });
@@ -572,7 +612,9 @@ document.addEventListener('change', (ev) => {
 
 let shown = '';
 addEventListener('hashchange', () => {
-  if (/^#?\/?$/.test(location.hash)) search = { text: '', state: '', found: [] };
+  follow();
+  if (onward) { const next = onward; onward = ''; location.hash = next; return; }
+  if (isHome(location.hash)) search = { text: '', state: '', found: [] };
   if (!/^#\/(identify|look|new)/.test(location.hash)) dropShot();
   render();
   if (location.hash !== shown) scrollTo(0, 0);
@@ -581,10 +623,10 @@ addEventListener('hashchange', () => {
 });
 addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); installEvent = ev; if (location.hash === '#/install') render(); });
 onSystemTheme(() => setTheme(settings.theme));
-store.onOutsideChange(async () => { await loadAll().catch(() => {}); if (!draft && !$('#ask').open) render(); });
+store.onOutsideChange(start);
 
-setTheme(settings.theme);
-try { await loadAll(); } catch (e) { console.warn(e); broken = true; }
+history.replaceState({ n: at }, '');
 render();
 shown = location.hash;
+start();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
