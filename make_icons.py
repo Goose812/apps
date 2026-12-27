@@ -23,3 +23,15 @@ def live(name, size, scale=1.0):
     r = 168 * scale; d.ellipse([c - r, c - r, c + r, c + r], fill="#4DB1FA")
     im.resize((size, size), Image.LANCZOS).save(LIVE / name)
 live("icon-192.png", 192); live("icon-512.png", 512); live("apple-touch-icon.png", 180); live("icon-maskable-512.png", 512, 0.85)
+# Plants: a leaf made the same way, two halves with a gap for the vein.
+def leaf(name, size, scale=1.0):
+    s = 2048; im = Image.new("RGB", (s, s), "#111111"); layer = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    u = 4 * scale; c = s / 2; r = 190 * u; half = 152 * u; gap = 12 * u; reach = (r * r - half * half) ** 0.5
+    for side, colour in ((-1, "#ffffff"), (1, "#57C873")):
+        part = Image.new("L", (s, s), 0); x = c + side * gap - side * reach
+        ImageDraw.Draw(part).ellipse([x - r, c - r, x + r, c + r], fill=255)
+        ImageDraw.Draw(part).rectangle([c - gap, 0, s, s] if side < 0 else [0, 0, c + gap, s], fill=0)
+        layer.paste(Image.new("RGBA", (s, s), colour), (0, 0), part)
+    layer = layer.rotate(-45, Image.BICUBIC); im.paste(layer, (0, 0), layer)
+    im.resize((size, size), Image.LANCZOS).save(OUT.parent.parent / "plants/icons" / name)
+leaf("icon-192.png", 192); leaf("icon-512.png", 512); leaf("apple-touch-icon.png", 180); leaf("icon-maskable-512.png", 512, 0.85)

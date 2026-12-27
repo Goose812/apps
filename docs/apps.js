@@ -43,6 +43,19 @@ export const apps = [
       news: 'Första versionen. Välj en plats och tryck på något på första skärmen för att se mer.',
     },
   },
+  {
+    name: 'Plants', path: 'plants/', icon: 'plants/icons/icon.svg',
+    en: {
+      line: 'Your plants, and how to care for them.',
+      text: 'Keep a list of the plants you own with your own photos and notes. Look up light, water and temperature, and whether a plant is poisonous for people, cats or dogs. No account and no ads.',
+      news: 'First version, with care cards for 55 common houseplants. In English, Swedish and German.',
+    },
+    sv: {
+      line: 'Dina växter, och hur du sköter dem.',
+      text: 'Håll reda på växterna du har, med egna foton och anteckningar. Se vad de behöver av ljus, vatten och värme, och om de är giftiga för människor, katter eller hundar. Inget konto och ingen reklam.',
+      news: 'Första versionen, med skötselkort för 55 vanliga krukväxter. På svenska, engelska och tyska.',
+    },
+  },
 ];
 
 export const words = {

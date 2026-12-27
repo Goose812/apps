@@ -12,6 +12,8 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 - Third app: **Live**, weather, northern lights, alerts (VMA) and planes, in `docs/live/`. Web and Android; `live.apk` in the release `live`, built by `.github/workflows/live.yml`. The sources of planes and Krisinformation refuse web pages, so those only work in the Android app. No relay server without asking the owner.
 - Live must never mislead: "no alerts" and "no warnings" only right after the source answered, always with the time. Terms, limits and credits of the sources are in `docs/live/sources.js` and on its settings page.
 - To start Live once in an emulator and open the planes: `gh workflow run live.yml -f try=true`.
+- Fourth app: **Plants** in `docs/plants/`, a plant book in English, Swedish and German. A web app only, installed from the browser on both kinds of phone. Everything stays on the phone (photos in IndexedDB).
+- Plants' care cards (`care.js`): own words, and a linked source for every fact. Say a plant is poisonous or safe only with a source, else leave it `null` (shown as unknown). When sources disagree, the careful one counts. A new file in the app also goes in its `sw.js`.
 - To start the Android app once in an emulator: `gh workflow run "Android app" -f try=true`. The picture is the artifact `start`.
 
 ## Sharing groups
