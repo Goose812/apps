@@ -21,10 +21,11 @@ const answers = {
   'opendata-download-warnings.smhi.se': sample('warnings'), 'vmaapi.sr.se': { timestamp: 'x', alerts: [] }, 'polisen.se': sample('police'), 'vrs-standing-data.adsb.lol': sample('route'),
   'services.swpc.noaa.gov/products': sample('activity'),
   'services.swpc.noaa.gov/json': { 'Forecast Time': oval['Forecast Time'], coordinates: Array.from({ length: 65160 }, (_, i) => { const lon = Math.floor(i / 181), lat = (i % 181) - 90; return [lon, lat, picture.get(`${lon},${lat}`) ?? 0]; }) },
+  'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
 let down = [], changed = {}, asked = [];
-const answerFor = (url) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : ((a) => (typeof a === 'function' ? a(url) : a))(changed[key] ?? answers[key]); };
+const answerFor = (url, body) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : ((a) => (typeof a === 'function' ? a(url, body) : a))(changed[key] ?? answers[key]); };
 
 const b = await open();
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 14).join('\n      ')); await b.shot(`live-fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
@@ -59,7 +60,7 @@ async function start({ app = false, saved = { place, recent: [place] }, keep = f
   asked = []; await b.goto(`live/?${Math.random()}`); await b.sleep(900);
 }
 b.on('Fetch.requestPaused', ({ requestId, request }) => {
-  const a = request.method === 'OPTIONS' ? {} : request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url);
+  const a = request.method === 'OPTIONS' ? {} : request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url, request.postData);
   const headers = [{ name: 'access-control-allow-origin', value: '*' }, { name: 'access-control-allow-headers', value: '*' }, { name: 'content-type', value: Buffer.isBuffer(a) ? 'image/png' : 'application/json' }];
   (a ? b.cdp('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: headers, body: (Buffer.isBuffer(a) ? a : Buffer.from(JSON.stringify(a))).toString('base64') }) : b.cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' })).catch(() => {});
 });
@@ -103,6 +104,16 @@ try {
     await b.click('[data-v="quakes"]'); await b.click('[data-v="rain"]'); await b.click('[data-v="bathing"]'); await b.sleep(700); await tap('bathing'); await has('Last sample', 'The sample said'); await noSideScroll(); await b.shot('live-7-bathing');
     await b.click('#sheet button'); await b.click('[data-v="bathing"]'); await has('Nothing is switched on'); await b.click('[data-v="rain"]'); await b.click('[data-v="ships"]');
   });
+  await step('map: roads, a sign and a camera', async () => {
+    await b.click('[data-v="rain"]'); await b.click('[data-v="ships"]'); await b.click('[data-v="roads"]'); await b.sleep(700); await has('1 accident', 'closed roads', 'roadworks', 'within 100 km', 'Zoom in for cameras', 'Updated 19:2'); await noSideScroll(); await b.shot('live-7-roads');
+    await tap('roads'); await b.sleep(300); await b.shot('live-7-road-tapped'); await b.click('#sheet button');
+    for (let i = 0; i < 3; i++) await b.click('.tools button'); await b.sleep(300); await has('Tap a sign, a camera'); await b.shot('live-7-roads-near');
+    await go('#/'); await hasNot('Accident'); // more than 50 km away
+    const near = sample('roads'); for (const s of near.Situation.RESPONSE.RESULT[0].Situation) for (const x of s.Deviation) if (x.MessageTypeValue === 'Accident') x.Geometry.Point.WGS84 = 'POINT (20.05 63.80)';
+    changed = { 'api.trafikinfo.trafikverket.se': (u, body) => near[/objecttype="(\w+)"/.exec(body)[1]] }; await start({ saved: { place, recent: [], layers: ['roads'] } }); await has('Accident, road 363, 11 km away'); await b.shot('live-7-roads-home', true);
+    down = ['api.trafikinfo.trafikverket.se']; await start({ saved: { place, recent: [], layers: ['roads'] } }); await hasNot('Accident'); await go('#/map', 700); await has("Couldn't reach Trafikverket"); await hasNot('No problems'); down = [];
+    changed = { 'api.trafikinfo.trafikverket.se': { RESPONSE: { RESULT: [{ ERROR: { MESSAGE: 'x' } }] } } }; await start({ saved: { place, recent: [], layers: ['roads'] } }); await go('#/map', 700); await has("Couldn't reach Trafikverket"); await hasNot('No problems'); changed = {}; await start();
+  });
   await step('tonight\'s sky', async () => { await go('#/sky'); await has('The moon', 'gibbous', 'New moon', 'Space station', 'Quadrantids', 'Dark from'); await noSideScroll(); await b.shot('live-7-sky', true); });
   await step('electricity', async () => { await go('#/power'); await has('öre/kWh', 'Cheapest', 'SE2', 'before tax'); assert.equal(await b.js('document.querySelector("[data-v=SE2]").ariaPressed'), 'true'); asked = []; await b.click('button', 'SE3'); await b.sleep(400); assert.ok(asked.some((u) => u.endsWith('12-27_SE3.json')) && asked.some((u) => u.endsWith('12-28_SE3.json'))); await noSideScroll(); await b.shot('live-7-power', true); await b.click('button', 'SE2'); });
   await step('choose what is on the first screen', async () => {
@@ -135,7 +146,7 @@ try {
     await go('#/weather'); await has("Couldn't reach SMHI just now", 'may have changed'); await hasNot('No warnings');
     changed = {}; down = [];
   });
-  await step('everything down at the first start', async () => { down = Object.keys(answers).map((k) => k.split('/')[0]); await start(); await has("Couldn't reach Open-Meteo", "Couldn't reach NOAA", "Can't check for alerts", "Couldn't reach Elpriset just nu.se"); for (const p of ['weather', 'aurora', 'alerts', 'map', 'sky', 'power']) { await go(`#/${p}`); await noSideScroll(); await hasNot('No alerts', 'No warnings', 'No ships'); if (p === 'map') { await has("Couldn't reach SMHI", "Couldn't reach Fintraffic"); await b.shot('live-11-map-down'); } } down = []; });
+  await step('everything down at the first start', async () => { down = Object.keys(answers).map((k) => k.split('/')[0]); await start(); await has("Couldn't reach Open-Meteo", "Couldn't reach NOAA", "Can't check for alerts", "Couldn't reach Elpriset just nu.se"); for (const p of ['weather', 'aurora', 'alerts', 'map', 'sky', 'power']) { await go(`#/${p}`); await noSideScroll(); await hasNot('No alerts', 'No warnings', 'No ships', 'No problems'); if (p === 'map') { await has("Couldn't reach SMHI", "Couldn't reach Fintraffic"); await b.shot('live-11-map-down'); } } down = []; });
 
   // Inside the Android app, with a clear night and more activity
   changed = { 'api.open-meteo.com': clear, 'services.swpc.noaa.gov/products': strong };
@@ -175,7 +186,7 @@ try {
   changed = {}; await b.size(390, 844);
   await step('installable, and starts without a connection', async () => {
     await start(); await b.sleep(1200); assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []);
-    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
+    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/layers/roads.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
   });
   await step('no errors', async () => assert.deepEqual(b.errors.filter((e) => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), []));
 } finally { await b.close(); }

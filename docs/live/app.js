@@ -127,7 +127,7 @@ function settingsPage() {
     ['https://open-meteo.com/', 'srcWeather', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`], ['https://www.geonames.org/', 'srcGeo', link(CC, 'CC BY 4.0')], ['https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning', 'srcSmhi', h`${link(CC, 'CC BY 4.0')}. ${t('smhiRest')} ${t('smhiSource')}`],
     ['https://www.swpc.noaa.gov/', 'srcNoaa', t('noaaNote')], ['https://www.sverigesradio.se/vma', 'srcSr'], ['https://www.krisinformation.se/', 'srcKris'], ['https://polisen.se/aktuellt/polisens-nyheter/', 'srcPolice'],
     ['https://atmosphere.copernicus.eu/', 'srcAir', t('airSource')], ['https://www.elprisetjustnu.se', 'srcPower'], ['https://celestrak.org/', 'srcOrbit', t('meteorSource')], ['https://www.digitraffic.fi/en/marine-traffic/', 'srcShips', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`],
-    ['https://www.havochvatten.se/badplatser-och-badvatten.html', 'srcBathing'], ['https://earthquake.usgs.gov/', 'srcQuakes'], ['https://www.mcf.se/', 'srcBan'],
+    ['https://www.havochvatten.se/badplatser-och-badvatten.html', 'srcBathing'], ['https://earthquake.usgs.gov/', 'srcQuakes'], ['https://data.trafikverket.se/', 'srcRoads', link('https://creativecommons.org/publicdomain/zero/1.0/deed.sv', 'CC0')], ['https://www.mcf.se/', 'srcBan'],
     ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.naturalearthdata.com/', 'srcMap'],
   ];
   return h`${top(true)}<main><div class="hero"><h1>${t('settings')}</h1></div>

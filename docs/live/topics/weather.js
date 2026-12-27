@@ -78,7 +78,7 @@ export default {
     return h`<div class="hero nowline"><span class="temp">${c.deg(w.now.temp)}</span><span class="sky">${weatherIcon(core.sky(w.now.code), w.now.day)}<span>${word(c, w.now.code)}${w.now.feels !== null && h`<small>${c.t('feels', { n: c.deg(w.now.feels) })}</small>`}</span></span></div>
       <dl class="facts"><div><dt>${c.t('wind')}</dt><dd>${c.n(w.now.wind)} m/s${w.now.gust !== null && h` <small>${c.t('gusts', { n: c.n(w.now.gust) })}</small>`}</dd></div>
         <div><dt>${c.t('sun')}</dt><dd>${sun}</dd></div>${snow >= 0.01 && h`<div><dt>${c.t('snowDepth')}</dt><dd>${c.n(Math.round(snow * 100))} cm</dd></div>`}</dl>
-      ${ice && h`<div class="tipbox"><strong>${c.t('slippery')}</strong><p>${between(c, w, ice)}. ${c.t('slipperyNote')}</p></div>`}
+      ${ice && h`<div class="tipbox"><strong>${c.t('slippery')}</strong><p>${between(c, w, ice)}. ${c.t('slipperyNote')}</p>${c.place.county && h`<button class="link" data-a="roads">${c.t('roadReports')}</button>`}</div>`}
       <h2>${c.t('next24')}</h2><p class="muted">${next(c, w)}</p>
       <figure><output class="tip" aria-live="off"></output>${dayCurve(hours, c.width, { label: c.t('next24') })}${hours.some((o) => o.rain >= 0.1) && h`<figcaption>${c.t('rainPanel')}</figcaption>`}</figure>
       <details class="fold" data-k="hours"><summary>${c.t('hourly')}</summary><table><thead><tr><th>${c.t('time')}</th><th></th><th>°C</th><th>mm</th><th>m/s</th></tr></thead>
@@ -88,6 +88,8 @@ export default {
         <span class="num wet">${x.rain >= 0.1 ? h`${c.n(x.rain, x.rain < 10 ? 1 : 0)} mm` : ''}</span></li>`)}</ul>
       ${c.stamp('weather')}<p class="note">${c.link('https://open-meteo.com/', c.t('srcWeather'))}</p>${air(c, w)}${fire(c)}${warnings(c)}`;
   },
+
+  actions: { roads(_, c) { location.hash = '#/map'; if (!c.layers.includes('roads')) c.set({ layers: [...c.layers, 'roads'] }); } },
 
   draw(c, root) {
     for (const i of root.querySelectorAll('.range i')) { i.style.left = `${i.dataset.left}%`; i.style.width = `${Math.min(i.dataset.width, 100 - i.dataset.left)}%`; }

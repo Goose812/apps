@@ -1,7 +1,8 @@
 // The big map. What it shows is up to the layers: one file each in layers/, listed here in the order they are drawn.
-//   id, icon, source (from sources.js), live (moves by itself), view (where to look when it is switched on: km out from the place, or a point)
-//   load(c) fetches more, draw(g) paints and names what can be tapped with g.spot, hit(c, point) for areas
+//   id, icon, source (from sources.js, or a list of them), live (moves by itself), view (where to look when it is switched on: km out from the place, or a point)
+//   load(c) fetches more, draw(g) paints and names what can be tapped with g.spot, hit(c, point, km) for areas and lines, where km is a finger's width
 //   row(c, view) says how things stand, pick(c, id) and info(c, id) are for what was tapped: { title, body }
+import * as core from '../core.js';
 import * as maps from '../map.js';
 import { h, icon } from '../ui.js';
 import rain from '../layers/rain.js';
@@ -9,9 +10,10 @@ import warnings from '../layers/warnings.js';
 import quakes from '../layers/quakes.js';
 import bathing from '../layers/bathing.js';
 import ships from '../layers/ships.js';
+import roads, { title as roadTitle } from '../layers/roads.js';
 import planes, * as sky from '../layers/planes.js';
 
-const LAYERS = [rain, warnings, quakes, bathing, ships, planes], ORDER = [rain, planes, ships, warnings, bathing, quakes]; // drawn, and listed
+const LAYERS = [rain, warnings, quakes, roads, bathing, ships, planes], ORDER = [rain, planes, roads, ships, warnings, bathing, quakes]; // drawn, and listed
 const FINE = 9;                  // pixels for a degree: closer in than this the detailed map is drawn
 let view = null;                 // { place, lat, lon, z }
 let chosen = null, spots = [], frame = 0, last = 0, base = null, dirty = true;
@@ -36,7 +38,7 @@ function paint(c, canvas) {
   for (const l of on.filter((l) => l === rain || l === warnings || l === quakes)) paintLayer(l);
   if (scale > 34) maps.drawRings(ctx, p, me, col, scale > 330 ? [10, 25, 50, 100, 250] : scale > 110 ? [50, 100, 250] : [100, 250], true);
   if (scale > 34) for (const km of [10, 25, 50, 100, 250]) { const y = p.to(me.lon, me.lat - km / 111.2)[1]; taken.push([mx - 26, y - 8, mx + 26, y + 8]); }
-  for (const l of on.filter((l) => l === bathing || l === ships)) paintLayer(l);
+  for (const l of on.filter((l) => l === roads || l === bathing || l === ships)) paintLayer(l);
   const mine = on.includes(planes) ? sky.list(c).map((x) => p.to(...(({ lon, lat }) => [lon, lat])(sky.nowAt(c, x)))) : []; for (const [x, y] of mine) taken.push([x - 10, y - 10, x + 10, y + 10]);
   maps.drawTowns(ctx, p, col, w, tall, { max: scale > 330 ? 9 : scale > 110 ? 7 : scale > 40 ? 6 : scale > 14 ? 3 : -1, taken });
   maps.drawMe(ctx, mx, my, col);
@@ -77,7 +79,7 @@ function touch(c, canvas) {
     fingers.delete(e.pointerId); gap = 0; if (moved >= 6) { sheet(c); return; }
     const [x, y] = at(e), near = spots.map((o) => ({ ...o, d: Math.hypot(o.x - x, o.y - y) })).filter((o) => o.d < o.r).sort((a, b) => a.d - b.d)[0], point = maps.mercator(view, ...size()).from(x, y);
     chosen = near ? { layer: near.layer, id: near.id } : null;
-    if (!chosen) for (const l of active(c)) { const id = l.hit?.(c, point); if (id) chosen = { layer: l.id, id }; }
+    if (!chosen) for (const l of active(c)) { const id = l.hit?.(c, point, 14 / view.z * k(view.lat) * 111.2); if (id) chosen = { layer: l.id, id }; }
     if (chosen) LAYERS.find((l) => l.id === chosen.layer).pick?.(c, chosen.id);
     paint(c, canvas); sheet(c);
   };
@@ -88,11 +90,13 @@ const words = (c, list) => { const l = list.map((x, i) => (i ? c.t(`${x.id}Layer
 
 export default {
   id: 'map', title: 'map', place: true, full: true, tileEvery: 5,
-  tile: (c) => active(c).filter((l) => l === rain || l === planes).map((l) => l.source),
-  page: (c) => active(c).map((l) => l.source).filter(Boolean),
+  tile: (c) => [...active(c).filter((l) => l === rain || l === planes).map((l) => l.source), ...(isOn(c, roads) ? ['traffic'] : [])],
+  page: (c) => active(c).flatMap((l) => l.source ?? []),
 
   card(c) {
     const pic = h`<canvas data-draw="radar"></canvas>`, on = ORDER.filter((l) => isOn(c, l) && (l !== planes || c.native)), air = isOn(c, planes) && c.native && c.entry('planes');
+    const jam = isOn(c, roads) && c.place.county && c.fresh('traffic') ? core.troubleNear(c.entry('traffic').data, c.place, c.now) : null, news = jam && c.t('troubleAway', { x: roadTitle(c, jam), n: c.n(jam.km) });
+    if (news) return { head: words(c, on), line: news, pic };
     if (!air || !air.data) return { head: words(c, on), line: air?.error ? c.stamp('planes') : c.t('mapLine'), pic };
     const near = sky.inside(c, 100);
     return { head: near.length ? c.t(near.length === 1 ? 'nearby1' : 'nearby', { n: near.length }) : c.t('nearby0'), line: near.length ? c.t('within', { x: sky.name(near[0].p), n: c.n(near[0].km) }) : c.t('within0'), pic };

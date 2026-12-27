@@ -418,6 +418,75 @@ export function readBathing(d, hour) {
   };
 }
 
+/* ── Roads, from Trafikverket ───────────────────────────────── */
+
+const pairs = (wkt) => [...String(wkt ?? '').matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+const pointOf = (wkt) => { const [p] = pairs(wkt); return p ? { lon: p[0], lat: p[1] } : null; };
+/** The lines of a road, without the points that lie closer together than about 100 metres. */
+const linesOf = (wkt) => (String(wkt ?? '').match(/\([^()]+\)/g) ?? []).map((part) => { const all = pairs(part), out = []; all.forEach((q, i) => { const o = out.at(-1); if (!o || i === all.length - 1 || Math.hypot((q[0] - o[0]) / 2, q[1] - o[1]) > 0.001) out.push(q); }); return out; }).filter((l) => l.length > 1);
+/** The answers to a request, one list for each question. An error inside an answer with status 200 or 206 counts as no answer. */
+function results(d, ...names) {
+  const r = d?.RESPONSE?.RESULT; need(Array.isArray(r) && r.length === names.length, 'roads');
+  return names.map((name, i) => { need(!r[i].ERROR && Array.isArray(r[i][name]), name); return r[i][name].filter((x) => !x.Deleted); });
+}
+function troubleKind(x) {
+  const type = x.MessageTypeValue ?? '', code = x.MessageCodeValue ?? '';
+  if (type === 'Accident') return 'accident';
+  if (code === 'roadClosed') return 'closed';
+  if (type === 'AnimalPresenceObstruction') return 'animals';
+  if (/frost/i.test(code)) return 'frost';
+  if (/Obstruction$/.test(type)) return 'obstacle';
+  if (type === 'TransitInformation') return x.IconId === 'ferryDepartureOnSchedule' ? null : 'ferry';
+  return type === 'MaintenanceWorks' || type === 'ConstructionWorks' ? 'works' : 'traffic';
+}
+const TROUBLE = { accident: 5, closed: 4, obstacle: 3, animals: 3, ferry: 3 };
+/** What is going on along the roads: one entry for each event, led by its most serious part. Parts that are suspended are left out. */
+export function readTraffic(d) {
+  const [list] = results(d, 'Situation');
+  return list.flatMap((s) => {
+    const parts = (s.Deviation ?? []).filter((x) => x.Suspended !== true).map((x) => ({
+      kind: troubleKind(x), at: pointOf(x.Geometry?.Point?.WGS84), from: Date.parse(x.StartTime) || 0, to: Date.parse(x.EndTime) || null, heavy: num(x.SeverityCode) ?? 0,
+      what: x.MessageCode ?? '', road: x.RoadNumber ?? '', where: x.LocationDescriptor ?? '', text: String(x.Message ?? '').trim(), limit: x.TemporaryLimit ?? '',
+    })).filter((x) => x.kind && x.at).map((x) => ({ ...x, rank: TROUBLE[x.kind] ?? (x.heavy >= 4 ? 2 : 1) }));
+    return parts.length ? [{ id: String(s.Id), parts }] : [];
+  });
+}
+/** The events that are going on now, with the most serious part that is. The heaviest come first. */
+export const troubleNow = (list, now) => list.flatMap(({ id, parts }) => {
+  const on = parts.filter((x) => x.from <= now && (!x.to || x.to > now)).sort((a, b) => b.rank - a.rank || b.heavy - a.heavy);
+  return on.length ? [{ id, ...on[0], parts: on }] : [];
+}).sort((a, b) => b.rank - a.rank || b.heavy - a.heavy);
+/** Something new and serious close by, worth a line on the first screen. */
+export const troubleNear = (list, place, now, km = 50) => troubleNow(list, now).filter((x) => x.rank >= 3 && (x.kind === 'accident' || now - x.from < 12 * HOUR)).map((x) => ({ ...x, km: distance(place, x.at) })).filter((x) => x.km <= km)
+  .sort((a, b) => b.rank - a.rank || a.km - b.km)[0] ?? null;
+
+/** How the roads are. `level`: 1 normal, 2 risk, 3 difficult, 4 kept as a winter road with ice and snow. */
+export function readSurface(d) {
+  const [list] = results(d, 'RoadCondition');
+  return list.filter((x) => x.ConditionCode >= 1 && x.ConditionCode <= 4).map((x) => ({
+    id: String(x.Id), level: x.ConditionCode, road: x.RoadNumber ?? '', where: x.LocationText ?? '', state: x.ConditionInfo ?? [], risks: x.Warning ?? [], at: Date.parse(x.ModifiedTime) || null, lines: linesOf(x.Geometry?.WGS84),
+  })).filter((x) => x.lines.length);
+}
+/** Kilometres from a point to a line on the map. */
+export function awayFrom({ lat, lon }, line) {
+  const k = Math.cos(lat * RAD), at = ([x, y]) => [(x - lon) * k * 111.2, (y - lat) * 111.2]; let best = Infinity;
+  for (let i = 1; i < line.length; i++) { const [ax, ay] = at(line[i - 1]), [bx, by] = at(line[i]), dx = bx - ax, dy = by - ay, u = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(ax + u * dx, ay + u * dy)); }
+  return best;
+}
+export function readCameras(d) {
+  const [list] = results(d, 'Camera');
+  return list.flatMap((x) => { const at = pointOf(x.Geometry?.WGS84); return at ? [{ id: String(x.Id), name: x.Name ?? '', winter: x.Type === 'Väglagskamera', station: /^SE_STA_VVIS(\d+)$/.exec(x.CameraGroup ?? '')?.[1] ?? '', ...at }] : []; }).sort((a, b) => b.winter - a.winter);
+}
+/** One camera now, and what the weather station beside it measures. */
+export function readCamera(d, withStation) {
+  const [[c], [s]] = withStation ? results(d, 'Camera', 'WeatherMeasurepoint') : [...results(d, 'Camera'), []]; need(c, 'camera');
+  const o = s?.Observation, url = safeLink(c.PhotoUrl, 'api.trafikinfo.trafikverket.se');
+  return {
+    text: c.Description ?? '', at: Date.parse(c.PhotoTime) || null, picture: c.Active && url ? `${url}${c.HasFullSizePhoto ? '?type=fullsize&' : '?'}t=${Date.parse(c.PhotoTime) || 0}` : null,
+    station: o ? { at: Date.parse(o.Sample) || null, road: num(o.Surface?.Temperature?.Value), air: num(o.Air?.Temperature?.Value), wind: num(o.Wind?.[0]?.Speed?.Value) } : null,
+  };
+}
+
 /* ── Planes ─────────────────────────────────────────────────── */
 
 export function readPlanes(d) {

@@ -9,10 +9,18 @@
 //   save: false  too big, or useless later
 //   key(place)   when the answer is about something else than the place itself
 //   text         the answer is text and not JSON
+//   post(place)  { headers, body } for sources that are asked with a text of their own
 import * as core from './core.js';
 import { readOrbit } from './astro.js';
 
 const DAY = 864e5;
+// Trafikverket's key for open data. The owner chose that it may be public, like in Trafikverket's own example for web pages. If it stops working, make a new one at data.trafikverket.se.
+const ROADS = 'https://api.trafikinfo.trafikverket.se/v2/data.json', KEY = '431fe1998173477792898aa81e820253';
+/** One or more questions to Trafikverket. Only the named fields come back. Sent as plain text, else the browser asks for leave first each time. */
+const roads = (...questions) => ({ headers: { 'Content-Type': 'text/plain' }, body: `<REQUEST><LOGIN authenticationkey="${KEY}"/>${questions.map(([type, version, filter, fields, group]) => `<QUERY objecttype="${type}"${group ? ` namespace="${group}"` : ''} schemaversion="${version}"><FILTER>${filter}</FILTER>${fields.split(' ').map((x) => `<INCLUDE>${x}</INCLUDE>`).join('')}</QUERY>`).join('')}</REQUEST>` });
+const within = (field, p) => `<WITHIN name="${field}" shape="center" value="${p.lon} ${p.lat}" radius="100000m"/>`;
+const road = { name: 'Trafikverket', needs: 'county', key: (p) => `${p.lat},${p.lon}`, save: false, url: () => ROADS };
+export const cameraQuestion = (id, station) => [ROADS, roads(...[['Camera', '1', `<EQ name="Id" value="${id}"/>`, 'Active Description PhotoUrl PhotoTime HasFullSizePhoto'], station && ['WeatherMeasurepoint', '2.1', `<EQ name="Id" value="${station}"/>`, 'Observation.Sample Observation.Surface.Temperature.Value Observation.Air.Temperature.Value Observation.Wind.Speed.Value', 'Road.WeatherInfo']].filter(Boolean))];
 /** Today's date in Sweden, or the day after: 2026-12-27. */
 const date = (days = 0) => new Date(Date.now() + days * DAY).toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
 const price = (days) => ({
@@ -40,6 +48,10 @@ export const sources = {
   orbit: { name: 'CelesTrak', every: 720, retry: 180, keep: 4320, text: true, read: readOrbit, url: () => 'https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=csv' },
   radar: { name: 'SMHI', every: 5, keep: 60, save: false, read: core.readRadar, url: () => core.RADAR.url },
   ships: { name: 'Fintraffic', needs: 'place', every: 1, keep: 15, save: false, headers: { 'Digitraffic-User': 'LiveApp/0.1' }, read: core.readShips, url: (p) => `https://meri.digitraffic.fi/api/ais/v1/locations?latitude=${p.lat}&longitude=${p.lon}&radius=200` },
+  traffic: { ...road, every: 3, keep: 60, fresh: 15, read: core.readTraffic, post: (p) => roads(['Situation', '1.6', within('Deviation.Geometry.Point.WGS84', p),
+    `Id Deleted ${'MessageCode MessageCodeValue MessageTypeValue IconId SeverityCode Suspended StartTime EndTime Message LocationDescriptor RoadNumber TemporaryLimit Geometry.Point.WGS84'.split(' ').map((x) => `Deviation.${x}`).join(' ')}`, 'Road.TrafficInfo']) },
+  surface: { ...road, every: 15, keep: 180, fresh: 60, read: core.readSurface, post: (p) => roads(['RoadCondition', '1.2', within('Geometry.WGS84', p), 'Id Deleted ConditionCode ConditionInfo Warning LocationText RoadNumber ModifiedTime Geometry.WGS84']) },
+  cameras: { ...road, every: 360, retry: 5, keep: 1440, read: core.readCameras, post: (p) => roads(['Camera', '1', `<EQ name="Active" value="true"/>${within('Geometry.WGS84', p)}`, 'Id Deleted Name Type CameraGroup Geometry.WGS84']) },
   quakes: { name: 'USGS', every: 15, keep: 1440, save: false, read: core.readQuakes, url: () => 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson' },
   // SMHI asks that nothing older than ten minutes is shown as the current warnings.
   warnings: { name: 'SMHI', every: 5, keep: 360, fresh: 10, read: core.readWarnings, url: () => 'https://opendata-download-warnings.smhi.se/ibww/api/version/1/warning.json' },

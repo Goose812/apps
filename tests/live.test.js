@@ -131,6 +131,20 @@ test('ships, earthquakes and bathing places', () => {
   const places = read('../docs/live/bathing.json').places; assert.ok(places.length > 2000 && places.every(([id, name, x, y]) => /^SE\w+$/.test(id) && name && x > 9000 && x < 26000 && y > 54000 && y < 70000));
 });
 
+test('roads: what is going on, how they are, and cameras', () => {
+  const d = sample('roads'), all = core.readTraffic(d.Situation), now = core.troubleNow(all, NOW), umea = { lat: 63.85, lon: 20.25 };
+  assert.equal(now[0].kind, 'accident'); assert.equal(now[0].road, 'Väg 363'); assert.ok(now.every((x) => x.parts.every((o) => o.from <= NOW && (!o.to || o.to > NOW)))); assert.equal(core.troubleNow(all, now[0].to + 1).some((x) => x.kind === 'accident' && x.id === now[0].id), false);
+  assert.equal(core.troubleNear(all, umea, NOW), null, 'the accident is too far away'); assert.equal(core.troubleNear(all, umea, NOW, 100).kind, 'accident');
+  const one = (o) => ({ RESPONSE: { RESULT: [{ Situation: [{ Id: 'a', Deviation: [{ MessageTypeValue: 'Accident', StartTime: '2026-01-01T00:00:00Z', Geometry: { Point: { WGS84: 'POINT (20.1 63.8)' } }, ...o }] }] }] } });
+  assert.equal(core.troubleNow(core.readTraffic(one({})), NOW).length, 1); assert.equal(core.readTraffic(one({ Suspended: true })).length, 0, 'suspended'); assert.equal(core.troubleNow(core.readTraffic(one({ EndTime: '2026-05-18T10:20:00+02:00' })), NOW).length, 0, 'over'); assert.equal(core.troubleNow(core.readTraffic(one({ StartTime: '2027-02-01T00:00:00Z' })), NOW).length, 0, 'not yet');
+  assert.equal(core.readTraffic(one({ MessageTypeValue: 'TransitInformation', IconId: 'ferryDepartureOnSchedule' })).length, 0, 'a ferry on time is no trouble');
+  // An answer with an error in it must never pass for "no problems"
+  for (const bad of [{}, { RESPONSE: { RESULT: [{ ERROR: { SOURCE: 'Security', MESSAGE: 'x' } }] } }, { RESPONSE: { RESULT: [{ Situation: [], ERROR: {} }] } }, { RESPONSE: { RESULT: [{}] } }]) assert.throws(() => core.readTraffic(bad));
+  const s = core.readSurface(d.RoadCondition); assert.ok(s.length > 5 && s.every((x) => x.level >= 1 && x.level <= 4 && x.lines.every((l) => l.length > 1 && l[0][0] > 10 && l[0][1] > 55)));
+  assert.ok(Math.abs(core.awayFrom({ lat: 60.01, lon: 18 }, [[17, 60], [19, 60]]) - 1.11) < 0.02);
+  const c = core.readCameras(d.Camera); assert.ok(c.length > 10 && c.some((x) => x.station)); const k = core.readCamera(d.one, true); assert.match(k.picture, /^https:\/\/api\.trafikinfo\.trafikverket\.se\//); assert.equal(k.station.road, -1.8);
+});
+
 test('the sky: the space station, moon, dark hours and meteor showers', () => {
   const orbit = astro.readOrbit(readFileSync(new URL('./live/orbit.csv', import.meta.url), 'utf8')), at = astro.follow(orbit);
   for (const [t, r] of sample('orbit-check')) assert.ok(Math.hypot(...at(t).map((v, i) => v - r[i])) < 0.05, 'the same path as the reference (python sgp4)');

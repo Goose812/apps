@@ -125,6 +125,8 @@ h3 { font: 600 15px/1.4 var(--body); margin-top: 12px; }
 .player { display: grid; grid-template-columns: 44px 1fr 48px; align-items: center; gap: 8px; margin: -2px 0 0 -12px; } .player button { width: 44px; height: 44px; display: grid; place-content: center; } .player svg { width: 24px; height: 24px; fill: currentColor; }
 .player input { width: 100%; min-height: 44px; height: 44px; padding: 0; border: 0; background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 2px no-repeat; accent-color: var(--accent); } .player output { font-size: 14px; text-align: right; }
 .scale { display: flex; flex-wrap: wrap; white-space: nowrap; align-items: center; gap: 3px; font-size: 13px; } .scale i { width: 18px; height: 8px; background: var(--accent); border-radius: var(--r-s); } .scale i:first-of-type { margin-left: 6px; } .scale i:last-of-type { margin-right: 6px; } .scale span { flex-basis: 100%; }
+.roadkey { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; font-size: 13px; } .roadkey span { display: inline-flex; align-items: center; gap: 6px; } .roadkey svg { width: 26px; height: 8px; } .roadkey .hollow { stroke: var(--bg); }
+.camera { display: block; width: 100%; height: auto; aspect-ratio: auto 16 / 9; background: var(--surface); margin: 8px 0; } .said { white-space: pre-line; }
 .warned + .warned { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); } .warned p { font-size: 15px; white-space: pre-line; margin-top: 6px; } .warned .flag { margin: 0; }
 
 /* Alerts */

@@ -35,12 +35,12 @@ export const apps = [
     en: {
       line: 'Weather, northern lights, alerts and a live map.',
       text: 'What is happening around you right now, in one place. Your position is rounded before it is used. No account and no ads. Planes and fire bans only work in the Android app.',
-      news: 'New: one big map with rain radar, ships, planes, warnings, bathing places and earthquakes. Tonight\'s sky, electricity prices, air and pollen, slippery roads, and you choose what is on the first screen. In the Android app also notifications about alerts, a widget, and Look up, which tells you which plane you point the phone at.',
+      news: 'New: roads on the map, from Trafikverket. Accidents and closed roads, how slippery the main roads are, and pictures from road cameras. Turn on Roads at the top of the map.',
     },
     sv: {
       line: 'Väder, norrsken, larm och en levande karta.',
       text: 'Vad som händer runt dig just nu, på ett ställe. Din position avrundas innan den används. Inget konto och ingen reklam. Flygplan och eldningsförbud fungerar bara i Android-appen.',
-      news: 'Nytt: en stor karta med regnradar, fartyg, flygplan, varningar, badplatser och jordbävningar. Himlen i natt, elpriser, luft och pollen, halka, och du väljer vad som visas på första sidan. I Android-appen även notiser om larm, en widget, och Titta upp, som säger vilket flygplan du riktar telefonen mot.',
+      news: 'Nytt: vägar på kartan, från Trafikverket. Olyckor och avstängda vägar, väglaget på de större vägarna och bilder från vägkameror. Slå på Vägar högst upp på kartan.',
     },
   },
   {
