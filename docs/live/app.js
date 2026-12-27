@@ -181,10 +181,13 @@ const actions = {
     const say = (text) => { const el = $('#geo'); if (el) el.textContent = text; };
     if (!navigator.geolocation) return say(t('geoFail'));
     say(t('finding'));
-    navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+    const done = async ({ coords }) => {
       const p = core.roundPlace(coords.latitude, coords.longitude), m = await maps.load().catch(() => null), town = m && core.nearestTown(p, m.places);
       choose({ ...p, name: town ? t('near', { x: town }) : t('here') });
-    }, (e) => say(t(e.code === 1 ? 'geoDenied' : 'geoFail')), { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 });
+    };
+    const failed = (e) => say(t(e.code === 1 ? 'geoDenied' : 'geoFail'));
+    // The quick way first, from mobile masts and wifi. Where that gives nothing, the satellites.
+    navigator.geolocation.getCurrentPosition(done, (e) => (e.code === 1 ? failed(e) : navigator.geolocation.getCurrentPosition(done, failed, { enableHighAccuracy: true, timeout: 30000, maximumAge: 600000 })), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   },
 };
 

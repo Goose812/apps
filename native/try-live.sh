@@ -17,13 +17,12 @@ for m in re.finditer(r"<node [^>]*>", sys.stdin.read()):
   done
   echo "not on the screen: $1"; adb exec-out screencap -p > missing.png; return 1
 }
-adb emu geo fix 18.07 59.33 > /dev/null || true
+( while sleep 2; do adb emu geo fix 18.07 59.33 > /dev/null || true; done ) & FIX=$!; trap 'kill $FIX || true' EXIT
 tap "Choose a place"
 tap "Use my location"; adb exec-out screencap -p > 1-permission.png
-tap "While using the app"; sleep 15; adb exec-out screencap -p > 2-location.png
+tap "While using the app"; sleep 40; adb exec-out screencap -p > 2-location.png
 adb shell am force-stop io.github.goose812.live; adb shell am start -W -n io.github.goose812.live/.MainActivity > /dev/null; sleep 8
-adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
-if adb exec-out cat /sdcard/ui.xml | grep -q "Choose a place"; then echo "no location in the emulator: searching instead"; tap "Choose a place"; else tap "Near" ; fi
+tap "Near" || { echo "no location in the emulator: searching instead"; tap "Choose a place"; }
 tap "" field; adb shell input text "Amsterdam"; sleep 6; adb shell input keyevent 111; sleep 2
 tap "Amsterdam"; sleep 12; adb exec-out screencap -p > 3-home.png
 adb shell input swipe 500 1900 500 500 400; sleep 3; adb exec-out screencap -p > 4-more.png
