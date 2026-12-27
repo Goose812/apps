@@ -7,10 +7,6 @@ import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.hardware.display.DisplayManager
@@ -51,35 +47,47 @@ fun PhoneTab() {
         Head(tr("My phone", "Min telefon"))
         Column(Modifier.padding(horizontal = 24.dp)) {
             Txt("$name · Android ${Build.VERSION.RELEASE}", style = Type.digits, color = Ark.muted); Spacer(Modifier.height(16.dp))
-            Txt(tr("What it has, and what that is good for. Only what you have tested here says that it works.", "Vad den har och vad det är bra till. Bara det du har testat här får stå som att det fungerar."), color = Ark.muted)
-            now.filter { it.second != Sure.NONE }.groupBy { it.first.group }.toSortedMap().forEach { (g, l) ->
-                Spacer(Modifier.height(32.dp)); Txt(groupName(g), style = Type.title); Spacer(Modifier.height(8.dp)); l.forEach { (p, s) -> PartRow(p, s) }; Hair()
-            }
-            val missing = now.filter { it.second == Sure.NONE }
-            if (missing.isNotEmpty()) { Spacer(Modifier.height(32.dp)); Txt(tr("Not in this phone", "Finns inte i telefonen"), style = Type.title); Spacer(Modifier.height(8.dp)); missing.forEach { (p, s) -> PartRow(p, s) }; Hair() }
+            Spacer(Modifier.height(12.dp)); Summary(now.map { it.second })
+            now.filter { it.second != Sure.NONE }.groupBy { it.first.group }.toSortedMap().forEach { (g, l) -> Group(groupName(g), l) }
+            now.filter { it.second == Sure.NONE }.let { if (it.isNotEmpty()) Group(tr("Not in this phone", "Finns inte i telefonen"), it) }
             Spacer(Modifier.height(32.dp))
         }
     }
 }
 
+/** How many of each kind. It also explains the signs in the list. */
+@Composable
+private fun Summary(all: List<Sure>) = Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Sure.entries.filter { it != Sure.NONE && it in all }.forEach { s ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icn(s.icon(), null, size = 22.dp, tint = s.colour()); Spacer(Modifier.width(14.dp))
+            Txt("${all.count { it == s }}", Modifier.width(28.dp), style = Type.digits.copy(fontSize = Type.body.fontSize)); Txt(s.label(), style = Type.small, color = Ark.muted)
+        }
+    }
+}
+
+@Composable
+private fun Group(name: String, l: List<Pair<Part, Sure>>) {
+    Spacer(Modifier.height(56.dp)); Txt(name, style = Type.title); Spacer(Modifier.height(12.dp))
+    l.forEachIndexed { i, (p, s) -> if (i > 0) Hair(Modifier.padding(start = 48.dp)); PartRow(p, s) }
+}
+
 @Composable
 private fun PartRow(p: Part, s: Sure) {
-    val main = LocalMain.current
-    Hair()
-    Row(Modifier.fillMaxWidth().clickable { main.go(Screen.PartInfo(p.id)) }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    val main = LocalMain.current; val there = s != Sure.NONE
+    Row(Modifier.fillMaxWidth().clickable { main.go(Screen.PartInfo(p.id)) }.padding(vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icn(p.icon, null, size = 28.dp, tint = if (there) Ark.text else Ark.muted); Spacer(Modifier.width(20.dp))
         Column(Modifier.weight(1f)) {
-            Txt(p.name, style = Type.heading, color = if (s == Sure.NONE) Ark.muted else Ark.text)
-            Txt(p.use, style = Type.small, color = Ark.muted)
-            if (s != Sure.NONE) { Spacer(Modifier.height(6.dp)); Mark(s) }
+            Txt(p.name, style = Type.heading, color = if (there) Ark.text else Ark.muted)
+            Spacer(Modifier.height(2.dp)); Txt(p.brief, style = Type.small, color = Ark.muted)
         }
-        Spacer(Modifier.width(12.dp)); Icn(Ic.right, null, size = 20.dp, tint = Ark.muted)
+        if (there) { Spacer(Modifier.width(16.dp)); Icn(s.icon(), s.label(), size = 22.dp, tint = s.colour()) }
     }
 }
 
 @Composable
 private fun Mark(s: Sure) = Row(verticalAlignment = Alignment.CenterVertically) {
-    if (s == Sure.WORKS) { Icn(Ic.check, null, size = 16.dp, tint = Ark.plus); Spacer(Modifier.width(6.dp)) }
-    Txt(s.label(), style = Type.digits, color = s.colour())
+    Icn(s.icon(), null, size = 18.dp, tint = s.colour()); Spacer(Modifier.width(8.dp)); Txt(s.label(), style = Type.digits, color = s.colour())
 }
 
 @Composable
@@ -90,12 +98,13 @@ fun PartScreen(id: String) {
     Column(Modifier.fillMaxSize()) {
         TopBar("", main::back)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)) {
+            Spacer(Modifier.height(8.dp)); Icn(p.icon, null, size = 44.dp, tint = if (s == Sure.NONE) Ark.muted else Ark.text); Spacer(Modifier.height(20.dp))
             Txt(p.name, style = Type.display); Spacer(Modifier.height(12.dp)); Mark(s)
             val day = Tests.day(id)
             if (day != null && (s == Sure.WORKS || s == Sure.FAILED)) Txt(DateFormat.getDateInstance(DateFormat.LONG, if (Prefs.swedish) java.util.Locale("sv") else java.util.Locale.UK).format(Date(day)), style = Type.digits, color = Ark.muted)
-            Spacer(Modifier.height(16.dp)); Txt(p.use)
+            Spacer(Modifier.height(24.dp)); Txt(p.use)
             p.note?.let { Spacer(Modifier.height(12.dp)); Txt(it, color = Ark.muted) }
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(40.dp))
             when {
                 s == Sure.NONE -> {}
                 s == Sure.OFF -> Pill(tr("Open the settings", "Öppna inställningarna")) { runCatching { main.startActivity(Intent(if (id == "nfc") Settings.ACTION_NFC_SETTINGS else Settings.ACTION_BLUETOOTH_SETTINGS)) } }
@@ -113,7 +122,7 @@ fun PartScreen(id: String) {
 private fun AskTest(id: String, result: (Boolean) -> Unit) {
     val main = LocalMain.current; val scope = rememberCoroutineScope(); var tried by remember { mutableStateOf(false) }; var busy by remember { mutableStateOf(false) }; var error by remember { mutableStateOf<String?>(null) }
     val (how, start, question) = when (id) {
-        "ir" -> Triple(tr("Infrared can't be seen by eye, but most cameras see it. Point another phone's camera at the top edge of this one, where the small dark window is. Use its front camera if the back one shows nothing.", "Infrarött ljus syns inte med ögat, men de flesta kameror ser det. Rikta en annan telefons kamera mot den här telefonens överkant, där det lilla mörka fönstret sitter. Ta dess framkamera om den bakre inte visar något."),
+        "ir" -> Triple(tr("You can't see infrared, but most cameras can.\n\nPoint another phone's camera at the top edge of this one. If it shows nothing, use its front camera.", "Du kan inte se infrarött ljus, men de flesta kameror kan.\n\nRikta en annan telefons kamera mot den här telefonens överkant. Visar den inget, ta dess framkamera."),
             tr("Blink", "Blinka"), tr("Did a small light blink in the other camera?", "Blinkade ett litet ljus i den andra kameran?"))
         "torch" -> Triple(tr("Turns the light on for two seconds.", "Tänder lampan i två sekunder."), tr("Light up", "Tänd"), tr("Did it light up?", "Lyste den?"))
         else -> Triple(tr("Hold the phone in your hand.", "Håll telefonen i handen."), tr("Vibrate", "Vibrera"), tr("Did you feel it?", "Kände du det?"))
@@ -153,17 +162,19 @@ private fun TagTest(result: (Boolean) -> Unit) {
 @SuppressLint("MissingPermission")
 @Composable
 private fun NearbyTest(result: (Boolean) -> Unit) {
-    val main = LocalMain.current; var on by remember { mutableStateOf(false) }; var over by remember { mutableStateOf(false) }; val found = remember { mutableStateMapOf<String, String>() }
+    val main = LocalMain.current; var on by remember { mutableStateOf(false) }; var over by remember { mutableStateOf(false) }; val found = remember { mutableStateMapOf<String, Pair<String, Int>>() }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { on = it }
     if (Build.VERSION.SDK_INT < 31) return
     if (on) DisposableEffect(Unit) {
         val scanner = main.getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner
-        val cb = object : ScanCallback() { override fun onScanResult(type: Int, r: ScanResult) { found[r.device.address] = r.scanRecord?.deviceName.orEmpty(); result(true) } }
+        val cb = object : ScanCallback() { override fun onScanResult(type: Int, r: ScanResult) { found[r.device.address] = (r.scanRecord?.deviceName?.ifBlank { null } ?: found[r.device.address]?.first.orEmpty()) to r.rssi; result(true) } }
         runCatching { scanner?.startScan(cb) }; onDispose { runCatching { scanner?.stopScan(cb) } }
     }
     LaunchedEffect(on) { if (on) { delay(10_000); on = false; over = true } }
     if (!on) { Txt(tr("Looks for Bluetooth things nearby for ten seconds. Android asks for permission first.", "Letar efter Bluetooth-saker i närheten i tio sekunder. Android ber om lov först."), color = Ark.muted); Spacer(Modifier.height(16.dp)) }
-    if (on || found.isNotEmpty()) { Got(tr("Heard ${found.size} nearby", "Hörde ${found.size} i närheten")); val names = found.values.filter { it.isNotBlank() }.distinct().take(5); if (names.isNotEmpty()) Txt(names.joinToString(", "), style = Type.small, color = Ark.muted); Spacer(Modifier.height(16.dp)) }
+    if (on || found.isNotEmpty()) { Got(tr("Heard ${found.size} nearby", "Hörde ${found.size} i närheten")); Spacer(Modifier.height(12.dp))
+        found.values.filter { it.first.isNotBlank() }.sortedByDescending { it.second }.distinctBy { it.first }.take(6).forEach { (n, dbm) -> Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) { Bars(Sums.bars(dbm)); Spacer(Modifier.width(16.dp)); Txt(n, maxLines = 1) } }
+        Spacer(Modifier.height(16.dp)) }
     else if (over) { Txt(tr("Nothing heard. That can also mean that nothing nearby is sending.", "Inget hördes. Det kan också betyda att inget i närheten sänder.")); Spacer(Modifier.height(16.dp)) }
     if (!on) Pill(tr("Look around", "Leta")) { found.clear(); over = false; if (main.checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED) on = true else ask.launch(Manifest.permission.BLUETOOTH_SCAN) }
 }
@@ -191,23 +202,14 @@ private fun PlugTest(id: String, result: (Boolean) -> Unit) {
 
 @Composable
 private fun LiveTest(id: String, t: Test.Live, result: (Boolean) -> Unit) {
-    val main = LocalMain.current; var v by remember { mutableStateOf<FloatArray?>(null) }; var ok by remember { mutableStateOf(false) }
-    DisposableEffect(t) {
-        val sm = main.getSystemService(SensorManager::class.java); val seen = ArrayDeque<FloatArray>()
-        val l = object : SensorEventListener {
-            override fun onAccuracyChanged(s: Sensor?, a: Int) {}
-            override fun onSensorChanged(e: SensorEvent) { val x = e.values.copyOf(); v = x; seen.addLast(x); if (seen.size > 600) seen.removeFirst(); if (!ok && t.enough(seen)) { ok = true; result(true) } }
-        }
-        sm.registerListener(l, sm.getDefaultSensor(t.sensor), SensorManager.SENSOR_DELAY_UI); onDispose { sm.unregisterListener(l) }
-    }
+    val main = LocalMain.current; val f = remember { Feel(id, t) { result(true) } }
+    DisposableEffect(f) { val stop = f.listen(main); onDispose { stop() } }
     Txt(when (id) {
-        "accel" -> tr("Shake the phone.", "Skaka telefonen."); "gyro" -> tr("Turn the phone in your hand.", "Vrid telefonen i handen."); "compass" -> tr("Turn all the way around, or bring a magnet near.", "Vrid dig ett varv, eller håll en magnet nära.")
+        "accel" -> tr("Shake the phone.", "Skaka telefonen."); "gyro" -> tr("Turn the phone in your hand.", "Vrid telefonen i handen."); "compass" -> tr("Hold the phone flat and turn all the way around.", "Håll telefonen platt och vrid dig ett varv.")
         "light" -> tr("Cover the top of the screen with your hand, then take it away.", "Täck skärmens överkant med handen och ta sedan bort den."); "near" -> tr("Hold your hand over the top of the screen, then take it away.", "Håll handen över skärmens överkant och ta sedan bort den.")
         else -> tr("Lift the phone from the floor to above your head.", "Lyft telefonen från golvet till ovanför huvudet.") }, color = Ark.muted)
-    Spacer(Modifier.height(16.dp))
-    val axes = when (id) { "accel", "gyro", "compass" -> 3; else -> 1 }; val x = v
-    if (x == null) Waiting(tr("No value yet...", "Inget värde än ...")) else Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Bottom) {
-        x.take(axes).forEach { Txt(String.format(if (Prefs.swedish) java.util.Locale("sv") else java.util.Locale.UK, if (id == "air") "%.2f" else "%.1f", it), style = Type.digits.copy(fontSize = Type.title.fontSize)) }; Txt(t.unit, style = Type.digits, color = Ark.muted) }
-    Spacer(Modifier.height(16.dp))
-    if (ok) Got(tr("It follows along", "Den hänger med")) else if (x != null) Waiting(tr("Waiting for a clear change...", "Väntar på en tydlig ändring ..."))
+    Spacer(Modifier.height(32.dp))
+    if (f.now == null) { Waiting(tr("No value yet...", "Inget värde än ...")); return }
+    Drawing(id, f, t.unit); Spacer(Modifier.height(32.dp))
+    if (f.ok) Got(tr("It follows along", "Den hänger med")) else Waiting(tr("Waiting for a clear change...", "Väntar på en tydlig ändring ..."))
 }

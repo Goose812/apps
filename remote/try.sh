@@ -27,13 +27,25 @@ for n in re.findall(r'<node [^>]*>', open('u.xml', encoding='utf8').read()):
 P
 }
 show empty light
-for s in phone home brands use ir accel tag write about; do show $s light; done
+for s in home brands use ir tag write about; do show $s light; done
+# The drawings, with values that the emulator pretends to feel
+feel() { adb emu sensor set "$1" "$2" > /dev/null; }
+down() { adb shell input swipe 500 1900 500 500 300; sleep 1; }
+drawings() {
+  show phone $1 "${2:-}"; down; shot $1-phone2; down; shot $1-phone3
+  feel acceleration 1:1.5:9.6; show accel $1 "${2:-}"; feel acceleration 1.2:9.7:0.5; sleep 3; shot $1-accel-up
+  feel acceleration 0:0:9.81; feel magnetic-field -22:0:-43; show compass $1 "${2:-}" # north to the left: it should say 90 degrees, east
+  feel gyroscope 0:0:0; show gyro $1 "${2:-}"; feel gyroscope 0.3:0.9:0.5; sleep 1; feel gyroscope 0:0:0; sleep 1; shot $1-gyro
+  feel light 300; show light $1 "${2:-}"; feel proximity 0; show near $1 "${2:-}"; feel proximity 5
+  feel pressure 1013.25; show air $1 "${2:-}"; for p in 1013.15 1013.05 1012.95 1012.90; do feel pressure $p; sleep 1; done; sleep 2; shot $1-air
+}
+drawings light
 # Walk through finding a remote
 show try light; tap "Send"; sleep 2; shot light-try-sent; tap "Yes, it reacted"; sleep 2; shot light-try-save; tap "Save"; sleep 2; shot light-try-saved
 tap "Volume up"; sleep 1; shot light-use-sent; tap "Numbers"; sleep 1; shot light-use-digits; tap "More"; sleep 1; shot light-use-more; tap "Change this remote"; sleep 2; shot light-use-edit
 adb shell cmd uimode night yes; sleep 2
-for s in phone use try tag brands write; do show $s dark; done
-show phone sv "--ez sv true"; show use sv "--ez sv true"
+for s in use try tag brands write; do show $s dark; done; drawings dark; drawings sv "--ez sv true"
+show use sv "--ez sv true"
 adb logcat -d | grep -E "FATAL|AndroidRuntime" | head -40 || true
 if adb logcat -d | grep -q "FATAL EXCEPTION"; then exit 1; fi
 adb shell pidof $ID

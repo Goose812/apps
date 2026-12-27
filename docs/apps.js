@@ -75,12 +75,12 @@ export const apps = [
     en: {
       line: 'See what your phone can do, and do it.',
       text: 'Shows what is built into the phone and lets you test it. Works as a remote for the TV on phones with an infrared transmitter, and reads and writes NFC tags. No account, no ads and no internet access.',
-      news: 'The first version. The phone can\'t hear whether the TV reacted, so the app asks you. Come back here for updates.',
+      news: 'My phone is calmer, with symbols and less text. The tests now draw what the phone feels: a compass, a spirit level, light, height and more.',
     },
     sv: {
       line: 'Se vad telefonen kan, och använd det.',
       text: 'Visar vad som finns inbyggt i telefonen och låter dig testa det. Blir fjärrkontroll till tv:n i telefoner med infraröd sändare, och läser och skriver NFC-taggar. Inget konto, ingen reklam och ingen internetåtkomst.',
-      news: 'Den första versionen. Telefonen kan inte höra om tv:n reagerade, så appen frågar dig. Titta här efter uppdateringar.',
+      news: 'Min telefon är lugnare, med symboler och mindre text. Testerna ritar nu det telefonen känner av: kompass, vattenpass, ljus, höjd och mer.',
     },
   },
 ];

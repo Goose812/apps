@@ -13,6 +13,7 @@ An Android app that answers "what can my phone actually do?" and then lets you d
 The reason for this app is that others don't say whether anything works. So:
 
 - "The phone reports it", "Tested and works", "Unknown until you try" and "Can't be checked" are kept apart (`phone/Features.kt`, `Sure`). Only a sign counts as tested: a value that changed, a tag that was read, or a person who said yes.
+- The drawings in the tests (`screens/Draw.kt`) show what the sensor says, evened out a little, with the plain value below. Their sums are in `phone/Sums.kt` and have tests. The compass says so when it is unsure or when something magnetic is near, and heights are "about".
 - Infrared only goes one way. The remote says "Sent", never "Done", and asks "Did the TV react?" when looking for a code.
 - No copying of bank cards, door tags or keys, and nothing that gets around a lock. The app asks a card if it is a bank card or passport and reads nothing else from it.
 - Air conditioners are left out: they send their whole state with every press, and half done would be worse than nothing.

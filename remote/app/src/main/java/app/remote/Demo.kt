@@ -13,7 +13,7 @@ object Demo {
         if (show != "empty") Remotes.save(Remote("demo", "Sony", tr("Living room", "Vardagsrum"), Kind.TV, "Sony", sony.keys))
         a.home(when (show) {
             "brands" -> Screen.Brands; "try" -> Screen.Try(Kind.TV, "Samsung"); "all" -> Screen.Try(Kind.TV, null); "use" -> Screen.Use("demo")
-            "ir" -> Screen.PartInfo("ir"); "accel" -> Screen.PartInfo("accel"); "write" -> Screen.Write; "about" -> Screen.About; else -> null
+            "write" -> Screen.Write; "about" -> Screen.About; else -> if (app.remote.phone.parts.any { it.id == show }) Screen.PartInfo(show) else null
         })
         a.tab = when (show) { "tag", "tags" -> Tab.TAGS; "phone" -> Tab.PHONE; else -> Tab.REMOTES }
     }
