@@ -44,7 +44,7 @@ export default {
   },
   row(c) {
     if (!c.native) return h`<p>${c.t('flightsAppText')}</p><p class="note">${!c.apple && h`<a class="link inline" href="${c.apk}">${c.t('download')}</a>. `}${c.link('https://adsb.lol/', c.t('openAdsb'))}</p>`;
-    const e = c.entry('planes'); return h`${e.data && h`<p>${c.t('planesN', { n: inside(c, FAR).length, km: FAR })}</p>`}${c.stamp('planes')}`;
+    const e = c.entry('planes'); return h`${e.data && h`<p>${c.t('planesN', { n: inside(c, FAR).length, km: FAR })}</p>`}${c.stamp('planes')}<p><a class="link inline" href="#/look">${c.t('lookUpTitle')}</a></p>`;
   },
   pick(c, id) { const p = list(c).find((x) => x.id === id); if (p) findRoute(c, p); },
   info(c, id) {

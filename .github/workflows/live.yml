@@ -29,11 +29,12 @@ jobs:
           KEYSTORE_FILE: ${{ runner.temp }}/dela.p12
         run: |
           echo "$KEYSTORE" | base64 -d > "$KEYSTORE_FILE"
-          (cd android && ./gradlew --no-daemon assembleRelease)
+          (cd android && ./gradlew --no-daemon testDebugUnitTest assembleRelease)
           rm "$KEYSTORE_FILE"
           cp android/app/build/outputs/apk/release/app-release.apk live.apk
           "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs live.apk
       - name: Publish
+        if: github.ref == 'refs/heads/main' # another branch can be built and tried without anyone getting it
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           gh release view live > /dev/null 2>&1 || gh release create live --latest=false --title Live

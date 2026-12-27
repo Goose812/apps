@@ -1,5 +1,5 @@
 // Turns the freshly made Android project into the app that capacitor.config.json names: version, icon, start screen and signing.
-import { readFileSync, writeFileSync, rmSync, readdirSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, readdirSync, cpSync, mkdirSync } from 'node:fs';
 
 const app = 'android/app/', res = `${app}src/main/res/`;
 const { appName, webDir } = JSON.parse(readFileSync('capacitor.config.json', 'utf8'));
@@ -50,8 +50,31 @@ change(`${res}values/styles.xml`, [[/<item name="android:background">@drawable\/
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>`]]);
 // The app sits at the top of its own address inside Android, so ../shared/ means /shared/ there.
 cpSync('../docs/shared', `${app}src/main/assets/public/shared`, { recursive: true });
-// Live may ask roughly where the phone is, and only after a tap in the app. Never the exact place.
-if (appName === 'Live') change(`${app}src/main/AndroidManifest.xml`, [[/<uses-permission android:name="android.permission.INTERNET" \/>/, `$&
+if (appName === 'Live') await live();
+/** Live has parts of its own in live/: notifications, a widget and a compass. It may ask roughly where the phone is, and only after a tap in the app. Never the exact place. */
+async function live() {
+  const home = 'java/io/github/goose812/live/';
+  change(`${app}src/main/AndroidManifest.xml`, [[/<uses-permission android:name="android.permission.INTERNET" \/>/, `$&
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-feature android:name="android.hardware.location" android:required="false" />`]]);
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />`],
+  [/<\/application>/, `    <service android:name=".Check" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
+        <receiver android:name=".Widget" android:label="Live" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
+        </receiver>
+    $&`]]);
+  cpSync('live/java', `${app}src/main/${home}`, { recursive: true });
+  cpSync('live/res', res, { recursive: true });
+  // What the phone shows before the widget is placed: the same layout with something in it.
+  const sample = { temp: '5°', sky: 'Mostly clear', place: 'Stockholm', aurora: 'Northern lights: fair chance', alert: 'No alerts in Sweden, 18:05' };
+  writeFileSync(`${res}layout/widget_preview.xml`, readFileSync('live/res/layout/widget.xml', 'utf8').replace(/android:id="@\+id\/(\w+)"([^>]*)/g, (all, id, rest) => (sample[id] ? `android:id="@+id/${id}"${rest.replace(/ android:text="[^"]*"/, '')} android:text="${sample[id]}"` : all).replace(/\/\s+(android:text="[^"]*")$/, ' $1 /')));
+  cpSync('live/test', `${app}src/test/${home}`, { recursive: true });
+  change(`${app}build.gradle`, [[/testImplementation "junit:junit:\$junitVersion"/, `$&\n    testImplementation "org.json:json:20250517"`]]);
+  mkdirSync(`${app}src/test/resources`, { recursive: true });
+  writeFileSync(`${app}src/test/resources/expected.json`, JSON.stringify(await (await import('./live/expected.mjs')).expected()));
+}
 console.log(`${appName} ${version}`);

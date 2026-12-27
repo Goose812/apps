@@ -2,7 +2,7 @@
 const CACHE = 'live';
 const FILES = ['../shared/design.css', '../shared/theme.js', '../shared/fonts/inter-400-700-latin.woff2',
   '../shared/fonts/space-grotesk-400-700-latin.woff2', '../shared/fonts/dm-mono-400-latin.woff2', './', 'index.html', 'style.css', 'app.js', 'core.js', 'astro.js', 'text.js', 'store.js', 'feed.js', 'sources.js', 'ui.js', 'map.js', 'map.json', 'bathing.json',
-  'topics/weather.js', 'topics/aurora.js', 'topics/alerts.js', 'topics/map.js', 'topics/sky.js', 'topics/power.js', 'layers/rain.js', 'layers/warnings.js', 'layers/quakes.js', 'layers/bathing.js', 'layers/ships.js', 'layers/planes.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'topics/weather.js', 'topics/aurora.js', 'topics/alerts.js', 'topics/map.js', 'topics/sky.js', 'topics/power.js', 'topics/look.js', 'phone.js', 'layers/rain.js', 'layers/warnings.js', 'layers/quakes.js', 'layers/bathing.js', 'layers/ships.js', 'layers/planes.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {

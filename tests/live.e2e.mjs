@@ -54,7 +54,7 @@ async function start({ app = false, saved = { place, recent: [place] }, keep = f
   script = (await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
     if (location.protocol.startsWith('http')) { const Real = Date, off = ${now} - Real.now(); globalThis.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } };
     ${keep ? '' : 'if (!sessionStorage.kept) { localStorage.clear(); sessionStorage.kept = 1; }'} ${saved && !keep ? `localStorage.setItem('live.v1', ${JSON.stringify(JSON.stringify(saved))});` : ''}
-    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener() {}, async nativePromise(plugin, method, o) { if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se', 'api.msb.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
+    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener(p, name, f) { (globalThis.heard ??= {})[p + name] = f; }, async nativePromise(plugin, method, o) { if (plugin === 'Live') { const n = globalThis.pretend ??= { notify: false, allowed: true, at: 0, failed: false }; (globalThis.toPhone ??= []).push([method, o]); if (method === 'alerts') { n.notify = o.on; n.at = Date.now(); } return method === 'look' ? { works: true, turn: 8 } : method === 'opened' ? { to: '' } : method === 'save' ? {} : { ...n }; } if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se', 'api.msb.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
   if (!keep) await b.js('sessionStorage.clear()').catch(() => {});
   asked = []; await b.goto(`live/?${Math.random()}`); await b.sleep(900);
 }
@@ -148,12 +148,27 @@ try {
     const calls = await b.js('askedNative.filter((u) => u.includes("api.adsb.lol")).length'); assert.ok(calls <= 2, `asked for planes ${calls} times`);
   });
   await step('app: news from the authorities', async () => { await go('#/alerts', 700); await has('From the authorities', 'Kraftiga explosioner i Serbien'); });
+  await step('app: notifications', async () => {
+    await has('Get a notification', 'waits longer', 'Alerts can come late'); await b.click('button', 'Turn on'); await b.sleep(200); await has('On for Västerbotten County', 'Last checked 19:2'); await b.click('button', 'Show an example');
+    const saved = await b.js("toPhone.filter((x) => x[0] === 'save').at(-1)[1]"); assert.deepEqual(saved.place, { name: 'Umeå', lat: 63.85, lon: 20.25, county: '24' }); assert.equal(saved.words.sky0, 'Clear'); assert.ok(Object.values(saved.words).every((x) => x && !x.includes('{'))); assert.ok(await b.js("toPhone.some((x) => x[0] === 'sample')")); await noSideScroll(); await b.shot('live-14-notices', true);
+    await b.js('pretend.at = 0; document.dispatchEvent(new Event("visibilitychange"))'); await b.sleep(200); await hasNot('Last checked', '\n0\n'); await b.js('pretend.at = Date.now()');
+    await b.js('pretend.at -= 5 * 3600e3; document.dispatchEvent(new Event("visibilitychange"))'); await b.sleep(200); await has("The phone hasn't let Live check since"); await b.js('pretend.allowed = false; document.dispatchEvent(new Event("visibilitychange"))'); await b.sleep(200); await has('switched off on this phone'); await b.click('button', 'Turn off'); await b.sleep(200); await has('Turn on');
+  });
+  await step('app: look up, and aim at a plane', async () => {
+    await go('#/look', 900); await has('planes in the sky around you', 'As seen from Umeå');
+    // The phone's back towards a compass direction and a height: its own axes (right, up, towards the eye) as east, north, up. The compass is 8 degrees off here.
+    const aim = (dir, up) => b.js(`(()=>{const R=Math.PI/180,a=(${dir}-8)*R,u=${up}*R,x=[Math.cos(a),-Math.sin(a),0],z=[-Math.sin(a)*Math.cos(u),-Math.cos(a)*Math.cos(u),-Math.sin(u)],y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];heard.Liveaim({m:[x[0],y[0],z[0],x[1],y[1],z[1],x[2],y[2],z[2]],sure:3})})()`);
+    const t = await b.js(`(async()=>{const core=await import('./core.js'),me={lat:63.85,lon:20.25},l=core.readPlanes(${JSON.stringify(answers['api.adsb.lol'])}).filter(p=>!p.ground&&p.height).map(p=>({km:core.distance(me,p),dir:core.bearing(me,p),p})).sort((a,b)=>a.km-b.km);return{...l[0],far:l.length}})()`), up = Math.atan2(t.p.height / 1000, t.km) * 180 / Math.PI;
+    await aim(t.dir, up); await b.sleep(1500); await has('Height', 'From you', t.p.call); await b.shot('live-14-look');
+    await aim(t.dir + 180, -60); await b.sleep(600); await has('Point the back of the phone'); await b.shot('live-14-look-away');
+    await go('#/map', 700); assert.deepEqual(await b.js("toPhone.filter((x) => x[0] === 'look').map((x) => x[1].on)"), [true, false]);
+  });
   await step('app: a good night', async () => { await go('#/aurora', 900); await has('Hour by hour tonight', 'chance', 'Look '); await noSideScroll(); await b.shot('live-14-good-night', true); });
 
   await b.scheme('dark');
   await step('Swedish and dark', async () => {
     await start({ app: true, saved: { place, recent: [], lang: 'sv' } }); await has('Väder', 'Norrsken', 'Larm', 'flygplan i närheten'); await b.shot('live-20-home-dark', true);
-    for (const [p, w] of [['weather', 'Kommande dygnet'], ['aurora', 'I natt'], ['alerts', 'Ersätter inte'], ['map', 'Regn'], ['sky', 'Månen'], ['power', 'Elområde'], ['settings', 'Källor'], ['install', 'Installera']]) { await go(`#/${p}`, 800); await has(w); await noSideScroll(); await b.shot(`live-21-${p}-dark`, p !== 'map'); }
+    for (const [p, w] of [['weather', 'Kommande dygnet'], ['aurora', 'I natt'], ['alerts', 'Ersätter inte'], ['map', 'Regn'], ['sky', 'Månen'], ['power', 'Elområde'], ['look', 'på himlen'], ['settings', 'Källor'], ['install', 'Installera']]) { await go(`#/${p}`, 800); await has(w); await noSideScroll(); await b.shot(`live-21-${p}-dark`, p !== 'map'); }
   });
   await step('small phone', async () => { await b.size(320, 640); for (const p of ['', 'weather', 'aurora', 'alerts', 'map', 'sky', 'power', 'place', 'settings', 'install']) { await go(`#/${p}`, 500); await noSideScroll(); await b.shot(`live-30-small-${p || 'home'}`); } });
   await step('computer', async () => { await b.size(1280, 800, 1); await b.scheme('light'); await go('#/'); await noSideScroll(); await b.shot('live-31-desktop'); await go('#/map', 900); await b.shot('live-31-desktop-map'); });

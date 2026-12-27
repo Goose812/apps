@@ -2,6 +2,7 @@
 // "No alerts" is only ever said right after Sveriges Radio has answered.
 import * as core from '../core.js';
 import * as maps from '../map.js';
+import * as phone from '../phone.js';
 import { h, icon } from '../ui.js';
 
 /** What can be said right now: active alerts, none, still asking, or unknown. */
@@ -19,6 +20,16 @@ const links = (c) => h`<div class="row gap"><a class="btn outline small" href="t
 
 const alertBox = (c, a) => h`<article class="alarm ${a.drill ? 'drill' : ''}"><p class="caps">${a.drill ? c.t('drill') : area(c, a)}</p><p>${a.text[c.lang] || c.t('noText')}</p>
   <p class="note">${c.t(a.updated ? 'changedAt' : 'sent', { t: c.moment(a.sent) })}${c.lang === 'en' && !a.english && a.text.en && h`. ${c.t('onlySwedish')}`}</p></article>`;
+
+/** Notifications, in the Android app and for places in Sweden. */
+function notices(c) {
+  const n = phone.notices; if (!c.native || !n || !c.place?.county) return '';
+  const button = (a, key, look = 'outline') => h`<button class="btn ${look} small" data-a="${a}">${c.t(key)}</button>`;
+  if (!n.notify) return h`<h2>${c.t('notices')}</h2><p>${c.t('noticesText')}</p><div class="row gap">${button('noticesOn', 'noticesOn', '')}</div><p class="note">${c.t('noticesNote')}</p>`;
+  const late = n.at > 0 && c.now - n.at > 3 * 3600e3;
+  return h`<h2>${c.t('notices')}</h2>${!n.allowed ? h`<p class="stamp bad">${c.t('noticesBlocked')}</p><div class="row gap">${button('noticesSettings', 'openSettings')}${button('noticesOff', 'turnOff')}</div>`
+    : h`<p>${c.t('noticesAreOn', { x: core.COUNTIES[c.place.county][c.lang === 'sv' ? 0 : 1] })} ${n.at > 0 && !late && c.t('lastCheck', { t: c.moment(n.at) })}</p>${late && h`<p class="stamp bad">${c.t('checkLate', { t: c.moment(n.at) })}</p>`}<div class="row gap">${button('noticesTry', 'noticesTry')}${button('noticesOff', 'turnOff')}</div>`}<p class="note">${c.t('noticesNote')}</p>`;
+}
 
 export default {
   id: 'alerts', title: 'alerts', tile: ['vma'], page: ['vma', 'news', 'police'],
@@ -41,9 +52,14 @@ export default {
     const row = (url, title, small) => h`<li><a class="item" href="${url}" target="_blank" rel="noopener"><span><strong>${title}</strong><small>${small}</small></span></a></li>`;
     return h`${top}${drills.map((a) => alertBox(c, a))}
       ${s.real.length > 0 && h`<canvas class="sweden" data-draw="sweden" role="img" aria-label="${c.t('alerts')}"></canvas>`}
-      <section class="notice"><h3>${c.t('official')}</h3><p>${c.t('officialText')}</p>${links(c)}</section>
+      <section class="notice"><h3>${c.t('official')}</h3><p>${c.t(c.native ? 'officialApp' : 'officialText')}</p>${links(c)}</section>
+      ${notices(c)}
       <h2>${c.t('news')}</h2>${!c.native ? h`<p class="muted">${c.t('newsApp')}</p>` : h`${news.data && h`<p class="muted">${c.t('newsNote')}</p>${news.data.length ? h`<ul class="list">${news.data.slice(0, 8).map((x) => row(x.url, x.title, x.at && c.moment(x.at)))}</ul>` : c.fresh('news') && h`<p>${c.t('noNews')}</p>`}`}${c.stamp('news')}`}
       ${county && h`<h2>${c.t('police')}</h2>${police.data && h`<p class="muted">${c.t('policeNote', { x: county })}</p>${police.data.length ? h`<ul class="list">${police.data.slice(0, 5).map((x) => row(x.url, `${x.type}, ${x.town}`, x.at && c.moment(x.at)))}</ul>` : c.fresh('police') && h`<p>${c.t('noPolice')}</p>`}`}${c.stamp('police')}`}`;
+  },
+
+  actions: {
+    noticesOn() { phone.switchNotices(true); }, noticesOff() { phone.switchNotices(false); }, noticesTry() { phone.sample(); }, noticesSettings() { phone.settings(); },
   },
 
   draw(c, root) {

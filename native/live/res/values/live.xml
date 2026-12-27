@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_back">#FFFFFF</color><color name="w_text">#0B0B0C</color><color name="w_muted">#5A5D66</color><color name="w_alarm">#C4161C</color>
+    <dimen name="w_corner">4dp</dimen>
+    <string name="widget_text">Weather, northern lights and any alert</string>
+    <string name="widget_empty">Open Live and choose a place</string>
+</resources>

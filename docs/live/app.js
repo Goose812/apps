@@ -6,17 +6,20 @@ import { sources } from './sources.js';
 import { texts } from './text.js';
 import { h, icon } from './ui.js';
 import { setTheme, onSystemTheme } from '../shared/theme.js';
-import weather from './topics/weather.js';
+import * as phone from './phone.js';
+import weather, { word } from './topics/weather.js';
 import aurora from './topics/aurora.js';
 import alerts, { status, headline } from './topics/alerts.js';
 import map from './topics/map.js';
 import sky from './topics/sky.js';
 import power from './topics/power.js';
+import look from './topics/look.js';
 
 // What the first screen shows, in order. A new topic is one more file in topics/ and its name here.
 //   title, place (needs one), tile and page (the sources each uses, or a function that says), card(c) for the first screen, view(c) for its own page,
 //   draw(c, root) for its canvases, shown(c) when it isn't for every place, redraw(c) when it can paint without a new page
 const topics = [weather, aurora, alerts, map, sky, power];
+const pages = [...topics, look]; // has a page but no place on the first screen
 
 /* ── Basics ─────────────────────────────────────────────────── */
 
@@ -53,7 +56,7 @@ function spot() {
   if (standing.from !== state.place || standing.area !== state.area) standing = { from: state.place, area: state.area, place: { ...state.place, area: state.area ?? core.powerArea(state.place) } };
   return standing.place;
 }
-const now = () => topics.find((x) => x.id === where());
+const now = () => pages.find((x) => x.id === where());
 const redraw = () => { const x = now(); if (x?.redraw) x.redraw(context()); else if (where() === '') render(); };
 const listOf = (v, c) => (typeof v === 'function' ? v(c) : v);
 const onHome = (c) => topics.filter((x) => !state.hidden.includes(x.id) && (c.place || !x.place) && (!x.shown || x.shown(c)));
@@ -83,7 +86,7 @@ function toast(text) {
 
 /* ── Screens ────────────────────────────────────────────────── */
 
-const top = (back, right) => h`<header class="top">${back ? h`<a href="#/">${icon.back}${t('back')}</a>` : h`<span class="brand">Live</span>`}<nav>${right}</nav></header>`;
+const top = (back, right) => h`<header class="top">${back ? h`<a href="${typeof back === 'string' ? back : '#/'}">${icon.back}${t('back')}</a>` : h`<span class="brand">Live</span>`}<nav>${right}</nav></header>`;
 const titleOf = (x, c) => t(typeof x.title === 'function' ? x.title(c) : x.title);
 const segment = (action, options, current) => h`<div class="segment" role="group">${options.map(([v, label]) => h`<button type="button" data-a="${action}" data-v="${v}" aria-pressed="${String(v === current)}">${label}</button>`)}</div>`;
 
@@ -99,7 +102,7 @@ function home(c) {
 
 function topicPage(x, c) {
   if (x.place && !c.place) return h`${top(true)}<main><div class="hero"><h1>${titleOf(x, c)}</h1></div><a class="btn" href="#/place">${t('choosePlace')}</a></main>`;
-  return h`${top(true, h`<span class="here">${titleOf(x, c)}${c.place && x.place && h`<small>${c.place.name}</small>`}</span>`)}<main class="${x.full ? 'full' : ''}">${x.view(c)}</main>`;
+  return h`${top(x.back ?? true, h`<span class="here">${titleOf(x, c)}${c.place && x.place && h`<small>${c.place.name}</small>`}</span>`)}<main class="${x.full ? 'full' : ''}">${x.view(c)}</main>`;
 }
 
 const results = () => h`${finder.note && h`<p class="note">${finder.note}</p>`}${finder.list && h`<ul class="list">${finder.list.map((p, i) => h`<li><button class="item" data-a="found" data-v="${i}"><span><strong>${p.name}</strong><small>${p.where}</small></span></button></li>`)}</ul>`}`;
@@ -131,8 +134,8 @@ function settingsPage() {
     <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska']], state.lang)}
     <p class="label field">${t('appearance')}</p>${segment('theme', [['auto', t('auto')], ['light', t('lightMode')], ['dark', t('darkMode')]], state.theme)}
     <p class="label field">${t('firstScreen')}</p><div class="chips" role="group">${topics.map((x) => h`<button data-a="tile" data-v="${x.id}" aria-pressed="${String(!state.hidden.includes(x.id))}">${titleOf(x, context())}</button>`)}</div><p class="note">${t('firstScreenNote')}</p>
-    <div class="stack"><a class="link" href="#/place">${t('choosePlace')}</a>${!installed() && h`<a class="link" href="#/install">${t('putOnPhone')}</a>`}</div>
-    <h2>${t('official')}</h2><p class="muted">${t('officialText')}</p>
+    <div class="stack">${native && state.place && h`<button class="link" data-a="widget">${t('addWidget')}</button>`}<a class="link" href="#/place">${t('choosePlace')}</a>${!installed() && h`<a class="link" href="#/install">${t('putOnPhone')}</a>`}</div>
+    <h2>${t('official')}</h2><p class="muted">${t(native ? 'officialApp' : 'officialText')}</p>
     <h2>${t('sources')}</h2><p class="muted">${t('sourcesText')}</p><ul class="credits">${list.map(([url, key, note]) => h`<li>${link(url, t(key))}${note && h`<small>${note}</small>`}</li>`)}</ul></main>`;
 }
 
@@ -141,7 +144,7 @@ function settingsPage() {
 const where = () => { const a = location.hash.split('/')[1] || ''; return a === 'flights' ? 'map' : a; }; // its old name
 let last = '';
 function render() {
-  const a = where(), c = context(), topic = topics.find((x) => x.id === a), root = $('#app');
+  const a = where(), c = context(), topic = pages.find((x) => x.id === a), root = $('#app');
   document.documentElement.lang = state.lang;
   const theme = setTheme(state.theme);
   native?.nativePromise('SystemBars', 'setStyle', { style: theme.toUpperCase() }); // clock and battery readable
@@ -152,6 +155,7 @@ function render() {
     for (const d of root.querySelectorAll('details[data-k]')) d.open = opened.has(d.dataset.k);
     if (key) root.querySelector(key)?.focus({ preventScroll: true });
   }
+  phone.tell(state, t, (code) => word({ t }, code));
   if (!maps.ready()) maps.load().then(() => { fixCounty(); render(); }, () => {});
   for (const x of topic ? [topic] : a === '' ? onHome(c) : []) x.draw(c, topic ? root : root.querySelector(`.tile[href="#/${x.id}"]`));
 }
@@ -197,6 +201,7 @@ const actions = {
   found({ v }) { choose(finder.list[v]); },
   recent({ v }) { choose(state.recent[v]); },
   tile({ v }) { state.hidden = state.hidden.includes(v) ? state.hidden.filter((x) => x !== v) : [...state.hidden, v]; store.save(state); render(); },
+  widget() { phone.addWidget().then((ok) => { if (!ok) toast(t('widgetByHand')); }); },
   copyLink() { navigator.clipboard.writeText(location.href).then(() => toast(t('copied')), () => toast(location.href)); },
   locate() {
     const say = (text) => { const el = $('#geo'); if (el) el.textContent = text; };
@@ -232,19 +237,20 @@ for (const type of ['pointermove', 'pointerdown']) document.addEventListener(typ
 
 let shown = location.hash;
 addEventListener('hashchange', () => { render(); if (location.hash !== shown) scrollTo(0, 0); shown = location.hash; refresh(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); refresh(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { phone.refresh(); render(); refresh(); } });
 addEventListener('online', refresh);
-let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width || where() === 'map') { width = innerWidth; render(); } });
+let width = innerWidth; addEventListener('resize', () => { if (innerWidth !== width || ['map', 'look'].includes(where())) { width = innerWidth; render(); } });
 onSystemTheme(render);
 
 feed.begin({ native, changed(id) { map.news(id, context()); if (!['place', 'settings', 'install'].includes(where())) render(); } });
+phone.begin({ native, changed() { if (['alerts', 'look'].includes(where())) render(); } });
 fixCounty(); render(); refresh();
 document.fonts?.ready.then(render);
 setInterval(refresh, 5000);
 setInterval(() => { if (!document.hidden && where() !== 'place') render(); }, 60000); // so nothing old is shown as new
 
 if (native) {
-  native.addListener('App', 'backButton', () => { if (where() === '') native.nativePromise('App', 'minimizeApp', {}); else location.hash = '#/'; });
+  native.addListener('App', 'backButton', () => { if (where() === '') native.nativePromise('App', 'minimizeApp', {}); else location.hash = now()?.back ?? '#/'; });
   const version = async (url) => (await (await fetch(url, { cache: 'no-store' })).json()).version;
   Promise.all([version('https://goose812.github.io/apps/live/version.json'), version('version.json')]).then(([theirs, mine]) => {
     if (theirs.localeCompare(mine, 'en', { numeric: true }) > 0) { newer = theirs; render(); }

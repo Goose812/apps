@@ -5,7 +5,7 @@ import { when } from '../layers/warnings.js';
 import { h, weatherIcon, levelIcon, dayCurve } from '../ui.js';
 
 const WORD = { fog: 'fogSky', rain: 'rainSky', snow: 'snowSky' };
-const word = (c, code) => { const s = core.sky(code); return c.t(WORD[s] ?? s); };
+export const word = (c, code) => { const s = core.sky(code); return c.t(WORD[s] ?? s); };
 const next = (c, w) => { const x = core.change(w.hours, c.now); return x ? c.t(x.kind, { t: x.at && c.clock(x.at, w.zone) }) : ''; };
 
 export function hourList(c, w) {
