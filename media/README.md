@@ -38,6 +38,10 @@ GitHub Actions (`.github/workflows/media.yml`) tests, builds and signs on every 
 
 New version: raise the number and date in `../docs/media/version.json`.
 
+## Look
+
+The colours, fonts, corners and sizes in `ui/Theme.kt` are a copy of `../docs/shared/design.css`, with the same names, and `ui/Kit.kt` draws the buttons, fields, chips and tabs from them. When the CSS changes, change those two by hand. The fonts in `res/font/` are the ones in `../docs/shared/fonts/`, unpacked from woff2 to ttf; their licences (OFL) are in `assets/licences/`.
+
 ## How it is built
 
 - Kotlin, Jetpack Compose, Media3 (video), PdfBox-Android (PDF), Coil (thumbnails). No server, no analytics.

@@ -37,9 +37,9 @@ fun iconOf(i: Item): ImageVector = when (i.kind) { Kind.IMAGE -> Ic.photo; Kind.
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun FileRow(i: Item, picked: Boolean, onLong: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null, onClick: () -> Unit) =
-    Row(Modifier.fillMaxWidth().background(if (picked) Ark.raised else Ark.bg).combinedClickable(onLongClick = onLong, onClick = onClick).padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().background(if (picked) Ark.surface2 else Ark.bg).combinedClickable(onLongClick = onLong, onClick = onClick).padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
         if (i.visual) Pic(i, Modifier.size(44.dp), px = 160) else Box(Modifier.size(44.dp).background(Ark.surface), Alignment.Center) { Icn(if (picked) Ic.check else iconOf(i), null) }
-        Spacer(Modifier.width(16.dp)); Column(Modifier.weight(1f)) { Txt(i.name, maxLines = 1); Txt("${i.size.asSize()}  ${dayName(Instant.ofEpochMilli(i.date).atZone(ZoneId.systemDefault()).toLocalDate())}", style = Type.small, color = Ark.inkSoft) }
+        Spacer(Modifier.width(16.dp)); Column(Modifier.weight(1f)) { Txt(i.name, maxLines = 1); Txt("${i.size.asSize()}  ${dayName(Instant.ofEpochMilli(i.date).atZone(ZoneId.systemDefault()).toLocalDate())}", style = Type.small, color = Ark.muted) }
         if (trailing != null) trailing()
     }
 
@@ -77,8 +77,8 @@ private fun Browser(sel: Selection) {
         val l = list
         if (l != null && l.isEmpty()) item { Empty("This folder is empty", "Files you save here show up in this list.") }
         items(l.orEmpty(), key = { it.path }) { f ->
-            if (f.isDirectory) Row(Modifier.fillMaxWidth().combinedClickable(onLongClick = { menu = f }) { path = f.path }.padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(44.dp).background(Ark.surface), Alignment.Center) { Icn(Ic.folder, null) }; Spacer(Modifier.width(16.dp)); Txt(f.name, Modifier.weight(1f), maxLines = 1); Icn(Ic.next, null, size = 18.dp, tint = Ark.inkFaint) }
-            else { val i = remember(f, lib) { lib?.firstOrNull { it.path == f.path } ?: itemOf(f) }; FileRow(i, sel.has(i), { sel.toggle(i) }, { IconBtn(Ic.more, "More for ${f.name}", tint = Ark.inkSoft) { menu = f } }) { if (sel.on) sel.toggle(i) else nav.open(i, l!!.filter { it.isFile }.map { itemOf(it) }) } }
+            if (f.isDirectory) Row(Modifier.fillMaxWidth().combinedClickable(onLongClick = { menu = f }) { path = f.path }.padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(44.dp).background(Ark.surface), Alignment.Center) { Icn(Ic.folder, null) }; Spacer(Modifier.width(16.dp)); Txt(f.name, Modifier.weight(1f), maxLines = 1); Icn(Ic.next, null, size = 18.dp, tint = Ark.muted) }
+            else { val i = remember(f, lib) { lib?.firstOrNull { it.path == f.path } ?: itemOf(f) }; FileRow(i, sel.has(i), { sel.toggle(i) }, { IconBtn(Ic.more, "More for ${f.name}", tint = Ark.muted) { menu = f } }) { if (sel.on) sel.toggle(i) else nav.open(i, l!!.filter { it.isFile }.map { itemOf(it) }) } }
         }
     }
     menu?.let { f -> Sheet(f.name, { menu = null }) {

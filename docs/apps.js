@@ -21,12 +21,12 @@ export const apps = [
     en: {
       line: 'Photos, videos and PDFs, all in one.',
       text: 'Browse, edit, convert and shrink files right on the phone. Makes a video small enough for the chat app you send it with. No account, no ads and no internet access.',
-      news: 'First version. Come back here for updates: the app has no internet access, so it can\'t tell you about them.',
+      news: 'The same new look as the other apps, with pink as its own colour. Come back here for updates: the app has no internet access, so it can\'t tell you about them.',
     },
     sv: {
       line: 'Bilder, filmer och PDF:er på ett ställe.',
       text: 'Bläddra, redigera, konvertera och krymp filer direkt i telefonen. Gör en film lagom stor för chattappen du skickar den med. Inget konto, ingen reklam och ingen internetåtkomst. Appen är på engelska.',
-      news: 'Första versionen. Titta här efter uppdateringar: appen har ingen internetåtkomst och kan inte säga till själv.',
+      news: 'Samma nya utseende som de andra apparna, med rosa som egen färg. Titta här efter uppdateringar: appen har ingen internetåtkomst och kan inte säga till själv.',
     },
   },
 ];

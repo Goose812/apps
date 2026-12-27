@@ -96,7 +96,7 @@ fun Viewer(start: List<Item>, index: Int) {
         }
         AnimatedVisibility(ui, Modifier.align(Alignment.TopCenter), enter = fadeIn(), exit = fadeOut()) {
             Row(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xAA000000), Color.Transparent))).statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconBtn(Ic.back, "Back") { nav.back() }; Column(Modifier.weight(1f)) { val t = Instant.ofEpochMilli(i.date).atZone(ZoneId.systemDefault()); Txt(dayName(t.toLocalDate()), style = Type.small); Txt(t.format(DateTimeFormatter.ofPattern("HH:mm")), style = Type.micro, color = Ark.inkSoft) }
+                IconBtn(Ic.back, "Back") { nav.back() }; Column(Modifier.weight(1f)) { val t = Instant.ofEpochMilli(i.date).atZone(ZoneId.systemDefault()); Txt(dayName(t.toLocalDate()), style = Type.small); Txt(t.format(DateTimeFormatter.ofPattern("HH:mm")), style = Type.micro, color = Ark.muted) }
                 if (!vault && i.id != 0L) IconBtn(Ic.heart, if (i.favorite) "Remove from favourites" else "Add to favourites", tint = if (i.favorite) Color(0xFFFF6B5E) else Color.White) { scope.launch { Library.setFavorite(listOf(i), !i.favorite) } }
                 IconBtn(Ic.info, "Details") { info = true }
             }
@@ -148,7 +148,7 @@ private fun PhotoPage(i: Item, tap: () -> Unit, onZoom: (Boolean) -> Unit) {
             tile?.let { (b, r) -> drawImage(b, IntOffset.Zero, IntSize(b.width, b.height), IntOffset(r.left.toInt(), r.top.toInt()), IntSize((r.width + .5f).toInt(), (r.height + .5f).toInt()), filterQuality = FilterQuality.Medium) }
         }
     }
-    if (c == null) Box(Modifier.fillMaxSize(), Alignment.Center) { if (failed) Txt("This picture cannot be opened", color = Ark.inkSoft) else Pic(i, Modifier.fillMaxSize().background(Color.Black), ContentScale.Fit) }
+    if (c == null) Box(Modifier.fillMaxSize(), Alignment.Center) { if (failed) Txt("This picture cannot be opened", color = Ark.muted) else Pic(i, Modifier.fillMaxSize().background(Color.Black), ContentScale.Fit) }
 }
 private fun Offset.isSpecified() = !x.isNaN() && !y.isNaN()
 
@@ -183,7 +183,7 @@ private fun VideoPage(i: Item, active: Boolean, ui: Boolean, tap: () -> Unit) {
     DisposableEffect(p) { val l = object : Player.Listener { override fun onIsPlayingChanged(b: Boolean) { on = b }; override fun onPlayerError(e: androidx.media3.common.PlaybackException) { err = if (Jobs.running.isNotEmpty()) "The phone is busy saving a file. Try again when it is done." else "This video cannot be played on this phone" } }; p.addListener(l); p.playWhenReady = true; onDispose { p.removeListener(l) } }
     Box(Modifier.fillMaxSize()) {
         VideoSurface(p, Modifier.fillMaxSize()); Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures(onDoubleTap = { o -> p.seekTo((p.currentPosition + if (o.x > size.width / 2) 10_000 else -10_000).coerceIn(0, p.duration.coerceAtLeast(0))) }) { tap() } })
-        err?.let { Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) { Txt(it, color = Ark.inkSoft); Spacer(Modifier.height(16.dp)); PillOutline("Try again") { err = null; p.prepare(); p.play() } } }
+        err?.let { Column(Modifier.align(Alignment.Center).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) { Txt(it, color = Ark.muted); Spacer(Modifier.height(16.dp)); PillOutline("Try again") { err = null; p.prepare(); p.play() } } }
         AnimatedVisibility(ui, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut()) { Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 72.dp).background(Color(0xCC000000)).padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) { IconBtn(if (on) Ic.pause else Ic.play, if (on) "Pause" else "Play") { if (on) p.pause() else { if (p.playbackState == Player.STATE_ENDED) p.seekTo(0); p.play() } }; Scrubber(p, Modifier.weight(1f)) } }
     }
 }
@@ -193,11 +193,11 @@ fun position(p: Player, every: Long = 33): Long { var t by remember(p) { mutable
 
 @Composable
 fun Scrubber(p: Player, modifier: Modifier = Modifier) {
-    val t = position(p); val d = p.duration.coerceAtLeast(1); var drag by remember { mutableStateOf<Float?>(null) }; val f = drag ?: (t.toFloat() / d).coerceIn(0f, 1f); val ink = Ark.ink; val line = Ark.line
+    val t = position(p); val d = p.duration.coerceAtLeast(1); var drag by remember { mutableStateOf<Float?>(null) }; val f = drag ?: (t.toFloat() / d).coerceIn(0f, 1f); val ink = Ark.text; val line = Ark.lineStrong; val acc = Ark.accent
     Row(modifier, verticalAlignment = Alignment.CenterVertically) { Txt((f * d).toLong().asTime(), style = Type.digits)
         Canvas(Modifier.weight(1f).height(48.dp).padding(horizontal = 12.dp).semantics { contentDescription = "Position" }.pointerInput(p) { detectTapGestures { p.seekTo((it.x / size.width * p.duration).toLong()) } }.pointerInput(p) { detectHorizontalDragGestures(onDragStart = { drag = (it.x / size.width).coerceIn(0f, 1f) }, onDragEnd = { drag = null }, onDragCancel = { drag = null }) { c, _ -> c.consume(); drag = (c.position.x / size.width).coerceIn(0f, 1f).also { p.seekTo((it * p.duration).toLong()) } } }) {
-            val y = size.height / 2; drawLine(line, Offset(0f, y), Offset(size.width, y), 2.dp.toPx()); drawLine(ink, Offset(0f, y), Offset(size.width * f, y), 2.dp.toPx()); drawCircle(ink, 6.dp.toPx(), Offset(size.width * f, y)) }
-        Txt(d.asTime(), style = Type.digits, color = Ark.inkSoft) }
+            val y = size.height / 2; drawLine(line, Offset(0f, y), Offset(size.width, y), 2.dp.toPx()); drawLine(acc, Offset(0f, y), Offset(size.width * f, y), 3.dp.toPx()); drawRoundRect(ink, Offset(size.width * f - 4.dp.toPx(), y - 9.dp.toPx()), androidx.compose.ui.geometry.Size(8.dp.toPx(), 18.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(2.dp.toPx())) }
+        Txt(d.asTime(), style = Type.digits, color = Ark.muted) }
 }
 
 @Composable
@@ -207,9 +207,9 @@ private fun Details(i: Item, close: () -> Unit) {
         runCatching { if (i.kind == Kind.VIDEO) { val v = Video.info(i); r += "Resolution" to "${v.width} × ${v.height}, ${"%.4g".format(Locale.US, v.fps)} fps${if (v.hdr) ", HDR" else ""}"; r += "Length" to v.durationMs.asTime(true); r += "Format" to "${v.codec.substringAfter('/').uppercase()}, ${"%.1f".format(Locale.US, v.bitrate / 1e6)} Mbit/s"; r += "Sound" to if (v.audio) v.audioCodec.substringAfter('/') else "None" }
             else { val (w, h) = Images.size(i); r += "Resolution" to "$w × $h, ${"%.1f".format(Locale.US, w.toDouble() * h / 1e6)} MP"; if (i.vaultId == null) { val f = Images.facts(i.file); r += f.rows; place = f.place } } }
         if (i.vaultId == null) r += "Folder" to i.folderPath.removePrefix(Library.root.path + "/"); rows = r } }
-    Sheet(i.name, close) { rows.forEach { (a, b) -> Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) { Txt(a, Modifier.width(112.dp), color = Ark.inkSoft); Txt(b, Modifier.weight(1f)) } }
+    Sheet(i.name, close) { rows.forEach { (a, b) -> Row(Modifier.fillMaxWidth().padding(vertical = 8.dp)) { Txt(a, Modifier.width(112.dp), color = Ark.muted); Txt(b, Modifier.weight(1f)) } }
         place?.let { (la, lo) -> Row2(Ic.info, "Show place on a map", "Opens your map app") { runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$la,$lo?q=$la,$lo"))) } } }
         if (i.vaultId == null) { Row2(Ic.edit, "Rename") { name = true }; Row2(Ic.share, "Open with another app") { close(); ShareFit.openWith(c, i.file) }; if (i.kind == Kind.IMAGE) Row2(Ic.photo, "Use as wallpaper or contact photo") { runCatching { c.startActivity(Intent.createChooser(Intent(Intent.ACTION_ATTACH_DATA).setDataAndType(ShareFit.uri(i.file), i.mime).putExtra("mimeType", i.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null)) } } }
-        err?.let { Txt(it, color = Ark.danger) } }
+        err?.let { Txt(it, color = Ark.minus) } }
     if (name) Ask("Rename", "Name", i.name, onClose = { name = false }) { n -> scope.launch { runCatching { Library.rename(i.file, n) }.onSuccess { close() }.onFailure { err = Jobs.explain(it) } } }
 }

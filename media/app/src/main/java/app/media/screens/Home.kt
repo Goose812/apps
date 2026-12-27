@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -50,9 +51,9 @@ fun Home() = Column(Modifier.fillMaxSize().statusBarsPadding()) {
     Box(Modifier.weight(1f)) { when (HomeState.tab) { HomeTab.GALLERY -> Gallery(); HomeTab.FILES -> FilesHome(); HomeTab.TOOLS -> Tools(); HomeTab.VAULT -> VaultScreen() } }
     Hair()
     Row(Modifier.fillMaxWidth().background(Ark.bg).navigationBarsPadding().height(64.dp)) {
-        for (t in HomeTab.entries) { val on = t == HomeState.tab
-            Column(Modifier.weight(1f).fillMaxHeight().clickable { HomeState.tab = t }.semantics { contentDescription = t.label + if (on) ", selected" else "" }, Arrangement.Center, Alignment.CenterHorizontally) {
-                val c = if (on) Ark.ink else Ark.inkFaint
+        for (t in HomeTab.entries) { val on = t == HomeState.tab; val acc = Ark.accent
+            Column(Modifier.weight(1f).fillMaxHeight().clickable { HomeState.tab = t }.semantics { contentDescription = t.label + if (on) ", selected" else "" }.drawBehind { if (on) drawRect(acc, size = size.copy(height = 2.dp.toPx())) }, Arrangement.Center, Alignment.CenterHorizontally) {
+                val c = if (on) Ark.text else Ark.muted
                 Icn(when (t) { HomeTab.GALLERY -> Ic.photo; HomeTab.FILES -> Ic.folder; HomeTab.TOOLS -> Ic.tools; HomeTab.VAULT -> if (Vault.open) Ic.unlock else Ic.lock }, null, tint = c)
                 Spacer(Modifier.height(4.dp)); Txt(t.label, style = Type.micro, color = c)
             }
@@ -62,16 +63,16 @@ fun Home() = Column(Modifier.fillMaxSize().statusBarsPadding()) {
 
 @Composable
 fun Pic(i: Item, modifier: Modifier = Modifier, scale: ContentScale = ContentScale.Crop, px: Int = 384) =
-    AsyncImage(Thumb(i, px), i.name, modifier.background(Ark.raised), contentScale = scale)
+    AsyncImage(Thumb(i, px), i.name, modifier.background(Ark.surface2), contentScale = scale)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun Cell(i: Item, picked: Boolean, selecting: Boolean, onLong: () -> Unit, onClick: () -> Unit) = Box(Modifier.aspectRatio(1f).combinedClickable(onLongClick = onLong, onClick = onClick).semantics { contentDescription = i.name + if (picked) ", selected" else "" }) {
     Pic(i, Modifier.fillMaxSize().then(if (picked) Modifier.padding(10.dp) else Modifier))
-    if (i.kind == Kind.VIDEO) Row(Modifier.align(Alignment.BottomEnd).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000)))).padding(6.dp), Arrangement.End) { Txt(i.duration.asTime(), style = Type.micro, color = Color.White) }
+    if (i.kind == Kind.VIDEO && !picked) Row(Modifier.align(Alignment.BottomEnd).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000)))).padding(6.dp), Arrangement.End) { Txt(i.duration.asTime(), style = Type.digitsMicro, color = Color.White) }
     if (i.favorite) Icn(Ic.heart, "Favourite", Modifier.align(Alignment.BottomStart).padding(6.dp), 14.dp, Color.White)
     if (i.ext in Kinds.rawExt) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).background(Color(0x99000000)).padding(4.dp, 1.dp)) { Txt("RAW", style = Type.micro, color = Color.White) }
-    if (selecting) Box(Modifier.align(Alignment.TopStart).padding(8.dp).size(24.dp).clip(CircleShape).background(if (picked) Ark.ink else Color(0x66000000)).border(1.5.dp, Color.White, CircleShape), Alignment.Center) { if (picked) Icn(Ic.check, null, size = 14.dp, tint = Ark.inverse) }
+    if (selecting) Box(Modifier.align(Alignment.TopStart).padding(8.dp).size(24.dp).clip(RS).background(if (picked) Ark.accent else Color(0x66000000)).border(1.dp, if (picked) Ark.accent else Color.White, RS), Alignment.Center) { if (picked) Icn(Ic.check, null, size = 14.dp, tint = Ark.onAccent) }
 }
 
 private fun dayOf(ms: Long) = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate()
@@ -110,8 +111,8 @@ fun PhotoGrid(items: List<Item>, sel: Selection, state: LazyGridState = remember
             val rows = remember(groups) { var n = if (header != null) 1 else 0; groups.map { g -> (n to g.first).also { n += g.second.size + 1 } } }
             val f = drag ?: (state.firstVisibleItemIndex.toFloat() / (items.size + groups.size).coerceAtLeast(1)); val hh = 56.dp
             if (state.isScrollInProgress || drag != null) Row(Modifier.align(Alignment.TopEnd).offset { androidx.compose.ui.unit.IntOffset(0, (f.coerceIn(0f, 1f) * (h - 160.dp.toPx())).toInt()) }, verticalAlignment = Alignment.CenterVertically) {
-                if (drag != null) { val at = rows.lastOrNull { it.first <= f * (items.size + groups.size) }?.second; if (at != null) Box(Modifier.background(Ark.ink).padding(12.dp, 6.dp)) { Txt(at.format(DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH)), style = Type.small, color = Ark.inverse) } }
-                Box(Modifier.size(28.dp, hh).pointerInput(items) { detectVerticalDragGestures(onDragStart = { drag = f }, onDragEnd = { drag = null }, onDragCancel = { drag = null }) { c, dy -> c.consume(); drag = ((drag ?: 0f) + dy / (h - 160.dp.toPx())).coerceIn(0f, 1f); scope.launch { state.scrollToItem(((drag ?: 0f) * (items.size + groups.size)).toInt()) } } }, Alignment.CenterEnd) { Box(Modifier.padding(end = 4.dp).size(4.dp, 40.dp).clip(CircleShape).background(Ark.ink)) }
+                if (drag != null) { val at = rows.lastOrNull { it.first <= f * (items.size + groups.size) }?.second; if (at != null) Box(Modifier.background(Ark.text).padding(12.dp, 6.dp)) { Txt(at.format(DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH)), style = Type.small, color = Ark.bg) } }
+                Box(Modifier.size(28.dp, hh).pointerInput(items) { detectVerticalDragGestures(onDragStart = { drag = f }, onDragEnd = { drag = null }, onDragCancel = { drag = null }) { c, dy -> c.consume(); drag = ((drag ?: 0f) + dy / (h - 160.dp.toPx())).coerceIn(0f, 1f); scope.launch { state.scrollToItem(((drag ?: 0f) * (items.size + groups.size)).toInt()) } } }, Alignment.CenterEnd) { Box(Modifier.padding(end = 4.dp).size(4.dp, 40.dp).clip(RS).background(if (drag != null) Ark.accent else Ark.lineStrong)) }
             }
         }
     }
@@ -146,7 +147,7 @@ fun Gallery() {
 fun Albums(media: List<Item>) {
     val nav = LocalNav.current; val albums = remember(media) { media.groupBy { it.folderPath }.toList().sortedWith(compareByDescending<Pair<String, List<Item>>> { it.first.endsWith("/DCIM/Camera") }.thenByDescending { it.second.size }) }
     LazyVerticalGrid(GridCells.Adaptive(150.dp), contentPadding = PaddingValues(16.dp, 16.dp, 16.dp, 96.dp), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        items(albums, key = { it.first }) { (p, l) -> Column(Modifier.clickable { nav.go(Screen.Folder(p)) }) { Pic(l[0], Modifier.fillMaxWidth().aspectRatio(1f), px = 512); Spacer(Modifier.height(10.dp)); Txt(l[0].folder, style = Type.heading, maxLines = 1); Txt("${l.size}", style = Type.small, color = Ark.inkSoft) } }
+        items(albums, key = { it.first }) { (p, l) -> Column(Modifier.clickable { nav.go(Screen.Folder(p)) }) { Pic(l[0], Modifier.fillMaxWidth().aspectRatio(1f), px = 512); Spacer(Modifier.height(10.dp)); Txt(l[0].folder, style = Type.heading, maxLines = 1); Txt("${l.size}", style = Type.small, color = Ark.muted) } }
     }
 }
 
@@ -191,7 +192,7 @@ fun transfer(l: List<Item>, to: String, move: Boolean) = Jobs.run(if (move) "Mov
 fun JobBar(modifier: Modifier = Modifier) {
     val nav = LocalNav.current; val shown = Jobs.list.filter { it.state != Job.State.CANCELLED && !(it.state == Job.State.DONE && it.results.isEmpty()) }; val full = nav.top is Screen.EditPhoto || nav.top is Screen.EditVideo || nav.top is Screen.EditProject || nav.top is Screen.View
     Column(modifier.navigationBarsPadding().padding(bottom = if (nav.top is Screen.Home) 76.dp else if (full) 12.dp else 12.dp).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
-        for (j in shown.take(3)) key(j) { Column(Modifier.fillMaxWidth().background(if (Ark.dark) Ark.raised else Ark.ink)) {
+        for (j in shown.take(3)) key(j) { Column(Modifier.fillMaxWidth().background(DarkArk.surface2)) {
             val ink = Color.White
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(enabled = j.state == Job.State.DONE && j.results.isNotEmpty()) { Jobs.list.remove(j); nav.open(j.results[0], j.results) }.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(vertical = 10.dp)) {

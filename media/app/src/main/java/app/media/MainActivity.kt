@@ -101,8 +101,8 @@ class MainActivity : ComponentActivity() {
     private fun Welcome() = Column(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp)) {
         Spacer(Modifier.weight(1f))
         Txt("Everything on your phone, in one place.", style = Type.display); Spacer(Modifier.height(16.dp))
-        Txt("Photos, videos, PDFs and documents. View, edit, convert and shrink them. Nothing leaves this phone: Media has no internet access, no account and no ads.", color = Ark.inkSoft)
-        Spacer(Modifier.height(32.dp)); Txt("Media needs access to your files to show them.", color = Ark.inkSoft); Spacer(Modifier.height(16.dp))
+        Txt("Photos, videos, PDFs and documents. View, edit, convert and shrink them. Nothing leaves this phone: Media has no internet access, no account and no ads.", color = Ark.muted)
+        Spacer(Modifier.height(32.dp)); Txt("Media needs access to your files to show them.", color = Ark.muted); Spacer(Modifier.height(16.dp))
         Pill("Allow file access", Modifier.fillMaxWidth()) { askForFiles(); }
         Spacer(Modifier.weight(.35f))
     }

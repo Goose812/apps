@@ -22,12 +22,12 @@ class OutPick {
 @Composable
 fun OutPanel(o: OutPick, w: Int, h: Int, rate: Float, source: Int, ms: Long, audio: Boolean) {
     Choice("Format", Video.codecs.map { it to if (Video.hardware(it)) it.label else "${it.label}, slow" }, o.codec) { o.codec = it }; Spacer(Modifier.height(4.dp))
-    Txt(when (o.codec) { Codec.H264 -> "Plays everywhere"; Codec.HEVC -> "About a third smaller. Some computers and chat apps cannot play it"; Codec.AV1 -> "Smallest. Only newer devices play it" }, style = Type.small, color = Ark.inkSoft); Spacer(Modifier.height(20.dp))
+    Txt(when (o.codec) { Codec.H264 -> "Plays everywhere"; Codec.HEVC -> "About a third smaller. Some computers and chat apps cannot play it"; Codec.AV1 -> "Smallest. Only newer devices play it" }, style = Type.small, color = Ark.muted); Spacer(Modifier.height(20.dp))
     Choice("Aim for", listOf(false to "Quality", true to "File size"), o.bySize) { o.bySize = it }; Spacer(Modifier.height(12.dp))
-    if (o.bySize) { Field(o.mb, "Largest file size in MB", number = true) { o.mb = it }; val l = o.limit; val p = l?.let { Fit.video(it, ms, w, h, min(rate, 60f), audio, o.codec, source) }; Spacer(Modifier.height(8.dp)); Txt(if (l == null) "Type a number" else if (p == null) "This video is too long for that size" else "${p.shortSide}p at ${p.fps.toInt()} fps, ${Fit.words(p)}", color = Ark.inkSoft); return }
+    if (o.bySize) { Field(o.mb, "Largest file size in MB", number = true) { o.mb = it }; val l = o.limit; val p = l?.let { Fit.video(it, ms, w, h, min(rate, 60f), audio, o.codec, source) }; Spacer(Modifier.height(8.dp)); Txt(if (l == null) "Type a number" else if (p == null) "This video is too long for that size" else "${p.shortSide}p at ${p.fps.toInt()} fps, ${Fit.words(p)}", color = Ark.muted); return }
     val s = min(w, h); val steps = listOf(2160, 1440, 1080, 720, 480).filter { it < s }; if (steps.isNotEmpty()) { Choice("Resolution", listOf(0 to "${s}p") + steps.map { it to "${it}p" }, o.short) { o.short = it }; Spacer(Modifier.height(20.dp)) }
     if (rate > 31) { Choice("Frame rate", listOf(0 to "${rate.toInt()} fps", 30 to "30 fps"), o.fps) { o.fps = it }; Spacer(Modifier.height(20.dp)) }
-    Slide("Quality", o.q, 5f..100f, origin = 60f) { o.q = it }; val x = o.out(w, h, rate, source); Txt("About ${((x.videoBitrate + if (audio) x.audioBitrate else 0) / 8.0 * ms / 1000).toLong().asSize()}", color = Ark.inkSoft)
+    Slide("Quality", o.q, 5f..100f, origin = 60f) { o.q = it }; val x = o.out(w, h, rate, source); Txt("About ${((x.videoBitrate + if (audio) x.audioBitrate else 0) / 8.0 * ms / 1000).toLong().asSize()}", color = Ark.muted)
 }
 
 fun OutPick.ready(ms: Long, w: Int, h: Int, rate: Float, audio: Boolean) = !bySize || limit?.let { Fit.video(it, ms, w, h, min(rate, 60f), audio, codec) } != null
