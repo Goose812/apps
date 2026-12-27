@@ -1,4 +1,8 @@
 import { apps, words } from './apps.js';
+import { setTheme, onSystemTheme } from './shared/theme.js';
+
+setTheme();
+onSystemTheme(() => setTheme());
 
 let lang = localStorage.getItem('store.lang') === 'sv' ? 'sv' : 'en';
 const isAndroid = /android/i.test(navigator.userAgent);
@@ -15,11 +19,11 @@ const buttons = (a, w) => (a.androidOnly ? (isApple ? `<p class="muted">${w.andr
 const id = (a) => a.name.toLowerCase();
 
 // The one button in the list. The app's own page has all of them.
-const quick = (a, w) => (isApple && a.androidOnly ? `<span class="muted">${w.androidShort}</span>`
-  : isAndroid || a.androidOnly ? `<a class="btn" href="${a.android}" aria-label="${w.android}: ${a.name}">${w.get}</a>`
-  : `<a class="btn" href="${a.path}${isApple ? '#/install' : ''}" aria-label="${isApple ? w.install : w.open} ${a.name}">${isApple ? w.install : w.open}</a>`);
+const quick = (a, w) => (isApple && a.androidOnly ? `<span class="caps">${w.androidShort}</span>`
+  : isAndroid || a.androidOnly ? `<a class="btn small" href="${a.android}" aria-label="${w.android}: ${a.name}">${w.get}</a>`
+  : `<a class="btn small" href="${a.path}${isApple ? '#/install' : ''}" aria-label="${isApple ? w.install : w.open} ${a.name}">${isApple ? w.install : w.open}</a>`);
 
-const list = (w) => `<h1>${w.title}</h1><ul>${apps.map((a) => `<li><a class="app" href="#${id(a)}"><img src="${a.icon}" alt="">
+const list = (w) => `<h1>${w.title}</h1><ul class="list">${apps.map((a) => `<li><a class="item" href="#${id(a)}"><img src="${a.icon}" alt="">
   <span><strong>${a.name}</strong><small>${a[lang].line}${a.androidOnly && !isAndroid && !isApple ? ` ${w.androidOnly}` : ''}</small></span></a>${quick(a, w)}</li>`).join('')}</ul>
   ${!isAndroid ? '' : `<p class="note">${w.androidNote}</p>`}`;
 

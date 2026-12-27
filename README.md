@@ -4,6 +4,7 @@ A storefront for small self-made apps, meant for GitHub Pages. Plain HTML, CSS a
 
 - `docs/` is the whole site (GitHub Pages can serve this folder as it is)
   - `index.html`, `apps.js`: the storefront. A new app is one more entry in `apps.js` and a folder of its own.
+  - `shared/`: the look of every app, in one place: colours, type, buttons, fields, lists and light or dark. Change `design.css` and all of them follow. The fonts are free to use (OFL, licences beside them).
   - `dela/`: Split, the cost splitting app. `core.js` money logic and merging, `app.js` screens, `text.js` English and Swedish, `store.js` the phone's own copy, `share.js` shared groups, `config.js` which Firebase project, `firebase.js` Firebase's own code (packed, don't edit).
   - `media/`: only the version number and icon of Media, which has no web version.
 - `media/`: Media, a gallery and editor for photos, videos and PDFs. An ordinary Android app in Kotlin with its own `README.md`. GitHub Actions builds it on every push that touches it and puts `media.apk` in the release `media`. Raise the number in `docs/media/version.json` for a new version.

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const DOCS = fileURLToPath(new URL('../docs/', import.meta.url));
 export const SHOTS = fileURLToPath(new URL('../screenshots/', import.meta.url));
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** `change` can alter a file on its way to the browser: { 'dela/config.js': (text) => text } */

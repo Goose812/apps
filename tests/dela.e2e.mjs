@@ -3,7 +3,7 @@ import { open } from './browser.mjs';
 
 const b = await open();
 const step = async (name, fn) => { try { await fn(); console.log('ok  ', name); } catch (e) { console.log('FAIL', name, '\n     ', e.message.split('\n').slice(0, 12).join('\n      ')); await b.shot(`fail-${name.replace(/\W+/g, '-')}`); process.exitCode = 1; } };
-const has = async (...list) => { const s = await b.text(); for (const x of list) assert.ok(s.includes(x), `missing "${x}" in:\n${s}`); };
+const has = async (...list) => { const s = await b.text(); for (const x of list) assert.ok(s.toLowerCase().includes(x.toLowerCase()), `missing "${x}" in:\n${s}`); };
 const noSideScroll = async () => assert.equal(await b.js('document.documentElement.scrollWidth - innerWidth'), 0, 'page scrolls sideways');
 
 try {
@@ -106,6 +106,8 @@ try {
   });
 
   await step('data is still there after a restart, and offline', async () => {
+    const missing = await b.js(`(async () => { const c = await caches.open('dela'); const out = []; for (const e of performance.getEntriesByType('resource')) if (e.name.includes('/shared/') && !await c.match(e.name)) out.push(e.name); return [performance.getEntriesByType('resource').filter((e) => e.name.includes('/shared/')).length, out]; })()`);
+    assert.ok(missing[0] >= 4, 'shared design was not loaded'); assert.deepEqual(missing[1], [], 'not saved for offline');
     await b.goto('dela/'); await b.sleep(500); await has('Summer <b>house</b>');
     await b.cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
     await b.goto('dela/'); await has('Summer <b>house</b>');
@@ -131,7 +133,7 @@ try {
   await b.js('localStorage.clear()'); await b.goto(''); await b.shot('11-store-phone', true); await step('storefront fits a phone', noSideScroll);
   await step('storefront menu goes to each app and back', async () => {
     await b.click('#menu a', 'Media'); await has('Photos, videos and PDFs', 'Version'); await noSideScroll(); await b.shot('11-store-media');
-    await b.click('#menu a', 'All apps'); await b.click('a.app', 'Split'); await has('Share costs, keep it simple', 'Version'); await noSideScroll(); await b.shot('11-store-split');
+    await b.click('#menu a', 'All apps'); await b.click('a.item', 'Split'); await has('Share costs, keep it simple', 'Version'); await noSideScroll(); await b.shot('11-store-split');
     await b.size(320, 640); await noSideScroll(); await b.click('#menu a', 'All apps'); await noSideScroll(); await b.shot('11-store-small'); await b.size(390, 844);
   });
   await step('one install button for the phone you are on', async () => {

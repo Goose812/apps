@@ -2,6 +2,7 @@ import * as core from './core.js';
 import { texts } from './text.js';
 import * as store from './store.js';
 import * as sharing from './share.js';
+import { setTheme, onSystemTheme } from '../shared/theme.js';
 
 /* ── Basics ─────────────────────────────────────────────────── */
 
@@ -421,9 +422,8 @@ function render() {
   if (!r.key) draft = null;
   else if (draft?.key !== r.key) draft = { ...r.draft(), key: r.key };
   document.documentElement.lang = lang();
-  const theme = state.settings.theme;
-  document.documentElement.dataset.theme = theme !== 'auto' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  native?.nativePromise('SystemBars', 'setStyle', { style: document.documentElement.dataset.theme.toUpperCase() }); // clock and battery readable
+  const theme = setTheme(state.settings.theme);
+  native?.nativePromise('SystemBars', 'setStyle', { style: theme.toUpperCase() }); // clock and battery readable
   $('#app').innerHTML = r.view(draft).s;
   calc();
 }
@@ -689,7 +689,7 @@ addEventListener('hashchange', () => {
   if (location.hash.endsWith('/new') && location.hash.includes('/g/')) $('[data-f="amount"]')?.focus();
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && catchUp() && !draft) render(); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+onSystemTheme(render);
 store.onOutsideChange(() => { state = store.load(); render(); });
 
 catchUp();

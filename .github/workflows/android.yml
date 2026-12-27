@@ -2,7 +2,7 @@ name: Android app
 on:
   push:
     branches: [main]
-    paths: ['docs/dela/**', 'native/**', '.github/workflows/android.yml']
+    paths: ['docs/dela/**', 'docs/shared/**', 'native/**', '.github/workflows/android.yml']
   workflow_dispatch:
     inputs:
       try: { description: 'Start it once in an emulator', type: boolean, default: false }

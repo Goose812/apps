@@ -7,12 +7,12 @@ export const apps = [
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
-      news: 'Share a group with the family: tap Share, send the code, and everyone sees the same expenses. No login. The app was called Dela before.',
+      news: 'A new look with an orange accent and clearer numbers. To see the same expenses on every phone, tap Share in a group and send the code.',
     },
     sv: {
       line: 'Dela på kostnader, enkelt.',
       text: 'Lägg in det ni betalar på resan eller hemma och se vem som är skyldig vad. Ingen reklam.',
-      news: 'Dela en grupp med familjen: tryck på Dela, skicka koden, så ser alla samma utgifter. Ingen inloggning. Appen hette Dela tidigare.',
+      news: 'Nytt utseende med orange accent och tydligare siffror. För att se samma utgifter på alla telefoner, tryck på Dela i en grupp och skicka koden.',
     },
   },
   {
