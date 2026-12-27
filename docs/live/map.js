@@ -187,6 +187,12 @@ export function drawShip(ctx, x, y, ship, c, color, size = 1) {
   if (ship.still) ctx.rect(-2.5, -2.5, 5, 5); else { ctx.rotate((ship.track ?? 0) * RAD); ctx.moveTo(0, -9); ctx.quadraticCurveTo(4, -4, 3.6, 7); ctx.lineTo(-3.6, 7); ctx.quadraticCurveTo(-4, -4, 0, -9); ctx.closePath(); }
   ctx.fillStyle = c.bg; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
 }
+/** A train seen from above, with its nose forward. One that stands still or has no direction is a small bar. */
+export function drawTrain(ctx, x, y, track, c, color, size = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate((track ?? 90) * RAD); ctx.scale(size, size); ctx.beginPath();
+  ctx.moveTo(-3.4, 9); ctx.lineTo(-3.4, -4); ctx.quadraticCurveTo(-3, -10, 0, -10); ctx.quadraticCurveTo(3, -10, 3.4, -4); ctx.lineTo(3.4, 9); ctx.closePath();
+  ctx.lineWidth = 2.4; ctx.strokeStyle = c.bg; ctx.stroke(); ctx.fillStyle = color; ctx.fill(); ctx.fillStyle = c.bg; ctx.fillRect(-1.8, -6, 3.6, 1.8); ctx.fillRect(-3.4, 1.6, 6.8, 1); ctx.restore();
+}
 /** Thin circles that show how far away things are. */
 export function drawRings(ctx, p, me, c, list, label) {
   const [x, y] = p.to(me.lon, me.lat);

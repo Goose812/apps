@@ -10,10 +10,11 @@ import warnings from '../layers/warnings.js';
 import quakes from '../layers/quakes.js';
 import bathing from '../layers/bathing.js';
 import ships from '../layers/ships.js';
+import trains from '../layers/trains.js';
 import roads, { title as roadTitle } from '../layers/roads.js';
 import planes, * as sky from '../layers/planes.js';
 
-const LAYERS = [rain, warnings, quakes, roads, bathing, ships, planes], ORDER = [rain, planes, roads, ships, warnings, bathing, quakes]; // drawn, and listed
+const LAYERS = [rain, warnings, quakes, roads, bathing, ships, trains, planes], ORDER = [rain, planes, trains, roads, ships, warnings, bathing, quakes]; // drawn, and listed
 const FINE = 9;                  // pixels for a degree: closer in than this the detailed map is drawn
 let view = null;                 // { place, lat, lon, z }
 let chosen = null, spots = [], frame = 0, last = 0, base = null, dirty = true;
@@ -38,7 +39,7 @@ function paint(c, canvas) {
   for (const l of on.filter((l) => l === rain || l === warnings || l === quakes)) paintLayer(l);
   if (scale > 34) maps.drawRings(ctx, p, me, col, scale > 330 ? [10, 25, 50, 100, 250] : scale > 110 ? [50, 100, 250] : [100, 250], true);
   if (scale > 34) for (const km of [10, 25, 50, 100, 250]) { const y = p.to(me.lon, me.lat - km / 111.2)[1]; taken.push([mx - 26, y - 8, mx + 26, y + 8]); }
-  for (const l of on.filter((l) => l === roads || l === bathing || l === ships)) paintLayer(l);
+  for (const l of on.filter((l) => l === roads || l === bathing || l === ships || l === trains)) paintLayer(l);
   const mine = on.includes(planes) ? sky.list(c).map((x) => p.to(...(({ lon, lat }) => [lon, lat])(sky.nowAt(c, x)))) : []; for (const [x, y] of mine) taken.push([x - 10, y - 10, x + 10, y + 10]);
   maps.drawTowns(ctx, p, col, w, tall, { max: scale > 330 ? 9 : scale > 110 ? 7 : scale > 40 ? 6 : scale > 14 ? 3 : -1, taken });
   maps.drawMe(ctx, mx, my, col);
@@ -128,7 +129,7 @@ export default {
     },
   },
   slide(i, c) { rain.stop(); rain.seek(i, c); },
-  news(id, c) { if (id === 'planes') planes.news(c); },
+  news(id, c) { if (id === 'planes') planes.news(c); if (id === 'trains') trains.news(c); },
   /** Something moved or came: paint again without building the page anew. */
   redraw(c) { dirty = true; sheet(c); },
 
@@ -147,7 +148,7 @@ export default {
     if (!view || view.place !== c.place) { if (view) chosen = null; view = home(c, canvas.clientWidth, canvas.clientHeight); }
     for (const l of active(c)) l.load?.(c);
     touch(c, canvas); sheet(c); paint(c, canvas);
-    const moving = active(c).some((l) => l.live || l === ships);
+    const moving = active(c).some((l) => l.live || l === ships || l === trains);
     const go = (t) => { if (!canvas.isConnected) return; if (!document.hidden && (dirty || (moving && t - last > 120))) { last = t; paint(c, canvas); } if (moving && Math.floor(t / 2000) !== Math.floor((t - 17) / 2000)) sheet(c); frame = requestAnimationFrame(go); };
     frame = requestAnimationFrame(go);
   },

@@ -9,7 +9,7 @@ const CLOSE = 300;  // pixels for a degree north: closer in than this, small roa
 const SIGN = { 5: 11, 4: 8, 3: 9, 2: 5.5, 1: 3 };
 const seen = new Map(); // cameras that were tapped
 const trouble = (c) => core.troubleNow(c.entry('traffic').data ?? [], c.now);
-const surface = (c) => c.entry('surface').data ?? [];
+const surface = (c) => core.surfaceNow(c.entry('surface').data ?? [], c.now);
 /** Trafikverket's own few words for the road's surface, in the chosen language. A new word is shown as it is. */
 const STATE = { våt: 'wet', torrt: 'dry', is: 'icy', 'packad snö': 'packed', lössnö: 'loose', 'is med bart i hjulspår': 'tracks', moddsträngar: 'slush', 'moddig vägbana': 'slush' };
 const RISK = { 'risk för halka': 'mayBeSlippery', 'hal vägbana': 'isSlippery', snörök: 'drifting' };
@@ -59,7 +59,7 @@ export default {
     const parts = [['accidentsN', many(['accident'])], ['closedN', many(['closed'])], ['hindersN', many(['obstacle', 'animals', 'ferry', 'frost'])], ['worksN', many(['works', 'traffic'])]].filter(([, x]) => x).map(([k, x]) => c.t(x === 1 ? `${k}1` : k, { n: x }));
     const closeUp = view.z / Math.cos((view.lat ?? 60) * Math.PI / 180) >= CLOSE, levels = [1, 2, 3, 4].filter(n);
     return h`${known && h`<p>${parts.length ? c.t('roadsWithin', { x: parts.join(', ') }) : c.fresh('traffic') && c.t('roadsQuiet')}</p>`}
-      ${levels.length > 0 && h`<div class="roadkey">${levels.map((l) => h`<span>${sample(l)}${c.t(`road${l}`)}</span>`)}</div>`}
+      ${levels.length > 0 && h`<div class="roadkey">${levels.map((l) => h`<span>${sample(l)}${c.t(`road${l}`)}</span>`)}</div>`}${!levels.length && !core.roadSeason(c.now) && h`<p class="note">${c.t('roadsSeason')}</p>`}
       <p class="note">${c.t(closeUp ? 'tapRoad' : 'zoomRoad')}</p>${c.stamp('traffic')}${c.entry('surface').error && c.stamp('surface')}${c.entry('cameras').error && !c.entry('cameras').data && c.stamp('cameras')}`;
   },
   /** A road, when no sign was nearer. */

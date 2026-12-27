@@ -145,6 +145,23 @@ test('roads: what is going on, how they are, and cameras', () => {
   const c = core.readCameras(d.Camera); assert.ok(c.length > 10 && c.some((x) => x.station)); const k = core.readCamera(d.one, true); assert.match(k.picture, /^https:\/\/api\.trafikinfo\.trafikverket\.se\//); assert.equal(k.station.road, -1.8);
 });
 
+test('trains: where they are, and how late', () => {
+  const d = sample('trains'), all = core.readTrains(d.TrainPosition), night = all.find((x) => x.id === '92'); assert.ok(all.length > 40 && night.speed === 21);
+  const moved = core.trainAt({ ...night, speed: 180 }, undefined, night.t + 20e3); assert.ok(Math.abs(core.distance(night, moved) - 1) < 0.02, '20 s at 180 km/h is 1 km');
+  assert.ok(Math.abs(core.distance(night, core.trainAt({ ...night, speed: 180 }, undefined, night.t + 600e3)) - 2) < 0.02, 'never carried on for more than 40 seconds');
+  const quiet = { ...night, speed: null }, before = { ...quiet, t: night.t - 60e3, lat: night.lat - 2 / 111.2 }; assert.ok(Math.abs(core.trainAt(quiet, before, night.t).speed - 120) < 1); assert.equal(core.trainAt(quiet, undefined, night.t + 9e3).lat, night.lat, 'speed unknown: stays');
+  assert.ok(core.trainAt(quiet, { ...before, lat: 55 }, night.t + 9e3).speed <= 250);
+  const s = core.readStations(d.TrainStation); assert.equal(s.Cst[0], 'Stockholm C');
+  const j = core.readJourney(d.TrainAnnouncement, '2026-12-27'), n = core.journeyNow(j); assert.deepEqual([j.name, j.from, j.to], ['SJ Nattåg', ['Cst'], ['Uå']]); assert.deepEqual([n.here, n.late, n.left[0].id, n.left.at(-1).id], [true, 2, 'Shv', 'Uå']);
+  const old = core.readJourney(d.TrainAnnouncement, '2026-12-26'); assert.ok(old.stops.length > 5 && core.journeyNow(old).left.length === 0, 'the same number the night before is another train, and has arrived');
+  const stop = (id, a, l, o) => ({ id, arrive: a, leave: l, off: false, ...o }), T = (due, now, done) => ({ due: due * 60e3, now: now && now * 60e3, done: done && done * 60e3 });
+  assert.deepEqual([core.journeyNow({ stops: [stop('a', null, T(10)), stop('b', T(20), null)] }).late, core.journeyNow({ stops: [] }).late], [null, null], 'nothing known is not on time');
+  assert.equal(core.journeyNow({ stops: [stop('a', null, T(10, null, 11)), stop('b', T(20, 29), null)] }).late, 9, 'the forecast counts more than the last stop');
+  assert.equal(core.journeyNow({ stops: [stop('a', null, T(10, null, 10)), stop('b', T(20, null, 20), null)] }).left.length, 0);
+  for (const bad of [{}, { RESPONSE: { RESULT: [{ ERROR: {} }] } }]) { assert.throws(() => core.readTrains(bad)); assert.throws(() => core.readJourney(bad)); }
+  assert.deepEqual([core.roadSeason(NOW), core.roadSeason(Date.parse('2026-07-01T12:00Z'))], [true, false]); assert.equal(core.surfaceNow([{ at: Date.parse('2026-04-20T00:00Z') }], Date.parse('2026-07-01T12:00Z')).length, 0, 'old ice is not shown in summer');
+});
+
 test('the sky: the space station, moon, dark hours and meteor showers', () => {
   const orbit = astro.readOrbit(readFileSync(new URL('./live/orbit.csv', import.meta.url), 'utf8')), at = astro.follow(orbit);
   for (const [t, r] of sample('orbit-check')) assert.ok(Math.hypot(...at(t).map((v, i) => v - r[i])) < 0.05, 'the same path as the reference (python sgp4)');

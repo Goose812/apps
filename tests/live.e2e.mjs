@@ -21,10 +21,12 @@ const answers = {
   'opendata-download-warnings.smhi.se': sample('warnings'), 'vmaapi.sr.se': { timestamp: 'x', alerts: [] }, 'polisen.se': sample('police'), 'vrs-standing-data.adsb.lol': sample('route'),
   'services.swpc.noaa.gov/products': sample('activity'),
   'services.swpc.noaa.gov/json': { 'Forecast Time': oval['Forecast Time'], coordinates: Array.from({ length: 65160 }, (_, i) => { const lon = Math.floor(i / 181), lat = (i % 181) - 90; return [lon, lat, picture.get(`${lon},${lat}`) ?? 0]; }) },
-  'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
+  'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : body.includes('Train') ? trainAnswer(body) : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
 let down = [], changed = {}, asked = [];
+// The night train is moved close to Umeå, where the map looks.
+const trainAnswer = (body) => { const d = sample('trains'); for (const x of d.TrainPosition.RESPONSE.RESULT[0].TrainPosition) if (x.Train.OperationalTrainNumber === '92') x.Position.WGS84 = 'POINT (19.6 63.65)'; return d[/objecttype="(\w+)"/.exec(body)[1]]; };
 const answerFor = (url, body) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : ((a) => (typeof a === 'function' ? a(url, body) : a))(changed[key] ?? answers[key]); };
 
 const b = await open();
@@ -114,6 +116,12 @@ try {
     down = ['api.trafikinfo.trafikverket.se']; await start({ saved: { place, recent: [], layers: ['roads'] } }); await hasNot('Accident'); await go('#/map', 700); await has("Couldn't reach Trafikverket"); await hasNot('No problems'); down = [];
     changed = { 'api.trafikinfo.trafikverket.se': { RESPONSE: { RESULT: [{ ERROR: { MESSAGE: 'x' } }] } } }; await start({ saved: { place, recent: [], layers: ['roads'] } }); await go('#/map', 700); await has("Couldn't reach Trafikverket"); await hasNot('No problems'); changed = {}; await start();
   });
+  await step('map: trains', async () => {
+    await start({ saved: { place, recent: [], layers: ['trains'] } }); await go('#/map', 900); await has('trains on the rails in Sweden, 1 within 100 km', 'Updated 19:2', "Some trains don't tell"); await noSideScroll(); await b.shot('live-7-trains');
+    await tap('trains'); await b.sleep(500); await has('Stockholm C', 'Umeå', 'SJ Nattåg, train 92', 'Now at', 'Söderhamn', '2 min late', 'km/h', 'more stops to'); await noSideScroll(); await b.shot('live-7-train'); await b.scheme('dark'); await b.size(320, 700, 2); await b.sleep(400); await noSideScroll(); await b.shot('live-7-train-dark'); await b.size(390, 844, 2); await b.scheme('light');
+    changed = { 'api.trafikinfo.trafikverket.se': (u, body) => (body.includes('TrainAnnouncement') ? { RESPONSE: { RESULT: [{ ERROR: {} }] } } : trainAnswer(body)) }; await start({ saved: { place, recent: [], layers: ['trains'] } }); await go('#/map', 900); await tap('trains'); await b.sleep(400); await has("Couldn't reach Trafikverket", 'Try again'); await hasNot('On time', 'min late');
+    changed = {}; down = ['api.trafikinfo.trafikverket.se']; await start({ saved: { place, recent: [], layers: ['trains'] } }); await go('#/map', 900); await has("Couldn't reach Trafikverket"); await hasNot('No trains'); down = []; await start();
+  });
   await step('tonight\'s sky', async () => { await go('#/sky'); await has('The moon', 'gibbous', 'New moon', 'Space station', 'Quadrantids', 'Dark from'); await noSideScroll(); await b.shot('live-7-sky', true); });
   await step('electricity', async () => { await go('#/power'); await has('öre/kWh', 'Cheapest', 'SE2', 'before tax'); assert.equal(await b.js('document.querySelector("[data-v=SE2]").ariaPressed'), 'true'); asked = []; await b.click('button', 'SE3'); await b.sleep(400); assert.ok(asked.some((u) => u.endsWith('12-27_SE3.json')) && asked.some((u) => u.endsWith('12-28_SE3.json'))); await noSideScroll(); await b.shot('live-7-power', true); await b.click('button', 'SE2'); });
   await step('choose what is on the first screen', async () => {
@@ -186,7 +194,7 @@ try {
   changed = {}; await b.size(390, 844);
   await step('installable, and starts without a connection', async () => {
     await start(); await b.sleep(1200); assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []);
-    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/layers/roads.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
+    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/layers/roads.js', '/live/layers/trains.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
   });
   await step('no errors', async () => assert.deepEqual(b.errors.filter((e) => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), []));
 } finally { await b.close(); }

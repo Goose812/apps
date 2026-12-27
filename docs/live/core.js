@@ -467,6 +467,9 @@ export function readSurface(d) {
     id: String(x.Id), level: x.ConditionCode, road: x.RoadNumber ?? '', where: x.LocationText ?? '', state: x.ConditionInfo ?? [], risks: x.Warning ?? [], at: Date.parse(x.ModifiedTime) || null, lines: linesOf(x.Geometry?.WGS84),
   })).filter((x) => x.lines.length);
 }
+/** Only the reports that still mean something. Trafikverket keeps them up to date from November to April; after that the last ones lie there all summer. */
+export const roadSeason = (now) => { const m = new Date(now).getMonth(); return m >= 10 || m <= 3; };
+export const surfaceNow = (list, now) => list.filter((x) => x.at && now - x.at < (roadSeason(now) ? 30 : 2) * 24 * HOUR);
 /** Kilometres from a point to a line on the map. */
 export function awayFrom({ lat, lon }, line) {
   const k = Math.cos(lat * RAD), at = ([x, y]) => [(x - lon) * k * 111.2, (y - lat) * 111.2]; let best = Infinity;
@@ -485,6 +488,44 @@ export function readCamera(d, withStation) {
     text: c.Description ?? '', at: Date.parse(c.PhotoTime) || null, picture: c.Active && url ? `${url}${c.HasFullSizePhoto ? '?type=fullsize&' : '?'}t=${Date.parse(c.PhotoTime) || 0}` : null,
     station: o ? { at: Date.parse(o.Sample) || null, road: num(o.Surface?.Temperature?.Value), air: num(o.Air?.Temperature?.Value), wind: num(o.Wind?.[0]?.Speed?.Value) } : null,
   };
+}
+
+/* ── Trains, from Trafikverket ──────────────────────────────── */
+
+export function readTrains(d) {
+  const [list] = results(d, 'TrainPosition');
+  return list.flatMap((x) => {
+    const at = pointOf(x.Position?.WGS84), t = Date.parse(x.TimeStamp), id = x.Train?.OperationalTrainNumber; if (!at || !t || !id || x.Status?.Active === false) return [];
+    return [{ id: String(id), day: String(x.Train.OperationalTrainDepartureDate ?? '').slice(0, 10), number: String(x.Train.AdvertisedTrainNumber || id), ...at, t, track: num(x.Bearing), speed: num(x.Speed) }];
+  });
+}
+/** Where a train is by now: carried on for at most 40 seconds. `before`: its last position but one, for trains that don't tell their speed. */
+export function trainAt(x, before, now) {
+  const passed = before && x.t > before.t ? (x.t - before.t) / HOUR : 0, speed = x.speed ?? (passed && passed < 0.05 ? Math.min(250, distance(before, x) / passed) : 0);
+  return { ...x, speed: x.speed ?? (passed ? Math.round(speed) : null), ...(speed > 3 && x.track !== null ? ahead({ ...x, speed, age: 0 }, Math.max(0, Math.min(40e3, now - x.t))) : {}) };
+}
+export function readStations(d) {
+  const [list] = results(d, 'TrainStation');
+  return Object.fromEntries(list.flatMap((x) => { const p = pointOf(x.Geometry?.WGS84); return p && x.LocationSignature ? [[x.LocationSignature, [x.AdvertisedLocationName ?? x.LocationSignature, Math.round(p.lon * 1e4) / 1e4, Math.round(p.lat * 1e4) / 1e4]]] : []; }));
+}
+/** A train's whole journey: { from, to, name, stops }. Each stop: `due` by the timetable, `now` as expected, `done` when it happened, for the arrival and the departure. */
+export function readJourney(d, day) {
+  const [all] = results(d, 'TrainAnnouncement'), list = all.filter((x) => !day || String(x.DepartureDateOTN ?? '').slice(0, 10) === day).sort((a, b) => Date.parse(a.AdvertisedTimeAtLocation) - Date.parse(b.AdvertisedTimeAtLocation) || (a.ActivityType === 'Ankomst' ? -1 : 1));
+  const stops = [], ends = (l) => (l ?? []).map((x) => x.LocationName).filter(Boolean);
+  for (const x of list) {
+    const arrival = x.ActivityType === 'Ankomst', t = { due: Date.parse(x.AdvertisedTimeAtLocation), now: Date.parse(x.EstimatedTimeAtLocation || x.PlannedEstimatedTimeAtLocation) || null, done: Date.parse(x.TimeAtLocationWithSeconds || x.TimeAtLocation) || null };
+    let s = stops.at(-1); if (!s || s.id !== x.LocationSignature) stops.push(s = { id: x.LocationSignature, arrive: null, leave: null, off: false, track: '', notes: [] });
+    s[arrival ? 'arrive' : 'leave'] = t; s.off ||= !!x.Canceled; s.track = x.TrackAtLocation ?? s.track; s.notes = [...new Set([...s.notes, ...(x.Deviation ?? []).map((o) => o.Description).filter(Boolean)])];
+  }
+  const last = list.at(-1);
+  return { stops, from: ends(last?.FromLocation), to: ends(last?.ToLocation), name: (last?.ProductInformation ?? []).map((x) => x.Description).filter(Boolean).join(' ') || last?.InformationOwner || '' };
+}
+/** How a journey stands: the stops left, whether the train stands at the first of them, and how many minutes late it is (null when nothing is known). */
+export function journeyNow({ stops }) {
+  let last = -1; stops.forEach((s, i) => { if (s.arrive?.done || s.leave?.done) last = i; });
+  const here = last >= 0 && !stops[last].leave?.done && last < stops.length - 1, left = stops.slice(here ? last : last + 1), next = left.find((s) => !s.off), seen = last >= 0 ? (stops[last].leave?.done ? stops[last].leave : stops[last].arrive) : null;
+  const e = here ? next?.leave : next?.arrive ?? next?.leave, late = e?.now ? e.now - e.due : seen?.done ? seen.done - seen.due : null;
+  return { here, left, passed: last, late: late === null ? null : Math.floor(late / 60e3) };
 }
 
 /* ── Planes ─────────────────────────────────────────────────── */
