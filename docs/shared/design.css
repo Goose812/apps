@@ -15,7 +15,7 @@
   --line: #E2E3E6;          /* dividers */
   --line-strong: #85888F;   /* outlines of buttons and fields */
   --text: #0B0B0C; --muted: #5A5D66;
-  --accent: #EB5A00; --on-accent: #0B0B0C; --ring: rgb(235 90 0 / .22);
+  --accent: #F07D00; --on-accent: #0B0B0C; --ring: rgb(240 125 0 / .22);
   --plus: #0A6B22; --minus: #C4161C;
 }
 :root[data-theme="dark"] {
@@ -24,7 +24,7 @@
   --line: #2C2D31;
   --line-strong: #6B6E76;
   --text: #F3F3F4; --muted: #A0A2AA;
-  --accent: #FF7A2F; --on-accent: #0B0B0C; --ring: rgb(255 122 47 / .3);
+  --accent: #FF961F; --on-accent: #0B0B0C; --ring: rgb(255 150 31 / .3);
   --plus: #5FCE7B; --minus: #FF6B6B;
 }
 /* ── Type, corners and sizes ── */

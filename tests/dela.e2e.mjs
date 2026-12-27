@@ -147,7 +147,7 @@ try {
   });
   await b.goto('dela/'); await b.sleep(300);
   await step('Chrome accepts the app as installable', async () => assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []));
-  await b.goto(''); await b.click('#lang'); await has('Appar för familjen');
+  await b.goto(''); await b.click('#lang'); await has('Appar', 'Alla appar');
   await b.size(1440, 900, 1); await b.shot('13-store-desktop', true); await b.click('.btn', 'Öppna'); await b.sleep(400);
   await step('storefront opens the app', async () => assert.ok((await b.js('location.pathname')).endsWith('/dela/')));
   await step('still no errors', async () => assert.deepEqual(b.errors.filter((e) => !/ERR_INTERNET_DISCONNECTED|Failed to fetch/.test(e)), []));

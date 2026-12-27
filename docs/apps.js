@@ -33,11 +33,11 @@ export const apps = [
 
 export const words = {
   en: {
-    title: 'Apps for the family', all: 'All apps', menu: 'Menu', get: 'Download', open: 'Open', install: 'Install', iphone: 'Install on iPhone', android: 'Download for Android', androidOnly: 'Only for Android phones.', androidShort: 'Android only',
+    title: 'Apps', all: 'All apps', menu: 'Menu', get: 'Download', open: 'Open', install: 'Install', iphone: 'Install on iPhone', android: 'Download for Android', androidOnly: 'Only for Android phones.', androidShort: 'Android only',
     androidNote: 'Open the file when it has downloaded. The first time, Android asks you to allow installs from your browser.', news: 'Version {v}, {d}',
   },
   sv: {
-    title: 'Appar för familjen', all: 'Alla appar', menu: 'Meny', get: 'Ladda ner', open: 'Öppna', install: 'Installera', iphone: 'Installera på iPhone', android: 'Ladda ner för Android', androidOnly: 'Bara för Android-telefoner.', androidShort: 'Bara Android',
+    title: 'Appar', all: 'Alla appar', menu: 'Meny', get: 'Ladda ner', open: 'Öppna', install: 'Installera', iphone: 'Installera på iPhone', android: 'Ladda ner för Android', androidOnly: 'Bara för Android-telefoner.', androidShort: 'Bara Android',
     androidNote: 'Öppna filen när den har laddats ner. Första gången frågar Android om du vill tillåta installation från webbläsaren.', news: 'Version {v}, {d}',
   },
 };
