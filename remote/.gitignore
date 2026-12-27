@@ -10,3 +10,4 @@ u.xml
 emulator.log
 remote.apk
 cert.txt
+__pycache__/
