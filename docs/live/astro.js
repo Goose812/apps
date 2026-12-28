@@ -116,7 +116,40 @@ export function toSatellite(t, [x, y, z], { lat, lon }) {
   const f = lat * RAD, l = (sidereal(t) + lon) * RAD, C = 1 / Math.sqrt(1 - 0.00669437999 * Math.sin(f) ** 2), R = 6378.137 * C;
   const dx = x - R * Math.cos(f) * Math.cos(l), dy = y - R * Math.cos(f) * Math.sin(l), dz = z - R * 0.99330562 * Math.sin(f), km = Math.hypot(dx, dy, dz);
   const south = Math.sin(f) * Math.cos(l) * dx + Math.sin(f) * Math.sin(l) * dy - Math.cos(f) * dz, east = -Math.sin(l) * dx + Math.cos(l) * dy, high = Math.cos(f) * Math.cos(l) * dx + Math.cos(f) * Math.sin(l) * dy + Math.sin(f) * dz;
-  return { up: Math.asin(high / km) / RAD, dir: turn(Math.atan2(east, -south) / RAD), km };
+  return { up: Math.asin(Math.min(1, Math.max(-1, high / km))) / RAD, dir: turn(Math.atan2(east, -south) / RAD), km };
+}
+/** The spot on the ground right under a point in space: { lat, lon, high } with the height in km. */
+export function below(t, [x, y, z]) {
+  const r = Math.hypot(x, y), e2 = 0.00669437999; let f = Math.atan2(z, r), C = 1;
+  for (let i = 0; i < 6; i++) { C = 1 / Math.sqrt(1 - e2 * Math.sin(f) ** 2); f = Math.atan2(z + 6378.137 * C * e2 * Math.sin(f), r); }
+  return { lat: f / RAD, lon: turn(Math.atan2(y, x) / RAD - sidereal(t) + 180) - 180, high: r / Math.cos(f) - 6378.137 * C };
+}
+/** Everywhere it is just at the horizon, as a ring of [lon, lat]. The longitudes go on past 180, so the ring stays whole. */
+export function sightRing({ lat, lon, high }) {
+  const d = Math.acos(6371 / (6371 + high)), f = lat * RAD;
+  return Array.from({ length: 73 }, (_, i) => { const b = i * 5 * RAD, g = Math.asin(Math.sin(f) * Math.cos(d) + Math.cos(f) * Math.sin(d) * Math.cos(b)); return [lon + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(f), Math.cos(d) - Math.sin(f) * Math.sin(g)) / RAD, g / RAD]; });
+}
+/** The line between day and night, as [lon, lat] from west to east and a bit past the edges of the map, and at which pole it is night. */
+export function dayLine(t) {
+  const s = sun(t), dec = Math.abs(s.dec) < 0.1 ? 0.1 : s.dec, noon = s.ra - sidereal(t);
+  return { darkPole: dec > 0 ? -90 : 90, line: Array.from({ length: 211 }, (_, i) => { const lon = -210 + i * 2; return [lon, Math.atan(-Math.cos((lon - noon) * RAD) / Math.tan(dec * RAD)) / RAD]; }) };
+}
+/** What part of the world a spot is in, for as far north and south as the station goes. Only where it is plain to see from the numbers: near the edges it just says land or sea. */
+export function region({ lat, lon }, land) {
+  const is = (a, b, c, d) => lat >= a && lat <= b && lon >= c && lon <= d;
+  if (land) {
+    if (is(-45, -10.9, 112, 155)) return 'australia';
+    if (is(-36, 34.9, -18, 32) || is(-36, 11.5, 32, 51.5)) return 'africa';
+    if (is(-56, 7, -82, -34)) return 'southAmerica';
+    if (is(12.6, 53, -118, -52) || is(25, 53, -130, -118)) return 'northAmerica';
+    if (is(37.4, 53, -11, 26) || is(46, 53, 26, 38)) return 'europe';
+    if (is(-8, 53, 60, 130) || is(30, 53, 130, 146)) return 'asia';
+    return 'land';
+  }
+  if (is(-53, 40, 155, 180) || is(-53, 50, -180, -125) || is(-53, 5, -125, -82) || is(5, 20, -125, -106) || is(5, 30, 130, 180) || is(30, 43, 146, 180)) return 'pacific';
+  if (is(8, 50, -58, -11) || is(22, 38, -74, -58) || is(-35, 8, -33, 8) || is(-53, -35, -50, 18)) return 'atlantic';
+  if (is(-53, -12, 52, 112) || is(-53, -36, 22, 128) || is(-12, 5, 52, 92) || is(5, 18, 60, 72)) return 'indian';
+  return 'sea';
 }
 /** Does the sun shine on it, or is it in the earth's shadow? */
 export function lit(t, p) {

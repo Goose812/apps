@@ -11,10 +11,11 @@ import quakes from '../layers/quakes.js';
 import bathing from '../layers/bathing.js';
 import ships from '../layers/ships.js';
 import trains from '../layers/trains.js';
+import station from '../layers/station.js';
 import roads, { title as roadTitle } from '../layers/roads.js';
 import planes, * as sky from '../layers/planes.js';
 
-const LAYERS = [rain, warnings, quakes, roads, bathing, ships, trains, planes], ORDER = [rain, planes, trains, roads, ships, warnings, bathing, quakes]; // drawn, and listed
+const LAYERS = [rain, warnings, quakes, station, roads, bathing, ships, trains, planes], ORDER = [rain, planes, trains, roads, ships, warnings, bathing, quakes, station]; // drawn, and listed
 const FINE = 9;                  // pixels for a degree: closer in than this the detailed map is drawn
 let view = null;                 // { place, lat, lon, z }
 let chosen = null, spots = [], frame = 0, last = 0, base = null, dirty = true;
@@ -36,7 +37,7 @@ function paint(c, canvas) {
   spots = []; const taken = [], [mx, my] = p.to(me.lon, me.lat), on = active(c);
   taken.push([mx - 10, my - 10, mx + 10, my + 10]);
   const paintLayer = (l) => { ctx.save(); l.draw({ ctx, p, w, h: tall, col, c, view, scale, chosen: chosen?.layer === l.id ? chosen.id : null, spot(id, x, y, r) { if (x < -20 || y < -20 || x > w + 20 || y > tall + 20) return false; spots.push({ layer: l.id, id, x, y, r }); taken.push([x - 9, y - 9, x + 9, y + 9]); return true; } }); ctx.restore(); };
-  for (const l of on.filter((l) => l === rain || l === warnings || l === quakes)) paintLayer(l);
+  for (const l of on.filter((l) => l === rain || l === warnings || l === quakes || l === station)) paintLayer(l);
   if (scale > 34) maps.drawRings(ctx, p, me, col, scale > 330 ? [10, 25, 50, 100, 250] : scale > 110 ? [50, 100, 250] : [100, 250], true);
   if (scale > 34) for (const km of [10, 25, 50, 100, 250]) { const y = p.to(me.lon, me.lat - km / 111.2)[1]; taken.push([mx - 26, y - 8, mx + 26, y + 8]); }
   for (const l of on.filter((l) => l === roads || l === bathing || l === ships || l === trains)) paintLayer(l);
@@ -112,6 +113,7 @@ export default {
 
   actions: {
     zoom({ v }) { document.querySelector('#map')?.zoom(Number(v)); },
+    find({ v }, c) { const { lat, lon } = LAYERS.find((l) => l.id === v).view, el = document.querySelector('#map'); view = { place: c.place, lat, lon, z: el.clientWidth / 345 }; this.draw(c, document); },
     center(_, c) { view = null; this.draw(c, document); },
     unpick(_, c) { chosen = null; this.draw(c, document); },
     pick({ v }, c) { LAYERS.find((l) => l.id === chosen?.layer)?.pick?.(c, v); sheet(c); },

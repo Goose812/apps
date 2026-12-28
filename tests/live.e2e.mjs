@@ -122,6 +122,13 @@ try {
     changed = { 'api.trafikinfo.trafikverket.se': (u, body) => (body.includes('TrainAnnouncement') ? { RESPONSE: { RESULT: [{ ERROR: {} }] } } : trainAnswer(body)) }; await start({ saved: { place, recent: [], layers: ['trains'] } }); await go('#/map', 900); await tap('trains'); await b.sleep(400); await has("Couldn't reach Trafikverket", 'Try again'); await hasNot('On time', 'min late');
     changed = {}; down = ['api.trafikinfo.trafikverket.se']; await start({ saved: { place, recent: [], layers: ['trains'] } }); await go('#/map', 900); await has("Couldn't reach Trafikverket"); await hasNot('No trains'); down = []; await start();
   });
+  await step('map: the space station', async () => {
+    await go('#/map', 700); await b.click('[data-v="station"]'); await b.sleep(700); await has('Space station', 'km up, at 27,', 'Once around the Earth takes 9', "It can't be seen from here", 'Inside the ring', 'Updated 19:2'); await hasNot('Show it on the map'); await noSideScroll(); await b.shot('live-7-station');
+    await tap('station'); await has('International Space Station', 'Height', '27,', 'Worked out from its orbit'); await b.shot('live-7-station-tapped'); await b.click('#sheet button'); await b.scheme('dark'); await b.sleep(300); await b.shot('live-7-station-dark'); await b.scheme('light');
+    await b.click('[data-a="center"]'); await has('Show it on the map'); await b.click('[data-a="find"]'); await b.sleep(200); await hasNot('Show it on the map');
+    await go('#/sky', 500); await b.click('[data-a="where"]'); await b.sleep(400); await has('Inside the ring');
+    down = ['celestrak.org']; await start({ saved: { place, recent: [], layers: ['station'] } }); await go('#/map', 700); await has("Couldn't reach CelesTrak"); await hasNot('km up'); down = []; await start();
+  });
   await step('tonight\'s sky', async () => { await go('#/sky'); await has('The moon', 'gibbous', 'New moon', 'Space station', 'Quadrantids', 'Dark from'); await noSideScroll(); await b.shot('live-7-sky', true); });
   await step('electricity', async () => { await go('#/power'); await has('öre/kWh', 'Cheapest', 'SE2', 'before tax'); assert.equal(await b.js('document.querySelector("[data-v=SE2]").ariaPressed'), 'true'); asked = []; await b.click('button', 'SE3'); await b.sleep(400); assert.ok(asked.some((u) => u.endsWith('12-27_SE3.json')) && asked.some((u) => u.endsWith('12-28_SE3.json'))); await noSideScroll(); await b.shot('live-7-power', true); await b.click('button', 'SE2'); });
   await step('choose what is on the first screen', async () => {
@@ -194,7 +201,7 @@ try {
   changed = {}; await b.size(390, 844);
   await step('installable, and starts without a connection', async () => {
     await start(); await b.sleep(1200); assert.deepEqual((await b.cdp('Page.getInstallabilityErrors')).installabilityErrors, []);
-    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/layers/roads.js', '/live/layers/trains.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
+    const files = await b.js("caches.open('live').then(async (c) => (await c.keys()).map((r) => new URL(r.url).pathname))"); for (const f of ['/live/map.json', '/live/topics/map.js', '/live/layers/rain.js', '/live/layers/roads.js', '/live/layers/trains.js', '/live/layers/station.js', '/live/bathing.json', '/shared/design.css']) assert.ok(files.includes(f), `${f} is not saved`);
   });
   await step('no errors', async () => assert.deepEqual(b.errors.filter((e) => !/ERR_CONNECTION_REFUSED|ERR_FAILED/.test(e)), []));
 } finally { await b.close(); }

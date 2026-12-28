@@ -187,6 +187,13 @@ export function drawShip(ctx, x, y, ship, c, color, size = 1) {
   if (ship.still) ctx.rect(-2.5, -2.5, 5, 5); else { ctx.rotate((ship.track ?? 0) * RAD); ctx.moveTo(0, -9); ctx.quadraticCurveTo(4, -4, 3.6, 7); ctx.lineTo(-3.6, 7); ctx.quadraticCurveTo(-4, -4, 0, -9); ctx.closePath(); }
   ctx.fillStyle = c.bg; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
 }
+/** The space station: a beam with four pairs of solar panels. */
+export function drawStation(ctx, x, y, c, color, size = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.scale(size, size); const part = (grow) => { for (const a of [-14, -9, 6, 11]) ctx.rect(a - grow, -8 - grow, 3 + grow * 2, 16 + grow * 2); ctx.rect(-14 - grow, -1 - grow, 28 + grow * 2, 2 + grow * 2); ctx.rect(-2.5 - grow, -5 - grow, 5 + grow * 2, 10 + grow * 2); };
+  ctx.beginPath(); part(1.6); ctx.fillStyle = c.bg; ctx.fill(); ctx.beginPath(); part(0); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+}
+/** Is this spot on land? */
+export const onLand = ({ lat, lon }) => !!map?.world.some((l) => { const [a, b, c, d] = l.box; if (lon < a || lon > c || lat < b || lat > d) return false; let is = false; for (let i = 0, j = l.length - 1; i < l.length; j = i++) if ((l[i][1] > lat) !== (l[j][1] > lat) && lon < (l[j][0] - l[i][0]) * (lat - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) is = !is; return is; });
 /** A train seen from above, with its nose forward. One that stands still or has no direction is a small bar. */
 export function drawTrain(ctx, x, y, track, c, color, size = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate((track ?? 90) * RAD); ctx.scale(size, size); ctx.beginPath();

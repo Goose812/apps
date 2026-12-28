@@ -173,6 +173,18 @@ test('the sky: the space station, moon, dark hours and meteor showers', () => {
   for (const p of astro.passes(orbit, stockholm, NOW, 10 * 864e5)) assert.ok(p.up >= 10 && p.to > p.from);
 });
 
+test('the space station over the ground', () => {
+  // Checked against wheretheiss.at with a fresh orbit: 200 m apart. Here: that it agrees with the way passes are worked out.
+  const at = astro.follow(astro.readOrbit(readFileSync(new URL('./live/orbit.csv', import.meta.url), 'utf8')));
+  for (let i = 0; i < 40; i++) { const t = NOW + i * 7 * 60e3, s = astro.below(t, at(t)); assert.ok(Math.abs(s.lat) < 52 && Math.abs(s.lon) <= 180 && s.high > 370 && s.high < 460); const o = astro.toSatellite(t, at(t), s); assert.ok(o.up > 89.9 && Math.abs(o.km - s.high) < 0.5);
+    const [lon, lat] = astro.sightRing(s)[17]; assert.ok(Math.abs(astro.toSatellite(t, at(t), { lat, lon }).up) < 0.5, 'at the horizon on the ring'); }
+  const { line, darkPole } = astro.dayLine(NOW); assert.equal(darkPole, 90); for (const [lon, lat] of line.filter((_, i) => i % 9 === 0)) assert.ok(Math.abs(astro.seen(NOW, astro.sun(NOW), { lat, lon }).up) < 0.2);
+  assert.equal(astro.dayLine(Date.parse('2026-07-01T12:00Z')).darkPole, -90);
+  const over = (lat, lon, land = true) => astro.region({ lat, lon }, land);
+  for (const [lat, lon, x] of [[48.9, 2.3, 'europe'], [50.4, 30.5, 'europe'], [35.7, 139.7, 'asia'], [28.6, 77.2, 'asia'], [1.3, 103.8, 'asia'], [-1.3, 36.8, 'africa'], [30, 31.2, 'africa'], [-33.9, 151.2, 'australia'], [40.7, -74, 'northAmerica'], [19.4, -99.1, 'northAmerica'], [-23.5, -46.6, 'southAmerica'], [4.7, -74, 'southAmerica'], [24.7, 46.7, 'land'], [35.2, 25, 'land'], [21.3, -157.8, 'land'], [-41.3, 174.8, 'land'], [36.7, -4.4, 'land'], [39.9, 32.8, 'land']]) assert.equal(over(lat, lon), x, `${lat}, ${lon}`);
+  for (const [lat, lon, x] of [[0, -150, 'pacific'], [20, 150, 'pacific'], [30, -40, 'atlantic'], [-30, 0, 'atlantic'], [-30, 80, 'indian'], [35, 18, 'sea'], [43, 34, 'sea'], [25, -90, 'sea'], [15, 115, 'sea'], [20, 38, 'sea']]) assert.equal(over(lat, lon, false), x, `${lat}, ${lon}`);
+});
+
 test('both languages have the same words', () => {
   assert.deepEqual(Object.keys(texts.sv).sort(), Object.keys(texts.en).sort());
   const holes = (s) => (s.match(/\{\w+\}/g) ?? []).sort(); for (const k of Object.keys(texts.en)) assert.deepEqual(holes(texts.sv[k]), holes(texts.en[k]), k);

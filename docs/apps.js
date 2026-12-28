@@ -35,12 +35,12 @@ export const apps = [
     en: {
       line: 'Weather, northern lights, alerts and a live map.',
       text: 'What is happening around you right now, in one place. Your position is rounded before it is used. No account and no ads. Planes and fire bans only work in the Android app.',
-      news: 'New: trains and roads on the map, from Trafikverket. Watch trains move, and tap one to see its stops and how late it is. Accidents and closed roads, how slippery the main roads are, and pictures from road cameras.',
+      news: 'New on the map: the space station on its way around the Earth, with day and night. Trains that move, with their stops and how late they are. Accidents and closed roads, how slippery the main roads are, and pictures from road cameras.',
     },
     sv: {
       line: 'Väder, norrsken, larm och en levande karta.',
       text: 'Vad som händer runt dig just nu, på ett ställe. Din position avrundas innan den används. Inget konto och ingen reklam. Flygplan och eldningsförbud fungerar bara i Android-appen.',
-      news: 'Nytt: tåg och vägar på kartan, från Trafikverket. Se tågen röra sig, och tryck på ett för att se stoppen och hur sent det är. Olyckor och avstängda vägar, väglaget på de större vägarna och bilder från vägkameror.',
+      news: 'Nytt på kartan: rymdstationen på väg runt jorden, med dag och natt. Tåg som rör sig, med stoppen och hur sena de är. Olyckor och avstängda vägar, väglaget på de större vägarna och bilder från vägkameror.',
     },
   },
   {
