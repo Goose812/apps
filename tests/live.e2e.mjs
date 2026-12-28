@@ -63,7 +63,7 @@ async function start({ app = false, saved = { place, recent: [place] }, keep = f
 }
 b.on('Fetch.requestPaused', ({ requestId, request }) => {
   if (hang.some((k) => request.url.includes(k))) return; // never answers
-  const a = request.method === 'OPTIONS' ? {} : request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url, request.postData);
+  const a = request.method === 'OPTIONS' ? {} : /gooseisloo\.se|goose812\.github\.io/.test(request.url) ? { version: '0.0.1' } : answerFor(request.url, request.postData);
   const headers = [{ name: 'access-control-allow-origin', value: '*' }, { name: 'access-control-allow-headers', value: '*' }, { name: 'content-type', value: Buffer.isBuffer(a) ? 'image/png' : 'application/json' }];
   (a ? b.cdp('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: headers, body: (Buffer.isBuffer(a) ? a : Buffer.from(JSON.stringify(a))).toString('base64') }) : b.cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' })).catch(() => {});
 });

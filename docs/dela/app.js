@@ -707,7 +707,9 @@ if (native) {
     else $('.top a').click();
   });
   const version = async (url) => (await (await fetch(url, { cache: 'no-store' })).json()).version;
-  Promise.all([version('https://goose812.github.io/apps/dela/version.json'), version('version.json')]).then(([theirs, mine]) => {
+  // The old address forwards to the new one in a way fetch can't follow, so it only helps if the domain is gone.
+  const latest = version('https://gooseisloo.se/apps/dela/version.json').catch(() => version('https://goose812.github.io/apps/dela/version.json'));
+  Promise.all([latest, version('version.json')]).then(([theirs, mine]) => {
     if (theirs.localeCompare(mine, 'en', { numeric: true }) > 0) { newer = theirs; if (!draft) render(); }
   }).catch(() => { /* offline */ });
 } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

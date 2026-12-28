@@ -252,7 +252,9 @@ setInterval(() => { if (!document.hidden && where() !== 'place') render(); }, 60
 if (native) {
   native.addListener('App', 'backButton', () => { if (where() === '') native.nativePromise('App', 'minimizeApp', {}); else location.hash = now()?.back ?? '#/'; });
   const version = async (url) => (await (await fetch(url, { cache: 'no-store' })).json()).version;
-  Promise.all([version('https://goose812.github.io/apps/live/version.json'), version('version.json')]).then(([theirs, mine]) => {
+  // The old address forwards to the new one in a way fetch can't follow, so it only helps if the domain is gone.
+  const latest = version('https://gooseisloo.se/apps/live/version.json').catch(() => version('https://goose812.github.io/apps/live/version.json'));
+  Promise.all([latest, version('version.json')]).then(([theirs, mine]) => {
     if (theirs.localeCompare(mine, 'en', { numeric: true }) > 0) { newer = theirs; render(); }
   }).catch(() => { /* offline */ });
 } else if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
