@@ -4,7 +4,9 @@ Read `README.md` for how the project is laid out. This repo is **public**: no na
 
 ## Where things stand (2026-12-27)
 
-- Live: https://goose812.github.io/apps/ (GitHub Pages serves `docs/` from `main`; a push is live after about a minute).
+- Live: https://gooseisloo.se/apps/ (GitHub Pages serves `docs/` from `main`; a push is live after about a minute).
+- The domain is set in the repo `Goose812/Goose812.github.io`, the home page. Every repo of the account with Pages on gets `gooseisloo.se/<repo>/` by itself: no custom domain or `CNAME` file here. DNS is at STRATO.
+- `https://goose812.github.io/apps/` forwards to the new address. The Android apps still look for updates there on purpose, as it works with and without the domain; their `connect-src` needs both addresses.
 - First app: **Split** (called Dela before 0.5), cost splitting, modelled on Settle Up's features without the ads. English is the default language, Swedish a choice.
 - The old name stays on purpose in the folder `docs/dela/`, the Android app id, the storage key `dela.v1`, the release `dela` and the file `dela.apk`: installed apps look there for updates and data.
 - The family has both iPhone and Android. Android: a real app, `split.apk` in the release `dela`, built by `.github/workflows/android.yml` on every push that touches `docs/dela/` or `native/`. iPhone: Add to Home Screen from Safari (no paid Apple membership).

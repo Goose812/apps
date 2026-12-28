@@ -537,7 +537,7 @@ const actions = {
   },
   async sendCode() {
     const { g } = route(), code = showCode(g.invite.code);
-    const text = t('codeMessage', { name: g.name, code, url: 'https://goose812.github.io/apps/dela/#/install' });
+    const text = t('codeMessage', { name: g.name, code, url: 'https://gooseisloo.se/apps/dela/#/install' });
     try {
       if (native) await native.nativePromise('Share', 'share', { text });
       else if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ text });

@@ -7,12 +7,12 @@ export const apps = [
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
-      news: 'Ready for the new address of the apps, so updates keep coming.',
+      news: 'Works with the new address, gooseisloo.se. Invitations to a group use it too.',
     },
     sv: {
       line: 'Dela på kostnader, enkelt.',
       text: 'Lägg in det ni betalar på resan eller hemma och se vem som är skyldig vad. Ingen reklam.',
-      news: 'Redo för apparnas nya adress, så att uppdateringarna fortsätter komma.',
+      news: 'Fungerar med den nya adressen, gooseisloo.se. Inbjudningar till en grupp använder den också.',
     },
   },
   {
