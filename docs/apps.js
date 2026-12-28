@@ -7,12 +7,12 @@ export const apps = [
     en: {
       line: 'Share costs, keep it simple.',
       text: 'Add what you pay for on a trip or at home, and see who owes what. No ads.',
-      news: 'Invitations to a group now lead straight to installing Split.',
+      news: 'Ready for the new address of the apps, so updates keep coming.',
     },
     sv: {
       line: 'Dela på kostnader, enkelt.',
       text: 'Lägg in det ni betalar på resan eller hemma och se vem som är skyldig vad. Ingen reklam.',
-      news: 'Inbjudningar till en grupp leder nu direkt till att installera Split.',
+      news: 'Redo för apparnas nya adress, så att uppdateringarna fortsätter komma.',
     },
   },
   {
