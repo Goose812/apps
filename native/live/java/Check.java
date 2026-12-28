@@ -100,7 +100,8 @@ public class Check extends JobService {
     private static String get(String url) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         try {
-            h.setConnectTimeout(15_000); h.setReadTimeout(20_000); h.setUseCaches(false);
+            h.setConnectTimeout(5_000); // for each server: one of Sveriges Radio's has been dead
+            h.setReadTimeout(20_000); h.setUseCaches(false);
             h.setRequestProperty("User-Agent", "LiveApp/0.3"); h.setRequestProperty("Accept", "application/json");
             if (h.getResponseCode() != 200) throw new IOException("answer " + h.getResponseCode());
             ByteArrayOutputStream out = new ByteArrayOutputStream();

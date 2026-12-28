@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import * as core from '../docs/live/core.js';
 import * as astro from '../docs/live/astro.js';
 import { texts } from '../docs/live/text.js';
+import { firstOf } from '../docs/live/feed.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const sample = (name) => read(`./live/${name}.json`);
@@ -160,6 +161,13 @@ test('trains: where they are, and how late', () => {
   assert.equal(core.journeyNow({ stops: [stop('a', null, T(10, null, 10)), stop('b', T(20, null, 20), null)] }).left.length, 0);
   for (const bad of [{}, { RESPONSE: { RESULT: [{ ERROR: {} }] } }]) { assert.throws(() => core.readTrains(bad)); assert.throws(() => core.readJourney(bad)); }
   assert.deepEqual([core.roadSeason(NOW), core.roadSeason(Date.parse('2026-07-01T12:00Z'))], [true, false]); assert.equal(core.surfaceNow([{ at: Date.parse('2026-04-20T00:00Z') }], Date.parse('2026-07-01T12:00Z')).length, 0, 'old ice is not shown in summer');
+});
+
+test('a source with a dead server is asked twice', async () => {
+  const quiet = () => new Promise(() => {}), good = async () => 'answer', bad = async () => { throw new Error('no'); }; let asked = 0; const count = async () => { asked++; return 'second'; };
+  assert.equal(await firstOf([quiet, good], 5), 'answer'); assert.equal(await firstOf([bad, good], 1e6), 'answer', 'after a failure at once'); await assert.rejects(firstOf([bad, bad], 1e6));
+  assert.equal(await firstOf([good, count], 5), 'answer'); await new Promise((r) => { setTimeout(r, 20); }); assert.equal(asked, 0, 'no second question after an answer');
+  assert.equal(await firstOf([() => new Promise((r) => { setTimeout(r, 30, 'late'); }), bad], 5), 'late', 'the first may still answer after the second failed');
 });
 
 test('the sky: the space station, moon, dark hours and meteor showers', () => {

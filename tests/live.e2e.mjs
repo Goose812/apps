@@ -24,7 +24,7 @@ const answers = {
   'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : body.includes('Train') ? trainAnswer(body) : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
-let down = [], changed = {}, asked = [];
+let down = [], hang = [], changed = {}, asked = [];
 // The night train is moved close to Umeå, where the map looks.
 const trainAnswer = (body) => { const d = sample('trains'); for (const x of d.TrainPosition.RESPONSE.RESULT[0].TrainPosition) if (x.Train.OperationalTrainNumber === '92') x.Position.WGS84 = 'POINT (19.6 63.65)'; return d[/objecttype="(\w+)"/.exec(body)[1]]; };
 const answerFor = (url, body) => { const u = new URL(url), key = [u.host, `${u.host}/${u.pathname.split('/')[1]}`].find((k) => k in answers); asked.push(url); return !key || down.includes(u.host) ? null : ((a) => (typeof a === 'function' ? a(url, body) : a))(changed[key] ?? answers[key]); };
@@ -57,11 +57,12 @@ async function start({ app = false, saved = { place, recent: [place] }, keep = f
   script = (await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
     if (location.protocol.startsWith('http')) { const Real = Date, off = ${now} - Real.now(); globalThis.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + off); } static now() { return Real.now() + off; } };
     ${keep ? '' : 'if (!sessionStorage.kept) { localStorage.clear(); sessionStorage.kept = 1; }'} ${saved && !keep ? `localStorage.setItem('live.v1', ${JSON.stringify(JSON.stringify(saved))});` : ''}
-    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener(p, name, f) { (globalThis.heard ??= {})[p + name] = f; }, async nativePromise(plugin, method, o) { if (plugin === 'Live') { const n = globalThis.pretend ??= { notify: false, allowed: true, at: 0, failed: false }; (globalThis.toPhone ??= []).push([method, o]); if (method === 'alerts') { n.notify = o.on; n.at = Date.now(); } return method === 'look' ? { works: true, turn: 8 } : method === 'opened' ? { to: '' } : method === 'save' ? {} : { ...n }; } if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se', 'api.msb.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
+    ${app ? `globalThis.Capacitor = { isNativePlatform: () => true, addListener(p, name, f) { (globalThis.heard ??= {})[p + name] = f; }, async nativePromise(plugin, method, o) { if (plugin === 'Live') { const n = globalThis.pretend ??= { notify: false, allowed: true, at: 0, failed: false }; (globalThis.toPhone ??= []).push([method, o]); if (method === 'alerts') { n.notify = o.on; n.at = Date.now(); } return method === 'look' ? { works: true, turn: 8 } : method === 'opened' ? { to: '' } : method === 'save' ? {} : { ...n }; } if (plugin !== 'CapacitorHttp') return {}; const host = new URL(o.url).host; (globalThis.askedNative ??= []).push(o.url); return ${JSON.stringify(Object.fromEntries(['api.adsb.lol', 'api.krisinformation.se', 'polisen.se', 'api.msb.se', 'vmaapi.sr.se'].filter((k) => !down.includes(k)).map((k) => [k, { status: 200, data: changed[k] ?? answers[k] }])))}[host] ?? { status: 503, data: '' }; } };` : ''} }` })).identifier;
   if (!keep) await b.js('sessionStorage.clear()').catch(() => {});
   asked = []; await b.goto(`live/?${Math.random()}`); await b.sleep(900);
 }
 b.on('Fetch.requestPaused', ({ requestId, request }) => {
+  if (hang.some((k) => request.url.includes(k))) return; // never answers
   const a = request.method === 'OPTIONS' ? {} : request.url.includes('goose812.github.io') ? { version: '0.0.1' } : answerFor(request.url, request.postData);
   const headers = [{ name: 'access-control-allow-origin', value: '*' }, { name: 'access-control-allow-headers', value: '*' }, { name: 'content-type', value: Buffer.isBuffer(a) ? 'image/png' : 'application/json' }];
   (a ? b.cdp('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: headers, body: (Buffer.isBuffer(a) ? a : Buffer.from(JSON.stringify(a))).toString('base64') }) : b.cdp('Fetch.failRequest', { requestId, errorReason: 'ConnectionRefused' })).catch(() => {});
@@ -154,6 +155,10 @@ try {
     down = ['vmaapi.sr.se']; await start(); await has("Can't check for alerts"); await hasNot('No alerts'); await b.shot('live-10-down-home');
     await go('#/alerts'); await has("Can't check for alerts", 'there may be alerts', 'Try again'); await hasNot('No alerts'); await b.shot('live-10-down');
     down = []; await b.sleep(5200); await b.click('button', 'Try again'); await b.sleep(500); await has('No alerts in Sweden');
+  });
+  await step('alerts when one of their servers never answers', async () => {
+    hang = ['vmaapi.sr.se']; await start({ saved: { place, recent: [place] } }); await has('Checking for alerts'); await hasNot('No alerts'); hang = []; await b.sleep(12500); await has('No alerts in Sweden'); // the second try gets the other server
+    hang = ['vmaapi.sr.se']; asked = []; await start({ app: true }); await has('No alerts in Sweden'); assert.ok(!asked.some((u) => u.includes('vmaapi'))); hang = []; await start();
   });
   await step('a strange answer counts as no answer', async () => { changed = { 'vmaapi.sr.se': { hello: 1 }, 'opendata-download-warnings.smhi.se': { error: 1 } }; await start(); await has("Can't check for alerts"); await go('#/weather'); await has("Couldn't reach SMHI"); await hasNot('No warnings'); changed = {}; });
   await step('saved answers show their time, and old quiet is not trusted', async () => {

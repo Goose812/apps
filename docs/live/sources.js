@@ -62,7 +62,8 @@ export const sources = {
   warnings: { name: 'SMHI', every: 5, keep: 360, fresh: 10, read: core.readWarnings, url: () => 'https://opendata-download-warnings.smhi.se/ibww/api/version/1/warning.json' },
   activity: { name: 'NOAA', every: 30, keep: 720, read: core.readKp, url: () => 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json' },
   oval: { name: 'NOAA', every: 10, keep: 60, save: false, read: core.readOval, url: () => 'https://services.swpc.noaa.gov/json/ovation_aurora_latest.json' },
-  vma: { name: 'Sveriges Radio', every: 1, retry: 1 / 4, keep: 1440, fresh: 5, read: core.readVma, url: () => 'https://vmaapi.sr.se/api/v3/alerts' },
+  // They have two servers, and in December 2026 one of them never answered. `stubborn` finds the other, see feed.js.
+  vma: { name: 'Sveriges Radio', stubborn: true, every: 1, retry: 1 / 4, keep: 1440, fresh: 5, read: core.readVma, url: () => 'https://vmaapi.sr.se/api/v3/alerts' },
   news: { name: 'Krisinformation.se', every: 10, keep: 1440, fresh: 60, native: true, appOnly: true, read: core.readNews, url: () => 'https://api.krisinformation.se/v3/news?days=7' },
   police: { name: 'Polisen', needs: 'county', every: 10, keep: 720, native: true, read: (d) => core.readPolice(d).slice(0, 12), url: (p) => `https://polisen.se/api/events?locationname=${encodeURIComponent(core.COUNTIES[p.county][0])}` },
   // 500 free requests a day for each internet connection: one every 20 seconds lasts almost three hours. The planes are moved along in between.

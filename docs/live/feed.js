@@ -33,24 +33,40 @@ export async function want(id, place, { force = false, every } = {}) {
   if (e.error && now - e.tried < (force ? 5e3 : e.error === 'limit' ? 15 * MIN : (s.retry ?? 1) * MIN)) return;
   entries.set(key, { ...e, busy: true });
   let next;
-  try { next = { data: s.read(await ask(s.url(place), s.native, s.post ? s.post(place) : s)), at: Date.now() }; }
+  try { next = { data: s.read(await (s.stubborn ? askTwice(s.url(place)) : ask(s.url(place), s.native, s.post ? s.post(place) : s))), at: Date.now() }; }
   catch (err) { console.info(`${id}: ${err.message}`); next = { data: e.data, at: e.at, error: err.message === '429' ? 'limit' : 'down', tried: Date.now() }; }
   entries.set(key, next);
   if (!next.error && s.save !== false) keep();
   changed(id);
 }
 
-export async function ask(url, viaApp, { headers, text, body } = {}) {
+/** For a source where one of its servers may be dead: whoever happens to get that one waits in vain. In the app the phone asks first, since it goes on to the
+    next server after four seconds. A second try starts when the first has been quiet for a while or failed, and the first answer counts. */
+const askTwice = (url) => (native ? firstOf([() => ask(url, true, { patience: 4000 }), () => ask(url)], 9000) : firstOf([() => ask(url, false, { again: true }), () => ask(url, false, { again: true })], 12000));
+export function firstOf(tries, wait) {
+  return new Promise((yes, no) => {
+    let i = 0, open = 0, timer = 0, over = false;
+    const next = () => {
+      clearTimeout(timer); if (over || i >= tries.length) return;
+      const go = tries[i++]; open++; if (i < tries.length) timer = setTimeout(next, wait);
+      go().then((r) => { over = true; clearTimeout(timer); yes(r); }, (e) => { open--; if (over) return; if (i < tries.length) next(); else if (!open) { over = true; no(e); } });
+    };
+    next();
+  });
+}
+
+/** `patience`: how long the phone waits for each server. `again`: more than one of these may be asked at once, each waiting longer. */
+export async function ask(url, viaApp, { headers, text, body, patience = 10000, again } = {}) {
   if (viaApp && native) {
     // Waits at most this long, also if the phone's own request never comes back.
     const r = await Promise.race([
-      native.nativePromise('CapacitorHttp', 'request', { url, method: 'GET', headers: { 'User-Agent': 'LiveApp/0.1', Accept: 'application/json' }, connectTimeout: 10000, readTimeout: 15000 }),
+      native.nativePromise('CapacitorHttp', 'request', { url, method: 'GET', headers: { 'User-Agent': 'LiveApp/0.1', Accept: 'application/json' }, connectTimeout: patience, readTimeout: 15000 }),
       new Promise((_, no) => { setTimeout(() => no(new Error('timeout')), 26000); }),
     ]);
     if (r.status !== 200) throw new Error(String(r.status));
     return typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
   }
-  const r = await fetch(url, { cache: 'no-cache', headers, body, method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(25000) });
+  const r = await fetch(url, { cache: again ? 'no-store' : 'no-cache', headers, body, method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(again ? 40000 : 25000) });
   if (!r.ok) throw new Error(String(r.status));
   return text ? r.text() : r.json();
 }
