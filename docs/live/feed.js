@@ -40,7 +40,7 @@ export async function want(id, place, { force = false, every } = {}) {
   changed(id);
 }
 
-/** For a source where one of its servers may be dead: whoever happens to get that one waits in vain. In the app the phone asks first, since it goes on to the
+/** For a source where one of its servers may not answer (one of Sveriges Radio's only does in Sweden): whoever happens to get that one waits in vain. In the app the phone asks first, since it goes on to the
     next server after four seconds. A second try starts when the first has been quiet for a while or failed, and the first answer counts. */
 const askTwice = (url) => (native ? firstOf([() => ask(url, true, { patience: 4000 }), () => ask(url)], 9000) : firstOf([() => ask(url, false, { again: true }), () => ask(url, false, { again: true })], 12000));
 export function firstOf(tries, wait) {

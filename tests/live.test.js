@@ -163,7 +163,7 @@ test('trains: where they are, and how late', () => {
   assert.deepEqual([core.roadSeason(NOW), core.roadSeason(Date.parse('2026-07-01T12:00Z'))], [true, false]); assert.equal(core.surfaceNow([{ at: Date.parse('2026-04-20T00:00Z') }], Date.parse('2026-07-01T12:00Z')).length, 0, 'old ice is not shown in summer');
 });
 
-test('a source with a dead server is asked twice', async () => {
+test('a source with a silent server is asked twice', async () => {
   const quiet = () => new Promise(() => {}), good = async () => 'answer', bad = async () => { throw new Error('no'); }; let asked = 0; const count = async () => { asked++; return 'second'; };
   assert.equal(await firstOf([quiet, good], 5), 'answer'); assert.equal(await firstOf([bad, good], 1e6), 'answer', 'after a failure at once'); await assert.rejects(firstOf([bad, bad], 1e6));
   assert.equal(await firstOf([good, count], 5), 'answer'); await new Promise((r) => { setTimeout(r, 20); }); assert.equal(asked, 0, 'no second question after an answer');
