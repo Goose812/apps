@@ -13,12 +13,14 @@ import ships from '../layers/ships.js';
 import trains from '../layers/trains.js';
 import station from '../layers/station.js';
 import roads, { title as roadTitle } from '../layers/roads.js';
+import nature from '../layers/nature.js';
+import rockets from '../layers/rockets.js';
 import planes, * as sky from '../layers/planes.js';
 
-const LAYERS = [rain, warnings, quakes, station, roads, bathing, ships, trains, planes], ORDER = [rain, planes, trains, roads, ships, warnings, bathing, quakes, station]; // drawn, and listed
+const LAYERS = [rain, warnings, quakes, rockets, station, roads, bathing, nature, ships, trains, planes], ORDER = [rain, planes, trains, roads, ships, nature, warnings, bathing, quakes, station, rockets]; // drawn, and listed
 const FINE = 9;                  // pixels for a degree: closer in than this the detailed map is drawn
 let view = null;                 // { place, lat, lon, z }
-let chosen = null, spots = [], frame = 0, last = 0, base = null, dirty = true;
+let chosen = null, spots = [], frame = 0, last = 0, along = null, base = null, dirty = true;
 
 const isOn = (c, l) => c.layers.includes(l.id);
 const active = (c) => LAYERS.filter((l) => isOn(c, l) && (l !== planes || c.native));
@@ -37,13 +39,14 @@ function paint(c, canvas) {
   spots = []; const taken = [], [mx, my] = p.to(me.lon, me.lat), on = active(c);
   taken.push([mx - 10, my - 10, mx + 10, my + 10]);
   const paintLayer = (l) => { ctx.save(); l.draw({ ctx, p, w, h: tall, col, c, view, scale, chosen: chosen?.layer === l.id ? chosen.id : null, spot(id, x, y, r) { if (x < -20 || y < -20 || x > w + 20 || y > tall + 20) return false; spots.push({ layer: l.id, id, x, y, r }); taken.push([x - 9, y - 9, x + 9, y + 9]); return true; } }); ctx.restore(); };
-  for (const l of on.filter((l) => l === rain || l === warnings || l === quakes || l === station)) paintLayer(l);
+  for (const l of on.filter((l) => l === rain || l === warnings || l === quakes || l === rockets || l === station)) paintLayer(l);
   if (scale > 34) maps.drawRings(ctx, p, me, col, scale > 330 ? [10, 25, 50, 100, 250] : scale > 110 ? [50, 100, 250] : [100, 250], true);
   if (scale > 34) for (const km of [10, 25, 50, 100, 250]) { const y = p.to(me.lon, me.lat - km / 111.2)[1]; taken.push([mx - 26, y - 8, mx + 26, y + 8]); }
   for (const l of on.filter((l) => l === roads || l === bathing || l === ships || l === trains)) paintLayer(l);
   const mine = on.includes(planes) ? sky.list(c).map((x) => p.to(...(({ lon, lat }) => [lon, lat])(sky.nowAt(c, x)))) : []; for (const [x, y] of mine) taken.push([x - 10, y - 10, x + 10, y + 10]);
   maps.drawTowns(ctx, p, col, w, tall, { max: scale > 330 ? 9 : scale > 110 ? 7 : scale > 40 ? 6 : scale > 14 ? 3 : -1, taken });
   maps.drawMe(ctx, mx, my, col);
+  if (on.includes(nature)) paintLayer(nature);
   if (on.includes(planes)) paintLayer(planes);
   dirty = false;
 }
@@ -116,6 +119,8 @@ export default {
     find({ v }, c) { const { lat, lon } = LAYERS.find((l) => l.id === v).view, el = document.querySelector('#map'); view = { place: c.place, lat, lon, z: el.clientWidth / 345 }; this.draw(c, document); },
     center(_, c) { view = null; this.draw(c, document); },
     unpick(_, c) { chosen = null; this.draw(c, document); },
+    /** Chosen in the list under the map: "layer/id". Shown on the map as well. */
+    see({ v }, c) { const [layer, id] = v.split('/'), l = LAYERS.find((x) => x.id === layer), at = l.at(c, id); if (!at) return; chosen = { layer, id: at.id }; view = { ...view, lat: at.lat, lon: at.lon }; this.draw(c, document); document.querySelector('#sheet')?.scrollTo?.(0, 0); },
     pick({ v }, c) { LAYERS.find((l) => l.id === chosen?.layer)?.pick?.(c, v); sheet(c); },
     play(_, c) { rain.play(c); },
     layer({ v }, c) {
@@ -146,7 +151,9 @@ export default {
       if (isOn(c, planes)) for (const x of sky.list(c)) { if (x.ground) continue; const q = sky.nowAt(c, x), [a, b] = p.to(q.lon, q.lat); maps.drawPlane(s.ctx, a, b, q, col.text, 0.62); }
       maps.drawMe(s.ctx, s.w / 2, s.h / 2, col, 4); return;
     }
-    const canvas = root.querySelector('#map'); if (!canvas) return;
+    const canvas = root.querySelector('#map'), row = root.querySelector('.layers'); if (!canvas) return;
+    // The row of layers stays where it was. The first time it shows the first one that is on.
+    if (!row.onscroll) { const first = row.querySelector('[aria-pressed="true"]'); row.scrollLeft = along ?? (first && first.offsetLeft + first.offsetWidth > row.clientWidth ? first.offsetLeft - 60 : 0); row.onscroll = () => { along = row.scrollLeft; }; }
     if (!view || view.place !== c.place) { if (view) chosen = null; view = home(c, canvas.clientWidth, canvas.clientHeight); }
     for (const l of active(c)) l.load?.(c);
     touch(c, canvas); sheet(c); paint(c, canvas);

@@ -192,6 +192,11 @@ export function drawStation(ctx, x, y, c, color, size = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(-0.35); ctx.scale(size, size); const part = (grow) => { for (const a of [-14, -9, 6, 11]) ctx.rect(a - grow, -8 - grow, 3 + grow * 2, 16 + grow * 2); ctx.rect(-14 - grow, -1 - grow, 28 + grow * 2, 2 + grow * 2); ctx.rect(-2.5 - grow, -5 - grow, 5 + grow * 2, 10 + grow * 2); };
   ctx.beginPath(); part(1.6); ctx.fillStyle = c.bg; ctx.fill(); ctx.beginPath(); part(0); ctx.fillStyle = color; ctx.fill(); ctx.restore();
 }
+/** A small rocket that stands on its place. */
+export function drawRocket(ctx, x, y, c, color, size = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(size, size); ctx.beginPath(); ctx.moveTo(0, -11); ctx.quadraticCurveTo(4.5, -6, 4, 3); ctx.lineTo(7, 8); ctx.lineTo(3, 7); ctx.lineTo(-3, 7); ctx.lineTo(-7, 8); ctx.lineTo(-4, 3); ctx.quadraticCurveTo(-4.5, -6, 0, -11); ctx.closePath();
+  ctx.lineWidth = 3; ctx.strokeStyle = c.bg; ctx.stroke(); ctx.fillStyle = color; ctx.fill(); ctx.beginPath(); ctx.arc(0, -3.5, 1.5, 0, 7); ctx.fillStyle = c.bg; ctx.fill(); ctx.restore();
+}
 /** Is this spot on land? */
 export const onLand = ({ lat, lon }) => !!map?.world.some((l) => { const [a, b, c, d] = l.box; if (lon < a || lon > c || lat < b || lat > d) return false; let is = false; for (let i = 0, j = l.length - 1; i < l.length; j = i++) if ((l[i][1] > lat) !== (l[j][1] > lat) && lon < (l[j][0] - l[i][0]) * (lat - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) is = !is; return is; });
 /** A train seen from above, with its nose forward. One that stands still or has no direction is a small bar. */

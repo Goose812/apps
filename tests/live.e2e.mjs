@@ -22,6 +22,7 @@ const answers = {
   'services.swpc.noaa.gov/products': sample('activity'),
   'services.swpc.noaa.gov/json': { 'Forecast Time': oval['Forecast Time'], coordinates: Array.from({ length: 65160 }, (_, i) => { const lon = Math.floor(i / 181), lat = (i % 181) - 90; return [lon, lat, picture.get(`${lon},${lat}`) ?? 0]; }) },
   'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : body.includes('Train') ? trainAnswer(body) : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
+  'api.inaturalist.org': sample('nature'), 'inaturalist-open-data.s3.amazonaws.com': file('radar.png'), 'll.thespacedevs.com': sample('rockets'), 'marine-api.open-meteo.com': sample('sea'),
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
 let down = [], hang = [], changed = {}, asked = [];
@@ -130,6 +131,19 @@ try {
     await go('#/sky', 500); await b.click('[data-a="where"]'); await b.sleep(400); await has('Inside the ring');
     down = ['celestrak.org']; await start({ saved: { place, recent: [], layers: ['station'] } }); await go('#/map', 700); await has("Couldn't reach CelesTrak"); await hasNot('km up'); down = []; await start();
   });
+  await step('map: nature', async () => {
+    await start({ saved: { place, recent: [], layers: ['nature'] } }); await go('#/map', 900); await has('The latest', 'kinds of animals', 'Updated 19:2'); assert.ok(await b.js('document.querySelector(".layers").scrollLeft > 100'), 'the chosen layer is in sight'); await noSideScroll(); await b.shot('live-7-nature');
+    await b.click('.strip button'); await b.sleep(300); await has('Photo: finder', 'CC BY', 'Seen', 'From you', 'More at iNaturalist'); const first = await b.js('document.querySelector("#sheet h2").textContent'); await b.click('button', 'Next find'); await b.sleep(200); assert.notEqual(await b.js('document.querySelector("#sheet h2").textContent'), first); await noSideScroll(); await b.shot('live-7-find', true);
+    await b.click('.sheethead button'); await tap('nature'); await has('Photo: finder'); assert.ok(asked.some((u) => u.includes('locale=en') && u.includes('lat=63.85&lng=20.25&')));
+    down = ['api.inaturalist.org']; await start({ saved: { place, recent: [], layers: ['nature'] } }); await go('#/map', 700); await has("Couldn't reach iNaturalist"); await hasNot('Nobody has shared'); down = [];
+    changed = { 'api.inaturalist.org': { results: [] } }; await start({ saved: { place, recent: [], layers: ['nature'] } }); await go('#/map', 700); await has('Nobody has shared a find'); changed = {}; await start();
+  });
+  await step('rockets: countdown, list and map', async () => {
+    await has('Launch in 2 d'); await go('#/rockets', 500); await has('Next launch in', '2 d 7 h', 'Falcon 9', 'The time is confirmed', 'After that', 'in January', 'often moved', 'Updated 19:2'); await noSideScroll(); await b.shot('live-7-rockets', true);
+    await b.click('button', 'See the launch sites'); await b.sleep(500); await has('Launch in 2 d', 'Tap a rocket'); await b.click('[data-v="rockets"]'); await b.click('[data-v="rockets"]'); await b.sleep(300); await tap('rockets'); await noSideScroll(); await b.shot('live-7-rocketmap');
+    down = ['ll.thespacedevs.com']; await start(); await go('#/rockets', 500); await has("Couldn't reach The Space Devs"); await hasNot('No launch'); down = []; await start();
+  });
+  await step('the sea, where there is one', async () => { await go('#/weather', 500); await has('The sea', 'Waves', 'Not for navigation'); const dry = sample('sea'); for (const k of ['sea_surface_temperature', 'wave_height']) dry.hourly[k] = dry.hourly[k].map(() => null); changed = { 'marine-api.open-meteo.com': dry }; await start(); await go('#/weather', 500); await hasNot('Not for navigation'); changed = {}; await start(); });
   await step('tonight\'s sky', async () => { await go('#/sky'); await has('The moon', 'gibbous', 'New moon', 'Space station', 'Quadrantids', 'Dark from'); await noSideScroll(); await b.shot('live-7-sky', true); });
   await step('electricity', async () => { await go('#/power'); await has('öre/kWh', 'Cheapest', 'SE2', 'before tax'); assert.equal(await b.js('document.querySelector("[data-v=SE2]").ariaPressed'), 'true'); asked = []; await b.click('button', 'SE3'); await b.sleep(400); assert.ok(asked.some((u) => u.endsWith('12-27_SE3.json')) && asked.some((u) => u.endsWith('12-28_SE3.json'))); await noSideScroll(); await b.shot('live-7-power', true); await b.click('button', 'SE2'); });
   await step('choose what is on the first screen', async () => {

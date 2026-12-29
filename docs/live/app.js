@@ -13,12 +13,13 @@ import alerts, { status, headline } from './topics/alerts.js';
 import map from './topics/map.js';
 import sky from './topics/sky.js';
 import power from './topics/power.js';
+import rockets from './topics/rockets.js';
 import look from './topics/look.js';
 
 // What the first screen shows, in order. A new topic is one more file in topics/ and its name here.
 //   title, place (needs one), tile and page (the sources each uses, or a function that says), card(c) for the first screen, view(c) for its own page,
 //   draw(c, root) for its canvases, shown(c) when it isn't for every place, redraw(c) when it can paint without a new page
-const topics = [weather, aurora, alerts, map, sky, power];
+const topics = [weather, aurora, alerts, map, sky, rockets, power];
 const pages = [...topics, look]; // has a page but no place on the first screen
 
 /* ── Basics ─────────────────────────────────────────────────── */
@@ -53,7 +54,7 @@ const again = (id) => h`<button class="btn outline small" data-a="again" data-v=
 let standing = {};
 function spot() {
   if (!state.place) return null;
-  if (standing.from !== state.place || standing.area !== state.area) standing = { from: state.place, area: state.area, place: { ...state.place, area: state.area ?? core.powerArea(state.place) } };
+  if (standing.from !== state.place || standing.area !== state.area || standing.lang !== state.lang) standing = { from: state.place, area: state.area, lang: state.lang, place: { ...state.place, lang: state.lang, area: state.area ?? core.powerArea(state.place) } };
   return standing.place;
 }
 const now = () => pages.find((x) => x.id === where());
@@ -128,7 +129,8 @@ function settingsPage() {
     ['https://www.swpc.noaa.gov/', 'srcNoaa', t('noaaNote')], ['https://www.sverigesradio.se/vma', 'srcSr'], ['https://www.krisinformation.se/', 'srcKris'], ['https://polisen.se/aktuellt/polisens-nyheter/', 'srcPolice'],
     ['https://atmosphere.copernicus.eu/', 'srcAir', t('airSource')], ['https://www.elprisetjustnu.se', 'srcPower'], ['https://celestrak.org/', 'srcOrbit', t('meteorSource')], ['https://www.digitraffic.fi/en/marine-traffic/', 'srcShips', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`],
     ['https://www.havochvatten.se/badplatser-och-badvatten.html', 'srcBathing'], ['https://earthquake.usgs.gov/', 'srcQuakes'], ['https://data.trafikverket.se/', 'srcRoads', link('https://creativecommons.org/publicdomain/zero/1.0/deed.sv', 'CC0')], ['https://www.mcf.se/', 'srcBan'],
-    ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.naturalearthdata.com/', 'srcMap'],
+    ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.inaturalist.org/', 'srcNature', t('natureSource')], ['https://thespacedevs.com/', 'srcRockets'], ['https://open-meteo.com/en/docs/marine-weather-api', 'srcSea', link(CC, 'CC BY 4.0')],
+    ['https://www.naturalearthdata.com/', 'srcMap'],
   ];
   return h`${top(true)}<main><div class="hero"><h1>${t('settings')}</h1></div>
     <p class="label">${t('language')}</p>${segment('lang', [['en', 'English'], ['sv', 'Svenska']], state.lang)}

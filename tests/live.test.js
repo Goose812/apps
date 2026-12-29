@@ -193,6 +193,29 @@ test('the space station over the ground', () => {
   for (const [lat, lon, x] of [[0, -150, 'pacific'], [20, 150, 'pacific'], [30, -40, 'atlantic'], [-30, 0, 'atlantic'], [-30, 80, 'indian'], [35, 18, 'sea'], [43, 34, 'sea'], [25, -90, 'sea'], [15, 115, 'sea'], [20, 38, 'sea']]) assert.equal(over(lat, lon, false), x, `${lat}, ${lon}`);
 });
 
+test('finds in nature: one of each kind, and nobody\'s secrets', () => {
+  const l = core.readNature(sample('nature')); assert.ok(l.length > 15); assert.equal(new Set(l.map((x) => x.latin)).size, l.length);
+  assert.ok(!l.some((x) => ['Homo sapiens', 'Secretus rarus', 'Photo reservata'].includes(x.latin)), 'no people, hidden places or pictures that may not be shown');
+  assert.ok(l.every((x) => x.by && x.license.url.startsWith('https://creativecommons.org/') && x.url.startsWith('https://www.inaturalist.org/observations/') && x.lat > 60));
+  assert.equal(core.naturePhoto('https://inaturalist-open-data.s3.amazonaws.com/photos/1/square.jpg', 'medium'), 'https://inaturalist-open-data.s3.amazonaws.com/photos/1/medium.jpg');
+  assert.equal(core.readNature({ results: [{ ...sample('nature').results[0], photos: [{ url: 'https://example.org/square.jpg', license_code: 'cc0' }] }] }).length, 0, 'pictures from nowhere else');
+  assert.deepEqual(core.readNature({ results: [] }), []); for (const bad of [null, {}, { error: 1 }]) { assert.throws(() => core.readNature(bad)); assert.throws(() => core.readRockets(bad)); assert.throws(() => core.readSea(bad)); }
+});
+
+test('rockets: soonest first, and only a countdown when the time is known', () => {
+  const l = core.readRockets(sample('rockets')), [first] = l; assert.equal(first.rocket, 'Falcon 9'); assert.equal(first.mission, 'USSF-494'); assert.ok(first.near && first.state === 'go' && first.lat > 34 && first.kind === 'secret');
+  assert.ok(l.every((x, i) => !i || x.t >= l[i - 1].t)); assert.ok(l.filter((x) => x.exact === 'month').every((x) => !x.near)); assert.ok(l.some((x) => x.exact === 'hour' && !x.near) && l.some((x) => x.exact === 'unknown'));
+  const one = (status, more) => core.readRockets({ results: [{ ...sample('rockets').results[0], status: { id: status }, ...more }] })[0]; for (const over of [3, 4, 7]) assert.equal(one(over), undefined, 'already gone');
+  assert.equal(one(5).state, 'hold'); assert.equal(one(6).state, 'flying'); assert.equal(one(8).state, 'maybe'); assert.equal(one(1, { pad: null }).lat, null);
+});
+
+test('the sea: only where there is one', () => {
+  const d = sample('sea'), s = core.readSea(d), now = core.seaNow(s, NOW); assert.ok(now.temp > -1 && now.temp < 5 && now.wave !== null);
+  const dry = structuredClone(d); for (const k of ['sea_surface_temperature', 'wave_height', 'wave_direction']) dry.hourly[k] = dry.hourly[k].map(() => null); assert.deepEqual(core.readSea(dry), { none: true }); assert.equal(core.seaNow({ none: true }, NOW), null);
+  const calm = structuredClone(d); calm.hourly.wave_height = calm.hourly.wave_height.map(() => null); assert.equal(core.seaNow(core.readSea(calm), NOW).wave, null, 'an archipelago without waves in the model');
+  const storm = structuredClone(d); storm.hourly.wave_height[25] = 4.2; assert.equal(core.seaNow(core.readSea(storm), NOW).top.wave, 4.2); assert.equal(core.seaNow(s, NOW + 9 * 864e5), null, 'nothing from an old forecast');
+});
+
 test('both languages have the same words', () => {
   assert.deepEqual(Object.keys(texts.sv).sort(), Object.keys(texts.en).sort());
   const holes = (s) => (s.match(/\{\w+\}/g) ?? []).sort(); for (const k of Object.keys(texts.en)) assert.deepEqual(holes(texts.sv[k]), holes(texts.en[k]), k);

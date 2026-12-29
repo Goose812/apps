@@ -407,6 +407,46 @@ export function readQuakes(d) {
     .map(({ id, properties: p, geometry: { coordinates: [lon, lat, deep] } }) => ({ id, lat, lon, deep: num(deep), size: p.mag, where: String(p.place ?? ''), t: p.time, url: safeLink(p.url, 'earthquake.usgs.gov') }));
 }
 /** One bathing place: advice against bathing, the last sample, and the water's temperature now when there is a forecast. */
+/* ── Nature, rockets and the sea ────────────────────────────── */
+
+const PHOTOS = 'inaturalist-open-data.s3.amazonaws.com', LICENSES = { cc0: ['CC0', 'publicdomain/zero/1.0'], 'cc-by': ['CC BY', 'licenses/by/4.0'], 'cc-by-sa': ['CC BY-SA', 'licenses/by-sa/4.0'], 'cc-by-nc': ['CC BY-NC', 'licenses/by-nc/4.0'], 'cc-by-nc-sa': ['CC BY-NC-SA', 'licenses/by-nc-sa/4.0'] };
+/** What people have found, the newest of each kind. Without people, unknown finds, hidden places and pictures that may not be shown. */
+export function readNature(d) {
+  need(Array.isArray(d?.results), 'finds');
+  const seen = new Set(), out = [];
+  for (const x of d.results) {
+    const [lat, lon] = String(x.location ?? '').split(',').map(Number), photo = x.photos?.find((p) => LICENSES[p.license_code] && String(p.url).startsWith(`https://${PHOTOS}/`)), t = Date.parse(x.time_observed_at ?? x.observed_on);
+    if (!photo || !x.taxon?.name || x.taxon.name === 'Homo sapiens' || x.obscured || !x.location || !Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(t) || seen.has(x.taxon.id)) continue;
+    seen.add(x.taxon.id); const [name, path] = LICENSES[photo.license_code];
+    out.push({ id: x.id, lat, lon, t, exact: !!x.time_observed_at, kind: x.taxon.iconic_taxon_name ?? '', name: x.taxon.preferred_common_name ?? '', latin: x.taxon.name, sure: x.quality_grade === 'research', by: x.user?.name || x.user?.login || '', photo: photo.url, license: { name, url: `https://creativecommons.org/${path}/` }, url: safeLink(`https://www.inaturalist.org/observations/${x.id}`, 'www.inaturalist.org') });
+  }
+  return out;
+}
+/** The same picture in another size: square 75, small 240, medium 500. */
+export const naturePhoto = (url, size) => url.replace(/\/square\./, `/${size}.`);
+
+const GOAL = { Communications: 'communications', 'Earth Science': 'earth', Navigation: 'navigation', 'Government/Top Secret': 'secret', 'Human Exploration': 'people', Resupply: 'supplies', 'Robotic Exploration': 'explore', 'Lunar Exploration': 'moon', 'Planetary Science': 'explore', Astrophysics: 'science', Heliophysics: 'science', 'Test Flight': 'test' };
+/** Coming launches, soonest first. `exact`: how well the time is known. `near`: well enough for a countdown. */
+export function readRockets(d) {
+  need(Array.isArray(d?.results), 'rockets');
+  return d.results.filter((x) => Number.isFinite(Date.parse(x.net)) && x.status?.id !== 3 && x.status?.id !== 4 && x.status?.id !== 7).map((x) => {
+    const p = x.net_precision?.id, exact = p === 0 || p === 1 ? 'minute' : p === 2 ? 'hour' : p === 5 ? 'day' : p === 7 ? 'month' : 'unknown', lat = num(Number(x.pad?.latitude ?? NaN)), lon = num(Number(x.pad?.longitude ?? NaN)), [rocket, mission] = String(x.name ?? '').split(' | ');
+    return { id: String(x.id), t: Date.parse(x.net), exact, near: exact === 'minute', state: { 1: 'go', 5: 'hold', 6: 'flying', 9: 'flying' }[x.status?.id] ?? 'maybe', rocket: x.rocket?.configuration?.name || rocket, mission: x.mission?.name || mission || '', kind: GOAL[x.mission?.type] ?? '', by: x.launch_service_provider?.name ?? '', where: x.pad?.location?.name ?? '', lat: lon === null ? null : lat, lon };
+  }).sort((a, b) => a.t - b.t);
+}
+
+/** Water and waves in the nearest sea, or { none: true } where there isn't any. */
+export function readSea(d) {
+  need(Array.isArray(d?.hourly?.time) && Array.isArray(d.hourly.sea_surface_temperature) && num(d.latitude) !== null, 'sea');
+  const H = d.hourly, hours = H.time.map((t, i) => ({ t: t * 1000, temp: num(H.sea_surface_temperature[i]), wave: num(H.wave_height?.[i]), dir: num(H.wave_direction?.[i]) }));
+  return hours.some((x) => x.temp !== null) ? { lat: d.latitude, lon: d.longitude, hours } : { none: true };
+}
+export function seaNow(sea, now) {
+  const next = sea.none ? [] : coming(sea.hours, now, 24), first = next[0]; if (!first || first.temp === null) return null;
+  const waves = next.filter((x) => x.wave !== null), top = waves.length ? waves.reduce((a, b) => (b.wave > a.wave ? b : a)) : null;
+  return { temp: first.temp, wave: first.wave, dir: first.dir, top: top && first.wave !== null && top.wave >= first.wave + 0.3 ? top : null };
+}
+
 export function readBathing(d, hour) {
   need(d?.bathingWater?.id && Array.isArray(d.adviceAgainstBathing) && Array.isArray(d.results), 'bathing place');
   const last = [...d.results].filter((x) => x.takenAt).sort((a, b) => Date.parse(b.takenAt) - Date.parse(a.takenAt))[0], temps = (d.waterTemperature ?? []).map((x) => [Number(x.measHour), Number(x.waterTemp)]).filter(([h, v]) => Number.isFinite(h) && Number.isFinite(v));
