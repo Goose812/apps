@@ -66,7 +66,7 @@ const onHome = (c) => topics.filter((x) => !state.hidden.includes(x.id) && (c.pl
 function context() {
   const root = $('#app'), side = parseFloat(getComputedStyle(root).paddingLeft) * 2, place = spot();
   return {
-    lang: state.lang, now: Date.now(), native: !!native, apple: isApple, apk: APK, place, width: Math.max(240, Math.floor(root.clientWidth - side)),
+    lang: state.lang, now: Date.now(), today: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' }), native: !!native, apple: isApple, apk: APK, place, width: Math.max(240, Math.floor(root.clientWidth - side)),
     nearSweden: !!place && place.lat > 54.5 && place.lat < 69.5 && place.lon > 9 && place.lon < 25,
     t, clock, day, date, dayAt: (at, zone) => show(at, { dateStyle: 'short' }, zone), moment, n, deg, link, again, hour: (at, zone) => Number(clock(at, zone).slice(0, 2)),
     layers: state.layers ?? (native ? ['rain', 'planes'] : ['rain', 'ships']), set(change) { Object.assign(state, change); store.save(state); render(); refresh(); }, redraw,
@@ -129,7 +129,8 @@ function settingsPage() {
     ['https://www.swpc.noaa.gov/', 'srcNoaa', t('noaaNote')], ['https://www.sverigesradio.se/vma', 'srcSr'], ['https://www.krisinformation.se/', 'srcKris'], ['https://polisen.se/aktuellt/polisens-nyheter/', 'srcPolice'],
     ['https://atmosphere.copernicus.eu/', 'srcAir', t('airSource')], ['https://www.elprisetjustnu.se', 'srcPower'], ['https://celestrak.org/', 'srcOrbit', t('meteorSource')], ['https://www.digitraffic.fi/en/marine-traffic/', 'srcShips', h`${link(CC, 'CC BY 4.0')}. ${t('shortened')}`],
     ['https://www.havochvatten.se/badplatser-och-badvatten.html', 'srcBathing'], ['https://earthquake.usgs.gov/', 'srcQuakes'], ['https://data.trafikverket.se/', 'srcRoads', link('https://creativecommons.org/publicdomain/zero/1.0/deed.sv', 'CC0')], ['https://www.mcf.se/', 'srcBan'],
-    ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.inaturalist.org/', 'srcNature', t('natureSource')], ['https://thespacedevs.com/', 'srcRockets'], ['https://open-meteo.com/en/docs/marine-weather-api', 'srcSea', link(CC, 'CC BY 4.0')],
+    ['https://adsb.lol/', 'srcAdsb', h`${t('adsbNote')} ${link('https://opendatacommons.org/licenses/odbl/1-0/', 'ODbL')}`], ['https://www.inaturalist.org/', 'srcNature', t('natureSource')], ['https://thespacedevs.com/', 'srcRockets'], ['https://open-meteo.com/en/docs/marine-weather-api', 'srcSea', h`${link(CC, 'CC BY 4.0')}. ${t('seaSource')}`],
+    ['https://en.ilmatieteenlaitos.fi/open-data', 'srcLightning', link(CC, 'CC BY 4.0')], ['https://eonet.gsfc.nasa.gov/', 'srcVolcanoes', t('volcanoSource')], ['https://pollenrapporten.se/', 'srcPollen', link('https://creativecommons.org/licenses/by-nd/4.0/', 'CC BY-ND 4.0')],
     ['https://www.naturalearthdata.com/', 'srcMap'],
   ];
   return h`${top(true)}<main><div class="hero"><h1>${t('settings')}</h1></div>

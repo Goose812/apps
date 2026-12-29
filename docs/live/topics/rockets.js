@@ -4,7 +4,7 @@ import { h } from '../ui.js';
 
 const goal = (c, x) => (x.kind ? c.t(`goal_${x.kind}`) : '');
 export default {
-  id: 'rockets', title: 'rockets', tile: ['rockets'], page: ['rockets'],
+  id: 'rockets', title: 'rockets', tile: ['rockets'], tileEvery: 240, page: ['rockets'],
   card(c) {
     const e = c.entry('rockets'), x = next(c); if (!e.data) return { line: c.stamp('rockets') };
     if (!x) return { head: c.t('rocketNone'), line: e.error ? c.stamp('rockets') : '' };

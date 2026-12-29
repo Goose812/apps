@@ -209,6 +209,15 @@ test('rockets: soonest first, and only a countdown when the time is known', () =
   assert.equal(one(5).state, 'hold'); assert.equal(one(6).state, 'flying'); assert.equal(one(8).state, 'maybe'); assert.equal(one(1, { pad: null }).lat, null);
 });
 
+test('lightning, volcanoes and pollen', () => {
+  const xml = readFileSync(new URL('./live/lightning.xml', import.meta.url), 'utf8'), l = core.readLightning(xml); assert.ok(l.length > 100 && l.every((x) => x.lat > 53 && x.lat < 72 && x.lon > 3 && x.lon < 32 && x.t > NOW - 2 * 36e5 && x.t < NOW + 36e5));
+  assert.deepEqual(core.readLightning('<wfs:FeatureCollection numberMatched="0" numberReturned="0">'), []); for (const bad of [null, '', '<html>', '<ExceptionReport>', '<wfs:FeatureCollection numberReturned="1">']) assert.throws(() => core.readLightning(bad), 'a strange answer is never "no lightning"');
+  const v = core.readVolcanoes(sample('volcanoes')), etna = v.find((x) => x.name === 'Etna'); assert.equal(etna.where, 'Italy'); assert.ok(etna.url.startsWith('https://volcano.si.edu/')); assert.ok(v.length > 20 && v.every((x) => x.name && !x.name.endsWith('Volcano'))); assert.throws(() => core.readVolcanoes({}));
+  assert.equal(core.pollenStation(umea).name, 'Umeå'); assert.equal(core.pollenStation(kiruna).name, 'Kiruna'); assert.equal(core.pollenStation(stockholm).id, sample('pollen').may.items[0].regionId);
+  const { over, may } = sample('pollen'); assert.equal(core.pollenOn(core.readPollen(over), '2026-11-23'), null, 'the season is over, and that is not "none"');
+  const f = core.readPollen(may), day = core.pollenOn(f, '2026-05-11'); assert.equal(day.text, may.items[0].text, 'word for word'); assert.deepEqual(day.levels[0], { day: '2026-05-11', kind: 'oak', level: 4 }); assert.equal(core.pollenOn(f, '2026-05-20'), null, 'nothing from an old forecast'); assert.throws(() => core.readPollen({}));
+});
+
 test('the sea: only where there is one', () => {
   const d = sample('sea'), s = core.readSea(d), now = core.seaNow(s, NOW); assert.ok(now.temp > -1 && now.temp < 5 && now.wave !== null);
   const dry = structuredClone(d); for (const k of ['sea_surface_temperature', 'wave_height', 'wave_direction']) dry.hourly[k] = dry.hourly[k].map(() => null); assert.deepEqual(core.readSea(dry), { none: true }); assert.equal(core.seaNow({ none: true }, NOW), null);

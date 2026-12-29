@@ -22,6 +22,7 @@ const answers = {
   'services.swpc.noaa.gov/products': sample('activity'),
   'services.swpc.noaa.gov/json': { 'Forecast Time': oval['Forecast Time'], coordinates: Array.from({ length: 65160 }, (_, i) => { const lon = Math.floor(i / 181), lat = (i % 181) - 90; return [lon, lat, picture.get(`${lon},${lat}`) ?? 0]; }) },
   'api.trafikinfo.trafikverket.se': (u, body) => (u.includes('/Images/') ? file('radar.png') : body.includes('PhotoUrl') ? sample('roads').one : body.includes('Train') ? trainAnswer(body) : sample('roads')[/objecttype="(\w+)"/.exec(body)[1]]),
+  'opendata.fmi.fi': file('lightning.xml'), 'eonet.gsfc.nasa.gov': sample('volcanoes'), 'api.pollenrapporten.se': sample('pollen').over,
   'api.inaturalist.org': sample('nature'), 'inaturalist-open-data.s3.amazonaws.com': file('radar.png'), 'll.thespacedevs.com': sample('rockets'), 'marine-api.open-meteo.com': sample('sea'),
   'api.krisinformation.se': sample('news'), 'api.adsb.lol': sample('planes'),
 };
@@ -104,7 +105,7 @@ try {
   });
   await step('map: warnings, earthquakes and bathing', async () => {
     await b.click('[data-v="ships"]'); await b.click('[data-v="warnings"]'); await b.sleep(400); await has('warnings in Sweden'); await b.shot('live-7-warnings');
-    await b.click('[data-v="warnings"]'); await b.click('[data-v="quakes"]'); await b.sleep(600); await has('earthquakes of magnitude 4.5', 'The strongest was'); await tap('quakes'); await has('Magnitude', 'Depth', 'More at USGS'); await b.shot('live-7-quakes'); await b.click('#sheet button');
+    down = ['eonet.gsfc.nasa.gov']; await b.click('[data-v="warnings"]'); await b.click('[data-v="quakes"]'); await b.sleep(600); await has('earthquakes of magnitude 4.5', 'The strongest was'); await tap('quakes'); await has('Magnitude', 'Depth', 'More at USGS'); await b.shot('live-7-quakes'); down = []; await b.click('#sheet button');
     await b.click('[data-v="quakes"]'); await b.click('[data-v="rain"]'); await b.click('[data-v="bathing"]'); await b.sleep(700); await tap('bathing'); await has('Last sample', 'The sample said'); await noSideScroll(); await b.shot('live-7-bathing');
     await b.click('#sheet button'); await b.click('[data-v="bathing"]'); await has('Nothing is switched on'); await b.click('[data-v="rain"]'); await b.click('[data-v="ships"]');
   });
@@ -137,6 +138,18 @@ try {
     await b.click('.sheethead button'); await tap('nature'); await has('Photo: finder'); assert.ok(asked.some((u) => u.includes('locale=en') && u.includes('lat=63.85&lng=20.25&')));
     down = ['api.inaturalist.org']; await start({ saved: { place, recent: [], layers: ['nature'] } }); await go('#/map', 700); await has("Couldn't reach iNaturalist"); await hasNot('Nobody has shared'); down = [];
     changed = { 'api.inaturalist.org': { results: [] } }; await start({ saved: { place, recent: [], layers: ['nature'] } }); await go('#/map', 700); await has('Nobody has shared a find'); changed = {}; await start();
+  });
+  await step('map: lightning and volcanoes', async () => {
+    await start({ saved: { place, recent: [], layers: ['lightning'] } }); await go('#/map', 900); await has('Nearest', 'flashes in Sweden and around it', 'If you hear thunder', 'Updated 19:2'); await noSideScroll(); await b.shot('live-7-lightning');
+    await b.js('for (let i = 0; i < 2; i++) document.querySelector(\'[data-v="0.625"]\').click()'); await b.sleep(200); await tap('lightning'); await has('From you', 'Time'); await b.shot('live-7-lightning-tapped');
+    changed = { 'opendata.fmi.fi': Buffer.from('<wfs:FeatureCollection numberMatched="0" numberReturned="0">') }; await start({ saved: { place, recent: [], layers: ['lightning'] } }); await go('#/map', 700); await has('No lightning in Sweden');
+    changed = { 'opendata.fmi.fi': Buffer.from('<ExceptionReport>') }; await start({ saved: { place, recent: [], layers: ['lightning'] } }); await go('#/map', 700); await has("Couldn't reach Ilmatieteen laitos"); await hasNot('No lightning'); changed = {};
+    await start({ saved: { place, recent: [], layers: ['quakes'] } }); await go('#/map', 700); await has('NASA lists', 'volcanoes as active'); down = ['earthquake.usgs.gov']; await start({ saved: { place, recent: [], layers: ['quakes'] } }); await go('#/map', 700); await has("Couldn't reach USGS", 'NASA lists'); await b.click('.layers [data-v="quakes"]'); await b.click('.layers [data-v="quakes"]'); await b.sleep(300); await tap('volcano'); await has('Volcano,', 'Listed since', "doesn't say when it last erupted"); await noSideScroll(); await b.shot('live-7-volcano'); down = []; await start();
+  });
+  await step('pollen: the Swedish forecast in the season, else the general one', async () => {
+    await go('#/weather', 500); await hasNot('Palynological'); await has('Air, pollen and sun');
+    const now = structuredClone(sample('pollen').may); for (const x of now.items) { x.startDate = '2026-12-27'; x.endDate = '2026-12-28'; for (const l of x.levelSeries) l.time = l.time.replace('05-11', '12-27'); }
+    changed = { 'api.pollenrapporten.se': now }; await start(); await go('#/weather', 500); await has('Pollen, Umeå', 'Oak', 'Moderate to high', 'Vi väntar idag måttliga till höga halter av ekpollen', 'Palynological Laboratory', 'CC BY-ND', 'Air and sun'); await hasNot('Air, pollen and sun'); await noSideScroll(); await b.shot('live-7-pollen', true); changed = {}; await start();
   });
   await step('rockets: countdown, list and map', async () => {
     await has('Launch in 2 d'); await go('#/rockets', 500); await has('Next launch in', '2 d 7 h', 'Falcon 9', 'The time is confirmed', 'After that', 'in January', 'often moved', 'Updated 19:2'); await noSideScroll(); await b.shot('live-7-rockets', true);

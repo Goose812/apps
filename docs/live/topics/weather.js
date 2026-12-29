@@ -23,13 +23,20 @@ const between = (c, w, s) => c.t('fromTo', { a: c.moment(s.from), b: c.dayAt(s.t
 /** Roads that may be slippery, said only when it starts within 18 hours. */
 const slip = (c, w) => { const s = core.slippery(w.hours, c.now); return s && s.from < c.now + 18 * 3600e3 ? s : null; };
 
+/** Pollenrapporten's own forecast for the nearest station, word for word as they ask, or '' outside the season and outside Sweden. */
+function pollen(c) {
+  const e = c.entry('pollen'), x = e.data && core.pollenOn(e.data, c.today); if (!x) return '';
+  return h`<h2>${c.t('pollenAt', { x: core.pollenStation(c.place).name })}</h2>${x.known && h`<ul class="list plain">${x.levels.length ? x.levels.map((l) => h`<li><span>${c.t(`pollen_${l.kind}`)}</span><strong>${c.t(`level${l.level}`)}</strong></li>`) : h`<li><span>${c.t('pollen')}</span><strong>${c.t('level0')}</strong></li>`}</ul>`}
+    <p class="report" lang="sv">${x.text}</p><p class="note">${c.link('https://pollenrapporten.se/', c.t('pollenBy'))}, ${c.link('https://creativecommons.org/licenses/by-nd/4.0/', 'CC BY-ND')}</p>${c.stamp('pollen')}`;
+}
 function air(c, w) {
-  const e = c.entry('air'), a = e.data && core.airToday(e.data, c.now); if (!a) return h`<h2>${c.t('airTitle')}</h2>${c.stamp('air')}`;
+  const report = pollen(c);
+  const e = c.entry('air'), a = e.data && core.airToday(e.data, c.now); if (!a) return h`${report}<h2>${c.t('airTitle')}</h2>${c.stamp('air')}`;
   const uv = a.uv && core.uvLevel(a.uv.v);
-  return h`<h2>${c.t('airTitle')}</h2><ul class="list plain">${a.air !== null && h`<li><span>${c.t('airQuality')}</span><strong>${c.t(`air${core.airLevel(a.air)}`)}</strong></li>`}
-      ${a.pollen.length ? a.pollen.map((p) => h`<li><span>${c.t(p.kind)}</span><strong>${c.t(`pollen${p.level}`)}</strong></li>`) : h`<li><span>${c.t('pollen')}</span><strong>${c.t('pollen0')}</strong></li>`}
+  return h`${report}<h2>${c.t(report ? 'airSun' : 'airTitle')}</h2><ul class="list plain">${a.air !== null && h`<li><span>${c.t('airQuality')}</span><strong>${c.t(`air${core.airLevel(a.air)}`)}</strong></li>`}
+      ${report ? '' : a.pollen.length ? a.pollen.map((p) => h`<li><span>${c.t(p.kind)}</span><strong>${c.t(`pollen${p.level}`)}</strong></li>`) : h`<li><span>${c.t('pollen')}</span><strong>${c.t('pollen0')}</strong></li>`}
       ${a.uv && h`<li><span>${c.t('uv')}</span><strong>${c.t(`uv${uv}`)}${uv > 0 && h`<small>${c.t('uvAt', { n: Math.round(a.uv.v), t: c.clock(a.uv.t, w?.zone) })}</small>`}</strong></li>`}</ul>
-    <p class="note">${c.t('airNote')}</p>${c.stamp('air')}`;
+    <p class="note">${c.t(report ? 'airNoteShort' : 'airNote')}</p>${c.stamp('air')}`;
 }
 /** The water and the waves outside, for places by the sea. */
 function sea(c) {
@@ -66,7 +73,7 @@ function warnings(c) {
 }
 
 export default {
-  id: 'weather', title: 'weather', place: true, tile: ['weather', 'warnings'], page: ['weather', 'warnings', 'sea', 'air', 'fire', 'ban'],
+  id: 'weather', title: 'weather', place: true, tile: ['weather', 'warnings'], page: ['weather', 'warnings', 'sea', 'pollen', 'air', 'fire', 'ban'],
 
   card(c) {
     const e = c.entry('weather'), w = e.data; if (!w) return { line: c.stamp('weather') };

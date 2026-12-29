@@ -409,7 +409,7 @@ export function readQuakes(d) {
 /** One bathing place: advice against bathing, the last sample, and the water's temperature now when there is a forecast. */
 /* ── Nature, rockets and the sea ────────────────────────────── */
 
-const PHOTOS = 'inaturalist-open-data.s3.amazonaws.com', LICENSES = { cc0: ['CC0', 'publicdomain/zero/1.0'], 'cc-by': ['CC BY', 'licenses/by/4.0'], 'cc-by-sa': ['CC BY-SA', 'licenses/by-sa/4.0'], 'cc-by-nc': ['CC BY-NC', 'licenses/by-nc/4.0'], 'cc-by-nc-sa': ['CC BY-NC-SA', 'licenses/by-nc-sa/4.0'] };
+const PHOTOS = 'inaturalist-open-data.s3.amazonaws.com', LICENSES = { cc0: ['CC0', 'publicdomain/zero/1.0'], 'cc-by': ['CC BY', 'licenses/by/4.0'], 'cc-by-nc': ['CC BY-NC', 'licenses/by-nc/4.0'] };
 /** What people have found, the newest of each kind. Without people, unknown finds, hidden places and pictures that may not be shown. */
 export function readNature(d) {
   need(Array.isArray(d?.results), 'finds');
@@ -445,6 +445,39 @@ export function seaNow(sea, now) {
   const next = sea.none ? [] : coming(sea.hours, now, 24), first = next[0]; if (!first || first.temp === null) return null;
   const waves = next.filter((x) => x.wave !== null), top = waves.length ? waves.reduce((a, b) => (b.wave > a.wave ? b : a)) : null;
   return { temp: first.temp, wave: first.wave, dir: first.dir, top: top && first.wave !== null && top.wave >= first.wave + 0.3 ? top : null };
+}
+
+/* ── Lightning, volcanoes and pollen ────────────────────────── */
+
+/** Every flash is a line: lat lon seconds. An answer without any says so itself. */
+export function readLightning(xml) {
+  need(typeof xml === 'string' && xml.includes('<wfs:FeatureCollection') && xml.includes('numberReturned="'), 'lightning');
+  if (xml.includes('numberReturned="0"')) return [];
+  const list = /<gmlcov:positions>([\s\S]*?)<\/gmlcov:positions>/.exec(xml); need(list, 'lightning');
+  return list[1].trim().split('\n').map((l) => l.trim().split(/\s+/).map(Number)).filter((x) => x.length === 3 && x.every(Number.isFinite)).map(([lat, lon, t]) => ({ lat, lon, t: t * 1000 }));
+}
+export function readVolcanoes(d) {
+  need(Array.isArray(d?.events), 'volcanoes');
+  return d.events.filter((x) => !x.closed && x.geometry?.length).map((x) => {
+    const g = x.geometry.at(-1), [lon, lat] = g.coordinates ?? [], [name, ...where] = String(x.title ?? '').split(', '), own = x.sources?.find((s) => s.id === 'SIVolcano')?.url;
+    return { id: x.id, lat: num(lat), lon: num(lon), t: Date.parse(g.date), name: name.replace(/ Volcano$/, ''), where: where.join(', '), url: own ? safeLink(own.replace(/^http:/, 'https:'), 'volcano.si.edu') : 'https://eonet.gsfc.nasa.gov/' };
+  }).filter((x) => x.lat !== null && x.lon !== null && Number.isFinite(x.t));
+}
+
+// Pollenrapporten's stations and kinds: the last part of their ids. Their forecasts may only be shown as they are (CC BY-ND).
+const STATIONS = [['2a2a2a303a32', 'Stockholm', 59.366, 18.06], ['2a2a2a303a33', 'Borlänge', 60.487, 15.407], ['2a2a2a303a34', 'Forshaga', 59.534, 13.482], ['2a2a2a303a35', 'Gävle', 60.667, 17.113], ['2a2a2a303a36', 'Jönköping', 57.766, 14.194], ['2a2a2a303a37', 'Visby', 57.614, 18.282], ['2a2a2a303a30', 'Malmö', 55.585, 13.004], ['2a2a303a3130', 'Hässleholm', 56.16, 13.776], ['2a2a303a3131', 'Bräkne-Hoby', 56.225, 15.123], ['2a2a303a3132', 'Kristianstad', 56.03, 14.174], ['2a2a303a3133', 'Nässjö', 57.656, 14.698], ['2a2a303a3134', 'Eskilstuna', 59.363, 16.535],
+  ['2a2a303a3135', 'Norrköping', 58.563, 16.178], ['2a2a303a3136', 'Skövde', 58.425, 13.85], ['2a2a303a3137', 'Sundsvall', 62.523, 17.44], ['2a2a303a3138', 'Umeå', 63.822, 20.305], ['2a2a303a3139', 'Västervik', 57.756, 16.635], ['2a2a303a3230', 'Östersund', 63.184, 14.633], ['2a2a303a3231', 'Piteå', 65.319, 21.477], ['2a2a303a3232', 'Kiruna', 67.849, 20.302], ['2a2a303a3233', 'Ljusdal', 61.826, 16.104], ['2a2a2a303a38', 'Göteborg', 57.721, 12.052], ['2a303a313234', 'Storuman', 65.096, 17.117]];
+const KINDS = { '2a313a323233': 'hazel', '2a313a323236': 'alder', '2a313a323239': 'pine', '2a313a323330': 'willow', '2a313a323331': 'elm', '2a313a323332': 'birch', '2a313a323335': 'beech', '2a313a323337': 'oak', '2a313a323338': 'spruce', '2a313a323433': 'grass', '2a313a323530': 'mugwort', '2a313a323533': 'ragweed' };
+/** The nearest station: { id, name }. */
+export function pollenStation(place) { const [id, name] = STATIONS.reduce((a, s) => (distance(place, { lat: s[2], lon: s[3] }) < distance(place, { lat: a[2], lon: a[3] }) ? s : a)); return { id: `2a2a2a2a-2a2a-4a2a-aa2a-${id}`, name }; }
+export function readPollen(d) {
+  need(Array.isArray(d?.items), 'pollen');
+  return d.items.map((x) => ({ from: String(x.startDate).slice(0, 10), to: String(x.endDate).slice(0, 10), text: x.text ?? '', over: !!x.isEndOfSeason, levels: (x.levelSeries ?? []).map((l) => ({ day: String(l.time).slice(0, 10), kind: KINDS[String(l.pollenId).slice(-12)], level: num(l.level) })).filter((l) => l.kind && l.level !== null) }));
+}
+/** The forecast for a day in Sweden (2026-05-11), or null when there isn't one: that never means that there is no pollen. */
+export function pollenOn(list, day) {
+  const x = list.find((f) => !f.over && f.from <= day && day <= f.to); if (!x) return null;
+  const levels = x.levels.filter((l) => l.day === day); return { text: x.text, known: levels.length > 0, levels: levels.filter((l) => l.level > 0).sort((a, b) => b.level - a.level) };
 }
 
 export function readBathing(d, hour) {
