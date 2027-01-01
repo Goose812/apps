@@ -2,7 +2,7 @@
 
 Status, 2027-01-02: a plan only. Nothing is built, and nothing gets built before the owner says yes.
 
-**The idea.** A German course for someone who already knows Swedish and English. Every new thing starts from what those two languages already give you. Each rule says which one to trust: *follow Swedish*, *follow English*, or *new, neither helps*. Time goes to the third kind. No streaks, no points, no reminders, no price.
+**The idea.** A German course for someone who already knows Swedish and English. Every new thing starts from what those two languages already give you. Each rule says which one to trust: *follow Swedish*, *follow English*, or *new, neither helps*. Time goes to the third kind. No streaks, no points, no reminders, no price. It takes place in Köln, with stories about the city, German history and the language.
 
 | | |
 |---|---|
@@ -203,6 +203,40 @@ The order differs from ordinary courses. What Swedish gives for free comes early
 
 **B2** is less about new rules and more about reading, listening and nuance. It gets planned when B1 exists.
 
+### Köln: the course's home city
+
+The people in the dialogues live in Köln, and the places are real: the Dom, the Rhine, the Brauhaus, the tram. About every third unit also has a **story**, on German history or the history of the language, mostly seen from Köln. A story is a reading text at the unit's own level, so it is practice too. It can be skipped.
+
+Köln suits this course for a special reason. The sound shifts in part 2 came from the south and faded out around here, so the local dialect, Kölsch, kept some old sounds. Some of those are the same as in Swedish:
+
+| Swedish | Kölsch | Standard German | |
+|---|---|---|---|
+| äpple | Appel | Apfel | p kept |
+| upp | op | auf | p kept |
+| vad | wat | was | t kept, as in "what" |
+| det | dat | das | t kept, as in "that" |
+| hus | Huus | Haus | the old long u |
+| mus | Muus | Maus | the same |
+| – (make) | maache | machen | here Kölsch *did* shift |
+
+So one city shows how German became German. Kölsch is there to be recognised and enjoyed. It is always marked as dialect, never asked for in a check, and never mixed up with the standard German that is taught. Word forms are from Wiktionary; a Kölsch speaker should look at them too.
+
+| Unit | Story | Practises |
+|---|---|---|
+| 1 | *Appel, Huus, dat*: why Köln sounds a little Swedish | Sound shifts |
+| 4 | Köln in five dates: 50, 1248, 1880, 1945, today | Numbers and years |
+| 5 | In the Brauhaus. *Kölsch* is both the beer and the language | Ordering |
+| 9 | Karneval. The first Rosenmontag parade was in 1823 | Telling what happened |
+| 12 | Inside the Dom, up the tower | *in dem* and *in den* |
+| 14 | The Hanseatic League, and why Swedish has *betala* and *förstå* | Past tense |
+| 16 | From Roman *Colonia* to *Köln*: what place names tell | Describing |
+| 21 | 1942 and after: a destroyed city and its Dom | Stories in the past |
+| 23 | 632 years of building: the Dom, 1248 to 1880 | The passive: *wurde gebaut* |
+| 26 | How so many dialects got one written German | Genitive |
+| 30 | Two Germanies. Köln's former mayor becomes the first chancellor in the west | Reported speech |
+
+The Hanse story has to be careful: Köln was a leading member, but the words came into Swedish from Low German in the north, not from Köln. Facts here are from Wikipedia so far ([history](https://de.wikipedia.org/wiki/Geschichte_der_Stadt_K%C3%B6ln), [Dom](https://de.wikipedia.org/wiki/K%C3%B6lner_Dom), [Kölsch](https://de.wikipedia.org/wiki/K%C3%B6lsch_(Sprache)), [Karneval](https://de.wikipedia.org/wiki/K%C3%B6lner_Karneval)). Each story gets a second source when it is written, and the war is told plainly, never as a game.
+
 **Placement check.** About 20 questions, 5–7 minutes, adapting as it goes: it starts in the middle of A1 and moves up or down. It tests the things Swedish does *not* give (cases, endings, verb last), since a Swedish speaker can guess the rest. It suggests a unit, and you may start anywhere. Each unit can also be skipped by passing its check.
 
 ---
@@ -338,7 +372,7 @@ The largest risk. Wrong German taught with confidence is worse than none. Lesson
 1. **Words, by machine.** Each noun's gender and plural and each verb's forms are looked up in Wikidata *and* German Wiktionary. If they disagree, a person decides with Duden, and the reason is noted.
 2. **Sentences, by machine.** LanguageTool runs in GitHub Actions on every German sentence. Every word used must be in the course's word list, so nothing appears untaught.
 3. **Related words, by machine.** The shared-root check from part 2.
-4. **Rules, by source.** Each explanation has a link to a grammar that says the same: [grammis](https://grammis.ids-mannheim.de) or [DW](https://learngerman.dw.com/de/grammar). No source, no rule.
+4. **Rules, by source.** Each explanation has a link to a grammar that says the same: [grammis](https://grammis.ids-mannheim.de) or [DW](https://learngerman.dw.com/de/grammar). No source, no rule. Facts in the stories need two.
 5. **A second reading.** A separate Claude session that hasn't seen the intention does all tasks, looks for other right answers, unnatural German and wrong Swedish.
 6. **A German speaker.** Reads each unit, at best. Until then the unit says *not yet read by a German speaker*.
 
@@ -446,7 +480,7 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 
 | Version | What you get | To judge |
 |---|---|---|
-| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, one or two videos | **Is the teaching good?** Is the voice good enough? Does it work on both kinds of phone? |
+| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, one or two videos | **Is the teaching good?** Is the voice good enough? Does it work on both kinds of phone? |
 | **0.2 Get going** | Units 2–5, placement check, *Three boxes* and *Word train*, writing tasks | Is the pace right? |
 | **0.3 A1 done** | Units 6–10, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
 | **0.4 The cases** | Units 11–15, *your grammar*, *Long words*, longer texts | Do the cases stick? |

@@ -60,7 +60,13 @@ Language is how it is explained. "?" means it was judged from the description. T
 | German and Swedish | [Similarities Between German and Swedish](https://youtu.be/xxehL4Sxqcw) (Bahador Alast) | English | 18 |
 | German and Swedish | [Why Germans and Swedes Don't Understand Each Other](https://youtu.be/yx3KPOjluPg) (Language Crossroads) | English | 9 |
 
-Long titles are shortened.
+| Köln | [Cologne](https://youtu.be/76iDBoPL0KA) (Easy Languages, an early Easy German episode) | German, subtitles? | ? |
+| Köln, Brauhaus | [Kölsch trinken in Köln](https://youtu.be/pqfC-3NL9dQ) (Easy German) | Slow German | a short |
+| Kölner Dom, B1 on | [So steinig war der Weg zum Meisterwerk](https://youtu.be/BnZqreFGePY) (Quarks) | German | ? |
+| Kölner Dom, B1 on | [Der Kölner Dom](https://youtu.be/ukYoPoET9Ns) (ARTE) | German | ? |
+| Köln's history, B1 on | [Köln aus der Vogelperspektive](https://youtu.be/L_5JuvjSKiE) (museenkoeln) | German | ? |
+
+Long titles are shortened. The Köln rows were only checked to exist.
 
 ## Not confirmed
 
