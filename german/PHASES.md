@@ -145,6 +145,7 @@ Nothing here is code for the app. Drawings and sound come later.
 Something to tap, at an address of its own that nothing links to, with storage of its own. It doesn't touch 0.1. The same goes for phase 3.
 
 ### 2.1 The map
+**Approved.** What was found and fixed: [log](phases/2.1/log.md)
 **Makes:** a list of every screen: its name, what it is for, what leads to it, what it leads to. The first screen on day 1, on day 20, after an hour, after two weeks away. What happens when you leave in the middle.
 **Done when:** rules 31–33 and 37–39 on paper. Every wish from the owner has a place, including *I have 30 minutes* and video tips. Each screen answers "why isn't this part of another one?".
 **Reviewers:** ease of use, words, teaching.

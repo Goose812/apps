@@ -52,7 +52,7 @@ writeFileSync(file.replace(/\.mjs$/, '.md'), `# The map
 Written by german/check/map.mjs from ${file.split(/[\\/]/).pop()}. Change that. ${M.screens.length} entries, of which ${M.screens.filter((s) => s.run).length} are the same screen with other tasks in it.
 
 ## What the main button says
-After everything you finish. On Start it is the same, without *Stop here*. One piece of code decides it, the same one as in the app ([today.js](../../../docs/german/next/today.js)), and these lines come out of it. In [days.md](days.md) eighteen made-up people press it for months, and every line it can say stands at the end.
+After everything you finish. On Start it is the same, without *Stop here*. One piece of code decides it, the same one as in the app ([today.js](../../../docs/german/next/today.js)), and these lines come out of it. In [days.md](days.md) twenty-four made-up people press it for months, and every line it can say stands at the end.
 
 | When | The button | The line above it | Beside it |
 |---|---|---|---|

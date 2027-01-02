@@ -4,7 +4,7 @@
 - [map.mjs](map.mjs): every screen once, with its name, what it's for, what is on it, and where each button leads
 - [map.md](map.md): the same to read, written by a script
 - [today.js](../../../docs/german/next/today.js): what the main button says. It is the app's own code, and the only place that decides it
-- [days.md](days.md): eighteen made-up people who press that button for months, written by `node german/check/today.mjs`
+- [days.md](days.md): twenty-four made-up people who press that button for months, written by `node german/check/today.mjs`
 
 **Doesn't get made:** how anything looks (2.3, 2.4), or what happens inside a task ([lesson.md](../1.4/lesson.md)). The grey screens come in 2.2.
 
@@ -12,7 +12,7 @@
 1. `node german/check/map.mjs german/phases/2.1/map.mjs` finds nothing. It checks that Start has one main button and at most six things to tap, that the first task is two taps away (four the very first time), that every button leads somewhere, that you can get back from everywhere, and that every name and every button is in [WRITING.md](../../WRITING.md)
 2. Each screen has a reason not to be part of another
 3. Everything the owner asked for has a place
-4. `node german/check/today.mjs` finds no day that goes wrong: no empty button, nothing twice in a row, review first, at most two lessons with new words (three in an hour you asked for), nothing new when more than twenty wait (but one lesson in a long evening, up to thirty or forty waiting), nothing between two parts of a lesson or a test, every length you can ask for, at most two rounds of the game,, no test on the day of the last lesson, the game, something to listen to and Köln in every unit, everything from the test practised, and an hour that is an hour
+4. `node german/check/today.mjs` finds no day that goes wrong: no empty button, nothing twice in a row, review first, at most two lessons with new words (three in an hour you asked for), nothing new when more than twenty wait (but one lesson in a long evening, up to thirty or forty waiting), nothing between two parts of a lesson or a test, every length you can ask for, at most two rounds of the game, no test on the day of the last lesson, the game, something to listen to and Köln in every unit, everything from the test practised, and an hour that is an hour (half of one when a lot came back: then it says how much is left, for a video)
 5. The errands in the map read well when you follow the buttons
 
 **Decided here**

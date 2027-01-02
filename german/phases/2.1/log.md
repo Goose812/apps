@@ -68,3 +68,26 @@ They ran the code with people of their own, and nearly all they found was about 
 - When you stop, Start says what comes tomorrow, from the story (learner): **yes**. The line comes with each lesson
 - Every line printed once, with its day (words): **yes**
 - An old piece to listen to comes back in a long evening (learner): **yes**, after a few days at the earliest
+
+## Round 3. Learner APPROVE. Ease of use, words, teaching: CHANGES
+
+| | Who | What | Done |
+|---|---|---|---|
+| 36 | Ease | **The other button didn't count.** Do a lesson with *The next lesson instead*, and the button offered the same one again | It counts. Two made-up people who always press it, one of whom leaves in the middle |
+| 37 | Ease | The same with a test or a practice opened from *All lessons* | They count wherever you open them. One more person |
+| 38 | Teaching | Somebody who finds it hard and says *10 minutes* got review and the doorbells for two weeks at a time | At most fifteen only when few wait. Three people who find it hard and say 5, 10 and 15. The script refuses more than five days without a lesson, a test or a practice |
+| 39 | Words | *You've done every lesson in this unit* when the next one had begun | *In unit 1* |
+| 40 | Learner | Half a test, and beside *Stop here* stood the next unit | The rest of the test |
+| 41 | Learner | Going back from a unit you jumped to forgot the part you had done there | Kept |
+| 42 | Ease, learner | Leave in the middle: a review of 15 began again after a break, and the minutes you'd spent were lost | What is left is kept, also until tomorrow |
+| 43 | Ease | A lesson opened in *All lessons* gave review first | It starts at once |
+| 44 | Ease, words | *You've done every lesson there is*, for somebody who had jumped past a few | Those are offered first |
+| 45 | Learner | An hour that ends after half of it says nothing about the rest | *26 minutes are left for a video*, and the way there |
+| 46 | Teaching | Heavy days always ended with the same game. The second review only came in long evenings | Whatever was done longest ago. In every plan |
+| 47 | Words | *The next lesson* for the rest of one. *The last thing from the test* when there was only one. *Two lessons* after three. *First what happened last*. *The game*. *Practise where you're from* | Rewritten |
+
+**Wishes**
+- An old lesson once more, with somebody else in it, after four days of nothing but review (teaching): **yes**, *Not tired, once more, 4 min*
+- *I said it to somebody*, one tap the day after, which leaves a mark on the shelf (learner): **yes**. It's why the whole course exists
+
+**Approved by me after three rounds.** Each finding was fixed the way the reviewer asked, and the script now presses the buttons nobody had pressed. The same people see it again in 2.2, this time on a screen.
