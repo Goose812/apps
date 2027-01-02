@@ -12,10 +12,10 @@ Put together from the reviews of version 0.1 ([the reports](phases/0/)). The num
 4. **S** It comes back in 2 of the next 3 lessons and once in the next unit (not for the last unit). Review doesn't count.
 5. **S** At least 35% of the tasks can only be solved by listening. Each lesson has a scene that is heard before it is read.
 6. **S** At least 30% of the tasks are writing or saying a whole sentence, two of them true things about yourself. At most 30% are picking an answer. At least 20% are written without tiles to tap, and saying it aloud counts for at most two tasks, since nothing can check it.
-7. **S** At most one new rule in a lesson, in 40 words, and 20 more for exceptions and limits. At least 6 tasks on it there, and 2 in each of the next 3 lessons. What is new in German gets twice the practice of what Swedish gives for free.
+7. **S** At most one new rule in a lesson, in 40 words, and 20 more for exceptions and limits. At least 6 tasks on it there, of at least three kinds, and 2 in each of the next 3 lessons. What is new in German gets twice the practice of what Swedish gives for free.
 8. **S** The made-up learner, with a lesson a day, never has more than 25 things to review on day 30 or 60. The time shown is the true time.
 9. A task about a rule can't be solved without the rule. When picking, the spelling doesn't give the answer away. Writing what you hear is the exception.
-10. The unit test opens the day after. Each ability takes three tasks in new sentences, two of them written and one heard. Guessing gets through at most 1 time in 50.
+10. The unit test opens the day after. Each ability takes three tasks in new sentences, two of them written and one heard. Guessing gets through at most 1 time in 50. A first slip gets the hint from rule 16, but counts as a miss unless it is only spelling.
 11. Each lesson gives one thing you could say to someone tonight.
 
 ## German
@@ -24,7 +24,7 @@ Put together from the reviews of version 0.1 ([the reports](phases/0/)). The num
 13. Every rule is tried on every word taught so far. Exceptions stand on the same screen, or the rule says where it stops.
 14. The ten sentences a learner is most likely to make from what they know are written down. If one comes out wrong, warn or teach.
 15. Each writing task is tried with five other right answers and five common mistakes. Right German that misses the task gets "Correct, but this time …". An answer the app doesn't know gets "I can't judge this one", never "wrong".
-16. Every reason after a wrong answer is true for that answer, After a first slip it says where the slip is without giving the answer. After the second, or "show me", comes the full right sentence, with capitals and full stop.
+16. Every reason after a wrong answer is true for that answer. After a first slip it says where the slip is without giving the answer. After the second, or "show me", comes the full right sentence, with capitals and full stop.
 17. A translation means the same as the word. A related word is marked as related. No dialect is taught: standard German as people speak it every day.
 
 ## Story

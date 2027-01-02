@@ -29,21 +29,21 @@ What everything else rests on comes first, while it is cheap to change: words on
 Nothing here is code for the app. Drawings and sound come later.
 
 ### 1.1 What you need to be able to say
-**Makes:** a list of about 40 moments in real life, each with who is there and the four or five sentences that get you through it. Ranked by how soon and how often this learner meets them. Family and friends first, living in Germany last.
+**Makes:** a list of 40 to 45 moments in real life, each with who is there and the four or five sentences that get you through it. Ranked by how soon and how often this learner meets them. Family and friends first, living in Germany last.
 **Done when**
 - Each moment is one a guest, friend or newcomer really ends up in, and the sentences are what people say there.
-- The first ten are enough for a first visit: hello, who you are, how are you, yes please, no thank you, I don't understand, say it again, I'm learning, thank you for having me, goodbye.
+- The first group is enough for a first visit: hello, who you are, how are you, yes please, no thank you, I don't understand, say it again, I'm learning, thank you for having me, goodbye.
 - Each has what the *other* person says, since you have to understand that too.
 - Each says *du* or *Sie*, and the list says when *Sie* is taught.
 
 **Reviewers:** German (would people say it?), teaching (right order, possible for a beginner?), learner (would I use it?).
 
 ### 1.2 The story
-**Makes:** three directions of half a page each. The owner picks. Then the chosen one in full: the people and what they want, who the learner is, what happens in each of the ten units, the ending, and anything in it that can be read (a letter, notes, signs) in full.
+**Makes:** three directions of half a page each. The owner picks. The owner is also the learner, so endings and secrets go in a file of their own and stay out of what the owner reads. Then the chosen one in full: the people and what they want, who the learner is, what happens in each of the ten units, the ending, and anything in it that can be read (a letter, notes, signs) in full.
 **Done when**
 - The ending is written. A table shows where everything it needs is planted.
 - Each unit asks a question. Units 2–10 also answer an older one.
-- Moments from 1.1 happen in it by themselves. At least 30 of the 40 have a place.
+- Moments from 1.1 happen in it by themselves. At least three quarters of them have a place.
 - At most four regulars. Ten lines each, and with the names hidden a new reader gets 8 in 10 right.
 - A list shows at least one usable voice with its licence for each regular. Step 2.5 chooses.
 - Every main scene can be drawn with people from the chest up or behind something, in at most three places per unit. The regulars differ in outline.
@@ -69,7 +69,7 @@ Nothing here is code for the app. Drawings and sound come later.
 - The kinds of task, 8 to 10 of them. For each: what you see, what you do, what it trains, when it is used, what counts as right, nearly right and wrong, what you get to hear then. What happens with capitals, *ss* for *ß*, missing umlauts and another word order.
 - One kind that trains answering aloud before you hear how it should sound.
 - For true answers about yourself: what the app can judge, what it can't, and how the person in the scene reacts to both.
-- Two games on half a page each, with the words, grammar and drawings they need. One is chosen, and 1.3 is changed to fit.
+- Two games on half a page each, with the words, grammar and drawings they need. One round at each level is written out with words from unit 1. One is chosen, and 1.3 is changed to fit.
 
 **Done when**
 - The worked lesson has an opening, a scene and a change, the learner's lines get a reaction, and it passes rules 2, 3, 5, 6, 7, 9 and 30 by script.
@@ -77,7 +77,7 @@ Nothing here is code for the app. Drawings and sound come later.
 - Each task has an answer to: what if I don't know, can't listen, or make a typing mistake?
 - Each does something the others don't.
 
-**Reviewers:** teaching, games, ease of use, learner, German, story.
+**Reviewers:** teaching, games, ease of use, learner, German, story. If it gets stuck, the lesson, the tasks and the games are approved one at a time. If 8 new words turn out to feel forced, go down to 6 and keep the practice.
 
 ### 1.5 The words
 **Makes:** every word and phrase for ten units, 400 to 480 to use and about 100 to recognise: where it is taught, where it comes back, article, plural, Swedish and English, related or not. Verbs with *ich*, *du* and *er/sie*, irregular forms marked. And the script that counts.
@@ -109,7 +109,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** teaching, story, long evening, German.
 
 ### 1.8 Lesson 1, every line
-**Makes:** a script of the whole lesson: what is heard, seen and asked, right answers, likely mistakes and the reply to each, what the pictures show, described so that they can be drawn.
+**Makes:** a script of the whole lesson: what is heard, seen and asked, right answers, likely mistakes and the reply to each, what the pictures show, described so that they can be drawn. And which words get a picture.
 **Done when**
 - Rules 1–3, 5–7, 9, 11–24, 30 and 46–48. Rule 22 without drawing and voice.
 - A new learner, who gets it one screen at a time and nothing else, can answer every task from what was on the screens, and afterwards say what they can say tonight and what they think happens next.
@@ -117,7 +117,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German, teaching, learner, story, games, words, look.
 
 ### 1.9 The whole phase together
-**Makes:** two pages for the owner: the story, the ten units, a day in the course, and lesson 1 to read.
+**Makes:** two pages for the owner: the story without its secrets, the ten units, a day in the course, and lesson 1 to read.
 **Done when:** everyone from 1.1–1.8 has read all of it in one go and approves. Changes in later steps have been carried back to the earlier ones. The German speaker has been asked to read the sentences from 1.1 and lesson 1; if nobody has, the report says so.
 **Reviewers:** German, teaching, learner, story, words, facts.
 **The owner says yes**, and does lesson 1 as a plain page to read and write in. The day after, they write down what they remember. Fewer than 5 of the 8 words, and it's back to 1.4.
@@ -156,7 +156,7 @@ Something to tap, at an address of its own that nothing links to, with storage o
 ### 2.6 Each kind of task, working
 **Makes:** every task from 1.4, one by one, in its final look, with right, nearly right, wrong, "show me" and "can't listen".
 **Done when:** rules 9, 15, 16 and 34–36, each tried in all its states at 390×844 and 360×640, keyboard open.
-**Reviewers:** ease of use, games, teaching, German (what it accepts).
+**Reviewers:** ease of use, games, teaching, German (what it accepts), look.
 
 ### 2.7 One game
 **Makes:** the game chosen in 1.4, playable with the words of unit 1.
@@ -181,7 +181,7 @@ Now for real. The other lessons will be measured against this one.
 
 ### 3.2 Judging answers
 **Makes:** the part that says right, nearly right or wrong, and why. A table of at least 15 answers per writing task with the expected reply.
-**Done when:** rules 15 and 16, the whole table by script. The German reviewer tries 30 more, half right and half wrong: no right one is called wrong, no wrong one is called right.
+**Done when:** rules 15 and 16, the whole table by script. The German reviewer tries 30 more, half right and half wrong: no right one is called wrong, no wrong one is called right. "I can't judge this one" comes at most 1 time in 10.
 **Reviewers:** German, engine, teaching.
 
 ### 3.3 Review
@@ -196,8 +196,8 @@ Now for real. The other lessons will be measured against this one.
 
 ### 3.5 Sound and drawings for lesson 1
 **Makes:** every line in the right voice, every drawing.
-**Done when:** the recogniser hears every line right or a person has; rules 40–45 on the real screens.
-**Reviewers:** look, German (the list of misheard lines).
+**Done when:** the recogniser hears every line right or a person has; rules 40–45 on the real screens. With the text covered, you can see what changed in the scene.
+**Reviewers:** look, story, German (the list of misheard lines). **The owner sees each new face.**
 
 ### 3.6 The whole lesson
 **Done when:** every rule except 4, 10, 23 and 49, which need more lessons, by everyone. Nothing but taste is put off.
@@ -211,7 +211,7 @@ Used for every unit from phase 4 on. About 8 lessons.
 
 | Step | Makes | Done when | Reviewers |
 |---|---|---|---|
-| **U1 Plan** | The unit as in 1.7 | As 1.7, rule 4 by lesson, and the word plan for all units still passes | Teaching, story, German |
+| **U1 Plan** | The unit as in 1.7, with which words get a picture | As 1.7, rule 4 by lesson, and the word plan for all units still passes | Teaching, story, German |
 | **U2 Scenes** | Every conversation in every lesson, with who wants what, and a list of what each person knows so far | Rules 12, 18–24, 49. A new reader says for each scene who wanted what and what changed. Nothing contradicts earlier units | Story, German, learner |
 | **U3 Tasks** | All tasks with right answers, mistakes and replies | Rules 1–9, 11, 13–16, 30. All by script that can be | Teaching, German, games |
 | **U4 Texts** | Rules, notes, replies, titles | Rules 7, 13, 14, 16, 17, 46–48 | German, words, learner |
@@ -245,7 +245,7 @@ Afterwards the German speaker reads the unit: every line, explanations and wrong
 
 ### 4.4 The first game, for real
 **Makes:** the game from 2.7 with sound, saving and review.
-**Done when:** rules 25–29 over ten rounds.
+**Done when:** rules 25–29, 32 and 36 over ten rounds.
 **Reviewers:** games, engine, ease of use.
 
 ### 4.5 Out with 0.1
@@ -262,7 +262,7 @@ Afterwards the German speaker reads the unit: every line, explanations and wrong
 - **The recipe** for units 2 and 3.
 ### 5.1 The long evening
 **Makes:** what comes after what when you go on.
-**Done when:** never the same kind twice in a row. Every ending offers *Go on*, with the next thing and its minutes, and *Stop here*. An hour never runs out. At most two lessons with new words in an hour, and rule 8 still holds after three such evenings.
+**Done when:** never the same kind twice in a row. Every ending offers *Go on*, with the next thing and its minutes, and *Stop here*. An hour never runs out. At most two lessons with new words in an hour, and rule 8 still holds after three such evenings, the morning after each too.
 **Reviewers:** long evening, teaching, ease of use.
 
 ### 5.2 The second game
@@ -270,7 +270,7 @@ As 2.7, then as 4.4.
 
 ### 5.3 Listening pieces
 **Makes:** pieces of 2 to 4 minutes, from the story.
-**Done when:** rule 21. Three questions that can't be answered without listening. Skipping one never loses the plot.
+**Done when:** rule 21. Three questions that can't be answered without listening. Each adds something about the people, and skipping one never loses the plot.
 **Reviewers:** German, story, teaching.
 
 ### 5.4 Three evenings
