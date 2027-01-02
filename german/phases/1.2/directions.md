@@ -53,4 +53,4 @@ It borrows from the others where it can: something written that you learn to rea
 
 - A plot can't be inherited: the contract ends with the month that follows the gardener's death ([Bundeskleingartengesetz § 12](https://www.gesetze-im-internet.de/bkleingg/__12.html)).
 - Fences between plots 1.25 m, hedges along the path 1.50 m, and quiet hours ([Köln's garden rules, 2023](https://www.stadt-koeln.de/mediaasset/content/pdf67/kleingartenordnung_2023.pdf)).
-- That people lived in the gardens after the war comes from a search result naming [KuLaDig](https://www.kuladig.de), and has not been read at the source yet. Nothing in B and C has been checked.
+- People lived in the gardens after the war: in 1959, 833 homes in 41 clubs were still lived in ([100 years of the Colonius club, p. 38](https://epflicht.ulb.uni-bonn.de/download/pdf/790195)). Nothing in B and C has been checked.
