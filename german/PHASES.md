@@ -88,6 +88,8 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** teaching, games, ease of use, learner, German, story. If it gets stuck, the lesson, the tasks and the games are approved one at a time. If 8 new words turn out to feel forced, go down to 6 and keep the practice.
 
 ### 1.5 The words
+*Approved 2027-01-02: [the words](phases/1.5/words.md), where each is taught and comes back, every form looked up.*
+
 **Makes:** every word and phrase for ten units, 400 to 480 to use and about 100 to recognise: where it is taught, where it comes back, article, plural, Swedish and English, related or not. Verbs with *ich*, *du* and *er/sie*, irregular forms marked. And the script that counts.
 **Done when**
 - Rules 1 and 8 pass by script. Rule 4 by lesson for unit 1 and by unit for the rest; U1 does it by lesson later.

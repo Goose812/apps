@@ -51,6 +51,8 @@ Wish. *Ich bin im Winter geboren. Das ist nicht kalt.* **Yes.**
 | 31 | Teaching, German | Eight words for *to me, to you …* in one situation | How to spread them stands in the brief, for whoever plans unit 9 |
 | 32 | German, story | Four lines, five trap notes, three marks, two lines in units.md | As proposed |
 
+After the third round every word that was new since the last lookup was looked up, 2027-01-02. Nothing was wrong. The differences that are left stand in the brief with their reasons.
+
 After the third round, for 1.7: in unit 1 *Wo kommst du her?* is to use, and *Setz dich!* only to recognise. Seven words moved between its lessons.
 
 Wish. *This is me*: you pick the lines that are true for you (*Ich bin allergisch gegen Nüsse*), and only those get a card. **Yes**, for units 2 and 4.

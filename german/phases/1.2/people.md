@@ -27,7 +27,7 @@ Rents you a room on the third floor. Her garden is number 18, next to yours. Dro
 
 ## Herr Pütz, 63
 Chairman of the club. Garden 16, on your other side. First name Günter, which nobody uses.
-**Wants** to win the pumpkin prize. Has come second nineteen times, always behind Lotte. This is his year, and he isn't as happy about it as he thought he'd be. **Talks** grandly, says *Sie*, counts, speaks of his pumpkin as if it were a relative. **Good at** looking after things. **Outline:** wide, no neck, a moustache whose tips stick out past his cheeks, a straw hat, indoors too. Only in unit 9 is it off, and he is bald.
+**Wants** to win the pumpkin prize. Has come second nineteen times, always behind Lotte. This is his year, and he isn't as happy about it as he thought he'd be. **Talks** grandly, says *Sie*, counts, speaks of his pumpkin as if it were a relative. **Good at** looking after things. **Outline:** wide, no neck, a moustache whose tips stick out past his cheeks, a straw hat, indoors too.
 
 1. Guten Tag. Nummer siebzehn? Nein. Nein, nein, nein.
 2. Neunzehn Mal Zweiter. Neunzehn Mal!
@@ -72,7 +72,7 @@ Kemal's daughter. Has decided to teach you German, since somebody has to.
 
 ## Who turns up now and then
 
-One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts (units 4, 7, 8, 9, 10; a name on a list in 5, messages in 6 and 7). Laughs before the joke is over. Put her name on the club's list before she moved away for work, and is coming home now. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. **Paul**, who brings parcels, usually to the wrong door (unit 1, and then now and again). Young, round face, no beard, a peaked cap pushed back, hair stuck to his forehead, a bag across his chest. People in shops, offices and trams, each once.
+One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts. From unit 4. Laughs before the joke is over. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. **Paul**, who brings parcels, usually to the wrong door (unit 1, and then now and again). Young, round face, no beard, a peaked cap pushed back, hair stuck to his forehead, a bag across his chest. People in shops, offices and trams, each once.
 
 **The gnome** is the only one with a pointed hat.
 

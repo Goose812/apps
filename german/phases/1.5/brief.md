@@ -34,9 +34,10 @@
 **Pronouns** (*er, sie, es, wir, mich, dich, ihn*) come with their rule in units 2, 5 and 9 and are reviewed by that rule's tasks, so they have no line of their own. *euch, ihnen, mir, dir, ihm, uns* do, because they come as words first.
 
 **Differences in the lookup, and why they're fine**
-- *der Kaffee, Euro, Monat, Meter, Quadratmeter, die Leiter, das Kilo, Foto, Loch, Tor, Ding* have a second article there for another meaning or a rare form. The one in the list is the common one
+- *der Kaffee, Euro, Monat, Tag, Meter, Quadratmeter, die Leiter, das Kilo, Foto, Loch, Tor, Ding* have a second article there for another meaning or a rare form. The one in the list is the common one
 - *möchten* has no entry of its own. It's a form of *mögen*
 - *das WLAN-Passwort* has no entry. It's *das Passwort*
+- *sich anmelden* stands there without *mich, dich, sich*. The forms are the same
 
 **Questions**
 - Teaching: is the order good? Which words come too early or too late, and is anything missing that you'd need in real life?
