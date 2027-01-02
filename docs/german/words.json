@@ -55,7 +55,7 @@
 {"id":"muede","l":3,"de":"müde","sv":"trött","en":"tired","note":"ü is Swedish y. You have a head start on the English.","ex":["Bist du müde?","Är du trött?","Are you tired?"]},
 
 {"id":"mann","l":4,"de":"der Mann","pl":"die Männer","sv":"man","en":"man","ex":["Der Mann ist müde.","Mannen är trött.","The man is tired."]},
-{"id":"frau","l":4,"de":"die Frau","pl":"die Frauen","sv":"kvinna, fru","en":"woman, wife","ex":["Die Frau kommt aus Köln.","Kvinnan kommer från Köln.","The woman is from Cologne."]},
+{"id":"frau","l":4,"de":"die Frau","pl":"die Frauen","sv":"kvinna, fru","en":"woman, wife","ex":["Die Frau ist hier.","Kvinnan är här.","The woman is here."]},
 {"id":"kind","l":4,"de":"das Kind","pl":"die Kinder","sv":"barn","en":"child","note":"Swedish *kind* is a cheek. A *Kind* has two.","ex":["Das Kind ist klein.","Barnet är litet.","The child is small."]},
 {"id":"hund","l":4,"de":"der Hund","pl":"die Hunde","sv":"hund","en":"dog","pic":"dog","ex":["Der Hund ist groß.","Hunden är stor.","The dog is big."]},
 {"id":"katze","l":4,"de":"die Katze","pl":"die Katzen","sv":"katt","en":"cat","pic":"cat","cmp":["ka[tt]","ca[t]","Ka[tz]e"],"ex":["Die Katze ist alt.","Katten är gammal.","The cat is old."]},

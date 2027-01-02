@@ -84,7 +84,7 @@ function home() {
     <nav class="foot"><a class="link" href="#/unit">${T.lessons}</a><a class="link" href="#/words">${T.words}</a><a class="link" href="#/game">${T.game}</a><a class="link" href="#/more">${T.more}</a></nav></main>`;
 }
 
-const canList = () => h`<ul class="ups">${Object.entries(unit.can).map(([k, [text, n]]) => h`<li class="${S.can[k] ? '' : 'open'}">${S.can[k] ? pic('ok') : pic(k in S.can ? 'no' : 'back')}<span>${text}${k in S.can && !S.can[k] && h`<br><a href="#/lesson/${n}">${fill(T.canOpen, { n })}</a>`}</span></li>`)}</ul>`;
+const canList = () => h`<ul class="ups">${Object.entries(unit.can).map(([k, [text, n]]) => h`<li class="${S.can[k] ? '' : 'open'}">${S.can[k] ? pic('ok') : pic(k in S.can ? 'no' : 'leaf')}<span>${text}${k in S.can && !S.can[k] && h`<br><a href="#/lesson/${n}">${fill(T.canOpen, { n })}</a>`}</span></li>`)}</ul>`;
 function unitScreen() {
   const item = (x, href, small) => h`<li><a class="item" href="${href}"><span class="hop ${isDone(x.id === 's1' ? 'story' : x.id) ? '' : 'green'}">${pic('hop')}</span><span><strong>${x.title}</strong><small>${small}</small></span></a></li>`;
   return h`${top('#/', fill(T.unit, { t: unit.title }))}<main class="unit"><ul class="list">${unit.lessons.map((l, i) => item(l, `#/lesson/${l.id}`, `${fill(T.lesson, { n: i + 1 })}, ${fill(T.minutes, { n: l.min })}`))}

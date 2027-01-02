@@ -39,4 +39,5 @@ jobs:
       - name: Real people
         run: node german/voice/people.mjs out/sound
       - uses: actions/upload-artifact@v7
+        if: always()
         with: { name: german, path: out, retention-days: 14 }

@@ -57,7 +57,7 @@ export function judge(task, text, forms = new Set()) {
   if (jumbled) {
     const v = plain(task.v ?? ''), at = (a) => plain(a).split(' ').indexOf(v);
     if (!v || answers.some((a) => at(a) === words.indexOf(v))) return { ok: false, sure: true, why: 'Right words, wrong order.' };
-    return { ok: false, sure: true, why: at(answers[0]) === 0 ? `The question starts with the verb: ${say(answers[0])}` : `The verb goes second: ${say(answers[0])}${task.order ? ` ${task.order}` : ''}` };
+    return { ok: false, sure: true, why: at(answers[0]) === 0 ? 'This kind of question starts with the verb.' : `The verb goes second.${task.order ? ` ${task.order}` : ''}` };
   }
   // The same sentence but for one word?
   for (const a of answers) {
