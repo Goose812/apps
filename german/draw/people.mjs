@@ -9,7 +9,7 @@ const turn = (list, r, x = 90, y = 172) => at(x, y, 1, at(-x, -y, 1, list), r);
 const BROW = { calm: [0, 0, 0, 0], pleased: [-1, -1, -2, -2], annoyed: [6, 6, 3, 3], puzzled: [-3, 2, -8, 2], worried: [-7, -7, 1, 1], thinking: [0, 1, -7, 1] };
 
 /** Two eyes and brows, seen from the front. `d` is half the way between them, `look` where the eyes go */
-function eyes(x, y, d, mood, { brow = 13, up = 13, w = THICK, look = [0, 0], open = false } = {}) {
+export function eyes(x, y, d, mood, { brow = 13, up = 13, w = THICK, look = [0, 0], open = false } = {}) {
   const [l, r, hl, hr] = BROW[mood], flatter = mood === 'annoyed';
   const eye = (cx) => (mood === 'pleased' && !open ? k('ink', `M${cx - 7} ${y + 2}Q${cx} ${y - 7} ${cx + 7} ${y + 2}`, THICK, { blunt: .4 })
     : [...o('ink', cx + look[0], y + look[1], 3.7, flatter ? 3.1 : 4.5, 7), ...k('ink', flatter ? `M${cx - 7} ${y - 3}L${cx + 7} ${y - 3}` : `M${cx - 8} ${y - 3}Q${cx} ${y - 9} ${cx + 8} ${y - 3}`, THIN, { blunt: .4 })]);
@@ -17,8 +17,8 @@ function eyes(x, y, d, mood, { brow = 13, up = 13, w = THICK, look = [0, 0], ope
     ...k('ink', `M${x - d - brow} ${y - up + hl + 2}Q${x - d} ${y - up - 5 + hl} ${x - d + brow} ${y - up + hl + l}`, w, { blunt: .35 }),
     ...k('ink', `M${x + d - brow} ${y - up + hr + r}Q${x + d} ${y - up - 5 + hr} ${x + d + brow} ${y - up + hr + 2}`, w, { blunt: .35 })];
 }
-const nose = (x, y, l = 20, w = 9) => k('ink', `M${x - 2} ${y}L${x - w * .8} ${y + l}L${x + w * .7} ${y + l + 1}`, THICK, { blunt: .3 });
-const mouth = (x, y, w, mood) => k('ink', { calm: `M${x - w} ${y}Q${x} ${y + 3} ${x + w} ${y}`, pleased: `M${x - w - 2} ${y - 4}Q${x} ${y + 12} ${x + w + 2} ${y - 4}`, annoyed: `M${x - w} ${y + 4}Q${x} ${y - 5} ${x + w} ${y + 4}`, puzzled: `M${x - w * .7} ${y + 3}Q${x} ${y - 3} ${x + w} ${y - 3}`, worried: `M${x - w} ${y + 2}Q${x} ${y - 2} ${x + w} ${y + 2}`, thinking: `M${x - w * .4} ${y + 1}Q${x + 4} ${y - 1} ${x + w} ${y - 4}` }[mood], THICK, { blunt: .25 });
+export const nose = (x, y, l = 20, w = 9) => k('ink', `M${x - 2} ${y}L${x - w * .8} ${y + l}L${x + w * .7} ${y + l + 1}`, THICK, { blunt: .3 });
+export const mouth = (x, y, w, mood) => k('ink', { calm: `M${x - w} ${y}Q${x} ${y + 3} ${x + w} ${y}`, pleased: `M${x - w - 2} ${y - 4}Q${x} ${y + 12} ${x + w + 2} ${y - 4}`, annoyed: `M${x - w} ${y + 4}Q${x} ${y - 5} ${x + w} ${y + 4}`, puzzled: `M${x - w * .7} ${y + 3}Q${x} ${y - 3} ${x + w} ${y - 3}`, worried: `M${x - w} ${y + 2}Q${x} ${y - 2} ${x + w} ${y + 2}`, thinking: `M${x - w * .4} ${y + 1}Q${x + 4} ${y - 1} ${x + w} ${y - 4}` }[mood], THICK, { blunt: .25 });
 
 /** Renate: 71, in profile, the highest head in any group. Short grey hair like a brush */
 export function renate(mood = 'calm', { mouthOpen = false } = {}) {
@@ -48,7 +48,7 @@ export function renate(mood = 'calm', { mouthOpen = false } = {}) {
 }
 
 /** Mila: all hair up like the leaves of a carrot, a gap in her teeth. `proud` is the grin with her eyes open */
-export function mila(mood = 'calm', { crumbs = true, body = true, proud = false, look, small = false } = {}) {
+export function mila(mood = 'calm', { crumbs = true, body = true, proud = false, look, small = false, hat = false } = {}) {
   // Each lock starts under the band, fans out and bends over, and is split near its end
   const lock = (dx, h, bend) => { const a = [100 + dx * .1, 95], c = [100 + dx * .3, 92 - h * 1.12], e = [100 + dx + bend, 92 - h + Math.abs(bend) * 1.2], f = (u) => [0, 1].map((i) => (1 - u) ** 2 * a[i] + 2 * u * (1 - u) * c[i] + u * u * e[i]), g = Math.sign(bend), [x, y] = f(.56), [v, w] = f(.74);
     return [...k('ink', `M${a}Q${c} ${e}`.replaceAll(',', ' '), 6, { lean: .55, solid: true }), ...k('ink', `M${x} ${y}Q${v + g * 3} ${w - 7} ${v + g * 12} ${w - 10}`, 4, { lean: .35, solid: true }), ...k('ink', `M${x} ${y}Q${v - g * 5} ${w - 2} ${v - g * 5} ${w - 13}`, 4, { lean: .35, solid: true }), ...k('ink', `M${f(.8).join(' ')}Q${f(.9).map((n, i) => n - (i ? 6 : 0)).join(' ')} ${f(.92).map((n, i) => n + (i ? -12 : g * 5)).join(' ')}`, 3, { lean: .35, solid: true })]; };
@@ -65,11 +65,23 @@ export function mila(mood = 'calm', { crumbs = true, body = true, proud = false,
     ...(mood === 'pleased' ? [...s('ink', 'M82 167Q100 173 118 167Q114 185 100 186Q86 185 82 167z'), ...s('cream', 'M86 169L97 172L97 178L88 176z').map(([f, q]) => [f, q, 'done']), ...s('cream', 'M103 172L114 169L112 176L103 178z').map(([f, q]) => [f, q, 'done'])] : mood === 'puzzled' ? s('ink', 'M92 172Q100 166 109 172Q109 184 100 185Q92 183 92 172z') : mouth(100, 174, 10, mood)),
     ...ks('ink', ['M67 158L74 161', 'M67 164L72 166', 'M133 158L126 161', 'M133 164L128 166'], THIN, { fine: true }),
     ...(crumbs ? [[72, 211, 2.6], [88, 222, 1.8], [93, 226, 3], [121, 214, 2.2]].flatMap(([x, y, r]) => o('straw', x, y, r, r * .8, 5)) : []),
+    // somebody else's cap, down over her eyes. Her hair doesn't fit in it
+    ...(hat ? [...at(0, 62, 1, CAP, -3), ...at(8, 52, 1, PENCIL)] : []),
   ];
+}
+/** Mila turned away: all you get is hair, one ear and a cheek */
+export function milaBack() {
+  const all = mila('calm', { crumbs: false });
+  return [...all.slice(0, 28), ...s('ink', 'M36 240Q38 208 78 200L122 200Q162 208 164 240z'), ...ks('cream', ['M44 216Q100 232 156 216', 'M39 229Q100 245 161 229'], 5, { blunt: .5, solid: true }), ...s('cream', 'M88 180L86 203Q102 210 118 203L118 180z'),
+    ...s('cream', 'M118 104Q148 112 147 140Q151 148 147 154Q150 176 124 188L104 190z'), ...s('ink', 'M56 150Q50 98 92 92L94 84L106 84L110 92Q140 96 146 122Q134 128 130 146Q131 168 116 184Q98 196 80 186Q56 176 56 150z'),
+    ...s('cream', 'M118 134Q130 128 133 142Q134 156 124 160Q114 154 118 134z'), ...k('ink', 'M122 139Q129 139 126 147L124 153', THIN, { blunt: .3 }),
+    ...ks('cream', ['M64 146Q62 120 90 100', 'M74 158Q72 124 97 101', 'M88 168Q84 130 102 101', 'M104 166Q102 128 107 100', 'M128 118Q118 106 111 99'], THIN), ...k('ink', 'M143 134Q147 139 146 144', THIN, { blunt: .4 }), ...s('straw', 'M89 84Q100 78 111 84L110 95Q100 90 90 95z')];
 }
 
 /** Kemal: ears that stick out, a small rolled cap, a short beard, a pencil. He worries */
-export function kemal(mood = 'worried') {
+const CAP = at(4, -14, 1, [...s('ink', 'M58 88Q54 46 100 42Q146 46 142 88z'), ...s('straw', 'M50 78Q100 66 150 78L150 94Q100 82 50 94z'), ...ks('ink', ['M62 78L58 91', 'M76 75L73 87', 'M90 73L88 85', 'M104 73L104 85', 'M118 74L120 86', 'M132 76L136 89'], THIN), ...ks('cream', ['M74 64Q82 52 96 50', 'M120 52Q130 58 133 66'], THIN)], 4);
+const PENCIL = [...s('terra', 'M134 100L178 75L183 83L139 108z'), ...s('cream', 'M178 75L195 70L183 83z'), ...o('ink', 194, 71, 2.2, 2.2, 5)];
+export function kemal(mood = 'worried', { bare = false, look } = {}) {
   return [
     ...s('ink', 'M14 240Q18 206 70 198L130 198Q182 206 186 240z'),
     ...s('cream', 'M82 172L82 202Q100 216 118 202L118 172z'),
@@ -84,11 +96,10 @@ export function kemal(mood = 'worried') {
     ...ks('cream', ['M63 142L68 155', 'M70 157L75 168', 'M79 167L83 177', 'M92 173L93 183', 'M108 173L107 183', 'M121 167L117 177', 'M130 157L125 168', 'M137 142L132 155'], THIN, { fine: true }),
     // hair in front, and a cap that has slid
     ...s('ink', 'M60 98Q62 76 84 78L96 90L98 80L110 91L112 80L124 90L128 78Q138 84 140 98L132 88L60 88z'),
-    ...at(4, -14, 1, [...s('ink', 'M58 88Q54 46 100 42Q146 46 142 88z'), ...s('straw', 'M50 78Q100 66 150 78L150 94Q100 82 50 94z'), ...ks('ink', ['M62 78L58 91', 'M76 75L73 87', 'M90 73L88 85', 'M104 73L104 85', 'M118 74L120 86', 'M132 76L136 89'], THIN), ...ks('cream', ['M74 64Q82 52 96 50', 'M120 52Q130 58 133 66'], THIN)], 4),
-    ...s('terra', 'M134 100L178 75L183 83L139 108z'), ...s('cream', 'M178 75L195 70L183 83z'), ...o('ink', 194, 71, 2.2, 2.2, 5),
+    ...(bare ? [...s('ink', 'M58 94Q50 70 66 58L64 48L76 52L82 42L92 49L102 40L110 49L122 43L126 54L138 52L136 64Q148 76 142 96L134 90Q100 96 68 90L58 96z'), ...ks('cream', ['M74 72Q80 62 92 58', 'M126 72Q122 62 112 57'], THIN)] : [...CAP, ...PENCIL,
     // a hop cone in his cap: that's what he brews with
-    ...at(50, 72, 1, [...k('ink', 'M0 -8Q-4 -18 -1 -25', THIN, { blunt: .7 }), ...s('leaf', 'M0 -14L-9 -24L-20 -22L-16 -14L-20 -8L-8 -8z'), ...[[0, 17, 5], [-5, 11, 7], [5, 11, 7], [-8, 3, 8], [8, 3, 8], [0, 5, 8], [-4, -4, 8], [4, -4, 8]].flatMap(([x, y, r]) => s('leaf', `M${x - r} ${y - r}Q${x} ${y - r - 4} ${x + r} ${y - r}Q${x + r} ${y + 3} ${x} ${y + r + 2}Q${x - r} ${y + 3} ${x - r} ${y - r}z`))], 10),
-    ...eyes(100, 114, 19, mood, { up: 13 }), ...(mood === 'worried' ? k('ink', 'M99 98L101 104', THIN, { blunt: .3 }) : []), ...nose(100, 118, 22, 9), ...mouth(100, 164, 8, mood),
+    ...at(50, 72, 1, [...k('ink', 'M0 -8Q-4 -18 -1 -25', THIN, { blunt: .7 }), ...s('leaf', 'M0 -14L-9 -24L-20 -22L-16 -14L-20 -8L-8 -8z'), ...[[0, 17, 5], [-5, 11, 7], [5, 11, 7], [-8, 3, 8], [8, 3, 8], [0, 5, 8], [-4, -4, 8], [4, -4, 8]].flatMap(([x, y, r]) => s('leaf', `M${x - r} ${y - r}Q${x} ${y - r - 4} ${x + r} ${y - r}Q${x + r} ${y + 3} ${x} ${y + r + 2}Q${x - r} ${y + 3} ${x - r} ${y - r}z`))], 10)]),
+    ...eyes(100, 114, 19, mood, { up: 13, look: look ?? [0, 0] }), ...(mood === 'worried' ? k('ink', 'M99 98L101 104', THIN, { blunt: .3 }) : []), ...nose(100, 118, 22, 9), ...mouth(100, 164, 8, mood),
   ];
 }
 
@@ -146,7 +157,7 @@ export function nowak(mood = 'thinking') {
 }
 
 /** Paul: young, a smooth face with a few hairs on his chin, a peaked cap pushed back, hair stuck to his forehead, a bag across his chest */
-export function paul(mood = 'puzzled') {
+export function paul(mood = 'puzzled', { look, open = false } = {}) {
   return [
     ...s('ink', 'M10 240Q14 210 68 202L132 202Q186 210 190 240z'), ...s('cream', 'M78 176L76 206Q100 222 124 206L122 176z'),
     ...s('straw', 'M138 203L158 208L86 240L52 240z'), ...k('ink', 'M146 207L68 240', THIN, { blunt: .5 }),
@@ -157,9 +168,17 @@ export function paul(mood = 'puzzled') {
     ...s('ink', 'M136 62Q166 64 191 57L196 67Q174 82 146 88z'), ...k('cream', 'M150 77Q170 73 186 65', THIN, { blunt: .4 }),
     ...s('ink', 'M50 112Q40 50 94 40Q142 36 152 84L149 94Q138 82 118 82Q76 84 50 112z'), ...ks('cream', ['M60 86Q64 60 86 52', 'M78 72Q86 58 104 52', 'M138 78Q134 60 120 52'], THIN), ...s('straw', 'M88 66Q100 60 112 66L110 76L90 76z'),
     ...ks('ink', ['M56 112Q54 120 58 130', 'M61 106Q59 114 62 122', 'M144 104Q147 116 143 128', 'M139 98Q141 108 138 118', 'M78 84Q74 95 80 104', 'M90 81Q86 93 93 102', 'M102 80Q99 90 104 98', 'M67 90Q63 98 66 106'], THICK, { lean: .25 }),
-    ...eyes(100, 130, 19, mood), ...nose(100, 134, 19, 8),
-    ...(mood === 'puzzled' ? o('ink', 103, 169, 7, 5, 8) : mouth(100, 168, 11, mood)), ...ks('ink', ['M84 184L87 180', 'M93 187L95 183', 'M104 187L106 183', 'M114 184L115 180'], THIN, { fine: true }),
+    ...eyes(100, 130, 19, mood, { look: look ?? [0, 0] }), ...nose(100, 134, 19, 8),
+    ...(mood === 'puzzled' || open ? o('ink', 103, 169, 7, 5, 8) : mouth(100, 168, 11, mood)), ...ks('ink', ['M84 184L87 180', 'M93 187L95 183', 'M104 187L106 183', 'M114 184L115 180'], THIN, { fine: true }),
   ];
+}
+
+/** Paul from behind: cap, hair in his neck, the strap of the bag */
+export function paulBack() {
+  return [...s('ink', 'M10 240Q14 210 68 202L132 202Q186 210 190 240z'), ...s('straw', 'M62 203L42 208L114 240L148 240z'), ...k('ink', 'M54 207L132 240', THIN, { blunt: .5 }), ...ks('cream', ['M26 238Q30 224 42 216', 'M174 238Q170 224 154 214', 'M158 238Q154 226 142 218'], THIN),
+    ...s('cream', 'M78 168L76 204Q100 212 124 204L122 168z'), ...o('cream', 52, 130, 8, 12, 9), ...o('cream', 148, 130, 8, 12, 9), ...s('cream', 'M54 108L146 108Q148 150 134 170L66 170Q52 150 54 108z'),
+    ...s('ink', 'M54 104L146 104Q148 138 140 156L132 168L128 180L120 170L112 184L104 172L94 185L88 172L78 182L72 168L62 160Q52 138 54 104z'), ...ks('cream', ['M70 128L74 156', 'M86 130L88 162', 'M104 130L104 164', 'M120 130L118 160', 'M134 126L130 150'], THIN),
+    ...s('ink', 'M62 62Q34 62 8 54L4 64Q24 82 54 90z'), ...k('cream', 'M50 76Q30 72 13 63', THIN, { blunt: .4 }), ...s('ink', 'M50 116Q44 44 100 40Q156 44 150 116Q100 104 50 116z'), ...s('straw', 'M49 106Q100 94 151 106L151 118Q100 106 49 118z'), ...s('cream', 'M82 108Q100 92 118 108z'), ...ks('cream', ['M62 92Q62 62 86 52', 'M138 92Q138 62 114 52', 'M100 90L100 48'], THIN)];
 }
 
 /** The gnome: nobody else has a pointed hat */

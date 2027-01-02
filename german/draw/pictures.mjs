@@ -4,15 +4,16 @@ import { writeFileSync } from 'node:fs'
 import { svg, s, k, at, crop } from './wood.mjs'
 import { mila, kemal, renate, paul } from './people.mjs'
 import { kitchen, gate, door, stairs, doorway, porch } from './places.mjs'
+import { MORE, WORDS } from './lesson1.mjs'
 import { ornament, face, SIGN, STAMP, X, BACK, EAR, TICK } from './parts.mjs'
 import { inkCss } from './ink.mjs'
 const zoom = (list, x, y, z) => crop(at(-x * z, -y * z, z, list), 0, 0, 390, 260)
 const P = {
-  gate: [gate(), .7], door: [door(), .4], paul: [stairs(), .3], kemal: [doorway(), .45],
-  kitchen: [kitchen(1), .5], cloth: [zoom(kitchen(2), 42, 88, 1.85), .6], cloth2: [kitchen(2), .74], cactus: [zoom(kitchen(2), 86, 8, 2.9), .6], mila: [kitchen(3), .45], milaknock: [porch(), .5],
+  gate: [gate(), .7], door: [door(), .62], paul: [stairs(), .45], kemal: [doorway(), .45],
+  kitchen: [kitchen(1), .5], cloth: [zoom(kitchen(2), 42, 88, 1.85), .9], cloth2: [kitchen(2), .74], cactus: [zoom(kitchen(2), 86, 8, 2.9), .6], mila: [kitchen(3), .45], milaknock: [porch(true), .5],
+  ...Object.fromEntries(Object.entries({ street: .4, stairs: .4, grinder: .42, dooropen: .42, paulback: .4, paulglove: .46, paulparcel: .62, hands: .68, men: .35, playring: .55, play: .6, playring2: .7, hall: .4, hall2: .36, paulring: .5, paulgame: .6, miladoor: .4, bells: .28 }).map(([n, y]) => [n, [MORE[n](), y]])), cloth3: [zoom(MORE.cloth3(), 42, 108, 1.85), .4],
 }
-P.men = P.kemal
-const PICS = Object.fromEntries(Object.entries(P).map(([n, [list, y]]) => [n, { at: y, svg: svg(list, 390, 260) }]))
+const PICS = Object.fromEntries(Object.entries(P).map(([n, [list, y]]) => [n, { at: y, svg: svg(list, 390, 260), ...(WORDS[n] ? { words: WORDS[n] } : {}) }]))
 const FACES = { Renate: face(renate(), 62, 62, .42), Kemal: face(kemal(), 42, 52, .5), Mila: face(mila(), 32, 60, .46), Paul: face(paul(), 44, 42, .47) }
 writeFileSync(new URL('../../docs/german/next/pictures.js', import.meta.url), `// Written by german/draw/pictures.mjs. Change that.\nexport const PICS = ${JSON.stringify(PICS)}\nexport const FACES = ${JSON.stringify(FACES)}\nexport const END = ${JSON.stringify(ornament())}\nexport const SIGNS = ${JSON.stringify({ ...SIGN, ...STAMP, x: X, back: BACK, ear: EAR, tick: TICK })}\n`)
 writeFileSync(new URL('../../docs/german/next/ink.css', import.meta.url), `/* Written by german/draw/pictures.mjs from ink.mjs */\n${inkCss}\n`)

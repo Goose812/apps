@@ -2,6 +2,8 @@
 
 ## A. The doorbells *(chosen)*
 
+*Three levels are made. What was decided on the way is in [2.7](../2.7/brief.md).*
+
 A student house in Köln. Kemal wanted to polish the name plates, took them all off, and is sorry. Now nobody finds their own bell, and the post lies on the steps. You find out who lives where, put the plates back, and ring.
 
 They all say *du* to each other here, and the plates have first names. From level 4 it's a house with *Herr* and *Frau*.

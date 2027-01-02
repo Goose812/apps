@@ -14,22 +14,22 @@ export default {
      "made": "kitchen"
     },
     {
-     "id": "0.game.1",
-     "do": "game",
-     "min": 4,
-     "after": 2,
-     "name": "The doorbells",
-     "line": "Who lives where? They only tell you half of it."
-    },
-    {
-     "id": "0.koeln.2",
+     "id": "0.koeln.1",
      "do": "koeln",
      "min": 3,
-     "after": 3,
+     "after": 2,
      "from": 0,
      "name": "Köln, is the Dom finished?",
      "line": "They began to build it in 1248.",
      "made": "koeln"
+    },
+    {
+     "id": "0.game.2",
+     "do": "game",
+     "min": 4,
+     "after": 3,
+     "name": "The doorbells",
+     "line": "Who lives where? They only tell you half of it."
     },
     {
      "id": "0.listen.3",
@@ -43,7 +43,7 @@ export default {
      "id": "0.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells, another round",
      "line": "Who lives where? They only tell you half of it."
     },
@@ -303,20 +303,20 @@ export default {
      "line": ""
     },
     {
-     "id": "1.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "1.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "1.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "1.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -331,7 +331,7 @@ export default {
      "id": "1.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -575,20 +575,20 @@ export default {
      "line": ""
     },
     {
-     "id": "2.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "2.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "2.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "2.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -603,7 +603,7 @@ export default {
      "id": "2.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -847,20 +847,20 @@ export default {
      "line": ""
     },
     {
-     "id": "3.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "3.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "3.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "3.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -875,7 +875,7 @@ export default {
      "id": "3.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -1141,20 +1141,20 @@ export default {
      "line": ""
     },
     {
-     "id": "4.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "4.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "4.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "4.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -1169,7 +1169,7 @@ export default {
      "id": "4.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -1413,20 +1413,20 @@ export default {
      "line": ""
     },
     {
-     "id": "5.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "5.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "5.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "5.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -1441,7 +1441,7 @@ export default {
      "id": "5.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -1685,20 +1685,20 @@ export default {
      "line": ""
     },
     {
-     "id": "6.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "6.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "6.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "6.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -1713,7 +1713,7 @@ export default {
      "id": "6.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -1957,20 +1957,20 @@ export default {
      "line": ""
     },
     {
-     "id": "7.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "7.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "7.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "7.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -1985,7 +1985,7 @@ export default {
      "id": "7.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -2229,20 +2229,20 @@ export default {
      "line": ""
     },
     {
-     "id": "8.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "8.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "8.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "8.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -2257,7 +2257,7 @@ export default {
      "id": "8.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -2501,20 +2501,20 @@ export default {
      "line": ""
     },
     {
-     "id": "9.game.1",
-     "do": "game",
-     "min": 4,
+     "id": "9.koeln.1",
+     "do": "koeln",
+     "min": 3,
      "after": 2,
-     "name": "The doorbells",
+     "from": 0,
+     "name": "Köln",
      "line": ""
     },
     {
-     "id": "9.koeln.2",
-     "do": "koeln",
-     "min": 3,
+     "id": "9.game.2",
+     "do": "game",
+     "min": 4,
      "after": 3,
-     "from": 0,
-     "name": "Köln",
+     "name": "The doorbells",
      "line": ""
     },
     {
@@ -2529,7 +2529,7 @@ export default {
      "id": "9.game.4",
      "do": "game",
      "min": 4,
-     "after": 5,
+     "after": 6,
      "name": "The doorbells",
      "line": ""
     },
@@ -2767,7 +2767,7 @@ export default {
    "de": "Guten Tag",
    "en": "hello, good day",
    "sv": "god dag, hej",
-   "note": "To anybody, from morning to evening.",
+   "note": "From late morning to early evening. Before that it's *Guten Morgen*.",
    "line": [
     "Paul, at the door",
     "Guten Tag. Ich bin Paul."
@@ -2891,16 +2891,46 @@ export default {
   "shows": "Your own door at home, open. A friend stands on the mat in the rain.",
   "strip": "a friend on the mat",
   "sit": "This evening a friend is at your door.",
-  "do": "Ask them in.",
+  "do": "Ask your friend in.",
   "ok": [
    "Komm rein!",
    "Hallo! Komm rein!",
    "Ja, komm rein!"
   ],
+  "friend": true,
+  "free": [
+   "Ich bin <name>",
+   "Freut mich"
+  ],
+  "too": [
+   "Komm schnell rein!",
+   "Hallo! Komm schnell rein!",
+   "Guten Abend! Komm rein!",
+   "Hallo! Guten Abend! Komm rein!",
+   "Komm bitte rein!"
+  ],
+  "but": [
+   {
+    "if": "~guten morgen",
+    "say": "Right in the morning. It's evening."
+   },
+   {
+    "if": "~guten tag",
+    "say": "Right earlier in the day. It's evening, and it's a friend. This time without it."
+   },
+   {
+    "if": "~kommt rein",
+    "say": "Right, to more than one. This is one friend."
+   }
+  ],
   "slips": [
    {
-    "if": "~komm in|~kom in",
+    "if": "~kom in",
     "say": "That's Swedish. In German the first word has two *m*. What did Renate say at the door?"
+   },
+   {
+    "if": "~komm in",
+    "say": "*Komm* is right. What was Renate's last word at the door?"
    },
    {
     "if": "~come in",
@@ -2923,7 +2953,7 @@ export default {
     "say": "*Komm* is right. Look at the word after it."
    },
    {
-    "if": "~kommt rein|~komme rein|~kommen rein",
+    "if": "~komme rein|~kommen rein",
     "say": "The first word is too long. It stops after *m*."
    },
    {
@@ -2939,6 +2969,7 @@ export default {
   "w": [
    "Bist du"
   ],
+  "caught": "That's the lie. Mila looks at the ceiling.",
   "sit": "Mila wants to keep the cap. She says three things.",
   "says": [
    "Du bist neu.",
@@ -2954,7 +2985,8 @@ export default {
   "do": "Tap the one that isn't true.",
   "hint": "So that one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
   "to": "Mila",
-  "fix": "Tell her what's true.",
+  "truth": "*Ich* is Mila, and she isn't Kemal.",
+  "fix": "Tell her who she really is.",
   "enough": "du bist mila",
   "ok": [
    "Du bist Mila",
@@ -2971,6 +3003,10 @@ export default {
   ],
   "but": [
    {
+    "if": "~du heißt mila|~du heisst mila|~dein name ist mila",
+    "say": "Right. This time with *bist*."
+   },
+   {
     "if": "ich bin <name>|nein ich bin <name>|ich bin neu|nein ich bin neu|ja ich bin neu",
     "say": "Right, but that's about you. This time say who she is."
    },
@@ -2981,8 +3017,16 @@ export default {
   ],
   "slips": [
    {
+    "if": "~du bist <name>",
+    "say": "From you, *du* means Mila. *<name>* is you. So who is she?"
+   },
+   {
     "if": "~ich bin mila|ich bin nicht kemal|nein ich bin nicht kemal|~ich bin nicht mila",
     "say": "This is about her, and you're talking to her. So which word goes first?"
+   },
+   {
+    "if": "~du bist nein kemal|~du bist nein|~du bist inte kemal|~du bist not kemal|~du bist kein kemal|~du bist no kemal|~du bist nich kemal|~du bist ingen kemal",
+    "say": "You can leave out the *not*. Say who she is."
    }
   ],
   "why": [
@@ -2991,7 +3035,51 @@ export default {
     "say": "You wrote *ich bin*. To her it's *du bist*."
    }
   ],
-  "react": "*Schade.* (A pity.) She keeps the cap on."
+  "react": "*Schade.* (A pity.) She keeps the cap on.",
+  "again": {
+   "says": [
+    "Ich bin Mila.",
+    "Ich bin neu.",
+    "Du bist <name>."
+   ],
+   "lie": 1,
+   "nods": [
+    "Mila points at herself, and nods.",
+    "",
+    "Mila nods, and holds up her hand. Your name is on it."
+   ],
+   "sit": "She has three more.",
+   "caught": "That's the lie. She knew where the biscuits were.",
+   "truth": "*Ich* is Mila, and she isn't new.",
+   "fix": "Tell her who is new.",
+   "enough": "ich bin neu",
+   "ok": [
+    "Ich bin neu",
+    "Nein, ich bin neu"
+   ],
+   "too": [
+    "Du bist nicht neu",
+    "Nein, du bist nicht neu",
+    "Nein! Du bist nicht neu. Ich bin neu."
+   ],
+   "but": [
+    {
+     "if": "nein",
+     "say": "Right so far. Now say who is new."
+    },
+    {
+     "if": "~ich bin <name>",
+     "say": "Right. This time say that you're new."
+    }
+   ],
+   "slips": [
+    {
+     "if": "~du bist neu",
+     "say": "That tells her that she's new. You're talking about yourself, so which word goes first?"
+    }
+   ],
+   "react": "She nods. It was worth a try."
+  }
  },
  "lie2": {
   "k": "lie",
@@ -3001,7 +3089,8 @@ export default {
    "Ich bin",
    "Bist du"
   ],
-  "sit": "Mila says three things. She wants to know if you're listening.",
+  "caught": "That's the lie. Mila has to sit down.",
+  "sit": "Mila says three things. She wants to know if you're paying attention.",
   "says": [
    "Ich bin Mila.",
    "Du bist Mila.",
@@ -3017,6 +3106,7 @@ export default {
   "hint": "So that one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
   "me": true,
   "to": "Mila",
+  "truth": "*Du* is you, and you aren't Mila.",
   "fix": "Tell her who you are.",
   "enough": "ich bin <name>",
   "ok": [
@@ -3042,6 +3132,10 @@ export default {
     "say": "Right so far. Now say who you are."
    },
    {
+    "if": "~du heißt mila|~du heisst mila|~dein name ist mila",
+    "say": "Right, that's Mila. This time say who you are."
+   },
+   {
     "if": "du bist mila",
     "say": "Right, that's Mila. This time say who you are."
    },
@@ -3051,6 +3145,10 @@ export default {
    }
   ],
   "slips": [
+   {
+    "if": "~ich bin nein|~ich bin inte|~ich bin not|~ich bin no|~ich bin kein|~ich bin nich|~ich bin ingen",
+    "say": "You can leave out the *not*. Say who you are."
+   },
    {
     "if": "~du bist <name>",
     "say": "From you, *du* means Mila. You're talking about yourself, so which word goes first?"
@@ -3074,7 +3172,79 @@ export default {
     "say": "You wrote *du bist*. About yourself it's *ich bin*."
    }
   ],
-  "react": "She nods, and makes a note of it on her hand."
+  "react": "She nods, and makes a note of it on her hand.",
+  "again": {
+   "says": [
+    "Du bist neu.",
+    "Ich bin <name>.",
+    "Ich bin Mila."
+   ],
+   "lie": 1,
+   "nods": [
+    "Mila nods. You are new, and you said so yourself.",
+    "",
+    "Mila points at herself, and nods."
+   ],
+   "sit": "She has three more.",
+   "caught": "That's the lie. There is only one of you.",
+   "truth": "*Ich* is Mila, and she isn't you.",
+   "fix": "She isn't you. Tell her who is who.",
+   "enough": "du bist mila",
+   "ok": [
+    "Du bist Mila",
+    "Nein, du bist Mila",
+    "Ich bin <name>",
+    "Nein, ich bin <name>"
+   ],
+   "too": [
+    "Ich bin nicht Mila",
+    "Nein, ich bin nicht Mila",
+    "Ich bin nicht Mila. Ich bin <name>.",
+    "Ich bin nicht Mila. Du bist Mila.",
+    "Du bist Mila. Ich bin <name>.",
+    "Nein, du bist Mila. Ich bin <name>.",
+    "Ich bin <name>. Du bist Mila.",
+    "Nein, ich bin <name>. Du bist Mila.",
+    "Du bist nicht <name>",
+    "Nein, du bist nicht <name>",
+    "Nein, du bist nicht <name>. Du bist Mila."
+   ],
+   "but": [
+    {
+     "if": "nein",
+     "say": "Right so far. Now say who she is, or who you are."
+    },
+    {
+     "if": "~du heißt mila|~du heisst mila|~dein name ist mila",
+     "say": "Right. This time with *bist*."
+    },
+    {
+     "if": "ich bin neu|nein ich bin neu",
+     "say": "Right, and she said so too. This time a name."
+    }
+   ],
+   "slips": [
+    {
+     "if": "~ich bin mila",
+     "say": "From you, *ich* is yourself. Which word means her?"
+    },
+    {
+     "if": "~ich bin nein|~du bist nein|~ich bin inte|~ich bin not|~ich bin no|~ich bin kein|~ich bin nich|~ich bin ingen|~du bist inte|~du bist not|~du bist no|~du bist kein|~du bist nich|~du bist ingen",
+     "say": "You can leave out the *not*. Say who is who."
+    },
+    {
+     "if": "~du bist <name>",
+     "say": "From you, *du* means Mila. *<name>* is you. So who is she?"
+    }
+   ],
+   "why": [
+    {
+     "if": "~ich bin mila",
+     "say": "You wrote *Mila*. That isn't you."
+    }
+   ],
+   "react": "She crosses something out on her hand."
+  }
  },
  "come": {
   "k": "do",
@@ -3109,7 +3279,7 @@ export default {
    "secret": "The suitcase",
    "de": "Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?",
    "q": "Who doesn't answer?",
-   "hint": "Look at what she asks. Who in this kitchen could be new?",
+   "hint": "Listen to what she asks. Who in this kitchen could be new?",
    "pick": [
     "The suitcase",
     "Renate",

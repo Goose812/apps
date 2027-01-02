@@ -4,7 +4,7 @@ import { writeFileSync } from 'node:fs'
 import { EMPTY, wake, offer, done, plan, leave, jump, here, button, instead, LENGTHS } from '../../docs/german/next/today.js'
 import { newCard, answerCard, due } from '../../docs/german/core.js'
 import unit1 from '../phases/1.7/unit1.mjs'
-const extras = (u, n) => [['listen', 1, 2], ['game', 2, 4], ['koeln', 3, 4], ['listen', 4, 3], ['game', 5, 4], ['listen', 7, 3], ['game', n, 4]].map(([k, after, min], i) => ({ id: `${u}.${k}.${i}`, do: k, name: { listen: `Listen, piece ${{ 0: 1, 3: 2, 5: 3 }[i]} of unit ${u}`, game: 'The doorbells', koeln: 'Köln' }[k], min, after, ...(k === 'koeln' && { from: 0 }), line: '(a line about it)' }))
+const extras = (u, n) => [['listen', 1, 2], ['koeln', 2, 4], ['game', 3, 4], ['listen', 4, 3], ['game', 6, 4], ['listen', 7, 3], ['game', n, 4]].map(([k, after, min], i) => ({ id: `${u}.${k}.${i}`, do: k, name: { listen: `Listen, piece ${{ 0: 1, 3: 2, 5: 3 }[i]} of unit ${u}`, game: 'The doorbells', koeln: 'Köln' }[k], min, after, ...(k === 'koeln' && { from: 0 }), line: '(a line about it)' }))
 export const course = { units: Array.from({ length: 10 }, (_, u) => { const n = u === 3 ? 9 : 8; return {
   title: u ? `unit ${u + 1}` : unit1.title, extras: extras(u + 1, n), abilities: u ? Array.from({ length: 6 }, (_, i) => ({ id: `a${i}`, name: `thing ${i + 1}` })) : unit1.test.map((a, i) => ({ id: `a${i}`, name: a.name })),
   lessons: Array.from({ length: n }, (_, i) => { const title = u ? `Lesson ${i + 1} of unit ${u + 1}` : unit1.lessons[i].title; return { title, easy: i === 4 || i === 7, parts: [5, 4, 4].map((min) => ({ name: title, min, line: '(what happened last in the story)' })), words: i === 4 || i === 7 ? 0 : 8 } }) } }) }

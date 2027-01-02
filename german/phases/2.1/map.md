@@ -16,7 +16,7 @@ After everything you finish. On Start it is the same, without *Stop here*. One p
 | The first time today, and something is due | **Go on: Review, 11 things, 3 min** | First the sentence from your last lesson. |  |
 | The same, but you've had five minutes a day lately | **Go on: Review, 5 things, 2 min** | First the sentence from your last lesson. |  |
 | Review is done, or nothing was due | **Go on: Not tired, part 2 of 3, 4 min** | *from the story* |  |
-| Between two lessons, when the unit has something to hear, play or read there | **Go on: The doorbells, 4 min** | *from the story* | *The next lesson instead*: Not tired, part 1 of 3 |
+| Between two lessons, when the unit has something to hear, play or read there | **Go on: Köln, 4 min** | *from the story* | *The next lesson instead*: Not tired, part 1 of 3 |
 | More than twenty things were waiting today | **Go on: Listen, piece 1 of unit 1, 2 min** | A lot came back today. This has no new words. | *The next lesson instead*: Not tired, part 1 of 3 |
 | Two lessons with new words today | **Go on: Listen, piece 1 of unit 1, 2 min** | You've had a lot of new words today. This has none. | *The next lesson instead*: English costs, part 1 of 3 |
 | The same, and you've done something without new words after them | *Stop here*, and beside it **Go on: English costs, part 1 of 3, 5 min** | That's enough new words for one day. |  |
@@ -204,7 +204,7 @@ Every screen you work through looks the same around the edges: the cross at the 
 
 ### Settings  
 **For** Rarely.  
-**Shows** Light or dark. How fast they talk. A clock in the doorbells. Your name on the doorbell. Saving what you've done. Answers the app couldn't judge, to copy. Which version, who made the sound and the letters. On an iPhone in the browser, how to put it on the home screen.  
+**Shows** Light or dark. How fast they talk. A clock in the doorbells, when 4.4 has made it. Your name on the doorbell. Saving what you've done. Answers the app couldn't judge, to copy. Which version, who made the sound and the letters. On an iPhone in the browser, how to put it on the home screen.  
 **Why it isn't part of another** You set it once.  
 **Also** *Light · Dark · Like the phone* → stays here · *Slow · Normal* → stays here · Your name → stays here · *Save a copy of what I've done* → stays here · *Go back to a saved copy* → stays here (Shows what is in it, and says *This replaces what is on the phone now.* Then *Replace it* or *Keep what's here*) · *For somebody who speaks German* → For somebody who speaks German · *The arrow back* → Start  
 **Comes from** Start, For somebody who speaks German · 1 tap from Start

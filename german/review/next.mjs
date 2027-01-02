@@ -5,6 +5,7 @@ import { open } from '../../tests/browser.mjs'
 import L from '../phases/1.8/lesson1.mjs'
 const [out, ...how] = process.argv.slice(2), wrong = how.includes('wrong'), big = how.includes('130'); mkdirSync(out, { recursive: true })
 const b = await open(), log = [], bad = []; let n = 0
+{ const click = b.click; b.click = async (...a) => { if (a[0].startsWith('.bar')) await b.sleep(320); return click(...a) } } // a new button waits a moment before it can be tapped
 const see = async (title, pic) => {
   const r = await b.js(`(()=>{const a=document.querySelector('#app'),m=a.querySelector('.mid'),bar=a.querySelector('.bar'),q=bar?.getBoundingClientRect();return{t:a.innerText.replace(/\\n{2,}/g,'\\n'),wide:document.documentElement.scrollWidth-innerWidth,mid:m?m.scrollWidth-m.clientWidth:0,hid:m?m.scrollHeight-m.clientHeight:0,bar:q?innerHeight-q.bottom:-1,small:[...a.querySelectorAll('button')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().height<40).length}})()`)
   log.push(`\n== ${title}${r.hid > 0 ? ` (${r.hid} px to scroll)` : ''}\n${r.t.trim().split('\n').map((x) => `  | ${x}`).join('\n')}`)
@@ -18,7 +19,7 @@ const bar = () => b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.t
 const put = async (t) => { await b.click('.mid textarea, .mid input'); await b.js(`(()=>{const f=document.querySelector('.mid textarea, .mid input');f.value='';f.dispatchEvent(new Event('input'))})()`); await b.cdp('Input.insertText', { text: t }) }
 async function answer(s, right) {
   const ok = right ? s.ok[0].replaceAll('<name>', 'Robin') : null
-  if (s.k === 'say') return press(voices ? 'Hear it' : 'Show it')
+  if (s.k === 'say') return press('said it')
   if (s.k === 'do' || s.k === 'catch') return b.click('.choices button', right ? ok : (s.pick ?? s.show.split(' · ')).find((x) => !s.ok.includes(x))).then(() => press('Check'))
   if (s.k === 'order') { const list = s.ok[0].split(' · '); if (!right) list.reverse(); await b.js(`(()=>{let e;while(e=document.querySelector('.lines.built button'))e.click()})()`); for (const x of list) await b.click('.lines:not(.built) button', x); return press('Check') }
   if (s.k === 'build') { await b.js(`(()=>{let e;while(e=document.querySelector('.tiles.built button'))e.click()})()`); const ws = (right ? ok : 'neu').match(/[\p{L}]+/gu), left = async (w) => b.js(`(()=>{const e=[...document.querySelectorAll('.tiles:not(.built) button')].find(e=>e.textContent.toLowerCase()===${JSON.stringify(w.toLowerCase())});if(!e)throw new Error('no tile ${w}');e.click()})()`); for (const w of ws) await left(w); return press('Check') }
@@ -34,7 +35,7 @@ try {
   await see('Start', true); await press('Begin')
   for (const [pi, part] of L.parts.entries()) {
     for (const [i, raw] of part.entries()) {
-      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = silent(raw); if (['write', 'order'].includes(raw.k) && !voices) continue; if (raw.k === 'end') await again(pi); await see(at, true)
+      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = silent(raw); if (raw.k === 'order' && !voices) continue; if (raw.k === 'end') await again(pi); await see(at, true)
       if (['scene', 'words', 'rule', 'end'].includes(s.k)) { await press('Next'); continue }
       if (['reply', 'turn', 'write'].includes(s.k)) { await b.click('.mid textarea'); await see(`${at}, writing`, pi === 0) }
       if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }

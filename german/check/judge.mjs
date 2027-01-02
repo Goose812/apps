@@ -13,17 +13,24 @@ export function check(L) {
     if (!['gap', 'write', 'reply', 'turn', 'lie', 'build'].includes(s.k)) return
     const at = `${i + 1}.${j + 1}`, all = (list, as) => {
       for (const b of list ?? []) for (const r of b.if.split('|')) {
-        const t = fill(r.replace(/^[~?]+/, ''), name), q = r[0] === '?' ? `${t}?` : t, g = judge(s, q, { lesson: L, name })
-        if (g.as !== as || g.say !== b.say) no(at, `"${q}" gives ${g.as}: ${g.say}, not: ${b.say}`)
+        const t = fill(r.replace(/^[~?^]+/, ''), name), q = r[0] === '?' ? `${t}?` : t, g = judge(s, q, { lesson: L, name })
+        if ((g.as !== as || g.say !== b.say) && !(g.as === as && /^[~^]/.test(r) && list.slice(0, list.indexOf(b)).some((y) => y.say === g.say))) no(at, `"${q}" gives ${g.as}: ${g.say}, not: ${b.say}`)
         if (r[0] === '~') for (const o of [...s.ok, ...(s.too ?? [])]) if (fits(r, fill(o, name), name, WORDS(L))) no(at, `"${r}" is in a right answer: ${o}`)
       }
     }
     for (const o of [...s.ok, ...(s.too ?? [])]) { const g = judge(s, fill(o, name), { lesson: L, name }); if (g.as !== 'right') no(at, `"${o}" isn't right`) }
+    // Your own name is never one the app doesn't know, whatever stands around it. And a wrong *not* is never right
+    for (const t of [s, s.again?.ok ? second(s) : null]) if (['reply', 'turn', 'lie'].includes(t?.k)) {
+      for (const q of [`Du bist ${name}`, `Bist du ${name}?`, `Ja, du bist ${name}. Und du?`, `Komm rein, ${name}!`, `Hallo, ${name}`]) { const g = judge(t, q, { lesson: L, name }); if (/don't know \*/.test(g.say)) no(at, `"${q}" gives: ${g.say}`) }
+      for (const x of ['inte', 'not', 'no', 'kein', 'nich', 'ingen', 'ej']) for (const q of [`Ich bin ${x} Mila`, `Du bist ${x} Kemal`, `Nein, ich bin ${x} neu`]) { const g = judge(t, q, { lesson: L, name }); if (['right', 'near'].includes(g.as) || /^Right/.test(g.say)) no(at, `"${q}" gives ${g.as}: ${g.say}`) }
+    }
     all(s.but, 'but'); all(s.slips, 'slip')
     // Me and you changed places: it has to be a mistake, and the reply has to be the one for this task
     if (about(s) && s.k !== 'gap') for (const o of s.ok) for (const [a, b, c] of [[/\bich bin\b/i, 'ich bist', 'me'], [/\bich bin\b/i, 'du bin', 'me'], [/\bbist du\b/i, 'bin du', 'you']]) if (about(s) === c && a.test(o)) { const g = judge(s, fill(o.replace(a, b), name), { lesson: L, name }); if (g.as !== 'slip' || !/^Me or you|goes first|is right. Look at the word beside/.test(g.say)) no(at, `"${o.replace(a, b)}" gives ${g.as}: ${g.say}`) }
     // The second sentence, when the first was missed
     const two = s.again?.ok ? second(s) : null
+    // Why something was wrong belongs to its own sentence
+    if (two && s.why && two.why === s.why) no(at, 'the second sentence has the reasons of the first')
     for (const o of two?.ok ?? []) { const g = judge(two, fill(o, name), { lesson: L, name }); if (g.as !== 'right') no(at, `again: "${o}" isn't right`) }
     // Small words that change nothing are never a mistake, with or without the learner's name known
     for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const o of t.ok) for (const x of ['Ja, ', 'Na, ', 'Ach, ', 'Oh! ', 'Ah! ', 'Hallo! ']) for (const n of [name, undefined]) { const g = judge(t, fill(x + o[0] + o.slice(1), name), { lesson: L, name: n }); if (['slip', 'mark', 'unknown'].includes(g.as)) no(at, `"${x}${o}" gives ${g.as}: ${g.say}`) }
@@ -56,7 +63,7 @@ export function check(L) {
       for (const x of some) { const g = judge(t, x, { lesson: L, name: n }); if (['slip', 'mark', 'unknown'].includes(g.as) || /can't make that fit|without \*/.test(g.say)) no(at, `${t === two ? 'again: ' : ''}${n ? '' : '(no name yet) '}"${x}" gives ${g.as}: ${g.say}`) }
     }
     // The mistake the lesson is about, beside everything the app would call right: nothing kind may come first
-    for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const x of [...t.ok, ...(t.but ?? []).flatMap((b) => b.if.split('|').map((y) => y.replace(/^[~?]+/, '')))]) for (const e of ['Ich bist neu', 'Du bin neu', 'Bin du neu?', 'Ich ist neu', 'Ist du neu?', 'Ich bist <name>']) for (const q of [`${x}. ${e}`, `${e}. ${x}`]) { const g = judge(t, fill(q, name), { lesson: L, name }); if (g.as !== 'slip') no(at, `${t === two ? 'again: ' : ''}"${fill(q, name)}" gives ${g.as}: ${g.say}`) }
+    for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const x of [...t.ok, ...(t.but ?? []).flatMap((b) => b.if.split('|').map((y) => y.replace(/^[~?^]+/, '')))]) for (const e of ['Ich bist neu', 'Du bin neu', 'Bin du neu?', 'Ich ist neu', 'Ist du neu?', 'Ich bist <name>']) for (const q of [`${x}. ${e}`, `${e}. ${x}`]) { const g = judge(t, fill(q, name), { lesson: L, name }); if (g.as !== 'slip') no(at, `${t === two ? 'again: ' : ''}"${fill(q, name)}" gives ${g.as}: ${g.say}`) }
     // Und du bist? is how people ask too. It's never a mistake about ich and du
     for (const t of [s, two]) if (t) for (const o of t.ok ?? []) if (/Und du\?$/.test(o) && s.k !== 'say') { const q = fill(o, name).replace(/Und du\?$/, 'Und du bist?'), g = judge(t, q, { lesson: L, name }); if (g.as !== 'but') no(at, `${t === two ? 'again: ' : ''}"${q}" gives ${g.as}: ${g.say}`) }
     // A German word nobody has listed, somewhere in a right answer: nobody may ask for what is there, or call the word wrong
@@ -67,7 +74,7 @@ export function check(L) {
       for (const a of all) for (const b of ['', ...all]) { const x = b ? `${a} ${b}` : a, g = judge(t, x, { lesson: L, name, tries: 1 }), w = /^You wrote \*([^*]+)\*\. With/.exec(g.why ?? ''); if (w && !/^(bin|bist|ist|ben|är)$/i.test(w[1])) no(at, `"${x}" twice: ${g.why}`); if (g.why && process.argv.includes('--why')) console.log(`${at} ${x} → ${g.was} ${g.why}`) }
     }
     // What the second sentence lists for itself, and what it takes over
-    if (two) for (const [list, as] of [[two.but, 'but'], [two.slips, 'slip']]) for (const b of list ?? []) for (const x of b.if.split('|')) { const g = judge(two, fill(x.replace(/^[~?]+/, ''), name), { lesson: L, name }); if (g.as !== as || (g.say !== b.say && (s.again[as === 'but' ? 'but' : 'slips'] ?? []).includes(b))) no(at, `again: "${x}" gives ${g.as}: ${g.say}`) }
+    if (two) for (const [list, as] of [[two.but, 'but'], [two.slips, 'slip']]) for (const b of list ?? []) for (const x of b.if.split('|')) { const g = judge(two, fill(x.replace(/^[~?^]+/, ''), name), { lesson: L, name }); if (g.as !== as || (g.say !== b.say && (s.again[as === 'but' ? 'but' : 'slips'] ?? []).includes(b))) no(at, `again: "${x}" gives ${g.as}: ${g.say}`) }
     // Likely mistakes, made by the script, to read: a word left out, two that changed places, and the words of the rule mixed up
     if (process.argv.includes('--mistakes')) for (const [S, o] of [...s.ok.slice(0, 2).map((o) => [s, o]), ...(two?.ok ?? []).slice(0, 1).map((o) => [two, o])]) for (const n of [name, undefined]) {
       const w = fill(o, name).match(/[\p{L}]+/gu), all = new Set()
@@ -88,7 +95,7 @@ export function check(L) {
 if (process.argv[1]?.endsWith('judge.mjs') && process.argv[2]) {
   const { pathToFileURL } = await import('node:url'), { resolve } = await import('node:path')
   const { default: L } = await import(pathToFileURL(resolve(process.argv[2]))), [, , , at, ...said] = process.argv
-  if (!at || at.startsWith('--')) { const o = check(L); console.log(o.join('\n') || 'every listed answer gives what it should'); process.exit(o.length ? 1 : 0) }
+  if (!at || at.startsWith('--')) { const X = (await import('../phases/2.2/more.mjs')).default, o = [...check(L), ...check({ ...L, parts: [[X.tonight, X.lie, X.lie2]], pics: Object.fromEntries(Object.keys(L.strip).map((a) => [a, a])) }).map((x) => `more ${x}`)]; console.log(o.join('\n') || 'every listed answer gives what it should'); process.exit(o.length ? 1 : 0) }
   const [p, n] = at.split('.').map(Number), later = said[0] === 'again' && said.shift(), first = L.parts[p - 1]?.[n - 1], s = later && first?.again ? second(first) : first
   if (!s) { console.log(`The end of part ${p}.`); process.exit() }
   const en = (o) => (o ? Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''), react = (t) => (Array.isArray(s.react) ? (s.react.find((r) => plain(t).includes(plain(r.if))) ?? s.react.at(-1)).then : s.react ?? '')

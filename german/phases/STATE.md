@@ -2,9 +2,12 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 2.2, all screens in grey, in docs/german/next/. What comes next is always decided by next/today.js, and check/today.mjs tries it with made-up people. 2.1, 2.3 and 2.4 are approved. The look is next/look.css, the sheet with every part is made by draw/parts.mjs, and 2.6 puts it into the app. 2.5 makes its voices in .github/workflows/german-voices.yml. The drawings are code: german/draw/, `node german/draw/sheet.mjs <folder>` makes the page and pictures. Phase 1 is approved, all nine steps. After a change in lesson 1 or judge.js: check/judge.mjs (`--pairs` now and then), lesson.mjs, text.mjs, page.mjs and build.mjs.
+- **Working on:** the last reviews of 2.6 (every kind of task, which also finishes 2.2), 2.7 (the doorbells) and 2.5 (the voices). What was found is in the log.md of each. Then 2.8, the whole of phase 2 on a phone, and phase 3. Approved: phase 1, 2.1, 2.3, 2.4.
+- **Where things are:** what comes next in the app is decided by next/today.js, tried by check/today.mjs. The look is next/look.css. The game is next/bells.js (rules, answers) and next/game.js (screens), tried by check/bells.mjs. Drawings are code in german/draw/: pictures.mjs for the lesson, bells.mjs for the game, voices.mjs writes the page with the voices. Lesson 1 is phases/1.8/lesson1.mjs, and the sentences outside it phases/2.2/more.mjs; check/build.mjs puts both into the app.
+- **After a change in lesson 1 or judge.js:** check/judge.mjs, lesson.mjs, text.mjs and page.mjs, each with the lesson file after it, and build.mjs.
+- **Pictures for the reviewers:** review/kinds.mjs (every task in every state), review/next.mjs (a walk through it all), review/game.mjs (the game). review/tap.mjs is for the reviewers themselves.
 - **The repo is public.** Before every push: `node german/check/private.mjs`. Reviewers' sample answers have had the owner's name in them, so sample names are Robin or Anna.
-- **The trial** is docs/german/next/, lesson 1 in grey. `node german/review/next.mjs <folder> [wrong] [130]` walks through it once in a hidden browser. lesson1.js there is written by check/build.mjs.
+- **The trial** is docs/german/next/, with lesson 1 and its drawings. `node german/review/next.mjs <folder> [wrong] [130]` walks through it once in a hidden browser. lesson1.js there is written by check/build.mjs.
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.
 - **The owner is asleep or busy. Nothing waits.** Things to try go on TO-TEST.md. Feature wishes: decide, and log them.
 - **The owner is the learner:** no endings or secrets in messages.

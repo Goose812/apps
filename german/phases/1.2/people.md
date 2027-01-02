@@ -76,16 +76,6 @@ One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts. From unit 
 
 **The gnome** is the only one with a pointed hat.
 
-## Voices we may use
+## Voices
 
-Step 2.5 listens and chooses. All are for Piper, and run for free.
-
-| | Candidates | Licence |
-|---|---|---|
-| Renate | `kerstin`, slower; `mls`, one of its women | CC0; CC BY 4.0 |
-| Herr Pütz | `thorsten`, slower and a little deeper; `mls`, one of its men | CC0; CC BY 4.0 |
-| Kemal | `mls`, one of its men; `thorsten` at normal speed if Pütz gets another | CC BY 4.0; CC0 |
-| Mila | `mls` or `kerstin` raised in pitch. **The weak spot:** no free German child's voice has been found | CC BY 4.0; CC0 |
-| The others | `mls` has 236 speakers | CC BY 4.0 |
-
-From the model cards at [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE). `eva_k`, `karlsson` and `ramona` point to a page for their licence that has not been read.
+Chosen in 2.5: [the voices](../2.5/voices.md), with their licences. They're made from descriptions in words, so none of them is a real person's.
