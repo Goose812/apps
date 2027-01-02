@@ -13,8 +13,9 @@ const text = {}
 const titles = [...new Set(jobs.map((j) => j.title))]
 for (let i = 0; i < titles.length; i += 25) {
   const r = await fetch(`https://de.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=${encodeURIComponent(titles.slice(i, i + 25).join('|'))}`, { headers: { 'User-Agent': 'dictionary-check/1.0' } })
+  if (!r.ok) { console.log(`Wiktionary says ${r.status}. Wait an hour and try again. Nothing was written.`); process.exit(1) }
   for (const p of (await r.json()).query.pages) text[p.title] = p.revisions?.[0].slots.main.content ?? ''
-  await sleep(1500)
+  await sleep(8000)
 }
 const bad = [], out = {}
 for (const j of jobs) {

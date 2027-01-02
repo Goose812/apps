@@ -50,15 +50,16 @@ The app goes through this list from the top and takes the first line that fits. 
 | **Right** | Somebody in the picture reacts. The sentence with its sound. No praise beyond *Right* | Next | right |
 | **Right German that misses the task** | *Correct. This time the long way.* | Try again, at most twice. Then the sentence is shown | no miss |
 | **A known mistake, first time** | Where it is and why, without the answer: *You're talking about yourself, so* ich *is right. Look at the word after it.* | Try again · Show me | nothing yet. Right at the second try counts as right, and if it was about the lesson's rule it also goes to review |
-| **One letter wrong where it matters,** and not on the list | *Look at the end of* wohns | Try again · Show me | the same |
-| **Wrong tiles or order** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
+| **One letter wrong where it matters, first time,** and not on the list | *Look at the end of* wohns. Or, if it isn't at the end: *One letter in* ben *is wrong.* | Try again · Show me | the same |
+| **Wrong tiles or order, first time** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
 | **First wrong pick** | A hint about what you heard or saw | Try again · Show me | a miss for review, also if the second try is right |
-| **Second wrong pick or order, or *Show me* in kinds 1 to 3** | The right one is marked, and the line is played with its text. Nothing to write | Next | a miss for review |
+| **Kinds 1 to 3: second mistake, or *Show me*** | The right one is marked, and the line is played with its text. Nothing to write. (In 10 the lie is marked, and you go on to put it right) | Next | a miss for review |
 | **Nearly right:** a capital missing or one too many (but *Sie* and *sie* are two words), *ss* for *ß*, *ae* for *ä*, one wrong letter in a word of five or more that makes no other word | How it's written | Next | right |
 | **An umlaut missing,** if that makes no other word (*schon* and *mochte* are other words) | The same, twice for each word. The third time it's a mistake | Next | right |
-| **Written, and not known to the app** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
+| **Fill in and Write what you hear: anything else, first time** | What's right stays. The first word that isn't is marked. *Listen again from here* plays slowly from the word before it | Try again · Show me | nothing yet |
+| **Say it first** | The sound. Was yours the same? *Show me* gives the sentence with sound and text, and you say it after | I had it · Not quite. After *Show me*: Next | nothing · for review |
+| **Kinds 7, 9 and 10: written, and not known to the app** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
 | **Wrong again, or *Show me*** | The full sentence with sound, and what was wrong in yours. Then it's hidden, and you write it once, or build it once if it had tiles. If that isn't the same, both stand under each other with the difference marked. *Next* works either way, also with nothing written. Not counted | Next | a miss: it comes back once at the end of the part with another sentence, and in tomorrow's review |
-| **Say it first** | The sound. Was yours the same? | I had it · Not quite | nothing · for review |
 
 **Never "nearly right":** what the task or the lesson's rule is about, and endings. *Du wohns, du sprechst, du fahrst* and *Haben sie* to a stranger are mistakes, even if only one letter is off. Each lesson file lists them under `strict`, and the script refuses a rule without it. A question mark counts only where it changes what is said: *Du bist neu?*
 
@@ -90,7 +91,7 @@ Two lines, always in the same place. First **what happens**, at most 15 words. U
 
 - a word marked as practised that isn't in the German of the step, or that the right answer can do without
 - a German word that is never explained
-- a listening task that can be solved with the sound off. Each has to name an answer that looks right and isn't, because of what was said
+- a listening task that can be solved with the sound off. Each has to name an answer that would be right if they had said something else. Only writing down is let off
 - a tapping or ordering task without a hint
 - a task about the rule that can be answered without the rule, or whose text gives the form away
 - writing down what you heard, or building with the word on a tile, counted as remembering more than once each

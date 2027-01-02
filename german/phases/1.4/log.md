@@ -47,3 +47,16 @@ Wishes. Yesterday's sentence at the start of each day, **yes**. A list of where 
 | 34 | Story, on 1.3 | The map agrees now. But the sketch in unit 10 could be drawn without the grammar | Derya's list has no verbs |
 
 Wishes. The sentence for tonight on the last screen, with when to say it, **yes**. Somebody in the game who asks back, **yes**. Mila's collection of silly answers, **yes**.
+
+## Round 3. Games and German approve, teaching and ease of use want changes
+
+| | Who | What | Done |
+|---|---|---|---|
+| 35 | Teaching | Three listening tasks could still be solved without sound, and the script let picking and ordering off | Every listening task but writing down names an answer that would be right if they had said something else. Three tasks changed, one is no longer called listening. 8 of 22 |
+| 36 | Teaching, German | You may fib, and then a fib is called a mishearing | Says what you may be |
+| 37 | Ease of use | A mishearing in *Write what you hear* got "I can't judge this one" | The app does know that line. It marks the first wrong word and plays from there |
+| 38 | Ease of use | Some rows of the table overlapped, and *Show me* in *Say it first* asked you to write | First and second time are told apart, and the order is right |
+| 39 | German | Renate had two lies about the soup. Right answers were missing in two more | Changed |
+| 40 | Games | Uneven notes need a third fact, or two people are the same. Ordinary questions got an odd answer | Written down for 2.7 |
+
+For 1.8: one of the two ja-or-nein listening tasks should have *ja* as its answer. Wishes: playing only the missed word, slowly, **yes**. Somebody in the game who remembers your answer, **yes**.

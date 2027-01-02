@@ -84,8 +84,42 @@ for (const [n, s, where] of say) {
   }
 }
 for (const [t, w] of Object.entries(missing)) fault(`"${t}" is needed in ${w.join(', ')}`)
+// No fillers: every word to use is said or read somewhere in 1.1, 1.2 or 1.3, in some form
+const corpus = ` ${flat(['../1.1/moments.md', '../1.2/story.md', '../1.3/units.md', '../1.3/grammar.mjs', '../1.4/example.mjs', '../1.4/tasks.md'].map(here).join(' '))} `
+const filler = use.filter((w) => !flat(`${w.key.replace(/^(der|die|das|sich) /, '')} ; ${w.forms}`).split(' ').some((t) => t.length > 1 && (corpus.includes(` ${t} `) || (t.length > 4 && corpus.includes(` ${t.slice(0, -1)}`)))))
+const lines = here('lines.txt').split('\n').filter((l) => /^\d/.test(l)).map((l) => l.split('|').map((x) => x.trim()))
+for (const w of filler) if (!lines.some(([n, k]) => +n === w.u && k === w.key)) fault(`nobody says "${w.key}" (${w.u})`)
+for (const [n, k, t] of lines) {
+  const w = use.find((x) => x.u === +n && x.key === k), de = flat(t.replace(/(^|– )[^:–]+:/g, ' '))
+  if (!w) { fault(`lines: ${k} isn't to use in ${n}`); continue }
+  if (!flat(`${k.replace(/^(der|die|das) /, '')} ${w.forms} ${w.de}`).split(' ').some((f) => f.length > 2 && !['der', 'die', 'das'].includes(f) && ` ${de}`.includes(` ${f}`))) fault(`lines: "${k}" isn't in "${t}"`)
+  const ok = known(+n)
+  for (const x of de.split(' ')) if (x && !/^\d/.test(x) && !ok.has(x) && !ok.has(x.replace(/(e|er|es|en|em)$/, ''))) console.log(`look: "${x}" in the line for ${k} (${n}) isn't known yet`)
+}
 // Words that get mixed up don't meet in the same lesson of unit 1
 for (const pair of [['wie', 'wo'], ['wo', 'wer'], ['wer', 'wie'], ['links', 'rechts'], ['oben', 'unten']]) for (const g of U[0].groups) if (pair.every((p) => g.words.some((w) => !w.phrase && flat(w.de) === p))) console.log(`look: ${pair.join(' and ')} in the same lesson, ${g.name}`)
+// Rule 8. A made-up learner does a lesson a day, and each review goes well 88 times in 100 (FSRS, as in the app). Recognise-only words aren't reviewed.
+// A review sentence asks for one to three words that are due. Here it's two, and words used again in the lesson of the day aren't counted off
+const { newCard, answerCard, due } = await import('../../../docs/german/core.js')
+const DAY = 864e5, start = Date.UTC(2027, 0, 4, 12), lessons = []
+for (const x of U) { const ws = x.groups.flatMap((g) => g.words).filter((w) => !w.know).map((w) => `${w.key}.${w.u}`), per = x.n === 1 ? ws.length / 6 : Math.ceil(ws.length / 6); for (let i = 0; i < 8; i++) lessons.push(i === 3 || i === 7 ? [] : ws.splice(0, Math.ceil(per))); if (ws.length) lessons.at(-1).push(...ws) }
+export function load(gap = 0, skill = .88) {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const cards = {}, list = []
+  for (let d = 0, l = 0; d < 80; d++) {
+    const now = start + d * DAY
+    if (gap && d >= 40 && d < 40 + gap) { list.push(0); continue }
+    const ids = due(cards, now), most = gap && d < 50 + gap && d >= 40 ? 30 : 50
+    list.push(ids.length)
+    for (const id of ids.slice(0, most)) cards[id] = answerCard(cards[id], rnd() < skill ? 'right' : 'wrong', now)
+    for (const id of lessons[l++] ?? []) cards[id] = newCard(now)
+  }
+  return list
+}
+const sent = (n) => Math.ceil(n / 2), normal = load(), away = load(14)
+console.log(`review in sentences: day 30 ${sent(normal[30])}, day 60 ${sent(normal[60])}, most ${sent(Math.max(...normal))} (day ${normal.indexOf(Math.max(...normal))}). Words: ${[10, 20, 30, 40, 50, 60, 70].map((d) => normal[d]).join(' ')}`)
+console.log(`after two weeks away: ${away[54]} words wait, 15 sentences a day, back to normal after ${away.slice(54).findIndex((n) => n <= 30)} days`)
+if (Math.max(...normal.slice(0, 75)) > 50) fault('more than 25 sentences to review')
 const MARK = { s: 'sv', e: 'en', b: 'both', f: '**trap**' }
 writeFileSync(new URL('words.md', import.meta.url), `# The words
 

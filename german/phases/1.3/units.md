@@ -125,7 +125,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Moments** 1, 2, 11, 12, 14 and 16, the other way round: you open the door
 - **Rules** *ins, in die, ans, auf den*: where something goes (**new**, two lessons; the idea is Swedish *inne* and *in*) · *also* when it means "that's why", and then the verb (like Swedish *alltså*). *Also, wir …* with a comma is "well", and right too · one remark: *Kommt rein! Setzt euch!* when there are several
 - **Words** *denn*. Few others: most of the unit is using what you have
-- **The scene that needs it** before the meeting, Derya leaves you a list without verbs, and you draw the garden. What moves gets an arrow: *Schuppen: **an den** Weg hinten. Kompost: **am** Zaun. Bank: **an den** Baum. Tor: **in den** Zaun.* In the last scene you move the gnome yourself: *Ich stelle den Zwerg ans Tor. Jetzt steht er am Tor.*
+- **The scene that needs it** before the meeting, Derya leaves you a list without verbs, and you draw the garden. What moves gets an arrow: *Schuppen: hinten **an den** Weg. Kompost: **am** Zaun. Bank: **an den** Baum. Tor: **in den** Zaun.* In the last scene you move the gnome yourself: *Ich stelle den Zwerg ans Tor. Jetzt steht er am Tor.*
 - **Without it** you send the compost travelling and leave the bench where it is.
 - **You'd say** *Ich stelle den Zwerg am Tor* · *Ich möchte also bleiben* for *auch*
 - **Köln** 1396, when the guilds threw out the old families and elected the council. Renate says it over the coffee that morning, as her way of telling you to stand up: *1396 hatten die Leute genug. Dann haben sie abgestimmt.*

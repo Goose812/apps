@@ -19,7 +19,7 @@
 
 **Writing is short.** At most two short sentences in one task, and at most one line to write down by ear (two if they are a word or two each). Every word in it has been seen before. *ä ö ü ß* sit in a row above the keyboard.
 
-**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Show me* beside *Check*. In one thin row at the top: the lesson's name and *4 of 9*. If nobody has said anything, what happens stands in place of their line. After a first mistake the hint stands there. Nothing else. By kind:
+**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Show me* beside *Check*. In one thin row at the top: the lesson's name and *4 of 9*. If nobody has said anything, what happens stands in place of their line. After a first mistake the hint takes the place of *what to do*, and their line stays, with *Again* and *Again, slower*. Nothing else. By kind:
 
 | | Also there | Gone until the keyboard closes |
 |---|---|---|
@@ -41,7 +41,7 @@ Written with words from units 1 to 3. *Blank* is the chance when the German is u
 4. *Der Kaffee ist heiß!* → the cup that steams, three others → don't touch that one: tap a cold one. Blank 3 in 4, **so not allowed**. Instead: *Der Kaffee ist für Renate.* → four people → Renate
 5. *Dritter Stock.* → four bells → the third
 6. *Wo ist Mila?* – *Unter dem Tisch.* → table, chair, door, cupboard → table
-7. *Er ist müde.* → two men and two women, one of the men and one of the women yawning → the man who yawns
+7. *Er ist müde.* → two men and two women, one man and one woman yawn, the other two eat → the man who yawns
 8. *Ein Wasser und ein Bier, bitte.* → put two of six glasses on the tray → 1 in 15
 9. *Die Tür links.* → four doors in a hall → the left one
 10. *Nein, nicht die Birnen. Die Gurken!* → four jars → the cucumbers
@@ -58,8 +58,8 @@ Written with words from units 1 to 3. *Blank* is the chance when the German is u
 9. *Wo wohnst du? – Hier oben.* Where? → upstairs, across the street, in town
 10. *Tschüss! – Warte! Die Jacke!* What did you forget? → the jacket, the key, to say goodbye
 
-**3 In order.** Four pieces can be put in 24 ways. You've heard the right order, so it is about having understood who answered what. If another order makes sense too, it is accepted, and the app says which one it was. Where you can't listen, only those with one sensible order come.
-1. *Guten Tag. · Wie bitte? · Ich bin Nora. · Ah, komm rein!*
+**3 In order.** Four pieces can be put in 24 ways. You've heard the right order, so it is about having understood who answered what. To count as listening, the pieces must make sense in another order too, and that one gets *That works too. Now the way they said it.* Pieces with only one sensible order, as most of these, test reading, and are marked so.
+1. *Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!* (listening: *Komm rein!* could come second)
 2. *Möchtest du Kaffee? · Nein, danke. · Und Wasser? · Auch nicht, danke.*
 3. *Wer ist das? · Das ist Mila. · Ist das deine Tochter? · Nein, das ist Kemals Tochter.*
 4. *Wie bitte? · Dritter Stock! · Und wo ist der Aufzug? · Kein Aufzug.*
@@ -76,11 +76,11 @@ Written with words from units 1 to 3. *Blank* is the chance when the German is u
 **10 Find the lie.** One person says all three. Finding it is 1 in 3, and nothing is won before the line has been put right. What is right is longer than one sentence, and all of it is listed.
 1. Mila under a blanket, a scarf round her neck, the thermometer in her tea: *Ich bin Mila. · Ich bin acht. · Ich bin krank.* → *Du bist nicht krank.*
 2. Kemal on the stairs, red in the face: *Ich bin Kemal. · Ich bin nicht müde. · Ich wohne hier.* → *Du bist müde.*
-3. Renate with an empty pot: *Die Suppe ist gut. · Die Suppe ist noch da. · Ich bin satt.* → *Die Suppe ist weg*, also *nicht mehr da*, *alle*
+3. Renate with an empty pot: *Die Suppe ist gut. · Die Suppe ist noch da. · Ich bin satt.* → *Die Suppe ist weg*, also *nicht mehr da*, *nicht da*, *alle*. For *nicht noch da* there is a hint
 4. Mila with a pear behind her back: *Ich bin Mila. · Ich habe keine Birne. · Ich bin satt.* → *Du hast eine Birne.*
-5. Renate, a steaming pot, her hand on the lid: *Das ist Suppe. · Die Suppe ist kalt. · Ich bin satt.* → *Die Suppe ist nicht kalt*, also *heiß*. She wants the rest herself.
+5. Renate, a steaming pot, her hand on the lid: *Das ist Suppe. · Die Suppe ist kalt. · Ich bin Renate.* → *Die Suppe ist nicht kalt*, also *heiß*. She wants the rest herself.
 6. Kemal in front of the scaffolding, to a tourist: *Der Dom ist groß. · Der Dom ist fertig. · Der Dom ist alt.* → *Der Dom ist nicht fertig.*
-7. Kemal, a beer mat on his glass: *Ich bin satt. · Ich möchte noch ein Bier. · Das Glas ist leer.* → *Du möchtest kein Bier mehr*, also *kein Bier*
+7. Kemal, a beer mat on his glass: *Ich bin satt. · Ich möchte noch ein Bier. · Das Glas ist leer.* → *Du möchtest kein Bier mehr*, also *kein Bier*, *nicht noch ein Bier*
 8. The man in the shoe shop, pink boots in his hand: *Die Schuhe sind groß. · Die Schuhe sind schwarz. · Die Schuhe sind neu.* → *Die Schuhe sind nicht schwarz*, also *rosa*, *pink*
 9. Herr Pütz in June, with a pumpkin the size of an egg: *Ich habe einen Kürbis. · Er ist orange. · Er ist groß.* → *Er ist klein*, also *nicht groß*
 10. Mila, your key in her hand: *Das ist ein Schlüssel. · Das ist mein Schlüssel. · Das ist Nummer siebzehn.* → *Das ist nicht dein Schlüssel.* If you write *Das ist mein Schlüssel*: "Correct when you say it, and it's also what Mila said. Start with *Das ist nicht* …"

@@ -35,20 +35,21 @@ Either way the word you missed is explained, and goes into review. The house joi
 
 ### How you ask (from level 2)
 
-**The house:** four shutters, and under each what you've heard there. The name plates, the notes, *Ring*, and *5 questions left*. Tap a plate, then a window, to put it there.
+**The house:** four shutters, and under each what you've heard there. The name plates, the notes, *Ring*, and *5 questions left*. Tap a plate, then a window, to put it there. A tap on a window only chooses it, and then the buttons say *Ask* and *Put Ben here* (to be tried in 2.7).
 
-**Tap a window,** and the keyboard opens. You see that shutter, the four notes in one row, the field and *Ask*. The first time it says under the field: *Only an answer costs a question.*
+**Tap *Ask*,** and the keyboard opens. You see that shutter, the four notes in one row, the field and *Ask*. The first time it says under the field: *Only an answer costs a question.*
 
-They understand anything that is right German and about the notes: *Kommst du aus Hamburg? Woher kommst du? Wo kommst du her? Bist du neu? Bist du neu hier?* Each way of asking is on a list. They answer in a whole sentence.
+They understand anything that is right German and about the notes: *Kommst du aus Hamburg? Bist du aus Hamburg? Woher kommst du? Wo kommst du her? Bist du neu? Bist du neu hier?* Each way of asking is on a list. They answer in a whole sentence.
 
 | You write | They say | Costs |
 |---|---|---|
 | Something they understand | The answer | a question |
 | A mistake the app knows | *Wie bitte?*, and it says where you slipped. After the second time it shows the right one | nothing, until they have answered |
 | *Wie heißt du? Bist du Ben?* and other ways of asking for the name | *Das sage ich nicht.* (I'm not telling you.) | nothing |
+| A question from the lessons that isn't about the notes, like *Wo wohnst du?* | Something true that settles nothing: *Hier.* | nothing |
 | Anything else | *Das weiß ich nicht.* And under it: *That may be right, but nobody here knows the answer* | nothing |
 
-Once in each house somebody asks back: *Nein. Und du?* You answer, and it costs nothing.
+Once in each house somebody asks back: *Nein. Und du?* You answer, and it costs nothing. When the shutters open, they come back to what you said.
 
 When the plates are right, the shutters open. Now they tell you their names, and each window shows something to ask about: a yawn, a suitcase, an odd hat. You have one question for free, and those you didn't need.
 
@@ -83,7 +84,7 @@ With words from unit 1. Three houses make a round in level 1, two to three minut
 - First floor: *Woher kommst du? – Aus Köln.* **Ali**, so **Ben** is at the bottom.
 - The shutters open. Ben stands there with his pillow under his arm: *Bist du müde? – Ja. Immer.* That's what is in his parcel too, another pillow.
 
-Five questions are always enough. With these notes there is also a recipe: ask where they're from until you know the pairs, then *Bist du neu?* once in each pair. So the notes change from house to house in 2.7: three from Köln and one not, or a third fact that only sometimes helps. The solver throws out houses that the recipe opens.
+Five questions are always enough. With these notes there is also a recipe: ask where they're from until you know the pairs, then *Bist du neu?* once in each pair. So the notes change from house to house in 2.7: three from Köln and one not, with a third fact. The solver throws out houses that the recipe opens, houses where two notes are the same, and houses where five questions may not be enough.
 
 **Level 3, early version,** sound only: Anna: *Ich wohne nicht unten.* · Simon: *Ich bin müde. Otto ist ganz oben.* · Emre: *Ich wohne im ersten Stock.* · Otto: *Ja, ja. Hallo.* → Otto 3, Emre 1, Anna 2, Simon at the bottom. Simon is the one who is tired this time, and Otto is pleased about it.
 

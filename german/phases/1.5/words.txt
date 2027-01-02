@@ -19,7 +19,7 @@ nein ; ; nej ; no ; k
 der Hund, die Hunde ; ; hund ; dog ; sk
 @ 2 Who and where from
 heißen ; heiße, heißt, heißt ; heta ; be called ; s
-Freut mich! ; ; trevligt att träffas ; nice to meet you ; p
+oben ; ; uppe ; upstairs, up there ;
 kommen ; komme, kommst, kommt ; komma ; come ; b
 aus ; ; från ; from ; e
 wo ; ; var ; where ; f
@@ -36,7 +36,7 @@ Und dir? ; ; och du? ; and you? ; p
 nicht ; ; inte ; not ; e
 müde ; ; trött ; tired ;
 ein bisschen ; ; lite ; a little ; p
-sehr ; ; mycket ; very ;
+Freut mich! ; ; trevligt att träffas ; nice to meet you ; p
 Und Ihnen? ; ; och ni? ; and you? (to a stranger) ; p
 Wie geht es Ihnen? ; ; hur mår ni? ; how are you? (to a stranger) ; pk
 ganz gut ; ; ganska bra ; not bad ; k
@@ -74,8 +74,8 @@ Entschuldigung ; ; ursäkta, förlåt ; excuse me, sorry ;
 die Toilette, die Toiletten ; ; toalett ; toilet ; b
 die Tür, die Türen ; ; dörr ; door ; b
 links ; ; till vänster ; on the left ;
-rechts ; ; till höger ; on the right ; e
-oben ; ; uppe ; upstairs, up there ;
+sehr ; ; mycket ; very ;
+und ; ; och ; and ; e
 unten ; ; nere ; downstairs, down there ;
 Setz dich! ; ; sätt dig ; sit down ; bp
 Ist hier noch frei? ; ; är det ledigt här? ; is this seat free? ; pk
@@ -102,7 +102,7 @@ das Handtuch, die Handtücher ; ; handduk ; towel ; sk
 Kann ich kurz duschen? ; ; kan jag ta en snabb dusch? ; can I have a quick shower? ; bp
 das WLAN-Passwort ; ; wifi-lösenord ; wifi password ; ek
 @ who is who
-+ heißen, ich bin, neu, Freut mich!, wohnen, in, bist du, rechts, unten
++ heißen, ich bin, neu, Freut mich!, wohnen, in, bist du, und, unten
 wer ; ; vem ; who ; f
 die Schwester, die Schwestern ; ; syster ; sister ; b
 der Bruder, die Brüder ; ; bror ; brother ; b
@@ -139,7 +139,7 @@ arbeiten ; arbeite, arbeitest, arbeitet ; arbeta ; work ; s
 haben ; habe, hast, hat ; ha ; have ; b
 das Jahr, die Jahre ; ; år ; year ; b
 alt ; ; gammal ; old ; e
-und ; ; och ; and ; e
+rechts ; ; till höger ; on the right ; e
 aber ; ; men ; but ;
 oder ; ; eller ; or ; 
 das Kind, die Kinder ; ; barn ; child ;
@@ -204,7 +204,7 @@ alles ; ; allt ; everything ; e
 welcher ; ; vilken ; which ; e
 dieser ; ; den här ; this ; be
 @ the baker's
-+ das Brot, die Milch, Guten Morgen, und, essen, ohne, gern, lecker
++ das Brot, die Milch, Guten Morgen, rechts, essen, ohne, gern, lecker
 das Brötchen, die Brötchen ; ; småfranska ; roll ; s
 Ich hätte gern … ; ; jag skulle vilja ha … ; I'd like … ; p
 möchten ; möchte, möchtest, möchte ; vilja ha ; would like ;

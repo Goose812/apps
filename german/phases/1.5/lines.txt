@@ -1,0 +1,76 @@
+# One line for each word that nobody says yet in 1.1 to 1.4. Whoever writes the lesson may find a better one.
+# unit | word | who: line
+2 | die Mutter | Kemal: Das ist meine Mutter.
+3 | die Gießkanne | You, in the shop: Ich brauche eine Gießkanne.
+4 | spät | You, on the platform: Der Zug kommt spät.
+4 | schneiden | Derya: Ich schneide, und du misst.
+5 | spielen | Mila: Ich spiele Fußball. Kemal spielt auch. Leider.
+5 | zeigen | Kemal: Ich zeige dir das Brauhaus.
+5 | der Herbst | A guest: Und was machst du im Herbst?
+5 | richtig | You, on the sixth day: Ist das Wort richtig?
+5 | der Regen | You: Wo bleibt der Regen?
+5 | der Kopf | Mila: Mein Kopf ist heiß.
+6 | verstehen | You, to Herr Pütz: Ich verstehe den Zettel jetzt.
+6 | böse | You: Sind Sie böse? – Herr Pütz: Nein. Enttäuscht.
+6 | wirklich | Herr Pütz: Wirklich?
+6 | gegessen | Mila: Wir haben Kuchen gegessen. Und Brot. Und Kuchen.
+6 | getrunken | Renate: Ich habe Kaffee getrunken. Was sonst?
+6 | gesehen | Mila: Im Kino habe ich nichts gesehen. Ich bin klein.
+6 | gekocht | Kemal: Ich habe gekocht. Es war nicht gut.
+6 | letzt | Mila: Was hast du letztes Wochenende gemacht?
+6 | das Buch | Kemal: Das Buch ist zum Üben.
+6 | die Tasse | You, at Renate's table: Noch eine Tasse?
+6 | erzählen | Renate: Ich erzähle es dir.
+6 | das Foto | Renate: Das Foto ist alt. Ich auch.
+6 | das Haus | Renate: Unser Haus war kaputt.
+6 | kaputt | Renate: Unser Haus war kaputt.
+6 | damals | Renate: Damals war hier nichts.
+6 | leben | Mila: Wie lange leben Bäume?
+6 | niemand | Renate: Das weiß niemand.
+6 | versprochen | You: Ich habe es versprochen.
+6 | geschrieben | Derya's message, a week later: Du hast nicht geschrieben.
+7 | der Rücken | You, at the doctor's: Mein Rücken tut weh.
+7 | gebrochen | The doctor: Das Bein ist gebrochen.
+7 | der Arzt | Herr Pütz: Ich brauche keinen Arzt.
+7 | die Schmerzen | The doctor: Seit wann haben Sie Schmerzen?
+7 | die Apotheke | The doctor: Die Apotheke ist gleich hier.
+7 | der Stuhl | Herr Pütz: Mein Stuhl steht im Schatten. Gut so.
+7 | weniger | Herr Pütz: Weniger Wasser! – Mehr Wasser!
+7 | wachsen | Herr Pütz: Da! Er wächst.
+7 | gewachsen | Herr Pütz: Meiner ist nicht gewachsen.
+7 | graben | You: Ich grabe ein Loch.
+7 | das Loch | You: Ich grabe ein Loch.
+7 | der Römer | Herr Pütz: Das waren die Römer.
+7 | tausend | Herr Pütz: Tausend Jahre? Mehr!
+7 | das Ende | Renate: Der Sommer ist zu Ende.
+8 | reparieren | Derya: Ich repariere Aufzüge. Keine Heizungen.
+8 | das Fenster | The man with the flat: Das Fenster ist neu.
+8 | teuer | You: Das ist teuer. – Er: Das ist Köln.
+8 | das Amt | Kemal: Da musst du zum Amt.
+8 | die Adresse | Kemal: Und deine Adresse?
+8 | das Papier | At the office: Wir brauchen noch ein Papier.
+8 | rechnen | You: Ich rechne noch mal.
+8 | beide | Derya: Wir wollen beide den Garten.
+8 | gewusst | You: Das habe ich nicht gewusst.
+8 | das Ding | Renate: Das Ding liegt seit Montag auf dem Tisch.
+9 | schlafen | Kemal: Ich schlafe schlecht.
+9 | schlecht | Kemal: Ich schlafe schlecht.
+9 | der Brief | Kemal: Ich habe einen Brief geschrieben.
+9 | ehrlich | Kemal: Ehrlich? Ich habe es gewusst.
+9 | das Fest | Mila: Das Fest ist am Samstag.
+9 | gewonnen | Herr Pütz: Ich habe gewonnen. Ein bisschen.
+9 | das Geheimnis | Mila: Das war ein Geheimnis!
+9 | gewesen | Herr Pütz: Sie sind das gewesen!
+9 | die Idee | Herr Pütz: Die Idee war gut.
+9 | gegeben | Kemal: Den Brief habe ich ihm gegeben.
+9 | das Geschenk | Mila: Und wem gehört mein Geschenk?
+9 | die Mauer | You: Hier ist eine Mauer.
+9 | dafür | Kemal: Dreizehn sind dafür.
+9 | der Mann | Kemal: Und der Mann am Ende sagt nichts.
+9 | froh | Derya: Dann habe ich einen Garten, aber froh bin ich nicht.
+9 | traurig | Mila: Ist Renate traurig?
+10 | endlich | Mila: Endlich!
+10 | legen | Derya: Ich lege den Antrag auf den Tisch.
+10 | geholfen | You, in the speech: Ihr habt mir geholfen.
+10 | der Kühlschrank | You: Der Kuchen steht im Kühlschrank.
+10 | der Gast | Herr Pütz: Der Gast hat drei Minuten.

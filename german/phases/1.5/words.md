@@ -31,7 +31,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **450** to use an
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | heißen | heiße, heißt, heißt | heta | be called | sv |
-| *Freut mich!* |  | trevligt att träffas | nice to meet you |  |
+| oben |  | uppe | upstairs, up there |  |
 | kommen | komme, kommst, kommt | komma | come | both |
 | aus |  | från | from | en |
 | wo |  | var | where | **trap** |
@@ -52,7 +52,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **450** to use an
 | nicht |  | inte | not | en |
 | müde |  | trött | tired |  |
 | *ein bisschen* |  | lite | a little |  |
-| sehr |  | mycket | very |  |
+| *Freut mich!* |  | trevligt att träffas | nice to meet you |  |
 | *Und Ihnen?* |  | och ni? | and you? (to a stranger) |  |
 | *Wie geht es Ihnen?* (recognise) |  | hur mår ni? | how are you? (to a stranger) |  |
 | ganz gut (recognise) |  | ganska bra | not bad |  |
@@ -104,8 +104,8 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **450** to use an
 | die Toilette, die Toiletten |  | toalett | toilet | both |
 | die Tür, die Türen |  | dörr | door | both |
 | links |  | till vänster | on the left |  |
-| rechts |  | till höger | on the right | en |
-| oben |  | uppe | upstairs, up there |  |
+| sehr |  | mycket | very |  |
+| und |  | och | and | en |
 | unten |  | nere | downstairs, down there |  |
 | *Setz dich!* |  | sätt dig | sit down | both |
 | *Ist hier noch frei?* (recognise) |  | är det ledigt här? | is this seat free? |  |
@@ -143,7 +143,7 @@ Comes back: Guten Tag · gut · müde · Setz dich! · danke · bitte · hier ·
 
 ### who is who
 
-Comes back: heißen · ich bin · neu · Freut mich! · wohnen · in · bist du · rechts · unten
+Comes back: heißen · ich bin · neu · Freut mich! · wohnen · in · bist du · und · unten
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -193,7 +193,7 @@ Comes back: aus · lernen · Deutsch · Was heißt …? · langsam · Wie bitte?
 | haben | habe, hast, hat | ha | have | both |
 | das Jahr, die Jahre |  | år | year | both |
 | alt |  | gammal | old | en |
-| und |  | och | and | en |
+| rechts |  | till höger | on the right | en |
 | aber |  | men | but |  |
 | oder |  | eller | or |  |
 | das Kind, die Kinder |  | barn | child |  |
@@ -280,7 +280,7 @@ Comes back: der Kaffee · heiß · was · haben · noch was · glauben · das Gl
 
 ### the baker's
 
-Comes back: das Brot · die Milch · Guten Morgen · und · essen · ohne · gern · lecker
+Comes back: das Brot · die Milch · Guten Morgen · rechts · essen · ohne · gern · lecker
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -773,7 +773,7 @@ Comes back: kalt · die Heizung · der Termin · seit · Was ist passiert? · ge
 | reparieren | repariere, reparierst, repariert | reparera | repair | both |
 | ab |  | från (och med) | from (a time) | sv |
 | der Aufzug, die Aufzüge |  | hiss | lift |  |
-| der Stock, die Stockwerke |  | våning | floor |  |
+| der Stock, - |  | våning | floor |  |
 | *im dritten Stock* |  | på tredje våningen | on the third floor | both |
 | abends |  | på kvällarna | in the evenings |  |
 | leise |  | tyst, lågt | quiet |  |

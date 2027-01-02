@@ -6,7 +6,7 @@
 //   w: new words met here. m: new words the learner finds alone. Both are checked against the German in the step.
 //   ok: right answers. but: [{if, say}] right German that misses the task. slips: [{if, say}] likely mistakes. again: {sit, do, ok} the same words later, in another sentence.
 //   hint: what the app says after the first wrong pick or order. fast: a line that is meant to be too fast to follow; once a lesson, and no task may need its words.
-//   deaf: for an ear task that isn't picking, ordering or writing down: an answer that fits what you see but is wrong because of what was said.
+//   deaf: for every ear task but writing down: an answer that would be right if they had said another likely thing here. With order it is the same pieces in another order that makes sense.
 //   react: what somebody in the picture does, or [{if, then}] when it depends on the answer.
 //   ear: the answer can't be found without listening. whole: a whole sentence. me: true about yourself. r: needs the rule's choice. notice: where the learner sees the rule before it is told.
 import { pathToFileURL } from 'node:url'
@@ -14,7 +14,7 @@ import { resolve } from 'node:path'
 
 export const TASKS = { do: 12, catch: 35, order: 40, build: 25, gap: 20, write: 25, reply: 25, say: 20, turn: 25, lie: 30 }
 const SHOW = { scene: 20, words: 30, rule: 30, end: 15 }
-const PICK = ['do', 'catch'], HINTED = [...PICK, 'order'], TYPED = ['gap', 'write', 'reply', 'turn', 'lie'], ANSWERED = [...TYPED, 'build']
+const PICK = ['do', 'catch'], HINTED = [...PICK, 'order', 'lie'], TYPED = ['gap', 'write', 'reply', 'turn', 'lie'], ANSWERED = [...TYPED, 'build']
 const DO = ['Listen', 'Write', 'Build', 'Answer', 'Ask', 'Find', 'Say', 'Tell', 'Thank', 'Greet', 'Tap', 'Ring', 'Put', 'Fill', 'Pick', 'Go', 'Show']
 const words = (t) => (t ?? '').split(/\s+/).filter((x) => /\p{L}|\d/u.test(x)).length
 const flat = (t) => ` ${(t ?? '').toLowerCase().replace(/<name>/g, 'namex').replace(/[^\p{L}\d]+/gu, ' ').trim()} `
@@ -70,7 +70,11 @@ export function count(L) {
   if (fast.length > 1) no(21, `${fast.length} scenes are let off for being fast`)
   for (const s of S) if (s.de && !s.fast) { const n = new Set(flat(s.de).trim().split(' ').filter((t) => t && !taught.has(t) && (s.tr?.[t] ?? s.tr?.[t[0].toUpperCase() + t.slice(1)]) !== '')); if (n.size > 2) no(21, `${at(s)}: ${n.size} untaught words: ${[...n].join(', ')}`) }
   // 5, 6
-  for (const s of T) if (s.ear && !s.pick && !['write', 'order'].includes(s.k)) {
+  for (const s of T) if (s.ear && s.k !== 'write') {
+    const parts = (t) => t.split(' · ').sort().join()
+    if (s.notice) no(5, `${at(s)}: noticing the rule isn't listening`)
+    if (s.deaf && s.pick && !s.pick.includes(s.deaf)) no(5, `${at(s)}: "${s.deaf}" can't be picked`)
+    if (s.deaf && s.k === 'order' && parts(s.deaf) !== parts(s.ok[0])) no(5, `${at(s)}: the other order has other pieces`)
     if (!s.deaf) no(5, `${at(s)}: marked as listening, but no answer would be wrong without it`)
     else if ((s.ok ?? []).some((a) => flat(a) === flat(s.deaf))) no(5, `${at(s)}: right without listening: ${s.deaf}`)
   }
