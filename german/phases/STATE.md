@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 1.3, first round of the panel (teaching, German, story). 1.2 is approved. After that 1.4: eight to ten kinds of task, a lesson as data with a script that counts, and two games. Ideas: the doorbell game (names have fallen off, you get three questions in German to find out who lives where) and the printing press (phases/0/games.md).
+- **Working on:** 1.3, second round of the panel; log in phases/1.3/log.md. 1.4 has a first version and goes to its panel at the same time (games, teaching, ease of use, learner, German, story).
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.
 - **The owner is asleep or busy. Nothing waits.** Things to try go on TO-TEST.md. Feature wishes: decide, and log them.
 - **The owner is the learner:** no endings or secrets in messages.
