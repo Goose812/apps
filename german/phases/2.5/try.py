@@ -2,6 +2,8 @@
 Every voice comes from a model whose licence allows it: see voices.md. None copies a real person on purpose: those of Qwen are made from a description in words."""
 import difflib, json, pathlib, re, subprocess, sys, wave
 import numpy
+# The third one has every sound that is hard: ü, long and short ö, both ch, r, eu, ei, and a question
+HARD = "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
 LINES = ["Hallo!", "Guten Tag.", "Komm rein!", "Danke.", "Wie bitte?", "Ich bin Renate. Und du?", "Bist du neu?", "Nein, ich bin Mila.", "Ja, du bist Paul.", "Guten Tag, ich bin neu. Und Sie?"]
 OWN = {
     "renate": ["Nächster Halt: Küche. Bitte alle aussteigen!", "Ich sage nichts. Ich sage nur: Nimm eine Jacke mit.", "Setz dich. Iss."],
@@ -14,17 +16,10 @@ OWN = {
 }
 # Who it could be for, how high they should speak (Hz, the middle), and how they should sound. Three tries each, and the one that is nearest and clearest goes on
 DESIGN = {
-    "renate-c": ("renate", 165, "An old German woman, seventy-five years old, native speaker of standard German. Very low pitched, gravelly, husky contralto voice of a lifelong smoker, dry and matter-of-fact. Short clear sentences, no smile, kind underneath."),
-    "renate-d": ("renate", 175, "Elderly female voice, over seventy, deep and raspy with a slight tremble of age, stern tram conductor, brisk, dry humour, native German."),
-    "puetz-a": ("puetz", 95, "A German man of sixty-three, native speaker of standard German. Broad, deep, resonant bass-baritone. Solemn and self-important, like the chairman of a small club giving a speech. Slow and very clear."),
-    "puetz-b": ("puetz", 105, "A portly older German man, native German speaker, full chesty voice, pompous and proud, rounded vowels, measured pace."),
-    "kemal-c": ("kemal", 135, "A man in his mid-thirties, native German speaker, gentle light baritone, thoughtful and a little worried, hesitant at the ends of sentences, natural everyday speech, close to the microphone."),
-    "mila-c": ("mila", 310, "A cheeky eight-year-old girl, native German speaker, bright clear child's voice, lively and very sure of herself, natural everyday speech."),
-    "paul-a": ("paul", 150, "A German boy of nineteen, native German speaker, young light male voice, friendly, shy and slightly out of breath, natural everyday speech."),
-    "paul-b": ("paul", 145, "A young man of twenty, native speaker of standard German, boyish tenor, polite, a bit nervous and hurried, as if he had just run up the stairs."),
-    "nowak-a": ("nowak", 200, "A German woman of fifty-eight, native speaker of standard German, librarian. Quiet, precise, cool and soft-spoken, mid pitch, every consonant exact, no hurry."),
-    "nowak-b": ("nowak", 195, "A reserved middle-aged German woman, native German speaker, thin clear voice, very correct and formal, calm."),
-    "course-c": ("course", 195, "A German woman of forty, native speaker of standard German, radio presenter. Warm, neutral alto, very clear pronunciation, calm pace, for learners."),
+    "renate-e": ("renate", 168, "A woman of seventy-one with a low, dark alto, native speaker of standard German. Hoarse from forty years of cigarettes and tram bells. Dry and matter-of-fact, speaks down at the bottom of her range, no smile, calm."),
+    "renate-f": ("renate", 165, "Very deep, husky female voice, almost as low as a man's, worn and rough. Native German. Short dry sentences, unhurried, falling at the end."),
+    "paul-c": ("paul", 142, "A young man of nineteen, native speaker of standard German, his voice broke some years ago: a light but clearly male baritone. Friendly, shy, a bit out of breath, natural everyday speech."),
+    "course-d": ("course", 228, "A young German woman of thirty, native speaker of standard German, bright, clear soprano, teacher of small classes. Every ending is spoken out. Friendly, even, calm pace."),
 }
 which, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 
@@ -51,10 +46,12 @@ def qwen(person):
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
     for k, (_, want, how) in mine.items():
         tries = []
-        for seed in range(1, 4):
+        for seed in range(1, 9):
             torch.manual_seed(seed); w, sr = m.generate_voice_design(text=text, language="German", instruct=how, max_new_tokens=300); f = keep(k, f"seed{seed}", sr, w[0]); ps = pitch(f)
-            mid, h = float(numpy.median(ps)) if ps else 0, hears(f, text); tries.append((abs(mid - want) / want + (1 - h) * 3, seed, mid, h, w[0], sr)); print("designed", k, seed, round(mid), "Hz, heard", round(h, 2), round(len(w[0]) / sr, 1), "s", flush=True)
+            mid, h = float(numpy.median(ps)) if ps else 0, hears(f, text); tries.append((abs(mid - want) / want * 2 + (1 - h) * 3, seed, mid, h, w[0], sr)); print("designed", k, seed, round(mid), "Hz, heard", round(h, 2), round(len(w[0]) / sr, 1), "s", flush=True)
         best = min(tries, key=lambda x: x[0]); seeds[k] = (best[4], best[5]); print("chosen", k, best[1], flush=True)
+    # The chosen one is kept whole, so that the same person can speak in the last lesson too
+    for k, (w, sr) in seeds.items(): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", str(out / f"{k}.flac")], input=numpy.asarray(w, numpy.float32).tobytes(), check=True)
     del m; gc.collect()
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
     for k, seed in seeds.items():
@@ -104,7 +101,7 @@ if which == "compare":
     (out / "compare.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8"); sys.exit()
 for voice, person, say in (piper() if which == "piper" else qwen(which)):
     import time; t0 = time.time(); right, heard, ps, size, secs, ear, prints = 0, {}, [], 0, 0, {}, []
-    for n, t in enumerate(LINES + OWN[person]):
+    for n, t in enumerate(LINES + OWN[person] + [HARD]):
         best = None
         for _ in range(2 if which not in ("piper",) else 1):
             try: rate, sound = say(t)

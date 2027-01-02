@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       # To make voices: piper, renate, puetz, kemal, mila, paul, nowak, course
-      matrix: { which: [compare] }
+      matrix: { which: [renate, paul, course] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
