@@ -41,3 +41,12 @@ Checked: the gardens of the green belt lie on the old fortress ground ([one](htt
 
 Wishes: the three likely mistakes per unit, **yes**, done (*You'd say*). Mila's list of the gnome in unit 8, **yes**, in the story now. A table of lessons per unit, **yes**, in 1.7 for unit 1 and in step U1 for the rest.
 
+## Round 3. Teaching and German **approve**. Story: one change left
+
+| | Who | What | Done |
+|---|---|---|---|
+| 26 | Story | On the map the shed already stood by the back path, so nothing moved in unit 10 | The map: nettles at the back, shed and compost in front of them. The key on the cupboard and who reads the sheet are in the story now. Story looks at it together with 1.4 |
+| 27 | Teaching | *einem, meiner* after *mit*; *mit mir*; which rule comes first in the emergency | In 7 and 9 |
+| 28 | Teaching, German | The script missed orders, *her*, *Ihnen*, *wollte* | It finds them |
+| 29 | German | Rules that promised too much (*always die*, *moving takes sein*); right German under *You'd say* | Reworded |
+

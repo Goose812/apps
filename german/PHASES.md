@@ -56,10 +56,12 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** story, learner (do I want to know what happens?), German (do they talk like people?), look (can it be drawn?), facts.
 
 ### 1.3 The ten units
+*Approved 2027-01-02: [the units](phases/1.3/units.md) (spoilers) and [the grammar](phases/1.3/grammar.md), with a script that checks the order.*
+
 **Makes:** one page per unit: what you can do afterwards, the moments from 1.1, what happens in the story, the grammar with its label (*like Swedish, like English, like both, new*), what it needs from earlier units.
 **Done when**
 - Nothing is needed before it has been taught, except in set phrases, which are learned whole and marked as such. A table shows it for each piece of grammar, and in which later units the piece comes back.
-- At most one piece of grammar labelled *new* per unit, or two with a reason.
+- At most one piece of grammar labelled *new* per unit, or two with a reason. Unit 5 has three, since the note is made of them. No lesson has more than one.
 - Each unit names one real Köln place, thing or piece of history that matters in a scene.
 - All the grammar A1 needs is there, or is moved to A2 with a reason.
 - After unit 1 you can get through two minutes at a door. After unit 5 you can take part a little at a table.

@@ -6,7 +6,7 @@
 
 **Done when**
 1. Nothing is needed before it has been taught, except in set phrases, which are learned whole and marked. The script checks it. Each piece comes back in at least two later units (units 9 and 10 excepted).
-2. At most one piece labelled *new* per unit, or two with a reason.
+2. At most one piece labelled *new* per unit, or two with a reason. Unit 5 has three, since the note is made of them; no lesson has more than one.
 3. Each unit names one real Köln place, thing or piece of history that matters in a scene.
 4. All the grammar A1 needs is there, or is moved to A2 with a reason.
 5. After unit 1 you can get through two minutes at a door. After unit 5 you can take part a little at a table.

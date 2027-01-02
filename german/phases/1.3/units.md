@@ -19,7 +19,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Rules, one lesson each** *ich -e, du -st* (**new**) · *bin, bist, ist* · asking without "do" (like Swedish) · *nicht* after *bin* (like Swedish)
 - **Words** numbers 1 to 12, *siebzehn* for the key, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. The sounds *ch*, *ei/ie*, *z*, each where it turns up
 - **The scene that needs it** everyone in the kitchen asks *you*, and you ask back. *Wo wohnst du? – Ich wohne hier.*
-- **You'd say** *Du wohnst hier?* about yourself · *Ich bin gut* (for *Mir geht's gut*) · *Wo bist du?* for *who*
+- **You'd say** *Du wohnst hier.* about yourself · *Ich bin gut* (for *Mir geht's gut*) · *Wo bist du?* for *who*
 - **Without it** you answer *Wohnst du hier?* with *Du wohnst hier*, and Mila looks under the table to see whom you mean.
 - **Köln** the Dom. *Ist der Dom fertig? – Nein!* When it's finished, the world ends. So they keep building.
 
@@ -29,7 +29,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Moments** 4, 9, 11, 13, 14, 15, 16, 17, 20
 - **Rules** *der, die, das* and *ein, eine* (**new**) · *er, sie, es* and *wir* and their endings (*-t* is like English *-s*), for things too: *der Kaffee, er ist heiß* · verbs that change their vowel: *du isst, er fährt* (**new**) · *mein, dein*
 - **Two new, because** the vowels are the other half of the same ending. At a dinner table you can't wait with *isst*.
-- **Words** *haben* and *sind* as words with their forms (only with *Hunger, Geschwister, eine Schwester*, since *einen* comes in 3), numbers to 20, ages, *und, aber, oder* (free from Swedish). One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
+- **Words** *haben* and *sind* as words with their forms (with *Hunger, Geschwister, eine Schwester*, and *einen Bruder* learned whole, since *einen* comes in 3), numbers to 20, ages, *und, aber, oder* (free from Swedish). One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
 - **The scene that needs it** breakfast, the first morning. Coffee, milk and bread on the table, and Renate warns you over her shoulder: *Vorsicht, **der** ist heiß! **Die** ist alt. **Das** ist gut.* You take one. Then Sunday dinner: *Wer ist das? Isst sie Gurken?*
 - **Without it** you drink the milk.
 - **You'd say** *du esst* · *Es ist heiß* about the coffee · *Ich habe ein Bruder*
@@ -44,7 +44,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Words** *möchte* with a thing or one verb, numbers to 100, prices, left and right, *welcher* and *dieser* with the endings of *der*. *Fuß, Füße* as in *fot, fötter* and *foot, feet*. *Hand, Hände* as in *hand, händer*
 - **The scene that needs it** in the shop, a broom and a watering can: *Den oder die? – Ich nehme den.* One small word, and you go home with the right thing. Then the quarrel over the fence. Herr Pütz: *Der Baum stört den Kürbis!* Renate: *Nein. **Den** Baum stört **der** Kürbis!* (one remark: something else can stand first, as in Swedish) Who is bothering whom? You have to tell Mila.
 - **Without it** you carry a watering can home on the 18, and both of them say the same thing.
-- **You'd say** *Ich nehme der* · *Hast du …?* to the baker · *zwei Füßen*
+- **You'd say** *Ich nehme der* · *Hast du …?* to the baker · *zwei Fuße*
 - **Köln** the 18, and a tram driver who can't stop.
 
 ## 4. Kommst du mit?
@@ -88,9 +88,9 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 **Afterwards you can** call 112, tell a doctor what hurts and since when, and help somebody.
 
 - **Moments** 38, 44
-- **Rules** *ich bin gefallen, gekommen*, and *geblieben* too (**new**) · *mit, bei, von, zu, seit* and then *dem* or *der* (**new**, two lessons). With *seit*, what is still going on stays in the present: *Ich warte seit einer Woche* · *Warte! Nimm!*, which you've been hearing since unit 1
+- **Rules** *ich bin gefallen, gekommen*, and *geblieben* too (**new**) · *mit, bei, von, zu, seit* and then *dem* or *der* (**new**, two lessons). *Ein, mein* and *kein* take the same endings: *mit einem Hund, mit meiner Schwester*. With *seit*, what is still going on stays in the present: *Ich warte seit einer Woche* · *Warte! Nimm!*, which you've been hearing since unit 1
 - **Two new, because** they come in the same breath: *Er ist von der Leiter gefallen.* The first is unit 6 with another helper verb. There are only two new moments here, so there's room.
-- **Words** the body, big numbers, *Hilfe!*, *Bleiben Sie liegen!* (the *Sie* from unit 3). *Seit zwei Tagen, seit sieben Monaten, seit sechs Jahren* are learned whole, with one remark about the *-n*. The emergency is taught in the first lesson of the unit, and comes back in the next one
+- **Words** the body, big numbers, *Hilfe!*, *Bleiben Sie liegen!* (the *Sie* from unit 3). *Seit zwei Tagen, seit sieben Monaten, seit sechs Jahren* are learned whole, with one remark about the *-n*. The emergency is the first lesson: *Er ist gefallen*, with *von der Leiter* learned whole. It comes back in the next one, which explains *dem* and *der*
 - **The scene that needs it** the operator asks what has happened, and where he fell from. In the waiting room: *Seit wann? – Seit einer Woche.*
 - **Without it** the operator hears that he *has* a ladder. So do many people.
 - **You'd say** *Ich habe gefallen* · *Ich habe seit einer Woche gewartet* · *mit die Leiter*
@@ -104,7 +104,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Words** rooms, floors, money, filling in a form, *aus* and *nach*
 - **The scene that needs it** Derya needs the key to the heater. Renate calls from the stairs: *Der Schlüssel liegt **auf dem** Schrank. Nicht **im** Schrank!* Later, about the paper from your landlady: *Der Zettel liegt auf dem Küchentisch. Seit Montag.* Every day Mila has you write down where the gnome is today: *am Tor, im Beet.* And *größer als* is the sentence that saves the garden.
 - **Without it** you empty the whole cupboard while Derya waits and drinks your coffee.
-- **You'd say** *in dem Keller* · *auf der Tisch* · *mehr groß*
+- **You'd say** *in der Keller* · *auf der Tisch* · *größer dann*. (*In dem Keller* is right, and people say *im*.)
 - **Köln** the Heinzelmännchen, who did people's repairs at night until somebody wanted to see them. Derya, with a spanner in her hand: *Ich bin kein Heinzelmännchen. Ich komme am Tag, und ich möchte Kaffee.*
 - **The fence with Derya** gets a lesson of its own, and the office one short scene.
 
@@ -112,22 +112,22 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 **Afterwards you can** give, thank, help and say whose something is. You can say what you think of something, and read a note with help from nobody.
 
 - **Moments** 16, 23 and 33 again, now as the one who gives
-- **Rules** *mir, dir, ihm, ihr, uns, euch, Ihnen* (**new**, three lessons) · *wer, wen, wem* (*who, whom*)
+- **Rules** *mir, dir, ihm, ihr, uns, euch, ihnen* and *Ihnen* (**new**, three lessons), after *mit, bei, von, zu* as well: *Kommst du mit mir?* · *wer, wen, wem* (*who, whom*)
 - **Words** *gefallen, gehören, helfen, danken, schenken, glauben*, and what you think of something
 - **The scene that needs it** the card at the festival: *Wem gehört der Kürbis? – Mir nicht. Ihm auch nicht.* And the sheet in the jar is all *am, im, am*, from unit 8. It answers the list you've been keeping with Mila, and you read it yourself.
 - **Without it** there's no name on the card, and no prize.
 - **Köln** the gardens lie where the city's fortress used to be. You and Derya try how deep a gatepost would have to go, and hit an old brick wall. *Gehört das dir? – Mir nicht. – Uns auch nicht.* Kemal: *Das gehört zur Festung.* (*Gehört mir* is mine, *gehört zu* is part of.) Herr Pütz, over the fence: *Das müssen Sie auch melden!* You know.
-- **You'd say** *Das gehört mich* · *Ich helfe dich* · *Danke du*
+- **You'd say** *Das gehört mich* · *Ich helfe dich* · *mit mich*
 
 ## 10. Der Kaffee ist fertig
 **Afterwards you can** stand up and say, in about ten sentences, who you are, what you've done and what you want. And have people over.
 
 - **Moments** 1, 2, 11, 12, 14 and 16, the other way round: you open the door
-- **Rules** *ins, in die, ans, auf den*: where something goes (**new**, two lessons; the idea is Swedish *inne* and *in*) · *also*, and then the verb (like Swedish *alltså*) · one remark: *Kommt rein! Setzt euch!* when there are several
+- **Rules** *ins, in die, ans, auf den*: where something goes (**new**, two lessons; the idea is Swedish *inne* and *in*) · *also* when it means "that's why", and then the verb (like Swedish *alltså*). *Also, wir …* with a comma is "well", and right too · one remark: *Kommt rein! Setzt euch!* when there are several
 - **Words** *denn*. Few others: most of the unit is using what you have
 - **The scene that needs it** before the meeting, you and Derya draw the garden, as it is and as it will be: *Der Schuppen steht **am** Kompost. Er kommt **an den** Weg hinten. – Und das neue Tor? – In den Zaun.* In the last scene you move the gnome yourself: *Ich stelle den Zwerg ans Tor. Jetzt steht er am Tor.*
 - **Without it** you draw the shed where it already stands, and Derya has moved nothing.
-- **You'd say** *Ich stelle den Zwerg am Tor* · *Also wir machen …*
+- **You'd say** *Ich stelle den Zwerg am Tor* · *Ich möchte also bleiben* for *auch*
 - **Köln** 1396, when the guilds threw out the old families and elected the council. Renate says it over the coffee that morning, as her way of telling you to stand up: *1396 hatten die Leute genug. Dann haben sie abgestimmt.*
 
 ---
