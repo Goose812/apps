@@ -36,7 +36,7 @@ export function offer(S, C, now) {
   const review = () => {
     const shorts = S.lately.filter((m) => m <= 7).length, few = P ? P.min === 5 : shorts === 3
     const n = Math.min(now.due, back || (S.back !== null && day - S.back < AWAY) ? BACK : few ? (tired ? BACK : SHORT) : (P?.min === 10 && !tired) || (!P && shorts === 2) ? BACK : MOST)
-    return { do: 'review', n, name: `Review, ${n} ${n === 1 ? 'thing' : 'things'}`, min: minutes(n), line: back ? 'First the last scene once more.' : Object.keys(S.lessons).length ? 'First the sentence from your last lesson.' : 'First what you\'ve met so far.', ...(back && { recap: true }) }
+    return { do: 'review', n, name: `Review, ${n} ${n === 1 ? 'thing' : 'things'}`, min: minutes(n), line: back ? 'First what happened last.' : Object.keys(S.lessons).length ? 'First the sentence from your last lesson.' : 'First what you\'ve met so far.', ...(back && { recap: true }) }
   }
   // Later the same day: what is still waiting, or what went wrong in the first review, in other sentences
   const second = () => { if (!P || t.reviews !== 1 || last === 'review') return null; const n = Math.min(now.due, MOST); return n > 4 ? { do: 'review', n, name: `Review, ${n} more things`, min: minutes(n), line: 'These were still waiting.' } : t.wrong > 2 ? { do: 'review', again: true, n: t.wrong, name: 'Review, what went wrong before', min: minutes(t.wrong), line: 'The same words in other sentences.' } : null }
@@ -61,7 +61,7 @@ export function offer(S, C, now) {
 
   // Left in the middle, earlier today
   if (S.left?.day === day) return main({ ...S.left.what, line: 'You were in the middle of this.', resume: true })
-  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'Put it on your home screen', min: 1, line: p.line, begin: true } : { ...p, begin: true }) }
+  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'Put it on your home screen', min: 1, line: 'First German goes on your home screen. Then the story begins.', begin: true } : S.rest ? { ...p, line: 'You were in the middle of this, with Renate at her door.' } : { ...p, begin: true }) }
   const TOMORROW = `${EVERY(S.unit)} The test comes tomorrow.${nextUnit() ? ' You can begin the next unit now.' : ''}`
   // Enough for today. What stands beside Stop here is always the course itself
   const enough = (line) => main({ ...((untested !== undefined && S.test[untested]?.part ? test(untested) : go()) ?? game() ?? { do: 'game', ...extras('game').at(-1) }), enough: true, line })
@@ -87,7 +87,7 @@ export function offer(S, C, now) {
 /** The other button, by what it leads to */
 export const instead = (o) => ({ test: 'The test instead', practice: 'Practice instead' })[o.do] ?? (o.part ? 'The rest of the lesson instead' : 'The next lesson instead')
 /** What has a colon in its name already says what you do */
-export const button = (o) => `${o.begin ? 'Begin: ' : /^(?:Listen|Köln|Practice): /.test(o.name) ? '' : 'Go on: '}${o.name}, ${o.min} min`
+export const button = (o) => `${o.do === 'install' ? '' : o.begin ? 'Begin: ' : /^(?:Listen|Köln|Practice): /.test(o.name) ? '' : 'Go on: '}${o.name}, ${o.min} min`
 
 /** Something was finished. what: an offer, or something you opened yourself ({ do, id, min }). Only an offer moves the main button, but a test or a practice counts either way. more: { missed } after a test, { passed } after practice, { wrong: how many } after review */
 export function done(S, C, now, what, more = {}) {

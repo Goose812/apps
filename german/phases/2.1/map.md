@@ -7,10 +7,10 @@ After everything you finish. On Start it is the same, without *Stop here*. One p
 
 | When | The button | The line above it | Beside it |
 |---|---|---|---|
-| Nothing done yet, on an iPhone in the browser | **Begin: Put it on your home screen, 1 min** | *from the story* |  |
+| Nothing done yet, on an iPhone in the browser | **Put it on your home screen, 1 min** | First German goes on your home screen. Then the story begins. |  |
 | Nothing done yet | **Begin: The third floor, part 1 of 3, 5 min** | *from the story* |  |
 | You left in the middle, earlier today | **Go on: Not tired, part 2 of 3, 2 min** | You were in the middle of this. |  |
-| Two weeks or more since the last time | **Go on: Review, 15 things, 5 min** | First the last scene once more. |  |
+| Two weeks or more since the last time | **Go on: Review, 15 things, 5 min** | First what happened last. |  |
 | You said you have 5 minutes | **Go on: Review, 5 things, 2 min** | First the sentence from your last lesson. |  |
 | You said you have 60 minutes | **Go on: Review, 12 things, 4 min** | First the sentence from your last lesson. |  |
 | The first time today, and something is due | **Go on: Review, 11 things, 3 min** | First the sentence from your last lesson. |  |

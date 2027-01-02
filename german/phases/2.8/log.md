@@ -57,3 +57,40 @@
 
 **Found on the way**
 34. The walk through the trial still expected another right answer on phones without a voice, an idea that was dropped in 2.2 → brought up to date. It now passes with mistakes, without a voice, with large text, and with the app closed on every screen
+
+## Round 2
+
+Four reviewers. Look and words: **approve**. Teaching and ease of use: **changes**. Everything below is done.
+
+**What counts as remembered** (teaching)
+35. Tasks where you tap a picture or put lines in order show you the words, and still graded them in the review. One slip with a picture made six words "forgotten" → they grade nothing. A test makes sure of it
+36. *Bist du* was credited by a task where you write *Du bist* → it isn't, and 1.6 comes up when *Bist du* is due
+37. *neu* was credited by answers without it ("Nein, ich bin Robin") → a word is only credited when it stands in what you wrote. Right in another way: the word keeps waiting
+38. Right after a mistake or help counted as much as right at once → it counts as *hard*, and comes back sooner
+39. A task with word tiles could be picked in the review → there it's a field to write in
+
+**iPhone** (ease)
+40. Since iOS 26 the share button is behind three dots, and the page sent you looking for a button that isn't there → three dots first, with their own sign
+41. The app on the home screen begins empty, and nothing said so → said first, with a button that saves a copy, if you have done something already. *Not now* goes back
+42. The icon could have got another picture and name → both are set
+
+**Finding your way** (ease, words)
+43. Back the day after in the middle of part 1 it said *Begin*, as if nothing was kept → *Go on*, and where you were
+44. Videos were chosen for all your minutes, also those the plan already used → for what is left, and it says so if nothing is that short
+45. *More below* still lay over words → it has a row of its own. Where *Next* stands alone, the button itself says *More below* until you've seen the rest
+46. What you can open now lay under what you can't, in *All lessons* → right under *You're here*
+47. "You haven't met that one yet" about *Stock*, which you have → *Stock* is in the list, and the line no longer claims to know
+48. Small ones: an end of its own for *only what I missed* and *once more*; no *Begin:* before the home screen; *Hund?* stands under your name; the rule has one name; "You see five lines and hear four"; what happened last is told in order; the line for part 3 says what comes
+
+**Pictures** (look)
+49. The ends of part 1 and 2 had the same garland → one cone, then two
+50. The game's first picture cut a face in half → it has more room
+51. Four foreheads at the edge of the picture of the Dom → gone
+52. One house alone in an empty street → two dark neighbours, where nobody has put up the plates yet
+53. A picture was hidden if the letters came late → it is measured again
+54. Listening and Köln ended with the barley that means a finished lesson → they end with their own last picture
+55. The last box with words → gone, until lesson 2 is made
+
+**Wishes**
+- In now: from the day lesson 1 is done, the box with LOTTE on it stands by the gate on the start page. The garden has begun to change
+- Words and rules from inside a lesson: mostly met by 3.1, where a tap on a German line shows what it means

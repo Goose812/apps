@@ -117,7 +117,7 @@ export default {
       {
        "name": "A man with your suitcase",
        "min": 4,
-       "line": "There is a knock. It's your suitcase, and it isn't alone."
+       "line": "Somebody is on the stairs with your suitcase, and it isn't alone."
       }
      ]
     },
@@ -2764,6 +2764,17 @@ export default {
  ],
  "words": [
   {
+   "de": "Stock",
+   "from": 2,
+   "en": "floor",
+   "sv": "våning",
+   "note": "*3. Stock* is three flights up.",
+   "line": [
+    "The doorbells",
+    "Schäfer, 3. Stock"
+   ]
+  },
+  {
    "de": "Guten Tag",
    "from": 3,
    "en": "hello, good day",
@@ -2799,6 +2810,9 @@ export default {
   },
   {
    "de": "Du bist …",
+   "also": {
+    "bist du": "are you"
+   },
    "from": 102,
    "en": "you are …",
    "sv": "du är …",
@@ -2885,6 +2899,9 @@ export default {
   },
   {
    "de": "ein Hund",
+   "also": {
+    "hund": "dog"
+   },
    "from": 107,
    "en": "a dog",
    "sv": "en hund",
@@ -2991,12 +3008,7 @@ export default {
   "k": "lie",
   "at": "play",
   "who": "Mila",
-  "w": [
-   "Bist du"
-  ],
-  "m": [
-   "Bist du"
-  ],
+  "w": [],
   "bye": "Mila says that she could be Kemal, if the beard was hers.",
   "caught": "That's the lie. Mila looks at the ceiling.",
   "sit": "Mila wants to keep the cap. She says three things.",

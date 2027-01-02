@@ -238,7 +238,7 @@ Written by german/check/today.mjs. Made-up people press the button, with the sam
 | These were still waiting. | *Go on: Review, 8 more things, 2 min* | An hour every Sunday, and nothing else, day 29 |
 | A lot came back today, so no more new words. 11 minutes are left for a video. | *Stop here*, *Go on: Lesson 4 of unit 6, part 1 of 3, 5 min* | An hour every Sunday, and it is hard, day 120 |
 | You've had a lot of new words today. This has none. | *Go on: Köln, 4 min* | Three lessons on a Sunday without asking for a plan, day 7 |
-| First the last scene once more. | *Go on: Review, 15 things, 5 min* | Two weeks away with a lesson half done, day 29 |
+| First what happened last. | *Go on: Review, 15 things, 5 min* | Two weeks away with a lesson half done, day 29 |
 | 4 things from the test are worth five minutes each. One a day. | *Practice: where you're from, 5 min* | Misses four of six in the test, day 8 |
 | One thing from the test is worth five minutes. | *Practice: finding a door, 5 min* | Misses four of six in the test, day 11 |
 | You were in the middle of this. | *Go on: The form, part 1 of 3, 1 min* | Presses the other button and leaves in the middle, day 1 |

@@ -20,6 +20,6 @@ ${A.round > 1 && w.key !== 'learner' ? `Earlier findings and what came of them a
 ${A.note ?? ''}
 Your question: ${w.ask}
 APPROVE only if there is no blocker and no major left for your job. Do not invent problems to seem thorough, and do not let real ones pass to be kind. Level "blocker" and "major" as REVIEW.md defines them. Wishes are features you'd like to see; only real ones, none is fine.
-Read only: change no files, commit nothing, ${w.browser ? 'use one browser only as the brief says and close it, ' : 'start no browser, '}no other agents. Be brief: each finding in at most 60 words, at most 10 findings.`,
+Read only: change no files, commit nothing, ${w.browser ? 'use one browser only as the brief says and close it, ' : 'start no browser of your own (the scripts in german/review are fine: one at a time, they close it themselves), '}no other agents. Be brief: each finding in at most 60 words, at most 10 findings.`,
   { label: w.key, phase: 'Review', schema: S, agentType: 'general-purpose' }).then((r) => ({ who: w.key, ...r }))))
 return out.map((r, i) => r ?? { who: A.who[i].key, verdict: 'NO ANSWER' })

@@ -1,6 +1,7 @@
 // One task at a time: everything you work through has this screen. Kinds and answers: german/phases/1.4
 // play(R, A): R is what is saved while you're in the middle: { at, miss, again, turn }. A: { steps, L, name, S, keep, top, draw, done, answered }
 import { judge, order, plain } from './judge.js'
+import { meaning } from './meaning.js'
 import { el, text, p, btn, speak, hush, lines, hasVoice, draw, sound, pic, tape } from './ui.js'
 import { SIGNS } from './pictures.js'
 
@@ -51,7 +52,7 @@ export function play(R, A) {
   const end = () => { over = true; A.done(R) }
   const missed = () => { if (R.again) R.worse = R.turn; if (!R.again && !R.miss.includes(R.at)) R.miss.push(R.at) }
   /** It's answered, and counts once, also for somebody who closes the app before Next */
-  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again, now?.was ?? ''); keep() }
+  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again, now?.was ?? '', R.tries > 0 || now?.slips > 0); keep() }
 
   function check(showMe) {
     if (tape.on) return tape.stop().then(() => check(showMe))
@@ -83,7 +84,7 @@ export function play(R, A) {
     if (['right', 'near'].includes(r.as) && s.me) named4(t)
     if (r.as === 'but' && ++now.others > 2) { if (!/^Right/.test(r.say)) return meant(); now.state = 'done'; return give({ as: 'right', say: 'Right too. This is the one that was meant:', was: named(s.ok[0]) }) }
     if (r.as === 'right' || r.as === 'near') { now.state = 'done'; if (r.as !== 'near' && s.k !== 'gap') r.was = [...[].concat(s.ok), ...(s.too ?? [])].map(named).find((x) => plain(x) === plain(t)) ?? t; auto([['you', r.was]]) }
-    else if (r.as === 'but' || r.as === 'slip' || r.as === 'mark') { now.state = 'told'; if (r.as !== 'but') now.tries++ }
+    else if (r.as === 'but' || r.as === 'slip' || r.as === 'mark') { now.state = 'told'; if (r.as !== 'but') { now.tries++; now.slips = (now.slips ?? 0) + 1 } }
     else if (r.as === 'unknown') { S.unsure.push(`${A.name}: ${s.do} ${t}`); now.state = 'self' }
     else { missed(); now.state = 'copy'; now.text = ''; now.parts = ['', '']; now.built = []; now.hid = false; if (showMe) r.say = 'It goes like this:'; auto([['you', r.was]]) }
     give(r)
@@ -107,7 +108,16 @@ export function play(R, A) {
     const ears = s.ear || s.heardFirst || s.fast || s.hide || s.k === 'write' || s.k === 'listen' || s.k === 'order'
     const hidden = ears && !S.mute && hasVoice() && !now.open && !['done', 'copy'].includes(now.state), ls = lines(s), out = []
     if (!ls.length || (s.k === 'order' && !hidden && now.state !== 'done' && !S.mute)) return out
-    if (!hidden && !(s.k === 'gap' && now.state !== 'done') && !(s.k === 'order' && S.mute && now.state !== 'done')) for (const [who, de] of ls) out.push(el('div', { className: 'line' }, el('small', { textContent: who === s.secret && now.state !== 'done' ? '?' : who }), el('span', { lang: 'de', textContent: de })))
+    if (!hidden && !(s.k === 'gap' && now.state !== 'done') && !(s.k === 'order' && S.mute && now.state !== 'done')) ls.forEach(([who, de], n) => {
+      // A line you have met the words of says what it means when you tap it. While you choose between answers it would give one away
+      const tell = ['do', 'catch', 'listen', 'order', 'write'].includes(s.k) && now.state !== 'done' ? [] : meaning(de, A.words?.() ?? []), inside = [el('small', { textContent: who === s.secret && now.state !== 'done' ? '?' : who }), el('span', { lang: 'de', textContent: de })]
+      if (!tell.length) return out.push(el('div', { className: 'line' }, inside))
+      const open = now.look === n
+      out.push(el('button', { type: 'button', className: 'line tap', ariaExpanded: String(open), onpointerdown: (e) => e.preventDefault(), onclick: () => { now.look = open ? -1 : n; S.seen.tap = true; A.draw() } }, inside))
+      if (open) out.push(el('p', { className: 'gist', role: 'status' }, tell.flatMap(([x, en], i) => [i ? ' · ' : '', el('i', { lang: 'de', textContent: x }), ` ${en}`])))
+      // Said once, on the first screen where it can be needed
+      if (!n && !S.seen.tap && !READ.includes(s.k) && (S.seen.hint ??= `${A.name} ${place()}`) === `${A.name} ${place()}`) out.push(p('Forgotten what it means? Tap the line.', 'soft'))
+    })
     if (s.sound && !S.mute) out.push(p(`You also hear ${s.sound}.`, 'soft'))
     if (hasVoice()) out.push(el('div', { className: 'tiles hear' }, !S.mute && sound('Again', () => speak(ls, { S })), !S.mute && btn('Slower', () => speak(ls, { S, slow: true })), s.k === 'listen' && hidden && btn('Show the text', () => { now.open = true; A.draw() }), (hidden || S.mute) && flip('mute', null, () => speak(ls, { S }), 'Can\'t listen now', 'Sound on again')))
     else out.push(p('No German voice on this phone.', 'soft'))
@@ -126,10 +136,9 @@ export function play(R, A) {
     mid.push(picture(s))
     if (S.mute && hasVoice() && !R.at && !R.again && !lines(s).length) mid.push(flip('mute', null, null, '', 'Sound on again'))
     if (now.left) mid.push(p('One listening task is left out. *Sound on again* brings the sound back.', 'soft'))
-    // A card below the edge comes up before Next goes on
-    const NEXT = () => btn('Next', () => { const m = app('.mid'); if (['words', 'rule'].includes(s.k) && !now.down && m.scrollHeight - m.scrollTop - m.clientHeight > 28) { now.down = true; return m.scrollTo({ top: m.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) } next() }, 'main')
+    const NEXT = () => btn('Next', next, 'main')
     if (READ.includes(s.k)) {
-      if (s.k === 'rule') mid.push(el('h1', { textContent: 'Bin, bist' }), p(L.rule.text), p(L.rule.more, 'soft'))
+      if (s.k === 'rule') mid.push(el('h1', { textContent: 'Ich bin. Du bist.' }), p(L.rule.text), p(L.rule.more, 'soft'))
       if (s.title) mid.push(el('h1', {}, text(s.title)))
       if (s.en) mid.push(p(s.en)); if (s.how) mid.push(p(s.how))
       if (s.fast && hasVoice() && !S.mute) mid.push(sound('Again', () => speak(lines(s), { S }))); else mid.push(...talk(s)); if (s.saying) mid.push(el('p', { className: 'saying', lang: 'de', textContent: s.saying[0] }), p(s.saying[1], 'soft'), hasVoice() && !S.mute && sound('Hear it', () => speak([['you', s.saying[0]]], { S })))

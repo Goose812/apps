@@ -300,7 +300,7 @@ On the screen: Ich ___ Paul. – ___ du neu?
 
 *Picture: hands*
 
-*Ich bin. Du bist.* With *ich* it is *bin*, with *du* it is *bist*. English changes too: I am, you are. Ask yourself: am I talking about me or you?
+With *ich* it is *bin*, with *du* it is *bist*. English changes too: I am, you are. Ask yourself: am I talking about me or you?
 
 Smaller: Swedish has *är* for both. In a question *du* and *bist* change places: *Bist du neu?*
 
@@ -519,10 +519,10 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - Right too, with German you haven't had: *Hallo, Kemal. Bist du neu?* / *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
 - guten tag bist du neu / hallo bist du neu / guten tag ich bin renate bist du neu → Right. This time with the name she says.
 - hallo ich bin renate / hallo renate / guten tag ich bin renate → Right so far. Now greet them by name, and ask if they're new.
-- guten tag kemal / hallo kemal / guten tag kemal ich bin renate → Right. This time ask if he's new too.
+- guten tag kemal / hallo kemal / guten tag kemal ich bin renate → Right. This time ask if Kemal is new.
 - bist du neu / kemal bist du neu / bist du neu kemal → Right. This time greet him first.
 - du bist mila / nein du bist mila / bist du mila / nein bist du mila → Right. She knows it too. This time play along, with the name she says.
-- … bist du kemal … → Right, but she has just said so. This time use the name when you greet her, and ask if she's new.
+- … bist du kemal … → Right, but she has just said so. This time use the name when you greet her, and ask if Kemal is new.
 - … sind sie neu … / … sind sie auch neu … → Right, to somebody you don't know. This time the way the table asked you.
 - … ich bist renate … → *Ich* is right. Look at the word after it.
 - … tag mila … / … tag paul … / … tag renate … / … hallo mila … / … hallo paul … / … neu mila … / … neu paul … → Who does Mila say she is? Listen again.
@@ -598,7 +598,7 @@ Mila has two fingers under the lid of the box. *Nein!* says Renate, and puts it 
 - If they had said *Guten Tag. Ich bin … Mila.*, right would be *Komm rein, Mila!*
 - Right too, with German you haven't had: *Bist du Paul? Komm rein!* / *Du bist Paul. Komm rein!* / *Ah, du bist Paul! Komm rein!* / *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!* / *Du bist Kemal* / *Nein, du bist Kemal* / *Nein, Kemal* / *Nein, du bist Kemal. Komm rein!* / *Du bist Kemal. Komm rein!* / *Komm rein, Paul! Du bist Kemal.* / *Nein, du bist nicht Paul* / *Du bist nicht Paul*
 - komm rein / guten tag komm rein / ja komm rein / bitte komm rein → Right. This time with the name.
-- … frau schäfer … → Right. That's her too. This time with the name she says.
+- … frau schäfer … → That's Renate's name. Which name comes after the pause?
 - bist du kemal / nein bist du kemal / hallo kemal → Right. He knows it too. This time play along, with the name he says.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
 - … komm rein kemal … / kemal komm rein / hallo kemal komm rein / guten tag kemal komm rein / ja kemal komm rein / … kom rein kemal … → *Komm rein* is right. But who does he say he is?
@@ -627,7 +627,7 @@ Mila has two fingers under the lid of the box. *Nein!* says Renate, and puts it 
 
 *Picture: miladoor*
 
-**The doorbell. Mila gets there first, and Paul mumbles. One line is never said.**
+**Mila gets to the door first. Paul mumbles. You see five lines and hear four.**
 
 > Paul > Mila (neutral): *Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!* (sound only)
 
@@ -637,7 +637,7 @@ Mila has two fingers under the lid of the box. *Nein!* says Renate, and puts it 
 - If they had said *it in another order*, right would be *Guten Tag. Ich bin Paul. · Komm rein! · Wie bitte? · Bist du neu?*
 - After a wrong pick: Who speaks first when a door opens? Listen from the start.
 - Then: He wants the parcel back. It was for the second floor. So he was on the wrong floor, too.
-- Once more, if it was missed: Once more, and now Paul mumbles his name. One line is never said. Paul > Mila: *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!* Put the four you hear in order. → *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!*
+- Once more, if it was missed: Once more, and now Paul mumbles his name. You see five lines and hear four. Paul > Mila: *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!* Put the four you hear in order. → *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!*
 
 ### 3.10 The end
 

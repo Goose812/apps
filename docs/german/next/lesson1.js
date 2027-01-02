@@ -7,7 +7,7 @@ export default {
  "before": "You stand in the street with a suitcase, because of a garden. Nobody here knows who you are.",
  "now": "Your name is on the doorbell, and a girl from under the table knows it.",
  "open": "Something in Lotte's box goes clonk.",
- "last": "Your name is on the doorbell. Mila wrote it down, the girl from under the table. In your great-aunt Lotte's box something goes clonk, and Renate won't have it opened.",
+ "last": "Your name is on the doorbell. Mila wrote it, the girl who was under the table. In your great-aunt Lotte's box something goes clonk, and Renate won't have it opened.",
  "new": [
   "Guten Tag",
   "Ich bin",
@@ -125,7 +125,7 @@ export default {
    "Paul",
    "hier"
   ],
-  "text": "*Ich bin. Du bist.* With *ich* it is *bin*, with *du* it is *bist*. English changes too: I am, you are. Ask yourself: am I talking about me or you?",
+  "text": "With *ich* it is *bin*, with *du* it is *bist*. English changes too: I am, you are. Ask yourself: am I talking about me or you?",
   "more": "Swedish has *är* for both. In a question *du* and *bist* change places: *Bist du neu?*"
  },
  "pics": {
@@ -2057,7 +2057,6 @@ export default {
     "again": {
      "w": [
       "Ich bin",
-      "neu",
       "Und du?"
      ],
      "ear": true,
@@ -2238,7 +2237,7 @@ export default {
      },
      {
       "if": "guten tag kemal|hallo kemal|guten tag kemal ich bin renate",
-      "say": "Right. This time ask if he's new too."
+      "say": "Right. This time ask if Kemal is new."
      },
      {
       "if": "bist du neu|kemal bist du neu|bist du neu kemal",
@@ -2250,7 +2249,7 @@ export default {
      },
      {
       "if": "~bist du kemal",
-      "say": "Right, but she has just said so. This time use the name when you greet her, and ask if she's new."
+      "say": "Right, but she has just said so. This time use the name when you greet her, and ask if Kemal is new."
      },
      {
       "if": "~sind sie neu|~sind sie auch neu",
@@ -2679,7 +2678,7 @@ export default {
      },
      {
       "if": "~frau schäfer",
-      "say": "Right. That's her too. This time with the name she says."
+      "say": "That's Renate's name. Which name comes after the pause?"
      },
      {
       "if": "bist du kemal|nein bist du kemal|hallo kemal",
@@ -2826,7 +2825,7 @@ export default {
     ],
     "who": "Paul > Mila",
     "form": "neutral",
-    "sit": "The doorbell. Mila gets there first, and Paul mumbles. One line is never said.",
+    "sit": "Mila gets to the door first. Paul mumbles. You see five lines and hear four.",
     "decoy": "Nein, danke!",
     "de": "Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!",
     "do": "Put the four you hear in order.",
@@ -2851,7 +2850,7 @@ export default {
      "decoy": "Und du?",
      "de": "Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!",
      "react": "Mila lets him in. He can't remember why he came.",
-     "sit": "Once more, and now Paul mumbles his name. One line is never said.",
+     "sit": "Once more, and now Paul mumbles his name. You see five lines and hear four.",
      "do": "Put the four you hear in order.",
      "who": "Paul > Mila",
      "ok": [
@@ -2864,7 +2863,7 @@ export default {
     "k": "end",
     "at": "bells",
     "en": "Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila stands on a chair with her ear to the box. On the lid it says *Lotte*.",
-    "dog": "Mila has written *Hund?* under it."
+    "dog": "Under your name Mila has written *Hund?*"
    }
   ]
  ]

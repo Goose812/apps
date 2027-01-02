@@ -84,7 +84,7 @@ const dom2 = () => pic(wall([[195, 110, 110]]), birds([[52, 60], [78, 44], [340,
   // somebody is always at it
   ks('straw', ['M216 240L216 98', 'M292 240L292 98', 'M254 98L254 240', 'M208 226L300 226', 'M208 196L300 196', 'M208 166L300 166', 'M208 136L300 136', 'M208 106L300 106'], 5, { blunt: 1, solid: true }), ks('ink', ['M216 226L254 196', 'M254 196L292 166', 'M292 166L254 136', 'M254 136L216 106'], THIN, { blunt: .8 }),
   [[232, 194], [276, 134]].flatMap(([x, y]) => [...s('terra', `M${x - 5} ${y}L${x - 4} ${y - 14}L${x + 4} ${y - 14}L${x + 5} ${y}z`), ...o('cream', x, y - 19, 4.5, 4.5, 8), ...s('straw', `M${x - 6} ${y - 20}Q${x} ${y - 28} ${x + 6} ${y - 20}z`)]),
-  s('floor', 'M0 238L390 238L390 262L0 262z'), k('ink', 'M0 239L390 239', THICK, { blunt: .8 }), [[40, 'terra'], [60, 'leaf'], [330, 'straw'], [352, 'terra']].flatMap(([x, c]) => [...s(c, `M${x - 5} 252L${x - 4} 238L${x + 4} 238L${x + 5} 252z`), ...o('cream', x, 233, 4, 4.5, 8)]));
+  s('floor', 'M0 238L390 238L390 262L0 262z'), k('ink', 'M0 239L390 239', THICK, { blunt: .8 }));
 /** From the square you have to lean back. The door is at the bottom */
 function dom3() {
   const arch = (x, y, w, h, c, in_) => [...s(c, `M${x - w} ${y}L${x - w} ${y - h}Q${x - w * .9} ${y - h - w * .9} ${x} ${y - h - w * 1.7}Q${x + w * .9} ${y - h - w * .9} ${x + w} ${y - h}L${x + w} ${y}z`), ...(in_ ?? [])];

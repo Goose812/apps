@@ -20,9 +20,9 @@ const see = async (title, pic) => {
   if (pic) writeFileSync(`${out}/${String(++n).padStart(2, '0')}.jpg`, Buffer.from((await b.cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 })).data, 'base64'))
   return r
 }
-const press = (t) => b.click('.bar button', t)
+const press = async (t) => { for (let k = 0; k < 6 && await b.js(`document.querySelector('.bar .main')?.textContent==='More below'`); k++) { await b.click('.bar .main'); await b.sleep(450) } return b.click('.bar button', t) }
 // Next, or Skip when nothing was copied. What happened in the story comes after a mistake too, with a Next of its own
-const bar = () => b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`), on = async (s) => { const was = await bar(); await press(was.includes('Skip') ? 'Skip' : 'Next'); if (was.includes('Skip') && s?.story) await press('Next') }
+const bar = () => b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent.replace('More below','Next')).join('|')`), on = async (s) => { const was = await bar(); await press(was.includes('Skip') ? 'Skip' : 'Next'); if (was.includes('Skip') && s?.story) await press('Next') }
 const put = async (t) => { await b.click('.mid textarea, .mid input'); await b.js(`(()=>{const f=document.querySelector('.mid textarea, .mid input');f.value='';f.dispatchEvent(new Event('input'))})()`); await b.cdp('Input.insertText', { text: t }) }
 async function answer(s, right) {
   const ok = right ? s.ok[0].replaceAll('<name>', 'Robin') : null
@@ -43,12 +43,11 @@ try {
   for (const [pi, part] of L.parts.entries()) {
     for (const [i, raw] of part.entries()) {
       const at = `${pi + 1}.${i + 1} ${raw.k}`, s = raw; if (raw.k === 'order' && !voices) continue; if (raw.k === 'end') continue; await see(at, true)
-      // Next goes down first when there is more to read
-      if (['scene', 'words', 'rule'].includes(s.k)) { const was = await b.js(`document.querySelector('.mid').innerText`); for (let t = 0; t < 4 && await b.js(`document.querySelector('.mid')?.innerText`) === was; t++) { await press('Next'); await b.sleep(450) } continue }
+      if (['scene', 'words', 'rule'].includes(s.k)) { await press('Next'); continue }
       if (['reply', 'turn', 'write'].includes(s.k)) { await b.click('.mid textarea'); await see(`${at}, writing`, pi === 0) }
-      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
+      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await bar(); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
       await answer(s, true); await see(`${at}, answered`, i % 4 === 0)
-      const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`)
+      const state = await bar()
       if (state.includes('I had it')) await press('I had it'); else if (!state.includes('Next')) bad.push(`${at}: no way on: ${state}`)
       await on()
     }

@@ -44,6 +44,7 @@ try {
     R = await state(); if (!['won', 'lost'].includes(R.phase)) { bad++; console.log('!! expected an end, and it is', R.phase) }
     if (level === 2 && !lose) { await window_(2); await shot('free') ; await b.js(`(()=>{const f=document.querySelector('textarea');f.value='Wie heißt du?';f.dispatchEvent(new Event('input'))})()`); await b.js(`document.getElementById('ask').click()`); await shot('name'); await tap('.bar button', 'The house') }
     if (level !== 2 && !lose) { await window_(1); await shot('once-more') }
+    for (let k = 0; k < 5 && await b.js(`document.querySelector('.bar .main')?.textContent === 'More below'`); k++) { await tap('.bar button', 'More below'); await b.sleep(450) }
     await tap('.bar button', await b.js(`[...document.querySelectorAll('.bar button')].at(-1).textContent`))
   }
   await shot('end'); if (!lose) { await tap('.street button', ''); await shot('street'); await tap('.bar button', 'One more house').catch(() => {}); await shot('one-more') }
