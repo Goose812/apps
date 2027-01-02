@@ -27,8 +27,8 @@ jobs:
       - name: LanguageTool
         run: |
           curl -sSL -o lt.zip https://languagetool.org/download/LanguageTool-stable.zip
-          unzip -q lt.zip && cd LanguageTool-*/
-          java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081 > ../lt.log 2>&1 &
+          unzip -q lt.zip
+          (cd LanguageTool-*/ && exec java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081) > lt.log 2>&1 &
           for i in $(seq 60); do curl -s localhost:8081/v2/languages > /dev/null && break; sleep 1; done
           node german/check/language.mjs list.json out/language.json || { tail -20 lt.log; exit 1; }
       - name: Voice
@@ -38,5 +38,5 @@ jobs:
           python german/voice/make.py list.json out/sound && cp heard.json out/ && cat heard.json
       - name: Real people
         run: node german/voice/people.mjs out/sound
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with: { name: german, path: out, retention-days: 14 }
