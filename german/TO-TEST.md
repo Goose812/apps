@@ -4,6 +4,7 @@ Nothing waits for these. Take one, or none. Say what you think in a few words, o
 
 | | What | How | What I'd like to know | Went on with |
 |---|---|---|---|---|
+| 9 | **How it will look**, and which letters | [All the parts](https://gooseisloo.se/apps/german/next/parts.html), 3 minutes. The button at the top turns it into wood | Word card A or B? Is there anything in it that feels like a boring app again? | A |
 | 8 | **The people, drawn** | [The drawings](https://gooseisloo.se/apps/german/next/drawings.html), 3 minutes. Look at it on paper and on wood | A, B or C? Is there anybody you don't like to look at? If you can ask somebody German: does anything in Renate look wrong to them? | A, and everybody as they are |
 | 7 | **The whole app in grey** | [On your phone](https://gooseisloo.se/apps/german/next/). Tap around. What isn't made yet says so, and can be skipped. In Settings you can move the clock to the next day | Do you find what you look for? Which button would you throw out? | As it is, when the reviewers say yes |
 | 6 | **Lesson 1**, without pictures | The same address, 13 minutes. The voice is the phone's own | Where did you get stuck or bored? Open it again the day after: before anything else it asks what German you remember | As it is. If you remember half or less of what was new to you, lessons get built in another way |

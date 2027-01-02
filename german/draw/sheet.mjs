@@ -6,11 +6,8 @@ import { at, black, svg, crop, cutOut } from './wood.mjs';
 import { PEOPLE, renate, mila } from './people.mjs';
 import { kitchen } from './places.mjs';
 import { lined, hard } from './styles.mjs';
+import { INK } from './ink.mjs';
 
-export const INK = {
-  light: { bg: '#EFE3CA', ink: '#2F4A2C', cream: '#FBF2DC', straw: '#E7B75A', terra: '#B4502B', leaf: '#7E9A5B', wood: '#8A5A30', floor: '#C08F55', wall: '#EBCB86', wall2: '#DDB768' },
-  dark: { bg: '#35210F', ink: '#1B1209', cream: '#EAD9B2', straw: '#D9A441', terra: '#B5532C', leaf: '#6F8650', wood: '#6B4222', floor: '#8A5A30', wall: '#A97F3C', wall2: '#926B2F' },
-};
 const MOODS = ['calm', 'pleased', 'annoyed', 'puzzled'], who = { renate, mila };
 // People stand on a piece of wall, so that they look the same on paper and on wood
 const card = (list, w = 200, h = 244) => [['wall', [[0, 0], [w, 0], [w, h], [0, h]]], ...crop(at(0, 4, 1, list), 0, 0, w, h)];
@@ -43,6 +40,8 @@ if (process.argv[2]) {
     for (const n of [1, 2, 3]) shot(`kitchen-${n}-${mode}`, kitchen(n), 390, 260, 2, mode);
     shot(`everybody-${mode}`, names.flatMap((f, i) => at(i % 4 * 210, Math.floor(i / 4) * 254, 1, card(f()))), 830, 498, 1.4, mode);
   }
+  // Everybody, in three sizes, on everything they can stand in front of
+  for (const mode of ['light', 'dark']) shot(`grounds-${mode}`, ['wall', 'floor', 'terra', 'leaf', 'straw'].flatMap((g, y) => [...at(0, y * 130, 1, [[g, [[0, 0], [1100, 0], [1100, 126], [0, 126]]]]), ...names.flatMap((f, i) => [.5, .28].flatMap((z, k) => at(i * 136 + k * 84 + 4, y * 130 + 124 - 240 * z, z, crop(f(), 0, 0, 200, 240))))]), 1100, 650, 1, mode);
   shot('kitchen-1-phone', kitchen(1), 390, 260, 1);
   shot('black', names.flatMap((f, i) => at(i * 110 + 5, 5, .5, black(f()))), 880, 130, 1.4);
   shot('black-48px', names.flatMap((f, i) => at(i * 56 + 4, 4, .2, black(f()))), 450, 56, 1);

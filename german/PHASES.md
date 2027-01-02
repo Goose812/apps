@@ -167,6 +167,8 @@ Something to tap, at an address of its own that nothing links to, with storage o
 **Done when:** rules 43 and 44 by script. Right, wrong, chosen and off can be told apart without colour. A new learner says what each part does, without labels: nine in ten right.
 **Reviewers:** look, ease of use, learner. **The owner picks the letters for German words.**
 
+*Approved 2027-01-02: [every part](https://gooseisloo.se/apps/german/next/parts.html), on paper and on wood, with a script that counts the contrast.*
+
 ### 2.5 The voices
 **Makes:** the same ten lines from lesson 1 in every voice we may use, with licence, size and how many lines a speech recogniser got right. Two or three candidates per person.
 **Done when:** each person has a voice you can tell apart, the recogniser gets at least nine of the ten lines, and the licences allow it. If the free ones aren't good enough: a choice for the owner with the cost.

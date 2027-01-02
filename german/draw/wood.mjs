@@ -47,7 +47,7 @@ function wider(q, w) {
   const turn = q.reduce((n, [x, y], i) => { const [a, b] = q.at(i - 1); return n + a * y - x * b; }, 0) > 0 ? 1 : -1, off = (a, b) => { const l = far(a, b) || 1; return [(b[1] - a[1]) / l * w * turn, -(b[0] - a[0]) / l * w * turn]; };
   return q.flatMap((p, i) => { const [ax, ay] = off(q.at(i - 1), p), [bx, by] = off(p, q[(i + 1) % q.length]), c = 1 + (ax * bx + ay * by) / w / w; return c > .7 ? [[p[0] + (ax + bx) / c, p[1] + (ay + by) / c]] : [[p[0] + ax, p[1] + ay], [p[0] + bx, p[1] + by]]; });
 }
-const size = (q) => Math.abs(q.reduce((n, [x, y], i) => { const [a, b] = q.at(i - 1); return n + a * y - x * b; }, 0)) / 2;
+const size = (q, turn) => { const n = q.reduce((n, [x, y], i) => { const [a, b] = q.at(i - 1); return n + a * y - x * b; }, 0) / 2; return turn ? n : Math.abs(n); };
 /** The last step: lines get their width, and everything light gets a dark edge, so that it stands out from the wall. Ground and wall have none */
 export function cutOut(list, line = 2.2) {
   return list.flatMap(([f, q, how]) => {
@@ -76,6 +76,6 @@ export const black = (list, colour = 'ink') => cutOut(list, .01).map(([, q]) => 
 export function svg(list, w, h, extra = '') {
   const num = (v) => String(Math.round(v * 10) / 10); let out = '', last = null, d = '';
   const end = () => { if (last) out += `<path class="f-${last}" d="${d}"/>`; };
-  for (const [f, q] of cutOut(list)) { const one = `M${q.map((p) => `${num(p[0])} ${num(p[1])}`).join('L')}z`; if (f !== last) { end(); last = f; d = ''; } d += one; }
+  for (const [f, p0] of cutOut(list)) { const q = size(p0, true) < 0 ? p0.toReversed() : p0; /* all the same way round, or two shapes that overlap make a hole */ const one = `M${q.map((p) => `${num(p[0])} ${num(p[1])}`).join('L')}z`; if (f !== last) { end(); last = f; d = ''; } d += one; }
   end(); return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"${extra}>${out}</svg>`;
 }

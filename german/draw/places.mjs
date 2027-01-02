@@ -1,6 +1,6 @@
 // The places, 390 wide and 260 high. You see them from where you stand, and you are never in them.
 import { s, o, k, ks, at, crop, rim } from './wood.mjs';
-import { renate, mila, THICK, THIN } from './people.mjs';
+import { renate, mila, kemal, paul, gnome, THICK, THIN } from './people.mjs';
 const W = 390, H = 260, done = (list) => list.map(([f, q]) => [f, q, 'done']);
 
 /** Short cuts in the wall, so that it looks printed. They go round whoever stands there, `near` is [x, y, how far] */
@@ -69,4 +69,51 @@ const girl = (x) => [
   ...at(x + 4, 197, 1, pencil, 30), ...s('ink', `M${x + 34} 178L${x + 37} 194Q${x + 35} 202 ${x + 27} 199L${x + 19} 191L${x + 23} 183L${x + 26} 184z`), ...s('cream', `M${x + 9} 179Q${x + 15} 173 ${x + 22} 178L${x + 24} 186Q${x + 19} 192 ${x + 12} 189z`), ...ks('ink', [`M${x + 10} 182L${x + 17} 182`, `M${x + 12} 186L${x + 18} 186`], THIN, { blunt: .4 }),
   // the way the biscuit went
   ...done([[64, 145, 2], [57, 158, 2.4], [30, 188, 2], [44, 191, 1.6], [41, 239, 2], [72, 250, 2.4]].flatMap(([a, b, r]) => o('straw', a, b, r, r * .8, 5)))];
-export const PLACES = { kitchen };
+
+/** The garden gate in March. Nobody has opened it for a long time: post in the box, bindweed round the latch. Somebody small looks over the hedge */
+export function gate() {
+  const post = (x) => [...s('leaf', `M${x - 8} 232L${x - 8} 84L${x} 74L${x + 8} 84L${x + 8} 232z`), ...ks('ink', [`M${x - 3} 96L${x - 3} 140`, `M${x + 3} 150L${x + 3} 210`], THIN)];
+  const picket = (x, i) => [...s('leaf', `M${x - 9} 226L${x - 9} ${110 + i}L${x} ${98 + i}L${x + 9} ${110 + i}L${x + 9} 226z`), ...k('ink', `M${x + 2} ${124 + i}L${x + 2} ${160 + i * 2}`, THIN), ...k('ink', `M${x - 4} 188L${x - 4} 214`, THIN)];
+  const leaf = (x, y, r) => at(x, y, 1, [...s('straw', 'M0 0Q-9 -3 -8 -12Q-3 -10 0 -13Q3 -10 8 -12Q9 -3 0 0z'), ...k('ink', 'M0 -2L0 -9', 1.6)], r);
+  const twigs = (x0, x1, seed) => Array.from({ length: Math.round((x1 - x0) / 7) }, (_, i) => { const x = x0 + i * 7 + 3, h = 62 + ((i * 37 + seed) % 23), b = ((i * 53 + seed) % 19) - 9; return [`M${x} 222Q${x + b * .3} ${200 - h * .4} ${x + b} ${222 - h}`, `M${x + b * .4} ${206 - h * .4}L${x + b * .4 + (i % 2 ? 11 : -11)} ${190 - h * .55}`]; }).flat();
+  return crop([
+    ...wall([[300, 70, 60], [90, 60, 50]]),
+    // a bare tree, a shed with a roof that holds, a crow's view of nothing
+    ...s('ink', 'M53 224L55 144L46 118L54 124L57 104L60 126L70 112L67 144L71 224z'), ...ks('ink', ['M60 142Q40 106 18 76', 'M62 126Q86 90 98 50', 'M58 112Q50 66 56 24'], 9, { lean: .05 }), ...ks('ink', ['M36 101Q30 80 34 58', 'M82 90Q100 80 114 62', 'M54 72Q42 48 38 28', 'M55 56Q70 38 72 22', 'M26 88Q12 80 2 82', 'M92 68Q90 52 84 42', 'M106 72Q118 72 124 68'], 5, { lean: .1 }), ...ks('cream', ['M60 210L60 176', 'M62 160L61 132'], THIN),
+    ...s('straw', 'M232 104L344 104L344 222L232 222z'), ...ks('ink', ['M250 106L250 220', 'M268 106L268 220', 'M286 106L286 220', 'M304 106L304 220', 'M324 106L324 220'], THIN, { blunt: .6 }), ...s('terra', 'M218 106L244 62L334 62L360 106z'), ...ks('ink', ['M232 92L346 92', 'M240 77L340 77'], THIN, { blunt: .6 }), ...s('cream', 'M272 124L306 124L306 156L272 156z'), ...ks('ink', ['M289 124L289 156', 'M272 140L306 140'], THIN, { blunt: .9 }),
+    // who looks over the hedge
+    ...crop(at(318, 117, .42, gnome()), 300, 90, 390, 217),
+    // hedge, without leaves
+    ...ks('ink', twigs(0, 118, 5), 4.4, { lean: .15 }), ...ks('ink', twigs(272, 328, 11), 4.4, { lean: .15 }), ...ks('ink', ['M334 222L331 196', 'M343 222L346 200', 'M352 222L349 194', 'M361 222L365 199', 'M370 222L367 195', 'M379 222L383 198', 'M387 222L386 192'], 3.6, { lean: .15 }),
+    ...s('floor', `M0 216L390 216L390 ${H}L0 ${H}z`), ...k('ink', 'M0 217L390 217', THICK, { blunt: .8 }), ...s('cream', 'M150 260L166 220L228 220L250 260z'), ...ks('ink', ['M178 232L190 232', 'M204 242L222 242', 'M168 250L182 250'], THIN),
+    ...ks('leaf', ['M14 236L18 224', 'M20 238L26 226', 'M118 240L120 226', 'M126 242L132 230', 'M268 238L272 226', 'M276 240L284 228', 'M352 242L356 230', 'M362 244L370 234'], 4, { lean: .2, solid: true }),
+    // the gate
+    ...s('leaf', 'M122 128L270 128L270 138L122 138z'), ...s('leaf', 'M122 192L270 192L270 202L122 202z'), ...[146, 170, 194, 218, 242].flatMap((x, i) => picket(x, [0, 3, -2, 2, 0][i])), ...post(122), ...post(270),
+    // the latch, and what has grown there
+    ...s('ink', 'M240 146L278 146L278 157L240 157z'), ...o('straw', 248, 151.5, 4.4, 4.4, 8),
+    ...k('ink', 'M282 232Q258 214 272 192Q284 180 266 172Q288 160 270 138Q256 128 262 112', THIN, { blunt: .6 }), ...leaf(268, 206, 40), ...leaf(280, 186, -30), ...leaf(262, 176, 70), ...leaf(252, 130, -50), ...leaf(262, 114, 0),
+    // the letterbox
+    ...s('terra', 'M98 128L140 128L140 164L98 164z'), ...s('ink', 'M104 136L134 136L134 142L104 142z'), ...s('cream', 'M108 140L112 118L124 120L121 140z'), ...s('cream', 'M118 140L124 114L134 118L129 140z'), ...k('ink', 'M114 126L120 127', THIN), ...k('ink', 'M126 122L131 124', THIN), ...o('straw', 119, 154, 3, 3, 7),
+    // a robin, who doesn't mind
+    ...at(194, 96, 1, [...s('wood', 'M-12 -4Q-10 -18 2 -19Q12 -18 12 -8Q10 2 -2 2L-20 4z'), ...k('ink', 'M-20 4Q-12 -6 -10 -12Q-4 -20 4 -19Q12 -17 12 -8Q10 2 -2 2L-20 4', THIN, { blunt: .8 }), ...done(s('terra', 'M4 -15Q11 -14 11 -7Q9 0 2 1Q0 -8 4 -15z')), ...o('ink', 4, -14, 1.5, 1.5, 6), ...s('ink', 'M11 -14L18 -12L11 -10z'), ...ks('ink', ['M-2 2L-3 9', 'M3 1L3 9'], THIN, { blunt: .8 })]),
+  ], 0, 0, W, H);
+}
+
+// The landing on the third floor. One door, seen from outside or from inside, and somebody in it
+const frame = (open) => [...s('terra', open ? 'M78 0L94 0L94 260L78 260z' : 'M78 0L94 0L94 260L78 260z'), ...s('terra', 'M296 0L312 0L312 260L296 260z'), ...ks('ink', ['M86 10L86 250', 'M304 10L304 250'], THIN, { blunt: .6 })];
+const steps = [...s('wood', 'M312 214L392 190L392 262L312 262z'), ...ks('ink', ['M312 214L392 190', 'M312 236L392 214'], THICK, { blunt: .7 }), ...ks('ink', ['M326 210L326 120', 'M348 203L348 114', 'M370 196L370 108'], THICK, { blunt: .9 }), ...k('ink', 'M312 128L392 102', 8, { blunt: .9, solid: true })];
+/** Renate fills her door and looks at you. In words: third floor, no lift */
+export function door() {
+  return crop([...wall([[196, 120, 104]]), ...s('wall2', 'M94 0L296 0L296 260L94 260z'), ...s('ink', 'M94 0L104 0L104 260L94 260z'), ...frame(), ...steps, ...s('cream', 'M30 92L62 92L62 116L30 116z'), ...done([...ks('ink', ['M35 100L57 100', 'M35 108L50 108'], THIN)].map((x) => x)), ...o('straw', 46, 134, 7, 7, 10), ...done(o('ink', 46, 134, 2.6, 2.6, 7)), ...at(98, 20, 1.02, renate('calm'))], 0, 0, W, H);
+}
+/** Paul on the stairs, his cap to one side and his own opinion of where he is */
+export function stairs() {
+  return crop([...wall([[190, 120, 108]]), ...s('wood', 'M0 190L96 262L0 262z'), ...ks('ink', ['M0 150L110 236', 'M0 190L96 262'], THICK, { blunt: .7 }), ...ks('ink', ['M18 168L18 262', 'M44 188L44 262', 'M70 208L70 262'], THICK, { blunt: .9 }), ...k('ink', 'M0 142L112 228', 8, { blunt: .9, solid: true }), ...s('cream', 'M318 40L358 40L358 86L318 86z'), ...done(s('terra', 'M324 46L352 46L352 54L324 54z')), ...done(ks('ink', ['M325 62L351 62', 'M325 69L346 69', 'M325 76L349 76'], THIN)), ...at(92, 14, 1.03, paul('calm'))], 0, 0, W, H);
+}
+/** Kemal leans on the door frame, and your suitcase stands beside him with a shoebox on it */
+export function doorway() {
+  return crop([...wall([[180, 120, 100]]), ...s('wall2', 'M94 0L296 0L296 260L94 260z'), ...frame(), ...at(82, 18, 1.02, kemal('worried')), ...s('floor', 'M288 236L392 236L392 262L288 262z'), ...k('ink', 'M290 236L392 236', THICK, { blunt: .8 }), ...s('leaf', 'M300 176L384 172L386 244L302 246z'), ...ks('ink', ['M316 175L318 245', 'M368 173L370 244'], THIN, { blunt: .8 }), ...k('ink', 'M330 174Q332 160 344 160Q356 160 356 173', THICK, { blunt: .8 }), ...s('straw', 'M312 138L376 136L377 160L313 162z'), ...s('cream', 'M308 130L380 127L381 140L309 143z')], 0, 0, W, H);
+}
+/** Mila in the doorway, her chin in her collar */
+export function porch() { return crop([...wall([[196, 130, 100]]), ...s('wall2', 'M94 0L296 0L296 260L94 260z'), ...frame(), ...at(106, 40, .92, mila('calm', { crumbs: false }))], 0, 0, W, H); }
+export const PLACES = { kitchen, gate, door, stairs, doorway, porch };

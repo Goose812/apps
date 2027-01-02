@@ -1,0 +1,93 @@
+/* The look: a woodcut on paper, and the same woodcut on a wooden board in the dark. Flat colours, straight cuts, two line widths.
+   The colours of the drawings are in german/draw/ink.mjs, which writes them into parts.html. der, die and das have three colours that nothing else uses. */
+@font-face { font-family: "Grenze Gotisch"; src: url(../fonts/grenze-gotisch-600-latin.woff2) format("woff2"); font-weight: 600; font-display: block }
+@font-face { font-family: Vollkorn; src: url(../fonts/vollkorn-400-700-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: Vollkorn; font-style: italic; src: url(../fonts/vollkorn-italic-400-600-latin.woff2) format("woff2"); font-weight: 400 600; font-display: swap }
+:root {
+  color-scheme: light; --bg: #EFE3CA; --text: #33240F; --soft: #5E4C2A; --title: #8F3919; --edge: #2F4A2C; --face: #FBF2DC; --mark: #F3D68E; --main: #2F4A2C; --on: #FBF2DC; --rule: #B7A57B;
+  --right: #2F5A2A; --wrong: #9A3418; --der: #1F5A8C; --die: #9B2A63; --das: #075F58; --nine: polygon(50% 0, 82% 12%, 99% 41%, 93% 75%, 67% 97%, 33% 97%, 7% 75%, 1% 41%, 18% 12%); --print: url(../paper.webp); --size: 300px;
+  --cut: polygon(0 3px, 21% 0, 55% 2px, 88% 0, 100% 2px, calc(100% - 2px) 47%, 100% 100%, 66% calc(100% - 2px), 28% 100%, 1px calc(100% - 2px), 2px 41%);
+  --type: polygon(0 1px, 50% 0, 100% 1px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 40% calc(100% - 1px), 1px 100%, 0 60%);
+  --cut2: polygon(2px 0, 31% 2px, 68% 0, calc(100% - 1px) 2px, 100% 52%, calc(100% - 2px) 100%, 61% calc(100% - 2px), 22% 100%, 0 calc(100% - 2px), 2px 55%);
+}
+:root[data-theme=dark] {
+  color-scheme: dark; --bg: #35210F; --text: #F2E4C6; --soft: #D2BE94; --title: #F09A70; --edge: #D2BE94; --face: #472D17; --mark: #694519; --main: #D9A441; --on: #2A1908; --rule: #7D6038;
+  --right: #B4D088; --wrong: #F7A988; --der: #8CC4F2; --die: #F2A0CC; --das: #6FD6C8; --print: url(../wood.webp); --size: 392px;
+}
+* { box-sizing: border-box; font-variant-numeric: lining-nums !important } [hidden] { display: none !important }
+html { font: 112.5%/1.4 Vollkorn, Georgia, serif; font-variant-numeric: lining-nums; background: var(--bg) var(--print) 50% 0/var(--size); color: var(--text) }
+body { margin: 0 } svg { display: block; width: 100% } a { color: inherit; text-underline-offset: .2em }
+#app { display: flex; flex-direction: column; height: 100dvh; max-width: 34rem; margin: 0 auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) }
+h1 { font: 600 2.35rem/1 "Grenze Gotisch", Vollkorn, serif; color: var(--title); text-wrap: balance } h2 { font-size: 1.15rem; font-weight: 700; line-height: 1.2 }
+small, .soft { font-size: .9rem; color: var(--soft) } i, b { font-style: normal; font-weight: 700 } .do { font-weight: 700; font-size: 1.1rem }
+
+/* One line of cuts round everything you can tap. What is only to read has none */
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; position: relative; isolation: isolate; font: 600 1rem/1.25 Vollkorn, Georgia, serif; color: var(--text); background: none; border: 0; padding: .7rem 1rem; min-height: 3rem; text-align: left }
+button::before, button::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--edge); clip-path: var(--cut) }
+button::after { inset: 2px; background: var(--face) }
+button:nth-child(even)::before, button:nth-child(even)::after { clip-path: var(--cut2) }
+button.main { color: var(--on); font-weight: 700; font-size: 1.1rem; text-align: center; min-height: 3.5rem; padding: .7rem 1.25rem } button.main::after { inset: 6px; background: none; clip-path: none; border: 2px solid var(--on); border-radius: 0 } button.main::before { background: var(--main) }
+button.main small { display: block; color: inherit; font-weight: 600 }
+button:disabled { opacity: 1; color: var(--soft) } button:disabled::before { background: var(--soft) } button:disabled::after { background: var(--bg) }
+button.main:disabled::before { background: none } button.main:disabled::after { border: 2px dashed var(--soft); background: none; border-radius: 0 }
+button.quiet { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; padding-inline: .25rem } .links { display: flex; flex-wrap: wrap; justify-content: space-between } button.quiet::before, button.quiet::after, .cross::before, .cross::after { display: none }
+button:active:not(:disabled)::after, .pressed::after { background: var(--mark) } button:active:not(:disabled), .pressed { translate: 0 2px } button.main:active:not(:disabled)::after, button.main.pressed::after { background: none; inset: 9px } :is(button.quiet, .cross):active, button.quiet.pressed { background: var(--mark) }
+.sound { display: inline-flex; align-items: center; gap: .5rem } .sound svg { width: 1.15rem; flex: none } .sound path { fill: currentColor }
+:focus-visible, .focus { outline: 3px solid var(--text); outline-offset: 3px }
+
+header { display: flex; align-items: center; gap: .25rem; padding: .25rem 1rem 0 .25rem } header b { flex: 1; line-height: 1.15 } .cross { width: 3rem; height: 3rem; padding: .8rem } .cross path { fill: currentColor }
+/* How far: a tally stick. Every task done is a notch cut out of it, and the one you're at stands up */
+.stick { display: flex; height: 1.1rem; margin: 0 1rem .6rem; align-items: end } .stick span { flex: 1; height: .8rem; position: relative; background: var(--edge) } .stick span::after { content: ""; position: absolute; inset: 2px 0 2px 2px; background: var(--face) } .stick span:last-child::after { right: 2px }
+.stick .cut::after { background: var(--edge) } .stick .cut::before { content: ""; position: absolute; z-index: 1; left: 50%; top: -1px; width: .8rem; height: .6rem; margin-left: -.4rem; background: var(--bg); clip-path: polygon(0 0, 100% 0, 45% 100%) } .stick .now { height: 1.1rem } .stick .now::after { background: var(--main); inset: 2px } .stick .more { margin-left: .4rem; flex: .6 } .stick .more ~ .more { margin-left: 3px } .stick .more::after { right: 2px }
+:root:not([data-theme=dark]) .stick .now::after { background: #E7B75A }
+/* The picture gives way to the words, down to a strip, and never the other way round */
+.mid { flex: 1; min-height: 0; overflow-y: auto; padding: .4rem 1rem .25rem; scroll-padding-block: .5rem; overscroll-behavior: contain; display: flex; flex-direction: column } .mid > * { margin: 0 0 .6rem; flex: none }
+.mid > .pic:first-child { margin-top: -.4rem } .mid > .pic { flex: 0 1 auto; min-height: 5.5rem; aspect-ratio: 3 / 2; margin-inline: -1rem; overflow: hidden; border-block: 2px solid var(--edge); container-type: size } .mid > .pic svg { position: relative; height: 66.667cqw; top: calc((100cqh - 66.667cqw) * var(--at, .5)) } /* --at: what must be seen when it's low, 0 is the top */ .pic.box { background: var(--mark); min-height: 8rem; display: grid; place-items: center; text-align: center; padding: .75rem 1rem; border-block: 2px solid var(--edge); font-size: .9rem }
+.bar { padding: .5rem 1rem .75rem; display: grid; gap: .5rem; border-top: 2px solid var(--edge) } .bar p { margin: 0 }
+.two { display: grid; grid-template-columns: 1fr 1.5fr; gap: .5rem } .two button { text-align: center } .row { display: flex; flex-wrap: wrap; gap: .5rem } .row > * { flex: 1 1 auto; text-align: center }
+
+/* Somebody says something: who, and the words */
+.line { display: flex; gap: .6rem; align-items: baseline } .line small { min-width: 4rem } .line span { font-weight: 700; font-size: 1.15rem }
+.tiles { display: flex; flex-wrap: wrap; gap: .5rem }
+
+/* Answers to pick. A ring to fill, and a stamp when it is told. Never only the colour */
+.choices { display: grid; gap: .5rem } .choices button { padding-left: 3.1rem; font-size: 1.1rem; min-height: 3.25rem; background-clip: padding-box }
+.choices button > .ring { position: absolute; left: .85rem; top: 50%; width: 1.5rem; height: 1.5rem; margin-top: -.75rem; clip-path: var(--nine); background: var(--edge); display: grid; place-items: center } .choices .ring::before { content: ""; position: absolute; inset: 2px; clip-path: var(--nine); background: var(--face) }
+.choices [aria-pressed=true] > .ring::after { content: ""; width: .85rem; height: .85rem; clip-path: var(--nine); background: var(--edge); position: relative } .choices [aria-pressed=true] > .ring::before { background: var(--mark) } .choices [aria-pressed=true]::after { inset: 5px; background: var(--mark) }
+.choices .off { color: var(--soft) } .choices .off::before, .choices .off::after { display: none } .choices .off > .ring { clip-path: none; background: none; } .choices .off > .ring::before { inset: 0; clip-path: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.500L19.300 4.200L22.800 10.200L21.500 17.300L15.800 22L8.200 22L2.500 17.300L1.200 10.200L4.700 4.200z' fill='none' stroke='%235E4C2A' stroke-width='2' stroke-dasharray='3 2.500'/%3E%3C/svg%3E") } :root[data-theme=dark] .choices .off > .ring::before { filter: invert(1) sepia(.5) }
+.choices .right, .choices .wrong { color: var(--text) } .choices .right::before { background: var(--right) } .choices .right::after { inset: 5px; background: var(--face) } .choices .wrong::before { background: var(--wrong) } .choices .wrong::after { background: var(--face) }
+.choices .right > .ring, .choices .wrong > .ring { border-radius: 0; border: 0; width: 1.75rem; height: 1.75rem; margin-top: -.875rem; left: .75rem; background: none; clip-path: none } .choices :is(.right, .wrong) > .ring::before, .choices :is(.right, .wrong) > .ring::after { display: none } .choices .wrong { text-decoration: line-through; text-decoration-color: var(--wrong); text-decoration-thickness: 2px }
+
+/* Words on blocks, like type in a printer's case. They stand in a rail */
+.tiles.words button { font-size: 1.15rem; min-height: 3.1rem; padding: .55rem .9rem .75rem } .tiles.words button::before, .tiles.words button::after { clip-path: var(--type) } .tiles.words button::after { inset: 2px 2px 7px } .built { min-height: 4.1rem; padding: .25rem .25rem .5rem; border-bottom: 4px solid var(--edge); align-content: end } .hole { min-width: 3.5rem; height: 3.1rem; border: 2px dashed var(--edge) }
+
+/* The field */
+textarea, input:not([type=file]) { display: block; width: 100%; font: 600 1.25rem/1.35 Vollkorn, Georgia, serif; color: var(--text); background: var(--face); border: 2px solid var(--edge); border-radius: 0; padding: .6rem .8rem; resize: none } textarea:focus, input:focus, textarea.on { outline: 2px solid var(--edge); outline-offset: 0; border-bottom-width: 6px; padding-bottom: calc(.6rem - 4px) }
+input.gap { display: inline-block; width: 6rem; min-height: 2.75rem; padding: .2rem .5rem } input.gap:focus { padding-bottom: calc(.2rem - 4px) } .wrote { font-weight: 600; font-size: 1.2rem; border-left: 4px solid var(--rule); padding-left: .8rem; margin-left: 2px }
+.keys { display: flex; gap: .4rem } .keys button { flex: 1; text-align: center; padding: .2rem; min-height: 2.75rem; font-size: 1.2rem }
+
+/* The keyboard is open: a strip with the face, the task and the field. On the lowest screens what you have just read goes too */
+.typing > .pic { aspect-ratio: auto; height: 4rem; min-height: 4rem } .app-low header, .app-low .keys button { min-height: 2.5rem } .app-low .two button { min-height: 3rem; padding-block: .4rem } .app-low header b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .app-low .typing .story { display: none }
+
+/* What the app answers: a stamp first, then the words */
+.say { position: relative; padding: .7rem .8rem .7rem 3.4rem; margin-top: .9rem; background: var(--face); border: 2px solid var(--edge); min-height: 3.6rem } .say > * { margin: 0 } .say > .stamp { position: absolute; left: -.65rem; top: -.65rem; width: 3.1rem; height: 3.1rem; rotate: -7deg }
+.say.again { border-color: var(--soft) } .say.right { border-color: var(--right) } .say.wrong { border-color: var(--wrong) } .say .was { font-weight: 700; font-size: 1.25rem } .say .yours { text-decoration: line-through; text-decoration-color: var(--wrong); text-decoration-thickness: 2px } .say .tick { display: inline-block; width: 1.1em; margin-right: .35em; vertical-align: -.15em } .tick path { fill: var(--right) }
+.stamp { display: block } .stamp path { fill: var(--c) } .stamp .in { fill: var(--face) } .s-right { --c: var(--right) } .s-again { --c: var(--soft) } .s-wrong { --c: var(--wrong) }
+
+/* der, die, das: a mug, a sun, a house. Always the shape and the colour together, and both for nothing else */
+.der { --g: var(--der) } .die { --g: var(--die) } .das { --g: var(--das) } .sign { width: 1.35em; height: 1.35em; flex: none } .sign path { fill: var(--g) } .sign .in { fill: var(--face) } .art { color: var(--g); font-weight: 700 }
+.noun { display: inline-flex; align-items: center; gap: .35em; font-weight: 700; font-size: 1.2rem }
+.card { background: var(--face); border: 2px solid var(--edge); outline: 2px solid var(--edge); outline-offset: 3px; margin: 5px; display: grid; grid-template-columns: 6.5rem 1fr } .card .see { border-right: 2px solid var(--edge); background: var(--i-wall); display: grid; align-items: end } .card > div { padding: .7rem .8rem; min-width: 0 } .card > .see { padding: 0 } .card p { margin: 0 } .card .word { font-weight: 700; font-size: 1.6rem; line-height: 1.1; display: flex; align-items: center; gap: .35em; flex-wrap: wrap } .card .old { font: 600 2.1rem/1 "Grenze Gotisch", serif } .card button { margin-top: .5rem }
+
+/* Lists and the rest */
+.tabs, .lengths { display: flex; gap: .4rem } .tabs button, .lengths button { flex: 1; text-align: center; padding-inline: .3rem } :is(.tabs, .lengths) [aria-pressed=true]::after { inset: 5px; background: var(--mark) }
+.unit { display: block; width: 100%; padding: 0; margin-bottom: .6rem } .unit .pic { margin: 6px 6px 0; height: 5.5rem; overflow: hidden; border: 2px solid var(--edge) } .unit .pic svg { margin-top: var(--up, -24%) } .unit > span { display: block; padding: .6rem 2.5rem .7rem 1rem; font-size: 1.1rem; font-weight: 700 } .unit small { font-weight: 400; display: block }
+/* The lessons of a unit hang on a stair rail. What opens is a plate with somebody in it, and what comes later is only a name */
+.inside { margin: 0 0 .8rem; padding-left: 1.5rem; position: relative; display: grid; gap: .4rem } .inside::before { content: ""; position: absolute; left: .35rem; top: 0; bottom: 0; width: 8px; background: var(--edge); clip-path: polygon(0 0, 100% 4px, 80% 50%, 100% 100%, 20% calc(100% - 5px), 30% 50%) }
+.row2 { display: grid; grid-template-columns: 3rem 1fr; align-items: center; column-gap: .8rem; width: 100%; padding: .3rem 2.5rem .3rem .35rem; min-height: 3.6rem } .row2 .face { grid-row: 1 / span 2 } .row2 > :not(.face) { grid-column: 2; line-height: 1.2 } .row2 > :not(.face):last-child:nth-child(2) { grid-row: 1 / span 2 } .row2 .face { width: 3rem; height: 3rem; border: 2px solid var(--edge); overflow: hidden } /* A wedge on what opens in its place. What starts at once has none */
+[aria-expanded] small::after { content: ""; position: absolute; right: 1rem; bottom: 1.45rem; width: .8rem; height: .6rem; background: currentColor; clip-path: polygon(0 0, 100% 10%, 55% 100%) } [aria-expanded=true] small::after { clip-path: polygon(0 100%, 45% 0, 100% 90%) }
+.row2 small { font-weight: 400; display: flex; gap: .35rem; align-items: center } .row2 small .stamp { width: 1.4rem; height: 1.4rem } .row2.here::after { inset: 5px; background: var(--mark) } .row2.here .face { border: 0; margin-left: .35rem; width: 2.65rem } .row2.here small { color: var(--text); font-weight: 700 }
+.coming { display: flex; justify-content: space-between; gap: 1rem; color: var(--soft); padding: .45rem .9rem .45rem .9rem; margin: 0 }
+.ornament { background: var(--i-wall); border: 2px solid var(--edge); padding: .4rem 0; margin-block: .2rem } .ornament svg { max-width: 17rem; margin: auto }
+@media (max-height: 400px) { .stick { display: none } .typing > .pic { height: 3rem; min-height: 3rem } }
+
