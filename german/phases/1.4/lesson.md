@@ -14,13 +14,13 @@ One goal, something you could say tonight. About 13 minutes, in three parts of 4
 
 The people who talk have names, and they want something. Nobody comes in only to give you a task.
 
-**First day of a unit:** a picture of the garden, one month later. **All other days:** yesterday's sentence, asked for once, with no help on the screen. Then review. Then the lesson.
+**First day of a unit, from unit 3:** a picture of the garden, one month later. Unit 2 starts the same night. **All other days:** yesterday's sentence, asked for once, with no help on the screen. Then review. Then the lesson.
 
-**The end of a part** is on the same screen as the last answer: *Part 1 of 3 done*, with *Go on, 5 min* and *Stop here*. Before it come the tasks that went wrong, each in another sentence, each once.
+**The end of a part** is on the same screen as the last answer: *Part 1 of 3 done*, with *Go on: in the kitchen, 5 min* and *Stop here*. Before it come the tasks that went wrong, each in another sentence, each once.
 
 ## Review
 
-Up to 5 minutes, before the lesson. You answer as part of a scene: someone says something, and you answer. One sentence counts for every word in it that you got right. Words that went wrong come back in another sentence. At most 25 things, and at most 15 after a long break. On a busy day, review alone is enough, and the app says so. After a full review, the app suggests stopping after part 2.
+Three to five minutes, and seven on the worst days, before the lesson. You answer as part of a scene: someone says something, and you answer. One sentence counts for every word in it that you got right. Words that went wrong come back in another sentence. At most 25 things, and at most 15 after a long break. On a busy day, review alone is enough, and the app says so. After a full review, the app suggests stopping after part 2.
 
 ## A lesson without new words
 
@@ -39,7 +39,7 @@ Two in each unit. The same words in a new situation, and somebody misunderstands
 | 43–56 | A lesson without new words. If none is open: another round of the game, and one more thing to listen to |
 | 56–60 | Three sentences about your day, written. They go on the shelf |
 
-At most two lessons with new words in an hour. After each thing you choose *Go on*, which says what's next and how long it takes, or *Stop here*. Nothing comes twice in a row.
+After two lessons with new words the app suggests something without. You can go on all the same. After each thing you choose *Go on*, which says what's next and how long it takes, or *Stop here*. Nothing comes twice in a row.
 
 ## After an answer
 
@@ -89,7 +89,7 @@ Two lines, always in the same place. First **what happens**, at most 15 words. U
 
 ## The lesson as a file
 
-[example.mjs](example.mjs) is lesson 1 in this form. `node german/check/lesson.mjs` counts it, and prints for each new word where it is met and where you have to remember it. It also refuses
+[example.mjs](example.mjs) is the first draft of lesson 1, kept as an example of the form. The one that counts is [1.8](../1.8/lesson1.md). `node german/check/lesson.mjs` counts it, and prints for each new word where it is met and where you have to remember it. It also refuses
 
 - a word marked as practised that isn't in the German of the step, or that the right answer can do without
 - a German word that is never explained

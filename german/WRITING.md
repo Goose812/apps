@@ -59,7 +59,7 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 | **Review** | What is due today | Flashcards, SRS |
 | **Test** | After each unit | Exam, checkpoint |
 | **Practice** | 5 minutes on one thing, after a test or from *Rules* | Lesson, drill |
-| **Listen** | A piece of the story to hear again, with one question | Podcast, episode |
+| **Listen** | A short new scene, only to hear: what happens when you aren't in the room. One question | Podcast, episode |
 | **Köln** | The piece about the town in each unit | Culture, trivia |
 | **The doorbells**, later **the press** | The games. Each goes by its own name | Game, challenge |
 | **The shelf** | What you've found and can open again: notes, letters, Mila's book | Inventory, collection |
@@ -75,7 +75,7 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 | **Put it on your home screen** | The advice on an iPhone before the first lesson | Install, PWA |
 | **The end of a part, a lesson or anything else** | No title of its own. It takes the place of the last task | Summary, results |
 
-**Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Can't talk now.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
+**Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Sound on again · Can't talk now · Do it again · From the start · Begin* (only the very first time) *· I don't know* (only in the test)*.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
 
 **An answer is** *Right*, and nothing else for the same thing. When it's right but something else was asked: *Right. This time* and then exactly what is missing. Never "the long way".
 

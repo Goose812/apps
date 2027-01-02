@@ -2,7 +2,7 @@
 
 Written by german/check/unit.mjs from unit1.mjs and the word list. Change those. **Spoilers** for this unit.
 
-One afternoon in March, from two o'clock until it gets dark.
+One afternoon at the end of March, from two o'clock until it gets dark.
 
 | | Lesson | New to use | To recognise | Rule | For tonight |
 |---|---|---|---|---|---|
@@ -10,9 +10,9 @@ One afternoon in March, from two o'clock until it gets dark.
 | 2 | The form | heißen · kommen · aus · Wo kommst du her? · wo · wohnen · in · hier | Schweden · im ersten Stock | Ich wohne. Du wohnst. Ich komme. Du kommst. | Ich komme aus Schweden. |
 | 3 | Not tired | Wie geht's? · gut · Und dir? · nicht · müde · ein bisschen · noch mal · bitte | ganz gut · alles · Setz dich! · ein Freund von …, eine Freundin von … | Ich bin nicht müde. Du bist nicht neu. | Gut. Und dir? |
 | 4 | English costs | oben · sehr · langsam · Das habe ich nicht verstanden. · Was heißt …? · Deutsch · lernen · Ich möchte üben. | Englisch · Nicht so schnell, bitte. · Du sprichst ja Deutsch! · lieber | Lernst du Deutsch? | Langsam, bitte. Ich lerne Deutsch. |
-| 5 | Radio Mila | – | Deutschland · gern | – | Und wo wohnst du? |
+| 5 | Radio Mila | – | Deutschland · gern · Das ist für euch. | – | Und wo wohnst du? |
 | 6 | Two weeks | wie lange · bleiben · bis · die Woche · eins bis vier | am Montag · wann · zurück · fahren | – | Ich bleibe zwei Wochen. |
-| 7 | The left door | Entschuldigung · die Toilette · die Tür · links · unten · Freut mich! · Und Ihnen? · der Sonntag | Soll ich die Schuhe ausziehen? · Wie geht es Ihnen? · Ist hier noch frei? · Das ist für euch. | Ich bin, du bist, die Tür ist. | Entschuldigung, wo ist die Toilette? |
+| 7 | The left door | Entschuldigung · die Toilette · die Tür · links · unten · Freut mich! · Und Ihnen? · der Sonntag | Soll ich die Schuhe ausziehen? · Wie geht es Ihnen? · Ist hier noch frei? · Wir können uns duzen. | Ich bin, du bist, die Tür ist. | Entschuldigung, wo ist die Toilette? |
 | 8 | Number seventeen | – | fertig · der Dom · Nummer siebzehn · der Schlüssel | – | Ich bin neu hier. |
 
 ## 1. The third floor
@@ -22,9 +22,9 @@ One afternoon in March, from two o'clock until it gets dark.
 - **Now** Your name is on the doorbell, and a girl from under the table knows it.
 - **Left open** Something in Lotte's box goes clonk.
 - **For tonight** *Komm rein!* When a friend is at the door.
-- **Rule** *Ich bin. Du bist.* (like Swedish är, but two forms)
+- **Rule** *Ich bin. Du bist.* (like English I am, you are. Swedish has one form)
 
-Written out in [../1.4/example.mjs](../1.4/example.mjs).
+Written out in [../1.8/lesson1.md](../1.8/lesson1.md).
 
 **Joke** Mila is a dog until somebody throws a biscuit.
 
@@ -42,7 +42,7 @@ Mila plays office with a stamp made of a potato. Kemal has to go first, and answ
 
 **First you hear**
 
-> **Mila:** Guten Tag. Wie heißt du? *(wie: how. What are you called?)*
+> **Mila:** Guten Tag. Wie heißt du? *(Wie heißt du: what are you called. Word for word: how)*
 >
 > **Kemal:** Mila! …
 >
@@ -143,7 +143,7 @@ Kemal has carried your suitcase up three floors after a night at the brewery. He
 - **Rule** *Lernst du Deutsch?* (like Swedish, and no do)
 - **Sound** ch: ich, nicht, möchte
 
-Paul still has the parcel. He has understood that you're foreign, and wants to help. When he has paid, he stumbles on the top step. Renate says something in English, very fast, in a voice you haven't heard. Everybody looks at her. She puts ten cents in the saucer.
+Paul still has the parcel. Frau Nowak thought about it for so long that he gave up, and Renate has said she'll take it for her. He has understood that you're foreign, and wants to help. When he has paid, he stumbles on the top step. Renate says something in English, very fast, in a voice you haven't heard. Everybody looks at her. She puts ten cents in the saucer.
 
 **First you hear**
 
@@ -224,6 +224,8 @@ The spoon is a microphone. Renate is the first guest, until it's about Lotte. Sh
 
 *When does Renate stop joking?*
 
+**Also said** Renate, with a plate of biscuits, to you and Mila: *Das ist für euch.*
+
 **Kemal is on the air again. This time he is you**
 
 > **Mila:** Radio Mila! Und wie heißt du?
@@ -302,7 +304,7 @@ They talk about how long you're staying, over your head and as at a market. At *
 - Ask Mila if she's staying for supper. → *Bleibst du hier?* · rule verb-first → Ja!
 - Renate hands you the telephone. Somebody thinks you're Kemal. → *Nein, ich bin nicht Kemal.* · by ear · rule nicht · true about you
 
-**What you choose** It stays at two weeks: the ticket decides. Say a plain *Nein*, and Mila writes her four in pencil. Say *Bitte, Mila*, and she also draws you on the last day, waving.
+**What you choose** It stays at two weeks: the ticket decides. Say a plain *Nein*, and Mila writes her four in pencil. Say *Bitte, Mila*, and on the last day she also draws your suitcase, with a hand that waves.
 
 **Comes back** *gut* (Nicht gut …) · *nicht* (the same) · *Wie geht's?* (on the telephone, Renate to somebody) · *müde* (Kemal) · *noch mal* (the numbers again) · *langsam* (the same) · *bitte* (Vier! Bitte!) · *Das habe ich nicht verstanden.* (you, about the numbers) · *Was heißt …?* (zurück, on the ticket) · *lernen* (Mila: Lern Deutsch! Vier Wochen!) · *Deutsch* (the same) · *sehr* (Sehr gut! says Mila about four) · *ein bisschen* (Ein bisschen müde, says Kemal)
 
@@ -343,7 +345,7 @@ Frau Nowak stands at the door with a cake tin. She thinks before every answer. K
 
 *Where is Mila?*
 
-**Also said** Frau Nowak, at the door: *… Soll ich die Schuhe ausziehen? – Nein, nein!* · Kemal, with cake, to you and Mila: *Das ist für euch.* · Frau Nowak: *Ist hier noch frei?*
+**Also said** Frau Nowak, at the door: *… Soll ich die Schuhe ausziehen? – Nein, nein!* · Kemal, with cake, to you and Mila: *Das ist für euch.* · Frau Nowak: *Ist hier noch frei?* · Frau Nowak, to you: *… Wir können uns duzen.*
 
 **Then it's you**
 - Ask Kemal the question you've had for three hours. → *Entschuldigung, wo ist die Toilette?* · rule ist
@@ -356,6 +358,7 @@ Frau Nowak stands at the door with a cake tin. She thinks before every answer. K
   - *Und dir?* is right to Mila. To Frau Nowak it's the other one. She thinks about it for a while
 - She asks if you live here now. → *Ja, ich wohne oben. / Ja, ich wohne hier. / Nein, ich bleibe zwei Wochen.* · by ear · true about you
 - She tries her English on you. Tell her what you want. → *Ich möchte üben. / Deutsch, bitte. Ich möchte üben.* · by ear → … Gut. … Langsam?
+- She has thought of something: you could say *du* to each other. You'd like that. → *Gern!* · by ear → … Nein. … Noch nicht. (Not yet.) · tiles
 - She asks where Renate is. → *Renate ist oben.* · by ear · rule ist
 - Kemal says dinner is on Sunday. Say you'll see him then. → *Bis Sonntag!*
 
@@ -428,7 +431,7 @@ From the window you see the Dom. Renate says something in English, in a voice yo
 
 **What you choose** Greet him with *Hallo* and the hat stays on. With *Guten Tag* he lifts it. The answer is the same.
 
-**Köln** The Dom was begun in 1248 and called finished in 1880. There is still scaffolding on it. People say that the world ends when it's done. *Ist der Dom fertig? – Nein! · Und wo ist die Tür? – Unten!* Sources: https://www.deutschland.de/de/topic/kultur/koelner-dom-geschichte-bedeutung-architektur; https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf.
+**Köln** The Dom was begun in 1248 and called finished in 1880. About a hundred people still work on it, and there is nearly always scaffolding somewhere. People say that the world ends when it's done. *Ist der Dom fertig? – Nein! · Und wo ist die Tür? – Unten!* Sources: https://www.deutschland.de/de/topic/kultur/koelner-dom-geschichte-bedeutung-architektur; https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf.
 
 **The picture** The garden in March, as it will open every visit. At the gate stands a gnome. Renate sits at her table in the next garden, alone, with two cups. Nobody says a word about either.
 
@@ -444,7 +447,7 @@ From the window you see the Dom. Renate says something in English, in a voice yo
 - Rules: ist: You burned your tongue. Warn Mila about the coffee. → *Der Kaffee ist heiß.* You stand in the bathroom, dripping. → *Wo ist das Handtuch?*
 
 ## An hour
-- **The first day, for an hour:** Lesson 1 (13) → Listen: the kitchen without you (1) → Köln: what the name means (4) → Lesson 2 (13) → The door again: now you are Renate (4) → Listen: Paul, one floor down (2) → The doorbells, the first house (4) → Write a slip for the doorbell (4) → The house today (1). 46 min
+- **The first day, for an hour:** Lesson 1 (13) → Listen: the kitchen without you (1) → Köln: what the name means (4) → Lesson 2 (13) → The door again: now you are Renate (4) → Listen: Paul, one floor down (2) → The doorbells, the first house (4) → Write a slip for the doorbell (4) → Two more houses with doorbells (4) → The house today (1). 50 min
 - **The second day, for an hour:** Review (3) → Lesson 3 (13) → The doorbells, level 1 (4) → Lesson 4 (13) → Listen: Paul at the next house (3) → Lesson 5 (13) → Write to Kemal: how you are, what you're learning, and a question (4) → The house today (1). 54 min
 - **The third day, for an hour:** Review (4) → Lesson 6 (13) → The doorbells, level 2 (4) → Lesson 7 (13) → Listen: Paul asks Frau Nowak (3) → Lesson 8 (13) → The house today (1) → If you want more. Köln: the Dom, and who pays for it (4) → If you want more. A note for Frau Nowak's door: who you are, where you live, how long, and see you Sunday (4). 59 min
 
@@ -464,8 +467,8 @@ Opens the day after the last lesson. 18 tasks. You have an ability when two of i
 - Hear: *Ich komme aus Bonn. Ich wohne in Köln, im ersten Stock.* Tap where he lives: two towns, three floors each. → Köln, first floor (1 of 6)
 
 **You can say how you are, and ask back**
-- Frau Nowak asks how you are. You've had a bad day, and you're very tired. Tell her, and ask back. → *Nicht gut. Ich bin sehr müde. Und Ihnen? / Nicht gut. Ich bin sehr müde. Und Sie?*
-- Kemal asks too. You feel fine, and you're wide awake. Tell him both, and ask back. → *Gut! Ich bin nicht müde. Und dir? / Sehr gut. Ich bin nicht müde. Und du?*
+- Frau Nowak asks how you are. You're very tired. Tell her, and ask back. → *Ich bin sehr müde. Und Ihnen? / Ich bin sehr müde. Und Sie?*
+- Kemal asks too. You're wide awake. Tell him, and ask back. → *Ich bin nicht müde. Und dir? / Ich bin nicht müde. Und du?*
 - Hear: *Gut, danke! Ein bisschen müde. Und dir?* Pick the face: three moods, yawning or not. → pleased, and yawning (1 of 6)
 
 **You can say how long you're staying**
@@ -480,7 +483,7 @@ Opens the day after the last lesson. 18 tasks. You have an ability when two of i
 
 **You can slow them down, and keep them in German**
 - The man at the next table talks fast, and then in English. Say you're learning German and want to practise. → *Ich lerne Deutsch. Ich möchte üben.*
-- You missed it. Say so, and ask for it again, slowly. → *Das habe ich nicht verstanden. Noch mal, bitte. Langsam.*
+- You missed it. Say so, and ask him to go slowly. → *Das habe ich nicht verstanden. Langsam, bitte.*
 - Hear: *Nicht so schnell! Noch mal, bitte. Langsam.* You're the one who talked. What do you do? → say it again, slower (1 of 4)
 
 **And then** The door again, all at once. Somebody new stands outside with a suitcase, and this time you are the one who lives here. Six turns, and each answer depends on the last one: who they are, where they're from, whether they're tired, how long they're staying. You write or say it. Nothing is counted.

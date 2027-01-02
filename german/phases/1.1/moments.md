@@ -9,6 +9,8 @@
 
 ## A first visit
 
+In unit 1 you hear the phrases for a guest (the gift, the shoes, the free seat). You say them from unit 2.
+
 | | Moment | They | You |
 |---|---|---|---|
 | 1 | The door opens (*du*, *ihr*) | Hallo! **Komm rein**! · Nein, lass die Schuhe ruhig an! | Hallo! · Danke! · Das ist für euch.\* · Soll ich die Schuhe ausziehen?\* |

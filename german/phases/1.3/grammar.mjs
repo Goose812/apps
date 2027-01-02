@@ -40,7 +40,7 @@ const P = [
 ]
 // Said before it is taught: learned whole
 const WHOLE = {
-  1: ['Freut mich!', "Wie geht's?", 'Und dir?', 'Und Ihnen?', 'Wie geht es Ihnen?', 'Das habe ich nicht verstanden.', 'Ich möchte üben.', 'Guten Tag!', 'Setz dich!', 'Komm rein!', 'Das ist für euch.', 'Soll ich …?', 'die Schuhe', 'Ist hier noch frei?', 'wo ist die Toilette?', 'ein Freund von', 'eine Freundin von', 'ein bisschen', 'Der Dom ist nicht fertig.', 'Eine Woche.', 'Am Montag.', 'Du sprichst ja Deutsch!'],
+  1: ['Freut mich!', "Wie geht's?", 'Und dir?', 'Und Ihnen?', 'Wie geht es Ihnen?', 'Das habe ich nicht verstanden.', 'Ich möchte üben.', 'Guten Tag!', 'Setz dich!', 'Komm rein!', 'Das ist für euch.', 'Soll ich …?', 'die Schuhe', 'Ist hier noch frei?', 'wo ist die Toilette?', 'ein Freund von', 'eine Freundin von', 'ein bisschen', 'Der Dom ist nicht fertig.', 'Eine Woche.', 'Am Montag.', 'Du sprichst ja Deutsch!', 'Wo kommst du her?', 'im ersten Stock'],
   2: ['Ja, einen Bruder.', 'Guten Morgen!', 'Gute Nacht!', 'Guten Appetit!', 'Hast du einen Hund?', 'Danke für die Einladung', 'Es war sehr schön.', 'Hast du gut geschlafen?', 'Kann ich …?', 'Ich muss langsam los.', 'bei …', 'Was machen wir heute?'],
   3: ['Vielen Dank!', 'Schöne Wohnung!', 'Ich hätte gern …', 'Können wir bitte die Karte haben?', 'Wo muss ich raus?', 'zum Dom', 'mit der Achtzehn', 'Mit Karte', 'Das gefällt mir.', 'im Mai', 'Haben Sie das auch in Blau?', 'Hast du das selbst gemacht?', 'Bitte machen Sie den Weg frei.', 'Sie haben ein Paket für mich'],
   4: ['Tut mir leid!', 'Um wie viel Uhr?', 'Alles Gute zum Geburtstag!', 'Das ist für dich.', 'Was kann ich mitbringen?', 'Ich kann leider nicht', 'Da kann ich leider nicht', 'da kann ich', 'Von welchem Gleis?', 'am Samstag', 'am Freitag', 'haben Sie das verstanden?', 'allergisch gegen', 'ins Kino', 'in die Stadt', 'in den Garten', 'nach Hause', 'nach Köln', 'zehn Minuten später', 'am zwanzigsten Juni'],
@@ -134,7 +134,7 @@ for (const part of here('units.md').split('\n## ').slice(1)) {
   const u = parseInt(part)
   if (u) for (const l of part.split('\n').filter((l) => /scene that needs|Without it|Köln/.test(l))) for (const m of l.replace(/\*\*(.*?)\*\*/g, '$1').matchAll(/\*([^*\n]+)\*/g)) for (const s of m[1].split(/ – |(?<=[a-zäöüß]{2}[.!?]) /)) heard.push([u, s])
 }
-for (const [u, s] of heard) if (!/\b(the|you|met|has|her kitchen)\b/i.test(s) && !/Renate's/.test(s) && !read.some((r) => r.includes(flat(s)) || flat(s).includes(r)) && check(u, s).length && !early.some((e) => e[1] === s)) early.push([u, s, check(u, s)])
+for (const [u, s] of heard) if (!Object.entries(WHOLE).some(([n, l]) => +n <= u && l.includes(s)) && !/\b(the|you|met|has|her kitchen)\b/i.test(s) && !/Renate's/.test(s) && !read.some((r) => r.includes(flat(s)) || flat(s).includes(r)) && check(u, s).length && !early.some((e) => e[1] === s)) early.push([u, s, check(u, s)])
 early.sort((a, b) => a[0] - b[0])
 const L = { sv: 'like Swedish', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
 writeFileSync(new URL('grammar.md', import.meta.url), `# Grammar, in order

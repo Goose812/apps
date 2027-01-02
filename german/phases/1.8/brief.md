@@ -16,7 +16,7 @@
 
 **Decided here**
 - **Your name** can be anything from one to three words that the lesson doesn't know. The app keeps the first one you give
-- **Twenty-six pictures,** most of them the same stairs, table or kitchen with one thing changed. Four word cards have a small one. The others are explained by who says them
+- **Twenty-five pictures,** most of them the same stairs, table or kitchen with one thing changed. Four word cards have a small one. The others are explained by who says them
 - **What can't be judged** gets a right answer to compare with, and you say yourself if yours was fine. Only for words the app doesn't know
 - **Right answers with German you haven't had** (`too` in the file) count, and are never shown as the answer
 

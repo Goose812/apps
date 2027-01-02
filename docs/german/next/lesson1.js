@@ -41,6 +41,31 @@ export default {
   "Bist du neu?": "asks if somebody is new.",
   "Ich bin neu": "says that you're new."
  },
+ "free": [
+  "Ich bin <name>",
+  "Ich bin neu",
+  "Und du?",
+  "Guten Tag",
+  "Hallo",
+  "Danke",
+  "Wie bitte?"
+ ],
+ "extra": [
+  "nicht",
+  "sehr",
+  "heute",
+  "jetzt",
+  "da",
+  "auch",
+  "hier",
+  "gern",
+  "schon",
+  "noch",
+  "leider",
+  "ganz",
+  "so",
+  "mal"
+ ],
  "strict": [
   "danke"
  ],
@@ -364,7 +389,7 @@ export default {
     ],
     "but": [
      {
-      "if": "~guten tag ich bin <name>|~guten tag ich heiße <name>|hallo ich bin <name>|guten tag wie geht es ihnen",
+      "if": "~guten tag ich bin <name>|~guten tag ich heiße <name>|hallo ich bin <name>|guten tag wie geht es ihnen|guten tag wie geht es dir|guten tag wie geht's|hallo wie geht's",
       "say": "Right. This time only the greeting."
      },
      {
@@ -681,6 +706,10 @@ export default {
      }
     ],
     "slips": [
+     {
+      "if": "tanke",
+      "say": "Listen to the first letter. It is softer."
+     },
      {
       "if": "tack|tack så mycket",
       "say": "That's Swedish. In German it starts with *D*."
@@ -1177,6 +1206,10 @@ export default {
      "sit": "Paul looks in from the stairs. He's looking for the second floor.",
      "but": [
       {
+       "if": "ja",
+       "say": "Right. This time say that you're new as well."
+      },
+      {
        "if": "ja ich bin <name>",
        "say": "Right. But he asked if you're new. Say that too."
       },
@@ -1300,7 +1333,7 @@ export default {
      "replies": true,
      "but": [
       {
-       "if": "~bist du paul|~wer bist du",
+       "if": "~bist du paul|~du bist paul|~wer bist du",
        "say": "Right. This time ask with two words."
       }
      ],
@@ -1575,6 +1608,9 @@ export default {
     "k": "reply",
     "at": "playring",
     "after": "play",
+    "free": [
+     "Ich bin Renate"
+    ],
     "ear": true,
     "r": true,
     "whole": true,
@@ -1662,6 +1698,9 @@ export default {
      "same": {
       "Kemal": "Paul"
      },
+     "free": [
+      "Ich bin Renate"
+     ],
      "replies": true,
      "ear": true,
      "who": "Mila > you",
@@ -1692,6 +1731,13 @@ export default {
     "m": [
      "Wie bitte?"
     ],
+    "free": [
+     "Ich bin Renate",
+     "Hallo Mila",
+     "Hallo Kemal",
+     "Guten Tag Kemal",
+     "Guten Tag Mila"
+    ],
     "to": "Mila Kemal",
     "sit": "You are still Renate. She mumbled something, and wants to come in.",
     "do": "Say you didn't catch it. Then decide.",
@@ -1715,6 +1761,8 @@ export default {
      "Wie bitte? Hallo Kemal! Komm rein!",
      "Wie bitte? Hallo, komm rein!",
      "Wie bitte? Ja!",
+     "Wie bitte? Hallo! Ja!",
+     "Wie bitte? Nein! Komm rein!",
      "Wie bitte? Nein! Du bist Kemal!",
      "Wie bitte? Du bist Mila! Komm rein!",
      "Wie bitte? Bist du Mila? Komm rein!",
@@ -1789,6 +1837,12 @@ export default {
     "again": {
      "at": "playring2",
      "to": "Mila Kemal Paul",
+     "free": [
+      "Ich bin Renate",
+      "Hallo Mila",
+      "Hallo Paul",
+      "Hallo Kemal"
+     ],
      "but": [
       {
        "if": "wie bitte nein|wie bitte nein danke",
@@ -1872,7 +1926,7 @@ export default {
       "Guten Tag. Ein Hund? Nein!"
      ]
     },
-    "react": "She hangs up. Somebody wanted to give her one. Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk."
+    "react": "She hangs up. There is a dog at the tram depot, and would she like it? Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk."
    },
    {
     "k": "reply",

@@ -18,7 +18,7 @@ ja ;  ; ja ; yes ; sk
 nein ;  ; nej ; no ; k
 der Hund, die Hunde ;  ; hund ; dog ; sk
 @ 2 Who and where from
-heißen ; heiße, heißt, heißt ; heta ; be called ; s
+heißen ; heiße, heißt, heißt ; heta (Wie heißt du? Vad heter du?) ; be called (Wie heißt du? What are you called?) ; s
 kommen ; komme, kommst, kommt ; komma ; come ; b
 aus ;  ; från ; from ; e
 Wo kommst du her? ;  ; var kommer du ifrån? ; where are you from? ; p
@@ -57,6 +57,7 @@ lieber ;  ; hellre ; rather ; k
 @ 5 Mila asks again (nothing new)
 Deutschland ;  ; Tyskland ; Germany ; k
 gern ;  ; gärna ; gladly ; sk
+Das ist für euch. ; ; det är till er ; this is for you ; pk
 @ 6 How long
 wie lange ;  ; hur länge ; how long ; b
 bleiben ; bleibe, bleibst, bleibt ; stanna (kvar) ; stay ; sf ; bli, become (werden)
@@ -79,7 +80,7 @@ Und Ihnen? ;  ; och ni? ; and you? (to a stranger) ; p
 Wie geht es Ihnen? ;  ; hur mår ni? ; how are you? (to a stranger) ; pk
 der Sonntag, die Sonntage ;  ; söndag ; Sunday ; b
 Ist hier noch frei? ; ; är det ledigt här? ; is this seat free? ; pk
-Das ist für euch. ; ; det är till er ; this is for you ; pk
+Wir können uns duzen. ; ; vi kan säga du ; we can say du ; pk
 @ 8 Number seventeen (nothing new)
 fertig ;  ; färdig ; finished, ready ; sk
 der Dom, die Dome ;  ; domkyrka ; cathedral ; sfk ; dome (die Kuppel)
@@ -99,7 +100,7 @@ Hast du gut geschlafen? ;  ; har du sovit gott? ; did you sleep well? ; pk
 das Handtuch, die Handtücher ;  ; handduk ; towel ; sk
 Kann ich kurz duschen? ;  ; kan jag ta en snabb dusch? ; can I have a quick shower? ; bpk
 das WLAN-Passwort ;  ; wifi-lösenord ; wifi password ; ek
-Guten Abend ;  ; god kväll ; good evening ; b
+Guten Abend ;  ; god kväll ; good evening ; bk
 @ who is who
 + heißen, ich bin, neu, Freut mich!, wohnen, in, bist du, unten
 wer ;  ; vem ; who ; f ; where (wo)
@@ -131,6 +132,7 @@ Wie heißt das auf Deutsch? ;  ; vad heter det på tyska? ; what's that in Germa
 Möchtest du …? ;  ; vill du ha …? ; would you like …? ; pk
 Ist hier noch frei? ;  ; är det ledigt här? ; is this seat free? ; p
 Das ist für euch. ;  ; det är till er ; this is for you ; p
+Soll ich die Schuhe ausziehen? ;  ; ska jag ta av mig skorna? ; shall I take my shoes off? ; p
 doch ;  ; jo ; yes (after a not) ; s
 ohne ; ; utan ; without ; k
 @ what you do
@@ -220,7 +222,7 @@ der Käse, - ;  ; ost ; cheese ; e
 Schönen Tag noch! ;  ; ha en fin dag ; have a nice day ; pk
 Auf Wiedersehen! ;  ; hej då, på återseende ; goodbye ; pk
 @ boots
-+ aber, die Frau, das Kind, Kann ich kurz duschen?, Es war sehr schön., komisch, Echt?, als
++ aber, die Frau, das Kind, Soll ich die Schuhe ausziehen?, Kann ich kurz duschen?, Es war sehr schön., komisch, Echt?, als
 für ;  ; för, till ; for ; b
 der Schuh, die Schuhe ;  ; sko ; shoe ; b
 groß ;  ; stor ; big ; e

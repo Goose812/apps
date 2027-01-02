@@ -86,7 +86,7 @@ function talk(s) {
   if (!ls.length || (s.k === 'order' && !hidden && now.state !== 'done' && !S.mute)) return out
   if (!hidden && !(s.k === 'gap' && now.state !== 'done') && !(s.k === 'order' && S.mute && now.state !== 'done')) for (const [who, de] of ls) out.push(el('div', { className: 'line' }, el('small', { textContent: who }), el('span', { lang: 'de', textContent: de })))
   if (s.sound && !S.mute) out.push(p(`You also hear ${s.sound}.`, 'soft'))
-  if (voices.length) out.push(el('div', { className: 'tiles' }, btn('Again', () => speak(ls)), btn('Again, slower', () => speak(ls, true)), hidden && btn("Can't listen now", () => { S.mute = true; hush(); keep(); draw() }, 'quiet')))
+  if (voices.length) out.push(el('div', { className: 'tiles' }, btn('Again', () => speak(ls)), btn('Again, slower', () => speak(ls, true)), hidden && btn("Can't listen now", () => { S.mute = true; hush(); keep(); draw() }, 'quiet'), S.mute && btn('Sound on again', () => { S.mute = false; keep(); draw(); speak(ls) }, 'quiet')))
   else out.push(p('This phone has no German voice, so you read it.', 'soft'))
   return out
 }
@@ -108,6 +108,7 @@ function start() {
   return [el('div', { className: 'mid' }, el('h1', { textContent: 'Lesson 1, The third floor' }), p('A trial, without drawings. The grey boxes say what the picture will show. The voice is your phone\'s own, and will be replaced.'), p('You need about 13 minutes, in three parts. You can stop anywhere.'),
     S.unsure.length > 0 && el('details', {}, el('summary', { textContent: `Answers the app couldn't judge: ${S.unsure.length}` }), p('Copy them and send them to whoever makes the app.', 'soft'), el('pre', { textContent: S.unsure.join('\n') })),
     S.done.length >= L.parts.length && p('You\'ve done all of it. Tomorrow, write down the German you remember before you look again.')),
+  mid && S.mute && voices.length && btn('Sound on again', () => { S.mute = false; keep(); draw() }, 'quiet'),
   el('div', { className: 'bar' }, mid && n < L.parts.length ? btn(`Go on: part ${n + 1}, 5 min`, () => { if (S.done.includes(S.part)) return go(n)(); S.at = 'lesson'; begin() }, 'main') : btn(S.done.length ? 'Do it again, 13 min' : 'Begin: The third floor, 13 min', fresh, 'main'), mid && btn('From the start', fresh, 'quiet'))]
 }
 const CAN = () => ['Guten Tag.', `Ich bin ${S.name || '…'}. Und du?`, 'Wie bitte?', 'Komm rein!', 'Danke.', 'Bist du neu?', 'Ja, ich bin neu.', 'Ich bin ein Hund.']

@@ -9,7 +9,7 @@
 // you: what you say or write afterwards, as tasks. r: the rule (its id) the task can't be solved without
 // fork: two right answers that lead to different things
 export default {
-  n: 1, title: 'Komm rein!', time: 'One afternoon in March, from two o\'clock until it gets dark.',
+  n: 1, title: 'Komm rein!', time: 'One afternoon at the end of March, from two o\'clock until it gets dark.',
   lessons: [
     {
       n: 1, title: 'The third floor', place: 'The street, the stairs, Renate\'s kitchen',
@@ -17,8 +17,8 @@ export default {
       before: 'You stand in the street with a suitcase, and nobody knows who you are.',
       now: 'Your name is on the doorbell, and a girl from under the table knows it.',
       open: 'Something in Lotte\'s box goes clonk.',
-      rule: { id: 'bin-bist', text: 'Ich bin. Du bist.', from: 'like Swedish är, but two forms' },
-      written: '../1.4/example.mjs',
+      rule: { id: 'bin-bist', text: 'Ich bin. Du bist.', from: 'like English I am, you are. Swedish has one form' },
+      written: '../1.8/lesson1.md',
       joke: 'Mila is a dog until somebody throws a biscuit.',
     },
     {
@@ -31,7 +31,7 @@ export default {
       sound: 'ei and ie: heißen, wie',
       happens: 'Mila plays office with a stamp made of a potato. Kemal has to go first, and answers in the wrong direction.',
       scene: [
-        ['Mila', 'Guten Tag. Wie heißt du?', 'wie: how. What are you called?'],
+        ['Mila', 'Guten Tag. Wie heißt du?', 'Wie heißt du: what are you called. Word for word: how'],
         ['Kemal', 'Mila! …'],
         ['Mila', 'Nein. Ich heiße Mila. Und du?'],
         ['Kemal', 'Ich heiße Kemal.'],
@@ -97,7 +97,7 @@ export default {
       open: 'Renate said something in English too, and paid for it. What was it?',
       rule: { id: 'verb-first', text: 'Lernst du Deutsch?', from: 'like Swedish, and no do' },
       sound: 'ch: ich, nicht, möchte',
-      happens: 'Paul still has the parcel. He has understood that you\'re foreign, and wants to help. When he has paid, he stumbles on the top step. Renate says something in English, very fast, in a voice you haven\'t heard. Everybody looks at her. She puts ten cents in the saucer.',
+      happens: 'Paul still has the parcel. Frau Nowak thought about it for so long that he gave up, and Renate has said she\'ll take it for her. He has understood that you\'re foreign, and wants to help. When he has paid, he stumbles on the top step. Renate says something in English, very fast, in a voice you haven\'t heard. Everybody looks at her. She puts ten cents in the saucer.',
       scene: [
         ['Paul', 'Guten Tag! Wohnst du hier?'],
         ['You', '…'],
@@ -147,6 +147,7 @@ export default {
         ['Mila', 'Nein! Und Lotte? Lotte war …', 'war: was'],
         ['Renate', 'Nein, Mila. Bitte.'],
       ],
+      also: [['Renate, with a plate of biscuits, to you and Mila', 'Das ist für euch.']],
       ask: 'When does Renate stop joking?',
       second: [
         ['Mila', 'Radio Mila! Und wie heißt du?'],
@@ -206,7 +207,7 @@ export default {
         { do: 'Renate hands you the telephone. Somebody thinks you\'re Kemal.', ok: 'Nein, ich bin nicht Kemal.', r: 'nicht', ear: true, me: true },
       ],
       comes: [{ do: 'Kemal says he\'s a bit tired, and his head is on the table. Put him right.', ok: 'Du bist sehr müde!' }],
-      fork: 'It stays at two weeks: the ticket decides. Say a plain *Nein*, and Mila writes her four in pencil. Say *Bitte, Mila*, and she also draws you on the last day, waving.',
+      fork: 'It stays at two weeks: the ticket decides. Say a plain *Nein*, and Mila writes her four in pencil. Say *Bitte, Mila*, and on the last day she also draws your suitcase, with a hand that waves.',
       back: { 'gut': 'Nicht gut …', 'nicht': 'the same', 'Wie geht\'s?': 'on the telephone, Renate to somebody', 'müde': 'Kemal', 'noch mal': 'the numbers again', 'langsam': 'the same', 'bitte': 'Vier! Bitte!', 'Das habe ich nicht verstanden.': 'you, about the numbers', 'Was heißt …?': 'zurück, on the ticket', 'lernen': 'Mila: Lern Deutsch! Vier Wochen!', 'Deutsch': 'the same', 'sehr': 'Sehr gut! says Mila about four', 'ein bisschen': 'Ein bisschen müde, says Kemal' },
       again: { 'nicht': [{ do: 'Kemal says he isn\'t tired, and yawns. Ask him if he really isn\'t.', ok: 'Bist du nicht müde?' }], 'verb-first': [{ do: 'Ask Kemal if he lives here. He behaves like it.', ok: 'Wohnst du hier?' }] },
       joke: 'They haggle over you, and you have to buy.',
@@ -229,7 +230,7 @@ export default {
         ['Frau Nowak', '… Hier? Wo?'],
         ['Mila', 'Die Tür links!'],
       ],
-      also: [['Frau Nowak, at the door', '… Soll ich die Schuhe ausziehen? – Nein, nein!'], ['Kemal, with cake, to you and Mila', 'Das ist für euch.'], ['Frau Nowak', 'Ist hier noch frei?']],
+      also: [['Frau Nowak, at the door', '… Soll ich die Schuhe ausziehen? – Nein, nein!'], ['Kemal, with cake, to you and Mila', 'Das ist für euch.'], ['Frau Nowak', 'Ist hier noch frei?'], ['Frau Nowak, to you', '… Wir können uns duzen.', 'wir können uns duzen: we can say du']],
       ask: 'Where is Mila?',
       you: [
         { do: 'Ask Kemal the question you\'ve had for three hours.', ok: 'Entschuldigung, wo ist die Toilette?', r: 'ist' },
@@ -240,6 +241,7 @@ export default {
         { do: 'She asks how you are. Answer, and ask back.', ok: 'Gut, danke. Und Ihnen?', ear: true, me: true, slip: '*Und dir?* is right to Mila. To Frau Nowak it\'s the other one. She thinks about it for a while' },
         { do: 'She asks if you live here now.', ok: 'Ja, ich wohne oben. / Ja, ich wohne hier. / Nein, ich bleibe zwei Wochen.', ear: true, me: true },
         { do: 'She tries her English on you. Tell her what you want.', ok: 'Ich möchte üben. / Deutsch, bitte. Ich möchte üben.', ear: true, react: '… Gut. … Langsam?' },
+        { do: 'She has thought of something: you could say *du* to each other. You\'d like that.', ok: 'Gern!', ear: true, tiles: true, react: '… Nein. … Noch nicht. (Not yet.)' },
         { do: 'She asks where Renate is.', ok: 'Renate ist oben.', r: 'ist', ear: true },
         { do: 'Kemal says dinner is on Sunday. Say you\'ll see him then.', ok: 'Bis Sonntag!' },
       ],
@@ -256,7 +258,7 @@ export default {
       open: 'What does he mean, no?',
       happens: 'From the window you see the Dom. Renate says something in English, in a voice you haven\'t heard: *Cathedral. Mind the gap.* Slowly this time. It\'s what she said when Paul stumbled. Mila holds out the saucer. Thirty years of tourists on the tram. Then Renate looks at the two blue weeks, and takes the box down herself. Clonk. She hands you the key and goes ahead alone. She doesn\'t say where. The 18 to the gardens, with Mila and Kemal, and somebody behind a hedge.',
       koeln: {
-        what: 'The Dom was begun in 1248 and called finished in 1880. There is still scaffolding on it. People say that the world ends when it\'s done.',
+        what: 'The Dom was begun in 1248 and called finished in 1880. About a hundred people still work on it, and there is nearly always scaffolding somewhere. People say that the world ends when it\'s done.',
         lines: 'Ist der Dom fertig? – Nein! · Und wo ist die Tür? – Unten!',
         sources: ['https://www.deutschland.de/de/topic/kultur/koelner-dom-geschichte-bedeutung-architektur', 'https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf'],
       },
@@ -307,7 +309,7 @@ export default {
   },
   // An hour. What comes after what, how many minutes, and German it can't do without: every word must have been in a lesson before it
   hours: [
-    ['The first day, for an hour', [['Lesson 1', 13], ['Listen: the kitchen without you', 1, 'Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?'], ['Köln: what the name means', 4], ['Lesson 2', 13], ['The door again: now you are Renate', 4, 'Guten Tag. Ich bin Paul. – Wie bitte? Wie heißt du? – Paul. – Wo kommst du her? – Aus Bonn. – Komm rein!'], ['Listen: Paul, one floor down', 2, 'Guten Tag! Wohnst du hier? – Nein. – Oh. Danke.'], ['The doorbells, the first house', 4, 'Ich wohne im ersten Stock. · Ich bin neu. · Ich komme aus Bonn. · Hallo! Ich wohne hier.'], ['Write a slip for the doorbell', 4, 'Guten Tag. Ich heiße … Ich bin neu hier.'], ['The house today', 1]]],
+    ['The first day, for an hour', [['Lesson 1', 13], ['Listen: the kitchen without you', 1, 'Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?'], ['Köln: what the name means', 4], ['Lesson 2', 13], ['The door again: now you are Renate', 4, 'Guten Tag. Ich bin Paul. – Wie bitte? Wie heißt du? – Paul. – Wo kommst du her? – Aus Bonn. – Komm rein!'], ['Listen: Paul, one floor down', 2, 'Guten Tag! Wohnst du hier? – Nein. – Oh. Danke.'], ['The doorbells, the first house', 4, 'Ich wohne im ersten Stock. · Ich bin neu. · Ich komme aus Bonn. · Hallo! Ich wohne hier.'], ['Write a slip for the doorbell', 4, 'Guten Tag. Ich heiße … Ich bin neu hier.'], ['Two more houses with doorbells', 4, 'Ich bin neu hier. · Ich komme aus Bonn. · Ich wohne im ersten Stock.'], ['The house today', 1]]],
     ['The second day, for an hour', [['Review', 3], ['Lesson 3', 13], ['The doorbells, level 1', 4, 'Ich bin nicht müde. · Ich wohne nicht im ersten Stock.'], ['Lesson 4', 13], ['Listen: Paul at the next house', 3, 'Guten Tag! Langsam, bitte. Ich lerne … Deutsch? Nein!'], ['Lesson 5', 13], ['Write to Kemal: how you are, what you\'re learning, and a question', 4, 'Gut. Ich lerne Deutsch. Bist du müde?'], ['The house today', 1]]],
     ['The third day, for an hour', [['Review', 4], ['Lesson 6', 13], ['The doorbells, level 2', 4, 'Kommst du aus Bonn? Bist du neu?'], ['Lesson 7', 13], ['Listen: Paul asks Frau Nowak', 3, 'Guten Tag! Ist Renate oben? – … Renate? … Ja. … Nein. – Ja? Nein? – … Noch mal, bitte. … Langsam.'], ['Lesson 8', 13], ['The house today', 1], ['If you want more. Köln: the Dom, and who pays for it', 4, 'Der Dom ist nicht fertig.'], ['If you want more. A note for Frau Nowak\'s door: who you are, where you live, how long, and see you Sunday', 4, 'Ich bin neu hier. Ich wohne oben. Ich bleibe zwei Wochen. Bis Sonntag!']]],
   ],
@@ -323,8 +325,8 @@ export default {
       { do: 'You meet a friend of Paul\'s. Ask where he\'s from. Then guess: does he live in Bonn?', ok: 'Wo kommst du her? Wohnst du in Bonn?' },
       { ear: 'Ich komme aus Bonn. Ich wohne in Köln, im ersten Stock.', do: 'Tap where he lives: two towns, three floors each.', ok: 'Köln, first floor', outOf: 6 }] },
     { can: 'say how you are, and ask back', tasks: [
-      { do: 'Frau Nowak asks how you are. You\'ve had a bad day, and you\'re very tired. Tell her, and ask back.', ok: 'Nicht gut. Ich bin sehr müde. Und Ihnen? / Nicht gut. Ich bin sehr müde. Und Sie?', tr: 'sie' },
-      { do: 'Kemal asks too. You feel fine, and you\'re wide awake. Tell him both, and ask back.', ok: 'Gut! Ich bin nicht müde. Und dir? / Sehr gut. Ich bin nicht müde. Und du?' },
+      { do: 'Frau Nowak asks how you are. You\'re very tired. Tell her, and ask back.', ok: 'Ich bin sehr müde. Und Ihnen? / Ich bin sehr müde. Und Sie?', tr: 'sie' },
+      { do: 'Kemal asks too. You\'re wide awake. Tell him, and ask back.', ok: 'Ich bin nicht müde. Und dir? / Ich bin nicht müde. Und du?' },
       { ear: 'Gut, danke! Ein bisschen müde. Und dir?', do: 'Pick the face: three moods, yawning or not.', ok: 'pleased, and yawning', outOf: 6 }] },
     { can: 'say how long you\'re staying', tasks: [
       { do: 'You\'re staying for three weeks. Tell Renate.', ok: 'Ich bleibe drei Wochen.' },
@@ -336,7 +338,7 @@ export default {
       { ear: 'Unten. Die Tür links.', do: 'Open it.', ok: 'the left door downstairs', outOf: 6 }] },
     { can: 'slow them down, and keep them in German', tasks: [
       { do: 'The man at the next table talks fast, and then in English. Say you\'re learning German and want to practise.', ok: 'Ich lerne Deutsch. Ich möchte üben.' },
-      { do: 'You missed it. Say so, and ask for it again, slowly.', ok: 'Das habe ich nicht verstanden. Noch mal, bitte. Langsam.' },
+      { do: 'You missed it. Say so, and ask him to go slowly.', ok: 'Das habe ich nicht verstanden. Langsam, bitte.' },
       { ear: 'Nicht so schnell! Noch mal, bitte. Langsam.', do: 'You\'re the one who talked. What do you do?', ok: 'say it again, slower', outOf: 4 }] },
   ],
   // After the test. It decides nothing

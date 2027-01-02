@@ -125,7 +125,7 @@ const evenings = []
   }
   if (Math.max(...evenings) > 25) no(8, `three evenings of an hour: ${evenings.join(', ')} waiting`)
 }
-for (const [name, h] of U.hours ?? []) { const m = h.reduce((a, x) => a + x[1], 0); if (m < 45 || m > 62) no('hour', `${name}: ${m} minutes`); for (let i = 1; i < h.length; i++) if (h[i][0].split(/[ :,]/)[0] === h[i - 1][0].split(/[ :,]/)[0] && !/^If/.test(h[i][0])) no('hour', `${name}: ${h[i][0]} twice in a row`); if (h.filter((x) => /^Lesson/.test(x[0]) && !byLesson[+x[0].slice(7)].L.easy).length > 2) no('hour', `${name}: more than two lessons with new words`) }
+for (const [name, h] of U.hours ?? []) { const m = h.reduce((a, x) => a + x[1], 0); if (m < 48 || m > 62) no('hour', `${name}: ${m} minutes`); for (let i = 1; i < h.length; i++) if (h[i][0].split(/[ :,]/)[0] === h[i - 1][0].split(/[ :,]/)[0] && !/^If/.test(h[i][0])) no('hour', `${name}: ${h[i][0]} twice in a row`); if (h.filter((x) => /^Lesson/.test(x[0]) && !byLesson[+x[0].slice(7)].L.easy).length > 2) no('hour', `${name}: more than two lessons with new words`) }
 
 const say = (s) => s.map(([who, de, tr]) => `> **${who}:** ${de}${tr ? ` *(${tr})*` : ''}`).join('\n>\n')
 writeFileSync(file.replace(/\.mjs$/, '.md'), `# Unit ${U.n}, ${U.title}

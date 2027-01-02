@@ -1,11 +1,11 @@
 # The words
 
-Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use and **179** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
+Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use and **181** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
 
 | Unit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | To use | 48 | 48 | 48 | 56 | 48 | 48 | 47 | 47 | 40 | 24 |
-| To recognise | 28 | 30 | 32 | 31 | 15 | 11 | 17 | 9 | 4 | 2 |
+| To recognise | 29 | 31 | 32 | 31 | 15 | 11 | 17 | 9 | 4 | 2 |
 
 ## 1
 
@@ -30,7 +30,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use an
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
-| heißen | heiße, heißt, heißt | heta | be called | sv |
+| heißen | heiße, heißt, heißt | heta (Wie heißt du? Vad heter du?) | be called (Wie heißt du? What are you called?) | sv |
 | kommen | komme, kommst, kommt | komma | come | both |
 | aus |  | från | from | en |
 | *Wo kommst du her?* |  | var kommer du ifrån? | where are you from? |  |
@@ -81,6 +81,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use an
 |---|---|---|---|---|
 | Deutschland (recognise) |  | Tyskland | Germany |  |
 | gern (recognise) |  | gärna | gladly | sv |
+| *Das ist für euch.* (recognise) |  | det är till er | this is for you |  |
 
 ### 6 How long
 
@@ -111,7 +112,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use an
 | *Wie geht es Ihnen?* (recognise) |  | hur mår ni? | how are you? (to a stranger) |  |
 | der Sonntag, die Sonntage |  | söndag | Sunday | both |
 | *Ist hier noch frei?* (recognise) |  | är det ledigt här? | is this seat free? |  |
-| *Das ist für euch.* (recognise) |  | det är till er | this is for you |  |
+| *Wir können uns duzen.* (recognise) |  | vi kan säga du | we can say du |  |
 
 ### 8 Number seventeen (nothing new)
 
@@ -140,7 +141,7 @@ Comes back: Guten Tag · gut · müde · danke · bitte · hier · wo · die Tü
 | das Handtuch, die Handtücher (recognise) |  | handduk | towel | sv |
 | *Kann ich kurz duschen?* (recognise) |  | kan jag ta en snabb dusch? | can I have a quick shower? | both |
 | das WLAN-Passwort (recognise) |  | wifi-lösenord | wifi password | en |
-| Guten Abend |  | god kväll | good evening | both |
+| Guten Abend (recognise) |  | god kväll | good evening | both |
 
 ### who is who
 
@@ -182,6 +183,7 @@ Comes back: kommen · Wo kommst du her? · Komm rein! · noch mal · ein bissche
 | *Möchtest du …?* (recognise) |  | vill du ha …? | would you like …? |  |
 | *Ist hier noch frei?* |  | är det ledigt här? | is this seat free? |  |
 | *Das ist für euch.* |  | det är till er | this is for you |  |
+| *Soll ich die Schuhe ausziehen?* |  | ska jag ta av mig skorna? | shall I take my shoes off? |  |
 | doch |  | jo | yes (after a not) | sv |
 | ohne (recognise) |  | utan | without |  |
 
@@ -303,7 +305,7 @@ Comes back: das Brot · die Milch · Guten Morgen · essen · lecker · und
 
 ### boots
 
-Comes back: aber · die Frau · das Kind · Kann ich kurz duschen? · Es war sehr schön. · komisch · Echt? · als
+Comes back: aber · die Frau · das Kind · Soll ich die Schuhe ausziehen? · Kann ich kurz duschen? · Es war sehr schön. · komisch · Echt? · als
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|

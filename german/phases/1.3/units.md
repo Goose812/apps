@@ -2,7 +2,7 @@
 
 What each unit teaches, and where in the story it is needed. The grammar with examples is in [grammar.md](grammar.md). Its script checks every line you say in 1.1 and every text from the story against the order, and lists the lines that are only heard too early. The full story is in [../1.2/story.md](../1.2/story.md) (spoilers; so is this file).
 
-About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more than one rule. About 45 new words or phrases to use, and 10 to recognise.
+About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more than one rule. About 45 new words or phrases to use, and 18 to recognise: about 30 in each of the first four units, and fewer later.
 
 **How cases come.** Nobody has to hear the word "accusative" at once. 3: *den* and *einen*, for the one you want, take or see. 5: *ihn, mich, dich*. 7: *mit dem, beim, von der, seit*. 8: *im, in der, am, auf dem*, the same forms again, for where things are. 9: *mir, dir, ihm*. 10: *ins, ans, auf den*, for where things go.
 
@@ -15,7 +15,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 ## 1. Komm rein!
 **Afterwards you can** get through the first two minutes at a door: hello, who you are, where you're from, how you are, how long you're staying, where the toilet is. When it goes too fast you can stop them, and ask them to stay in German.
 
-- **Moments** 1, 2, 3, 5, 6, 7, 8, 10, 12
+- **Moments** 1, 2, 3, 5, 6, 7, 8, 10, 12. Heard in 1 and said from 2: *Das ist für euch*, *Ist hier noch frei?*, *ein Freund von*, *Soll ich die Schuhe ausziehen?* Somebody offers you *du* (moment 3) in lesson 7, and you say *Gern!*
 - **Rules, one lesson each** *ich -e, du -st* (**new**) · *bin, bist, ist* · asking without "do" (like Swedish) · *nicht* after *bin* (like Swedish)
 - **Words** numbers 1 to 4, *Nummer siebzehn* for the key, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. (5 to 12 come in unit 2, the rest up to a hundred in 3.) The sounds *ch*, *ei/ie*, *z*, each where it turns up
 - **The scene that needs it** everyone in the kitchen asks *you*, and you ask back. *Wo wohnst du? – Ich wohne hier.*
@@ -162,7 +162,7 @@ One line each, where the word turns up.
 | *durch, gegen, um; neben, zwischen, hinter, unter, über, vor* with their forms | As words from 8, in phrases. They follow the two tables you have by then |
 | The genitive, relative clauses, the passive | A2 and B1 |
 
-**Checked against the [Goethe Institute's word list for A1](https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf)** (2027-01-02). It has no list of grammar. We looked up single words, not every rule. *Größer* and *hatte* aren't in it. The story needs the first, and the second comes free with *war*. *Weil, dass, würde, könnte* and *hätte* aren't in it either. It asks for dates, ordinal numbers, *Viertel vor* and *lieber*, and those have been added. The words themselves are checked in 1.5.
+**Checked against the [Goethe Institute's word list for A1](https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf)** (2027-01-02). It has no list of grammar. We looked up single words, not every rule. None of these has an entry of its own: *größer, hatte, weil, dass, würde, könnte, hätte*. *Hatten* and *könnten* turn up in its examples. The story needs *größer*, and *hatte* comes free with *war*. It asks for dates, ordinal numbers, *Viertel vor* and *lieber*, and those have been added. The words themselves are checked in 1.5.
 
 ## All 45 moments
 

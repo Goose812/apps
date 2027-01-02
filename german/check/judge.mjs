@@ -1,7 +1,10 @@
 // Tries the answers of a lesson in the app's own judge, docs/german/next/judge.js
 // node german/check/judge.mjs <lesson file>             checks every answer a lesson lists
+// node german/check/judge.mjs <lesson file> 1.5 again "an answer"   the sentence that comes when the first was missed
 // node german/check/judge.mjs <lesson file> 1.5         shows a screen. With "an answer" after it: what the app says. With a third: the second try
 import { judge, order, plain, fits, fill, about, second, WORDS } from '../../docs/german/next/judge.js'
+
+// --pairs (two minutes): every two phrases of the lesson in a row, twice, in every task. --why: the same, and prints each reason
 
 // Everything a lesson lists, tried
 export function check(L) {
@@ -42,6 +45,21 @@ export function check(L) {
       if (/Komm rein/.test(o)) { const q = fill(o, name).replace('Komm rein', 'Ja, komm rein'), g = judge(t, q, { lesson: L, name }); if (g.as !== 'right') no(at, `"${q}" gives ${g.as}: ${g.say}`) }
       for (const n of L.names) for (const m of L.names) if (m !== n && o.includes(n) && !o.includes(`bin ${n}`)) { const q = o.replaceAll(n, m), g = judge(t, fill(q, name), { lesson: L, name }); if (/missing|too many/.test(g.say)) no(at, `"${q}" gives ${g.as}: ${g.say}`) }
     }
+    // More right German around a right answer: bitte, danke twice, hier and auch beside neu, the other greeting, and whole phrases from the lesson. None of it is a mistake
+    for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const o of t.ok) for (const n of [name, undefined]) {
+      const q = fill(o, name), some = new Set()
+      if (/rein/.test(q)) for (const [a, b] of [['omm rein', 'omm bitte rein'], ['omm rein', 'omm rein, bitte'], ['Komm rein', 'Bitte komm rein']]) some.add(q.replace(a, b))
+      if (/(nein|ja|danke)/i.test(q)) some.add(q.replace(/(nein|ja|danke)/i, '$1, $1')), some.add(q.replace(/(nein|ja)(?!, danke)/i, '$1, bitte'))
+      if (/ neu/.test(q)) for (const x of [' neu hier', ' hier neu', ' auch neu', ' auch neu hier']) some.add(q.replace(' neu', x))
+      if (/^Guten Tag/.test(q)) some.add(q.replace('Guten Tag', 'Hallo'))
+      for (const f of [...(L.free ?? []), ...(t.free ?? [])]) if (!plain(q).includes(plain(f).split(' ').slice(0, 2).join(' '))) some.add(`${fill(f, name)}. ${q}`.replace('?.', '?')), some.add(`${q.replace(/[.!]?$/, '. ').replace('?. ', '? ')}${fill(f, name)}`)
+      for (const x of some) { const g = judge(t, x, { lesson: L, name: n }); if (['slip', 'mark', 'unknown'].includes(g.as) || /can't make that fit|without \*/.test(g.say)) no(at, `${t === two ? 'again: ' : ''}${n ? '' : '(no name yet) '}"${x}" gives ${g.as}: ${g.say}`) }
+    }
+    // Two phrases of the lesson in a row, and twice the same mistake: what the app calls wrong then has to be the word that is wrong
+    if (['reply', 'turn'].includes(s.k) && (process.argv.includes('--pairs') || process.argv.includes('--why'))) for (const t of [s, two].filter(Boolean)) {
+      const all = [...new Set(L.parts.flat().flatMap((x) => (['reply', 'turn', 'say', 'build'].includes(x.k) ? x.ok ?? [] : [])).concat(L.free ?? []).map((x) => fill(x, name)))]
+      for (const a of all) for (const b of ['', ...all]) { const x = b ? `${a} ${b}` : a, g = judge(t, x, { lesson: L, name, tries: 1 }), w = /^You wrote \*([^*]+)\*\. With/.exec(g.why ?? ''); if (w && !/^(bin|bist|ist|ben|är)$/i.test(w[1])) no(at, `"${x}" twice: ${g.why}`); if (g.why && process.argv.includes('--why')) console.log(`${at} ${x} → ${g.was} ${g.why}`) }
+    }
     // What the second sentence lists for itself, and what it takes over
     if (two) for (const [list, as] of [[two.but, 'but'], [two.slips, 'slip']]) for (const b of list ?? []) for (const x of b.if.split('|')) { const g = judge(two, fill(x.replace(/^[~?]+/, ''), name), { lesson: L, name }); if (g.as !== as || (g.say !== b.say && (s.again[as === 'but' ? 'but' : 'slips'] ?? []).includes(b))) no(at, `again: "${x}" gives ${g.as}: ${g.say}`) }
     // Likely mistakes, made by the script, to read: a word left out, two that changed places, and the words of the rule mixed up
@@ -65,7 +83,7 @@ if (process.argv[1]?.endsWith('judge.mjs') && process.argv[2]) {
   const { pathToFileURL } = await import('node:url'), { resolve } = await import('node:path')
   const { default: L } = await import(pathToFileURL(resolve(process.argv[2]))), [, , , at, ...said] = process.argv
   if (!at || at.startsWith('--')) { const o = check(L); console.log(o.join('\n') || 'every listed answer gives what it should'); process.exit(o.length ? 1 : 0) }
-  const [p, n] = at.split('.').map(Number), s = L.parts[p - 1]?.[n - 1]
+  const [p, n] = at.split('.').map(Number), later = said[0] === 'again' && said.shift(), first = L.parts[p - 1]?.[n - 1], s = later && first?.again ? second(first) : first
   if (!s) { console.log(`The end of part ${p}.`); process.exit() }
   const en = (o) => (o ? Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''), react = (t) => (Array.isArray(s.react) ? (s.react.find((r) => plain(t).includes(plain(r.if))) ?? s.react.at(-1)).then : s.react ?? '')
   const write = ['gap', 'write', 'reply', 'turn', 'lie', 'build'].includes(s.k)

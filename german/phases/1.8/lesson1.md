@@ -103,7 +103,7 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 
 - Right: *Guten Tag* / *Guten Tag, Renate*
 - Right too, with German you haven't had: *Guten Tag, Frau Schäfer*
-- … guten tag ich bin <name> … / … guten tag ich heiße <name> … / hallo ich bin <name> / guten tag wie geht es ihnen → Right. This time only the greeting.
+- … guten tag ich bin <name> … / … guten tag ich heiße <name> … / hallo ich bin <name> / guten tag wie geht es ihnen / guten tag wie geht es dir / guten tag wie geht's / hallo wie geht's → Right. This time only the greeting.
 - … ich bin <name> … / … ich heiße <name> … → Right. That comes next. This time only the greeting.
 - hi / hey / hi renate / hey renate → Right, among friends. This time the way Paul said it.
 - guten morgen / guten abend → Right at another time of day. It's two in the afternoon.
@@ -206,6 +206,7 @@ New: *Komm rein!* Come in! Swedish *kom in* · *Danke* Thanks. Swedish *tack*
 - Right: *Danke* / *Danke, Renate*
 - Right too, with German you haven't had: *Danke, danke*
 - nein danke / nein danke renate → That says you don't want to come in. This time only thank her.
+- tanke → Listen to the first letter. It is softer.
 - tack / tack så mycket → That's Swedish. In German it starts with *D*.
 - thanks / thank you → That's English. The German word is a relative, and starts with *D*.
 - dank → There's one more letter at the end.
@@ -507,7 +508,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 **→ Say you didn't catch it. Then decide.**
 
 - Right: *Wie bitte? Komm rein!* / *Wie bitte? Komm rein, Kemal!* / *Wie bitte? Komm rein, Mila!* / *Wie bitte, Kemal? Komm rein!* / *Wie bitte? Nein!* / *Wie bitte? Nein, danke!* / *Wie bitte? Nein, Kemal!* / *Wie bitte? Nein, Mila!* / *Wie bitte? Nein! Du bist Mila!*
-- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!*
+- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Hallo! Ja!* / *Wie bitte? Nein! Komm rein!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!*
 - wie bitte du bist mila / wie bitte bist du mila / wie bitte du bist kemal / wie bitte bist du kemal → Right. She giggles. This time also say if she may come in.
 - du bist mila / bist du mila / bist du kemal / du bist kemal / du bist mila komm rein → Right. She giggles. This time say first that you didn't catch it.
 - wie bitte / wie bitte ah / wie bitte bist du neu → Right. This time also say if she may come in.
@@ -542,7 +543,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … ein hunt … / … ein hundt … → It sounds like that. Think of the Swedish word, and how it ends.
 - ein hund wie bitte / ein hund wie bitte nein → Right so far. She says one more thing.
 - … en hund … / … in hund … → Listen to the very first word. It has three letters.
-- Then: She hangs up. Somebody wanted to give her one. Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk.
+- Then: She hangs up. There is a dog at the tram depot, and would she like it? Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk.
 - Once more, if it was missed (picture: hall): It rings again at once. Renate > the telephone: *Guten Tag. … Ein Hund? … Nein!* Write what she says. → *Guten Tag. Ein Hund? Nein!*
 
 ### 3.7 Answer · by ear

@@ -65,7 +65,7 @@ export default {
     ['The first time today, and something is due', 'review', 'Go on: yesterday\'s sentence and 11 more, 4 min', 'Yesterday Kemal fell asleep at the table.'],
     ['The review is done, or nothing was due. The unit has a lesson left', 'lesson', 'Go on: English costs, 13 min', 'Paul is at the door again.'],
     ['All lessons in the unit are done, and it is a new day', 'test', 'Go on: what can you do now? 8 min', 'Komm rein! is done. It was March.'],
-    ['The test is done', 'lesson', 'Go on: April. Ich habe Hunger, 13 min', 'A new month in the garden.'],
+    ['The test is done', 'lesson', 'Go on: the first night, 13 min', 'The light goes out on the stairs, and you don\'t know where your towel is.'],
     ['Two lessons with new words today already', 'listen', 'Go on: the kitchen without you, 2 min', 'New words are best tomorrow. This has none.'],
   ],
   // What is saved when you leave, and what the main button does then

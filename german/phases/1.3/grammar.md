@@ -45,7 +45,7 @@ Learned whole. The unit that explains it says so: "You've been saying this since
 
 | From unit | Phrases |
 |---|---|
-| 1 | Freut mich! · Wie geht's? · Und dir? · Und Ihnen? · Wie geht es Ihnen? · Das habe ich nicht verstanden. · Ich möchte üben. · Guten Tag! · Setz dich! · Komm rein! · Das ist für euch. · Soll ich …? · die Schuhe · Ist hier noch frei? · wo ist die Toilette? · ein Freund von · eine Freundin von · ein bisschen · Der Dom ist nicht fertig. · Eine Woche. · Am Montag. · Du sprichst ja Deutsch! |
+| 1 | Freut mich! · Wie geht's? · Und dir? · Und Ihnen? · Wie geht es Ihnen? · Das habe ich nicht verstanden. · Ich möchte üben. · Guten Tag! · Setz dich! · Komm rein! · Das ist für euch. · Soll ich …? · die Schuhe · Ist hier noch frei? · wo ist die Toilette? · ein Freund von · eine Freundin von · ein bisschen · Der Dom ist nicht fertig. · Eine Woche. · Am Montag. · Du sprichst ja Deutsch! · Wo kommst du her? · im ersten Stock |
 | 2 | Ja, einen Bruder. · Guten Morgen! · Gute Nacht! · Guten Appetit! · Hast du einen Hund? · Danke für die Einladung · Es war sehr schön. · Hast du gut geschlafen? · Kann ich …? · Ich muss langsam los. · bei … · Was machen wir heute? |
 | 3 | Vielen Dank! · Schöne Wohnung! · Ich hätte gern … · Können wir bitte die Karte haben? · Wo muss ich raus? · zum Dom · mit der Achtzehn · Mit Karte · Das gefällt mir. · im Mai · Haben Sie das auch in Blau? · Hast du das selbst gemacht? · Bitte machen Sie den Weg frei. · Sie haben ein Paket für mich |
 | 4 | Tut mir leid! · Um wie viel Uhr? · Alles Gute zum Geburtstag! · Das ist für dich. · Was kann ich mitbringen? · Ich kann leider nicht · Da kann ich leider nicht · da kann ich · Von welchem Gleis? · am Samstag · am Freitag · haben Sie das verstanden? · allergisch gegen · ins Kino · in die Stadt · in den Garten · nach Hause · nach Köln · zehn Minuten später · am zwanzigsten Juni |
@@ -60,7 +60,7 @@ Found by the script in what they say in 1.1, in the spoken lines of the story an
 
 | Unit | Lines |
 |---|---|
-| 1 | Nein, lass die Schuhe ruhig an! · Wir können uns duzen. Ich bin Petra. · Hast du das verstanden? · Wir können auch Englisch reden. · Wo kommst du her? · Wann fährst du wieder zurück? · Die Tür da links. · Ist der Dom fertig? |
+| 1 | Nein, lass die Schuhe ruhig an! · Wir können uns duzen. Ich bin Petra. · Hast du das verstanden? · Wir können auch Englisch reden. · Wann fährst du wieder zurück? · Die Tür da links. · Ist der Dom fertig? |
 | 2 | Möchtest du was trinken? · Möchtest du noch was? · Nimm dir doch noch was! · Und dann war der Zug weg! · Schön, dass du da warst! · Komm gut nach Hause! · Wir gehen in die Stadt. · Die sind für den Winter. · Dieses Jahr gewinne ich |
 | 3 | Was darf's sein? · Was möchten Sie trinken? · Sie müssen am Neumarkt umsteigen. · Kann ich Ihnen helfen? · Können Sie ein Paket für Ihre Nachbarn annehmen? |
 | 4 | Kannst du die Gläser mitnehmen? · Information zu ICE 612 nach Hamburg, Abfahrt 10:10 Uhr, heute circa zwanzig Minuten später. · Heute von Gleis drei. · Soll ich es dir sagen? |

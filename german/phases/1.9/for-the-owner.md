@@ -35,7 +35,7 @@ It runs from March to October. You see it with your own eyes, so you're never dr
 
 Each has about eight lessons, a piece about Köln, a game, and a test that locks nothing. In the game you ring doorbells, with new neighbours and new German every time. From unit 2 there is a second game.
 
-You learn 454 words to use, and 179 more to understand. That is about A1, the first official level. With a whole lesson a day it takes three to four months. With 10 to 15 minutes a day it takes five to six.
+You learn 454 words to use, and 181 more to understand. That is about A1, the first official level. With a whole lesson a day it takes three to four months. With 10 to 15 minutes a day it takes five to six.
 
 ## An ordinary day, 15 to 20 minutes
 

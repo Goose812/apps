@@ -46,11 +46,11 @@ The dividing line in the end goes across, from fence to fence, through the tree.
 
 Seven months, March to October. Three backdrops per unit. Everything else is a close-up: a counter, a hand with rolls, a list.
 
-### 1. Komm rein! (March) *Renate's door · her kitchen · the garden*
-*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens, says *Guten Tag*, looks at you for a while, and then: *Komm rein!* Mila is under the table and comes out with questions. Kemal appears at the door with your suitcase, out of breath, and on top of it a shoebox from the cellar. *Lotte* stands on the lid, and something in it goes clonk. Renate puts it on top of the cupboard, and that's that. They ask who you are and where you come from, in German, then in English, and you ask them to go on in German. How long are you staying? *Zwei Wochen.* From the window you see the Dom with scaffolding on it. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate looks at the two weeks in her calendar, and takes the box down herself. In it lies a key with the number 17. She hands it to you and goes ahead alone, without saying where. At the gate stands a gnome. In the garden next door she sits at her table, with two cups. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
+### 1. Komm rein! (the end of March) *Renate's door · her kitchen · the garden*
+*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens and looks at you until you say something, and then: *Komm rein!* Mila is under the table and comes out with questions. Kemal appears at the door with your suitcase, out of breath, and on top of it a shoebox from the cellar. *Lotte* stands on the lid, and something in it goes clonk. Renate puts it on top of the cupboard, and that's that. They ask who you are and where you come from. Paul with the parcel tries English, and Mila makes him pay for it. On the first floor you meet Frau Nowak from the second, who thinks before every answer, offers you *du*, takes it back, and writes something down. How long are you staying? *Zwei Wochen.* From the window you see the Dom. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate looks at the two weeks in her calendar, and takes the box down herself. In it lies a key with the number 17. She hands it to you and goes ahead alone, without saying where. At the gate stands a gnome. In the garden next door she sits at her table, with two cups. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
 **Asks:** what does he mean, no?
 
-### 2. Setz dich! (April) *Renate's kitchen · the garden · inside the shed*
+### 2. Setz dich! (the same night, and then April) *Renate's kitchen · the garden · inside the shed*
 Your first night, towel and breakfast, where Renate warns you over her shoulder about one of the three things on the table. Sunday dinner with everybody, where you learn who belongs to whom, say what you do, and that you're full. Nobody believes the last one. Kemal puts a beer mat on his glass: that's *nein, danke* in Köln. The next day you kick open the shed. Hedge shears, and shelves of jars, with a note on each. One is wrapped in newspaper: *Nicht essen. 1987.* Mila wants to open it. Renate says no, far too fast. Mila asks what you think is in it, and you write down a guess. She keeps the piece of paper. One jar at the back has its label to the wall. *Birnen*, says Renate. *Die sind für den Winter.* The gnome has moved.
 Then you put off your journey, for the first time. Somebody has to look after the garden.
 **Answers:** a garden can't be inherited, least of all from a great-aunt. The board decides, and it is three people: Herr Pütz says no, Frau Nowak wants to think about it, and Kemal doesn't want to vote. So the members will, in October. Until then you may look after it, and Herr Pütz will be looking at how. And when a garden changes hands, an old tree only stays if the neighbour agrees. *Der Nachbar*, says Herr Pütz, *bin ich.* *Dieses Jahr gewinne ich*, he says. He doesn't sound glad.
@@ -113,7 +113,7 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 
 | Unit | Where | Text |
 |---|---|---|
-| 1 | Doorbells | Becker · Kaya, 1. Stock · Nowak · Schäfer, 3. Stock |
+| 1 | Doorbells | Becker · Kaya, 1. Stock · Nowak, 2. Stock · Schäfer, 3. Stock |
 | 1 | Key | 17 |
 | 2 | Shed door | TÜR KLEMMT. TRETEN! |
 | 2 | Jars | BIRNEN 2019. GUT. · GURKEN 2021. NICHT GUT. · BIRNEN 2024. FÜR RENATE. · NICHT ESSEN. 1987. |
@@ -189,14 +189,28 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 | Your phone gets loose words | 2, a harmless one: *Door … clamps. Kick!*, which works | 5 |
 | Herr Pütz always says no to coffee | 3, 7 | 9, 10 |
 | You begin to want it | 1 *zwei Wochen*; 2 the journey put off; 4 *mein Garten*; 5 *Ich möchte bleiben* | 5, 10 |
-| Somebody noticed what you did | 3, 7: Frau Nowak walks past and writes something down | 10 |
+| Somebody noticed what you did | 1 Frau Nowak writes down what you said, that you live here or that you stay for two weeks; 3, 7 she walks past and writes again | 10, her first line is the one from March: *März: wohnt hier.* or *März: zwei Wochen.* |
+| *Wir können uns duzen* | 1 Frau Nowak offers it, and takes it back | 10, Herr Pütz |
 | *Komm rein!* | 1, the first thing Renate says with *du* | 10, you say it |
+
+## Started in unit 1, and comes back
+
+Whoever writes a later unit finds these here.
+
+| What | Started | Comes back |
+|---|---|---|
+| The saucer: English costs ten cents | lesson 4 | 8: it pays for a brass sign with your name by the bell |
+| Mila's card, and its last line *Wie lange?* | lessons 2 and 6 | 2 and 5: a new answer each time |
+| Mila's book of what you've said about yourself | lesson 5 | 2 she introduces you from it; 4 your silliest answer is read out at her birthday; 6 you can see that she has corrected it |
+| Frau Nowak's notes | lesson 7 | 3, 7 and 10. After the vote the notebook stands on your shelf: one line a month, some of them from your own answers |
+| Renate's voice in English | lessons 4 and 8 | 3, on the 18 |
+| The parcel for Frau Nowak | lessons 1 and 4, Renate takes it for her | 7, lesson 7: it stands in Kemal's hall, and she thinks about whether it's hers |
 
 ## Where the 45 moments happen
 
 | Unit | Moments from 1.1 |
 |---|---|
-| 1 | 1 door, 10 how long, 2 new people, 3 *Sie* then *du* (Renate), 5 too fast and English, 6 how are you, 7 where from, 8 your German, 12 sit down, the toilet |
+| 1 | 1 door, 10 how long, 2 new people, 3 *Sie* then *du* (Frau Nowak, who takes it back), 5 too fast and English, 6 how are you, 7 where from, 8 your German, 12 sit down, the toilet |
 | 2 | 4 who is who, 9 what you do, 11 drink, 13 food, 14 more food, 15 all at once, 16 going home (Kemal and Mila go home, one floor down, and it takes them half an hour), 17 a night, towel and breakfast, 20 Mila's questions |
 | 3 | 23 something nice, 24 baker, 25 till, 26 café, 27 the way and the tram, 37 boots, 42 the parcel |
 | 4 | 18 your family (Derya asks), 19 numbers, 21 what you don't eat, 22 helping, 28 message, 29 a time, 30 late, 31 coming along, 33 birthday, 36 the train |

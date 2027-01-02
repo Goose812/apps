@@ -90,7 +90,7 @@ Nothing here is code for the app. Drawings and sound come later.
 ### 1.5 The words
 *Approved 2027-01-02: [the words](phases/1.5/words.md), where each is taught and comes back, every form looked up.*
 
-**Makes:** every word and phrase for ten units, 400 to 480 to use and about 100 to recognise: where it is taught, where it comes back, article, plural, Swedish and English, related or not. Verbs with *ich*, *du* and *er/sie*, irregular forms marked. And the script that counts.
+**Makes:** every word and phrase for ten units, 400 to 480 to use and about 180 to recognise: where it is taught, where it comes back, article, plural, Swedish and English, related or not. Verbs with *ich*, *du* and *er/sie*, irregular forms marked. And the script that counts.
 **Done when**
 - Rules 1 and 8 pass by script. Rule 4 by lesson for unit 1 and by unit for the rest; U1 does it by lesson later.
 - Each word is used by a moment or the story. No fillers.
@@ -250,7 +250,7 @@ Afterwards the German speaker reads the unit: every line, explanations and wrong
 **Reviewers:** ease of use, look, words.
 
 ### 4.2 Unit test and "what you can do"
-**Done when:** rules 10, 32, 36. "Show me" counts as a miss. Each miss opens about 3 minutes that help, then asks for the same thing in new sentences, and that clears it.
+**Done when:** rules 10, 32, 36. "Show me" counts as a miss. Two misses in one ability open 5 minutes of practice, which then asks for the same thing in new sentences, and that clears it.
 **Reviewers:** teaching, engine, ease of use.
 
 ### 4.3 I have 30 minutes
@@ -276,7 +276,7 @@ Afterwards the German speaker reads the unit: every line, explanations and wrong
 - **The recipe** for units 2 and 3.
 ### 5.1 The long evening
 **Makes:** what comes after what when you go on.
-**Done when:** never the same kind twice in a row. Every ending offers *Go on*, with the next thing and its minutes, and *Stop here*. An hour never runs out. At most two lessons with new words in an hour, and rule 8 still holds after three such evenings, the morning after each too.
+**Done when:** never the same kind twice in a row. Every ending offers *Go on*, with the next thing and its minutes, and *Stop here*. An hour never runs out. After two lessons with new words the app suggests something without, and rule 8 still holds after three such evenings, the morning after each too.
 **Reviewers:** long evening, teaching, ease of use.
 
 ### 5.2 The second game
