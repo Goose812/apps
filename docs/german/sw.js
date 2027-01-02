@@ -1,7 +1,7 @@
 // The whole app is saved on the phone and starts from there. All files of a version are saved together or not at all.
 // Raise VERSION with version.json; the next start after that is the new one. Sound has a store of its own (SOUND), so a new version
 // doesn't fetch it again: raise that number only when the sound files themselves have been made anew.
-const VERSION = '0.1', CACHE = `german-${VERSION}`, SOUND = 'germansound-1';
+const VERSION = '0.1.1', CACHE = `german-${VERSION}`, SOUND = 'germansound-1';
 const FILES = ['../shared/design.css', '../shared/theme.js', './', 'index.html', 'style.css', 'app.js', 'art.js', 'core.js', 'fsrs.js', 'store.js', 'text.js', 'read.html', 'read.js',
   'words.json', 'links.json', 'course/index.json', 'course/a1-01.json', 'sound/credits.json', 'paper.webp', 'wood.webp',
   'fonts/grenze-gotisch-600-latin.woff2', 'fonts/vollkorn-400-700-latin.woff2', 'fonts/vollkorn-italic-400-600-latin.woff2',

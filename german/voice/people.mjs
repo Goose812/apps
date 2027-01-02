@@ -26,7 +26,7 @@ for (let i = 0; i < titles.length; i += 25) {
     const info = p.imageinfo?.[0], w = want.find((x) => `File:De-${x.word}.ogg`.toLowerCase() === p.title.toLowerCase()); if (!info || !w || credits[w.name]) continue;
     const m = info.extmetadata, licence = text(m.LicenseShortName?.value);
     if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+( \w+)?)/i.test(licence)) { console.log('skipped', p.title, licence); continue; }
-    const note = () => { credits[w.name] = { by: (text(m.Artist?.value) || info.user).replace(/^User:/, '').replace(/^joni(~commonswiki)?$/i, 'Joni'), licence, licenceUrl: m.LicenseUrl?.value ?? '', page: info.descriptionurl }; writeFileSync(`${out}/credits.json`, JSON.stringify(credits, null, 1) + '\n'); };
+    const note = () => { credits[w.name] = { by: (/^(myself|own work)?$/i.test(text(m.Artist?.value)) ? info.user : text(m.Artist.value)).replace(/^User:/, '').replace(/^joni(~commonswiki)?$/i, 'Joni'), licence, licenceUrl: m.LicenseUrl?.value || info.descriptionurl, page: info.descriptionurl }; writeFileSync(`${out}/credits.json`, JSON.stringify(credits, null, 1) + '\n'); };
     if (existsSync(`${out}/p-${w.name}.mp3`)) { note(); continue; }
     const file = await get(info.url); if (!file) continue;
     writeFileSync(`${out}/p.ogg`, Buffer.from(await file.arrayBuffer()));
