@@ -1,0 +1,36 @@
+# kind | where it stands | text. German in *stars*. // is a new line.
+opening | Lesson 1, first screen | Your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour Renate has a room, on the third floor.
+opening | A lesson in unit 3 | It's raining, and Herr Pütz has given you a list. You need a broom. The man in the shop has all the time in the world.
+what | Before a task, unit 1 | You got none of it.
+what | Before a task, unit 2 | Renate comes round with the pot for the third time.
+do | Before a task | Say you're full.
+do | Before a task | Ask Mila where she lives.
+rule | Unit 1 | *Ich wohne. Du wohnst.* The verb gets a new ending when you talk about somebody else. English only does it once: I live, she lives.
+more | Unit 1, under the rule | *Heißen* gets only -t: *du heißt*. There is an s in it already.
+rule | Unit 2 | German has three words for *the*: *der, die* and *das*. Every noun has its own. Swedish has two, *en* and *ett*. Learn the word together with the noun.
+rule | Unit 3 | *Der* becomes *den* for the one something is done to. *Der Kuchen ist gut. Ich nehme den Kuchen.* English has this left in *him*: he is here, I see him.
+more | Unit 3, under the rule | *Die* and *das* stay as they are.
+rule | Unit 5 | *Ich muss nicht* means you don't have to. *Ich darf nicht* means you aren't allowed to. The first one looks like English *must not*, which means the second.
+mistake | First time, *Ich wohnst hier* | You're talking about yourself, so *ich* is right. Look at the ending of *wohnst*.
+mistake | First time, *Ich nehme der Kuchen* | The cake is the one something is done to. Look at *der*.
+mistake | First time, *Morgen ich komme* | The words are right. The verb goes second in German, as it does in Swedish.
+mistake | Second time, *Morgen ich komme* | *Morgen komme ich.* // You put *ich* second. The verb goes there.
+mistake | Nearly right, *Bruder* written small | Nouns start with a capital: *Bruder*.
+mistake | Right, but it misses the task | Correct. This time the long way.
+mistake | The app doesn't know the answer | I can't judge this one. Here's how I'd say it: // *Ich habe keinen Hunger.*
+note | The word *wer* | *Wer* means who. *Wo* means where. English has them the other way round.
+note | The word *der Besen* | No relation in Swedish or English. Herr Pütz has four.
+note | True answer, unknown place | I don't know *Skellefteå*. I'll believe you.
+app | End of a part | Part 1 of 3 done. // Go on, 5 min · Stop here
+app | End of lesson 1 | For tonight: *Komm rein!* // When somebody rings.
+app | After review | That was all for today. 14 words, and 2 of them come back tomorrow.
+app | After two weeks away | Last time: Derya came by train, forty minutes late. // 15 old words first. Then something new.
+app | The shelf on day 1 | Nothing here yet. Things turn up.
+app | Can't listen now | The sound is off. Six tasks will wait until you can listen.
+app | Watch and listen, 30 minutes | You have 30 minutes. These three fit, and you know most of the words in the first one.
+app | On an iPhone, before the first lesson | Put German on your home screen first. In Safari, tap Share, then Add to Home Screen. Otherwise the phone may delete what you've done.
+app | The doorbells, first time | Kemal has polished the name plates and doesn't know where they go. Listen to the neighbours, and put the plates back.
+app | Unit test, 13 of 16 | 13 of 16. The three you missed are all about *den*. There is a lesson of five minutes for that. Or go on to unit 4.
+app | A word that won't stick | You've missed *trotzdem* five times. Here it is in another sentence.
+koeln | Unit 1 | The cathedral was begun in 1248 and called finished in 1880. There is still scaffolding on it. People in Köln say the world ends on the day it's done, so nobody hurries.
+koeln | Unit 6, no jokes | At the end of the war most of the old town lay in ruins. Many people had no home, and some lived in their gardens for years. The small houses there were not meant for winter.

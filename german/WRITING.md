@@ -38,7 +38,7 @@ Few bold words. No exclamation marks outside German greetings and shouting.
 Dry, and quite often. It belongs in:
 
 - **Example sentences.** *Mein Opa trinkt heute nur Wasser. Wir rufen den Arzt.* People remember the odd ones.
-- **Remarks after an answer**, when the explanation is done.
+- **What people in the story do** after you've answered. They may be funny. The app is not: it says *Right*, and what's wrong, and nothing more.
 - **The stories and dialogues**: the grumpy waiter, the neighbour with opinions, the tram that isn't coming.
 - **Empty pages and waiting**: "No words yet. Enjoy it while it lasts."
 
@@ -49,6 +49,64 @@ Keep it out of:
 - **The war** and other grim history.
 
 If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A joke in German may only use words the learner knows, or has the translation beside it. Köln may be teased, mostly by people from Köln. Düsseldorf may always be teased.
+
+## One name per thing
+
+| Name | What it is | Never called |
+|---|---|---|
+| **The garden** | The first screen | Home, dashboard |
+| **Lesson**, **part** | 13 minutes, in three parts | Module, session, level |
+| **Review** | What is due today | Practice, flashcards, SRS |
+| **Game** | The doorbells, later the press | Challenge |
+| **The shelf** | What you've found and can open again: notes, letters, Mila's book | Inventory, collection |
+| **Words** | Every word you've met, to look up | Vocabulary, dictionary |
+| **Rules** | Every rule you've met, to look up | Grammar |
+| **Watch and listen** | Videos and podcasts that fit your time | Resources, media |
+| **Unit** | Eight or so lessons, one month in the story | Chapter, course |
+
+**Buttons:** *Check · Show me · Try again · Next · Go on · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Can't listen now · Can't talk now.* No others for the same thing. *Go on* always says what comes and how long it takes.
+
+## Grammar words
+
+These and no others. Each is explained the first time, in the words below.
+
+| We say | Explained as | First in |
+|---|---|---|
+| **verb** | A word for what someone does or is: *come, live, am* | 1 |
+| **ending** | The last letter or two, which change: *wohn**e**, wohn**st*** | 1 |
+| **noun** | A word you can put *the* before. In German it always starts with a capital | 2 |
+| **der-word, die-word, das-word** | German has three words for *the*. Every noun has its own | 2 |
+| **more than one** | *Dogs, apples.* Books say plural | 3 |
+| **the den form** | *Der* becomes *den* for the one something is done to. Books say accusative | 3 |
+| **loose part** | The bit of a verb that goes last: *Ich komme **mit**.* Like *up* in *I get up* | 4 |
+| **the dem form** | *Der* becomes *dem* after *mit* and some other words. Books say dative | 7 |
+
+*Sentence, question, word, letter* and *sound* need no explaining. Everything else is said in plain words: "telling what happened" for the past, "telling a friend what to do" for orders, "asking" for word order in questions. What books call it stands in *Rules*, in grey, for those who want to look it up.
+
+## After a mistake
+
+1. **Where it is.** Point at the word: "Look at *bist*."
+2. **Why,** in one reason, and it has to be true for exactly this answer.
+3. First time: don't say the right one. Second time: the whole sentence, then what was wrong in yours.
+4. At most 25 words, not counting the right sentence.
+5. Never *Oops, almost, sorry, don't worry*. Never anything about the learner. What's wrong is in the sentence.
+
+A Swedish mistake is named as that: "That's Swedish. In German the verb comes last here." When English and Swedish both mislead, say so once.
+
+## How long
+
+| | At most |
+|---|---|
+| Any sentence | 20 words |
+| A rule | 40 words, and 20 for the exceptions |
+| A note (a trap, a related word, Köln in passing) | 20 words |
+| After a mistake | 25 words |
+| What happens, before a task | 15 words |
+| What to do | 8 words |
+| The opening of a lesson | 40 words |
+| The piece about Köln in a unit | 120 words |
+
+`node german/check/text.mjs` counts these, and finds grammar words and habits that aren't allowed.
 
 ## Before it goes in
 
