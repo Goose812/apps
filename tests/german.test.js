@@ -26,6 +26,7 @@ test('every German text has been through LanguageTool, and has a sound', () => {
     assert.ok(language[t], `"${t}" hasn't been checked: see .github/workflows/german.yml`); assert.deepEqual(language[t], [], t);
     assert.ok(existsSync(at(`sound/${core.soundName(t)}.mp3`)), `no sound: ${t}`);
   }
+  for (const u of units) for (const s of core.tasksOf(u)) if (s.t === 'crack') assert.ok(all.some((w) => core.bare(w.de) === s.ans[0]), `${s.ans[0]} isn't a word with a sound`);
   for (const u of units) for (const s of core.tasksOf(u)) for (const t of [...(s.ans ?? []), ...(s.also ?? []).map((a) => a[0])]) if (t.includes(' ')) assert.deepEqual(language[t], [], t);
   for (const [name, p] of Object.entries(json('sound/credits.json'))) { assert.ok(existsSync(at(`sound/p-${name}.mp3`)), name); assert.ok(p.by && p.licence && p.page.startsWith('https://commons.wikimedia.org/'), name); }
 });

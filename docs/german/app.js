@@ -24,13 +24,15 @@ const key = (x) => `t:${unit.id}:${x.id}`;
 const isDone = (k) => Boolean(S.done[`${unit.id}/${k}`]);
 const at = () => unit.lessons.findIndex((l) => !isDone(l.id)) + 1 || unit.lessons.length;
 const dueNow = () => core.due(S.cards, now()).filter((id) => word(id) || task(id));
-let capitals, forms;
+let capitals, forms, voices;
 
 /* ── Sound: one player for everything, since phones want a tap before the first sound. Tap again for slower ── */
 const player = new Audio(); let last = '', slow = false;
+/** The computer voice is weakest on short words, so those come from a real person when there is one. Nouns don't: the recordings lack der, die, das. */
+const byPerson = (text) => !core.article(text) && people[core.soundName(text)];
 function play(text, again = false) {
   slow = again && last === text && !slow; last = text;
-  player.src = `sound/${text.startsWith('p-') ? text : core.soundName(text)}.mp3`; player.playbackRate = slow ? .72 : 1; player.preservesPitch = true;
+  player.src = `sound/${text.startsWith('p-') ? text : byPerson(text) ? `p-${core.soundName(text)}` : core.soundName(text)}.mp3`; player.playbackRate = slow ? .72 : 1; player.preservesPitch = true;
   player.play().catch((e) => { if (e.name !== 'AbortError' && e.name !== 'NotAllowedError') toast(T.noSound); });
 }
 const speaker = (text, cls = '') => h`<button class="say ${cls}" data-a="say" data-v="${text}" aria-label="${fill(T.hear, { w: text })}">${pic('sound')}</button>`;
@@ -65,7 +67,7 @@ function card(w, full = false) {
     ${cmp && (w.sv && !loosely(cmp[0], w.sv)) && h`<p class="c">${w.sv} · ${w.en}</p>`}
     ${w.note && h`<p>${md(w.note)}</p>`}${w.say && full && h`<p>${md(w.say)}</p>`}
     ${w.ex && line(w.ex[0], `${w.ex[1]} ${w.ex[2]}`, full)}
-    ${full && people[voice] && h`<button class="link" data-a="say" data-v="p-${voice}">${fill(T.person, { n: people[voice].by })}</button>`}`;
+    ${full && people[voice] && (a ? h`<button class="link" data-a="say" data-v="p-${voice}">${fill(T.person, { n: people[voice].by })}</button>` : h`<p class="note">${fill(T.spokenBy, { n: people[voice].by })}</p>`)}`;
 }
 const loosely = (c, sv) => c.replace(/[[\]]/g, '') === sv;
 
@@ -130,6 +132,8 @@ const views = {
 const keys = () => h`<div class="keys">${['ä', 'ö', 'ü', 'ß'].map((k) => h`<button class="tile" data-a="key" data-v="${k}">${k}</button>`)}</div>`;
 const field = () => h`<div><input id="in" lang="de" aria-label="${T.write}" placeholder="${T.write}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" value="${run.state.text ?? ''}" ${run.state.answer ? new Html('readonly') : ''}>${run.state.answer ? '' : keys()}</div>`;
 
+/** A single word is said with its article: Schiff → das Schiff. */
+const aloud = (x) => (x.includes(' ') ? x : [...lists.words, ...lists.crack].find((w) => core.bare(w.de) === x)?.de ?? x);
 /** Gets a step ready the first time it's shown. */
 function ready(s) {
   const st = run.state; if (st.ready) return; st.ready = true;
@@ -140,7 +144,7 @@ function ready(s) {
 }
 function panel(s) {
   const a = run.state.answer; if (!a || s.t === 'free') return '';
-  const right = s.ans?.[0] ?? s.full ?? (s.t === 'box' ? word(s.w).de : s.w?.de), show = right && (!a.ok || s.t === 'hear' || s.full || s.t === 'crack' || s.t === 'write');
+  const right = (s.ans && aloud(s.ans[0])) ?? s.full ?? (s.t === 'box' ? word(s.w).de : s.w?.de), show = right && (!a.ok || s.t === 'hear' || s.full || s.t === 'crack' || s.t === 'write');
   return h`<div class="panel ${a.ok ? 'ok' : 'no'}" role="status">${pic(a.ok ? 'ok' : 'no')}<div><p><strong>${a.ok ? T.right[run.asked % T.right.length] : T.wrong}</strong> ${md(a.ok ? a.note ?? '' : a.why ?? '')}</p>
     ${show && h`<div class="line">${speaker(right)}<span class="de" lang="de">${right}</span></div>`}${s.say && (a.ok || !a.why) && h`<p>${md(s.say)}</p>`}
     ${a.sure === false && h`<button class="link" data-a="mine">${T.alsoRight}</button>`}</div></div>`;
@@ -162,7 +166,7 @@ function answered(ok, more = {}) {
   if (!retry && s.card) { S.cards[s.card] = core.answerCard(S.cards[s.card], ok ? (more.note || st.near ? 'hard' : 'right') : 'wrong', now()); save(); }
   if (!retry && run.kind === 'game' && !ok && !S.cards[s.id]) { S.cards[s.id] = core.newCard(now()); save(); }
   if (!ok && !retry && run.kind !== 'check' && run.kind !== 'game') { run.again.push({ ...s, card: undefined, was: s }); run.steps.push(run.again.at(-1)); if (run.kind === 'lesson') redo(); }
-  const sound = s.ans?.[0] ?? s.full ?? (s.t === 'box' ? word(s.w).de : null); if (sound && !(s.t === 'hear' && ok)) play(sound);
+  const sound = (s.ans && aloud(s.ans[0])) ?? s.full ?? (s.t === 'box' ? word(s.w).de : null); if (sound && !(s.t === 'hear' && ok)) play(sound);
   render(); $('.panel')?.scrollIntoView({ block: 'nearest' });
 }
 const redo = () => { (S.redo ??= {})[run.id] = run.again.map((x) => x.id); save(); };
@@ -307,7 +311,7 @@ const actions = {
   next, check: submit,
   pick(v) { const s = step(), i = +v; answered(i === 0, { i, why: s.opts[i][1] ?? '' }); },
   box(v) { answered(v === core.article(word(step().w).de), { i: v }); },
-  tile(v) { run.state.picked.push(+v); play(run.state.tiles[+v]); render(); },
+  tile(v) { run.state.picked.push(+v); if (voices.has(core.soundName(run.state.tiles[+v]))) play(run.state.tiles[+v]); render(); },
   unpick(v) { if (run.state.answer) return; run.state.picked = run.state.picked.filter((i) => i !== +v); render(); },
   key(v) { const i = $('#in'), p = i.selectionStart ?? i.value.length; i.setRangeText(v, p, i.selectionEnd ?? p, 'end'); i.focus(); },
   hint() { run.state.text = $('#in').value; run.state.hint = step().hint ?? hintFor(core.bare(step().ans[0])); render(); $('#in').focus(); },
@@ -355,6 +359,7 @@ try {
   [unit, lists, links, people, { version }] = await Promise.all([get(index.units[0].file), get('words.json'), get('links.json'), get('sound/credits.json').catch(() => ({})), get('version.json').catch(() => ({ version: '' }))]);
   capitals = new Set([...unit.names, ...[...lists.words, ...lists.crack].filter((w) => core.article(w.de)).map((w) => core.bare(w.de))]);
   forms = new Set(lists.words.flatMap((w) => (w.forms ? w.forms.split(', ').map((f) => f.split(' ').at(-1)) : [])).concat(lists.words.filter((w) => /en$/.test(w.de)).map((w) => w.de)));
+  voices = new Set(core.spoken(unit, lists).map(core.soundName));
   render();
   if ('serviceWorker' in navigator) { await navigator.serviceWorker.register('sw.js').catch(() => {}); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((r) => { navigator.serviceWorker.oncontrollerchange = r; }); fetchSound(); }
 } catch (e) { console.error(e); }

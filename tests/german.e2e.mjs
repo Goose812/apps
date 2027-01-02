@@ -61,9 +61,11 @@ try {
   await go('#/time/30'); await b.click('.segment button', 'Watch'); const one = await b.text(); await b.click('.link', 'Show me others'); assert.notEqual(await b.text(), one);
 
   // Without internet, after one visit.
-  await b.sleep(2500); await b.cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }); await go('#/'); await b.cdp('Page.reload'); await b.sleep(900); assert.match(await b.text(), /Guten/);
+  for (let i = 0; i < 40 && !(await b.js(`(async()=>{const k=(await caches.keys()).find((x)=>x.startsWith('germansound'));return k?(await(await caches.open(k)).keys()).length>=150:false})()`)); i++) await b.sleep(500);
+  await b.cdp('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 }); await go('#/'); await b.cdp('Page.reload'); await b.sleep(900); assert.match(await b.text(), /Guten/);
+  const heard = (await b.cdp('Runtime.evaluate', { userGesture: true, awaitPromise: true, returnByValue: true, expression: `new Promise((ok) => { const a = new Audio('sound/das-haus-ist-gross.mp3'); a.muted = true; a.onended = () => ok('played'); a.onerror = () => ok('no sound'); a.play().catch((e) => ok(e.name)); setTimeout(() => ok('too slow'), 6000); })` })).result.value; assert.equal(heard, 'played', 'sound without internet');
   await b.cdp('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await b.goto('german/read.html'); await b.sleep(600); await b.click('button[data-i]', 'Klingt komisch'); await b.type('.odd:not([hidden]) textarea', 'So sagt das keiner'); await b.cdp('Page.reload'); await b.sleep(600); assert.equal(await b.js(`document.querySelector('.odd:not([hidden]) textarea').value`), 'So sagt das keiner');
   const errors = b.errors.filter((e) => !/INTERNET_DISCONNECTED|Failed to fetch/.test(e)); assert.deepEqual(errors, []);
   console.log('all good');
-} catch (e) { console.log(await b.js(`location.hash + '\\n' + document.body.innerText.slice(0, 900)`).catch(() => '')); console.error(e); process.exitCode = 1; } finally { await b.close(); }
+} catch (e) { console.log((await b.text().catch(() => '')).slice(0, 300)); console.error(e); process.exitCode = 1; } finally { await b.close(); }
