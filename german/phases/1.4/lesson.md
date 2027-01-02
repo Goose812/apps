@@ -14,7 +14,7 @@ One goal, something you could say tonight. About 13 minutes, in three parts of 4
 
 The people who talk have names, and they want something. Nobody comes in only to give you a task.
 
-**First day of a unit, from unit 3:** a picture of the garden, one month later. Unit 2 starts the same night. **All other days:** yesterday's sentence, asked for once, with no help on the screen. Then review. Then the lesson.
+**First day of a unit, from unit 3:** a picture of the garden, one month later. Unit 2 starts the same night. **All other days:** the sentence from your last lesson, asked for once, with no help on the screen. Then review. Then the lesson.
 
 **The end of a part** is on the same screen as the last answer: *Part 1 of 3 done*, with *Go on: in the kitchen, 5 min* and *Stop here*. Before it come the tasks that went wrong, each in another sentence, each once.
 

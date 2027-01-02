@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
-import { EMPTY, wake, offer, plan, button } from '../../docs/german/next/today.js'
+import { EMPTY, wake, offer, plan, leave, button, instead } from '../../docs/german/next/today.js'
 import { course as C } from './today.mjs'
 const file = resolve(process.argv[2]), { default: M } = await import(pathToFileURL(file)), bad = []
 const by = Object.fromEntries(M.screens.map((s) => [s.id, s])), all = (s) => [...(s.main ? [s.main] : []), ...s.taps]
@@ -10,10 +10,11 @@ const by = Object.fromEntries(M.screens.map((s) => [s.id, s])), all = (s) => [..
 const KIND = { install: 'install', lesson: 'lesson', review: 'review', test: 'test', practice: 'practice', game: 'game', listen: 'listen', koeln: 'koeln', write: 'write' }
 const moments = M.moments.map(([when, m, d]) => {
   const now = { day: 50, due: d.due ?? 0, iphone: d.iphone }; let S = EMPTY()
-  if (m.at) S = { ...S, first: 1, last: m.away ? 50 - m.away : 49, unit: m.at[0], lesson: m.at[1], part: m.at[2], lately: m.lately ?? [20], offered: Object.fromEntries(C.units[0].extras.filter((x) => x.after < m.at[1] || m.offered?.includes(x.after)).map((x) => [x.id, true])), ended: 'ended' in m ? { 0: 50 - m.ended } : {}, test: m.test ? { 0: { part: 3, day: 50 - 1, missed: m.test } } : {} }
-  S = wake(S, now); Object.assign(S.today, { review: !!m.review, fresh: m.fresh ?? 0, light: !!m.light, parts: m.fresh ? 6 : 0, waited: m.waited ?? now.due })
+  // Everything before the place is done, ten days ago or when the moment says
+  if (m.at) S = { ...S, first: 1, last: m.away ? 50 - m.away : 49, unit: m.at[0], lesson: m.at[1], part: m.at[2], lately: m.lately ?? [20], lessons: Object.fromEntries(Array.from({ length: m.at[1] }, (_, l) => [`0.${l}`, 50 - (m.ended ?? 10)])), offered: Object.fromEntries(C.units[0].extras.filter((x) => x.after < m.at[1] || m.offered?.includes(x.after)).map((x) => [x.id, true])), test: m.test ? { 0: { part: 3, day: 49, missed: m.test } } : {} }
+  S = wake(S, now); Object.assign(S.today, { reviews: m.review ? 1 : 0, news: (m.fresh ?? 0) * 2, light: !!m.light, parts: m.fresh ? 6 : 0, waited: m.waited ?? now.due })
   if (m.used) { S = plan(S, now, m.used); S.today.min = m.used } else if (m.plan) S = plan(S, now, m.plan)
-  if (m.left) S.left = { day: 50, what: offer(S, C, now) }
+  if (m.left) S = leave(S, now, offer(S, C, now), { min: 2 })
   return [when, offer(S, C, now)]
 })
 const next = Object.values(KIND), links = (s) => all(s).flatMap(([, to]) => (to === 'next' ? next : ['here', 'back', 'out', 'from'].includes(to) ? [] : [to])).concat(s.after ?? [])
@@ -51,11 +52,11 @@ writeFileSync(file.replace(/\.mjs$/, '.md'), `# The map
 Written by german/check/map.mjs from ${file.split(/[\\/]/).pop()}. Change that. ${M.screens.length} entries, of which ${M.screens.filter((s) => s.run).length} are the same screen with other tasks in it.
 
 ## What the main button says
-On Start and after everything you finish. One piece of code decides it, the same one as in the app ([today.js](../../../docs/german/next/today.js)), and these lines come out of it. In [days.md](days.md) ten made-up people press it for weeks.
+After everything you finish. On Start it is the same, without *Stop here*. One piece of code decides it, the same one as in the app ([today.js](../../../docs/german/next/today.js)), and these lines come out of it. In [days.md](days.md) eighteen made-up people press it for months, and every line it can say stands at the end.
 
 | When | The button | The line above it | Beside it |
 |---|---|---|---|
-${moments.map(([w, o]) => `| ${w} | ${o.enough ? `*Stop here*, and beside it **${button(o)}**` : `**${button(o)}**`} | ${/^\(/.test(o.line) ? '*from the story*' : o.line}${o.plan ? ` ${o.plan.left} of ${o.plan.of} min left.` : ''} | ${o.also ? `*The next lesson instead*: ${o.also.name}` : ''} |`).join('\n')}
+${moments.map(([w, o]) => `| ${w} | ${o.enough ? `*Stop here*, and beside it **${button(o)}**` : `**${button(o)}**`} | ${/^\(/.test(o.line) ? '*from the story*' : o.line} | ${o.also ? `*${instead(o.also)}*: ${o.also.name}` : ''} |`).join('\n')}
 
 ## When you leave in the middle
 

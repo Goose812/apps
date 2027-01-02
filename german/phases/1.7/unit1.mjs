@@ -316,27 +316,27 @@ export default {
   // The unit test, opened the day after lesson 8. Three tasks each, in sentences that no lesson has used. Two written, one heard.
   // ear: what is heard. outOf: how many answers to choose from, 0 if it's written
   test: [
-    { can: 'say hello and who you are', tasks: [
+    { can: 'say hello and who you are', name: 'hello, and who you are', tasks: [
       { do: 'A woman on the stairs says hello. Greet her and say your name.', ok: 'Guten Tag. Ich heiße … / Guten Tag. Ich bin … / Hallo! Ich heiße …' },
       { do: 'She takes you for Frau Nowak. Put her right, and say your name.', ok: 'Ich bin nicht Frau Nowak. Ich heiße …' },
       { ear: 'Guten Tag. Ich bin nicht Renate. Ich heiße Nowak.', do: 'Who is she?', ok: 'Frau Nowak', outOf: 4 }] },
-    { can: 'say where you\'re from and where you live', tasks: [
+    { can: 'say where you\'re from and where you live', name: 'where you\'re from', tasks: [
       { do: 'In Mila\'s game you are Paul: from Bonn, and living in Köln now. Say both.', ok: 'Ich komme aus Bonn. Ich wohne in Köln.' },
       { do: 'You meet a friend of Paul\'s. Ask where he\'s from. Then guess: does he live in Bonn?', ok: 'Wo kommst du her? Wohnst du in Bonn?' },
       { ear: 'Ich komme aus Bonn. Ich wohne in Köln, im ersten Stock.', do: 'Tap where he lives: two towns, three floors each.', ok: 'Köln, first floor', outOf: 6 }] },
-    { can: 'say how you are, and ask back', tasks: [
+    { can: 'say how you are, and ask back', name: 'how you are', tasks: [
       { do: 'Frau Nowak asks how you are. You\'re very tired. Tell her, and ask back.', ok: 'Ich bin sehr müde. Und Ihnen? / Ich bin sehr müde. Und Sie?', tr: 'sie' },
       { do: 'Kemal asks too. You\'re wide awake. Tell him, and ask back.', ok: 'Ich bin nicht müde. Und dir? / Ich bin nicht müde. Und du?' },
       { ear: 'Gut, danke! Ein bisschen müde. Und dir?', do: 'Pick the face: three moods, yawning or not.', ok: 'pleased, and yawning', outOf: 6 }] },
-    { can: 'say how long you\'re staying', tasks: [
+    { can: 'say how long you\'re staying', name: 'how long you\'re staying', tasks: [
       { do: 'You\'re staying for three weeks. Tell Renate.', ok: 'Ich bleibe drei Wochen.' },
       { do: 'Paul has sat down on the stairs with a suitcase. Ask how long he\'s staying in Köln.', ok: 'Wie lange bleibst du in Köln? / Wie lange bist du in Köln?' },
       { ear: 'Ich bleibe eine Woche. Nein. Zwei. Bis Sonntag.', do: 'Mark it on the calendar.', ok: 'two weeks, to the Sunday', outOf: 8 }] },
-    { can: 'find a door, or a person', tasks: [
+    { can: 'find a door, or a person', name: 'finding a door', tasks: [
       { do: 'You\'re in a café with stairs. Ask a stranger if the toilet is upstairs.', ok: 'Entschuldigung, ist die Toilette oben?' },
       { do: 'You stand on the first floor with a parcel for Frau Nowak. A stranger opens. Say sorry, and ask where she is.', ok: 'Entschuldigung, wo ist Frau Nowak?' },
       { ear: 'Unten. Die Tür links.', do: 'Open it.', ok: 'the left door downstairs', outOf: 6 }] },
-    { can: 'slow them down, and keep them in German', tasks: [
+    { can: 'slow them down, and keep them in German', name: 'slowing them down', tasks: [
       { do: 'The man at the next table talks fast, and then in English. Say you\'re learning German and want to practise.', ok: 'Ich lerne Deutsch. Ich möchte üben.' },
       { do: 'You missed it. Say so, and ask him to go slowly.', ok: 'Das habe ich nicht verstanden. Langsam, bitte.' },
       { ear: 'Nicht so schnell! Noch mal, bitte. Langsam.', do: 'You\'re the one who talked. What do you do?', ok: 'say it again, slower', outOf: 4 }] },

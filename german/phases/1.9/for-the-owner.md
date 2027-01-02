@@ -39,7 +39,7 @@ You learn 454 words to use, and 181 more to understand. That is about A1, the fi
 
 ## An ordinary day, 15 to 20 minutes
 
-1. Yesterday's sentence, from memory. Then old things, mixed into small talk. Three to five minutes, and seven on the worst days
+1. The sentence from your last lesson, from memory. Then old things, mixed into small talk. Three to five minutes, and eight on the worst days
 2. A lesson, in three parts. You can stop after any of them. It starts with something happening in the house. You hear it, find out what it means, and then it's you who has to answer
 3. One sentence to use the same evening, on somebody you know
 
