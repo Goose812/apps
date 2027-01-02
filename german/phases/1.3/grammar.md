@@ -1,6 +1,6 @@
 # Grammar, in order
 
-Written by [grammar.mjs](grammar.mjs), which also checks the 276 lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \* is a set phrase.
+Written by [grammar.mjs](grammar.mjs), which also checks the 278 lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \* is a set phrase.
 
 | Unit | What | | Example | Needs | Comes back in |
 |---|---|---|---|---|---|
@@ -9,7 +9,7 @@ Written by [grammar.mjs](grammar.mjs), which also checks the 276 lines you say i
 | 1 | bin, bist, ist | like English | *Ich bin neu. Bist du neu?* |   | 2, 3, 6, 7 |
 | 1 | nicht after bin, bist, ist | like Swedish | *Ich bin nicht müde.* | bin | 2, 3, 5 |
 | 2 | nicht last, after a verb that stands alone. Before a place | like Swedish | *Ich weiß nicht. Ich trinke nicht. Ich wohne nicht hier.* | nicht after bin; ich -e | 3, 4, 5 |
-| 2 | The names of the letters. W sounds like Swedish V, O like Swedish Å | new, small: ten names differ | *Ich buchstabiere: K, W, O.* |   | 3, 4, 8 |
+| 2 | The names of the letters. W sounds like Swedish V, O like Swedish Å | new, small: ten names differ, and the vowel in U and Q | *Ich buchstabiere: K, W, O.* |   | 3, 4, 8 |
 | 2 | The -s on a name. After s, ß, x and z only an apostrophe | like Swedish | *Das ist Renates Kaffee. Das ist Pütz' Kürbis.* |   | 3, 6 |
 | 2 | der, die, das and ein, eine | **new** | *Das ist ein Hund. Der Hund ist alt.* |   | 3, 4, 8, 9 |
 | 2 | er/sie/es -t, like English -s. Things too: der Kaffee is er, die Milch sie, das Brot es. wir/sie -en, and sind. du arbeitest, er arbeitet | like English | *Sie wohnt hier. Der Kaffee? Er ist heiß. Wir essen jetzt.* | ich -e; bin | 3, 4, 5 |
@@ -43,7 +43,7 @@ Written by [grammar.mjs](grammar.mjs), which also checks the 276 lines you say i
 | 10 | Where something goes: ins, in die, ans, auf den | **new** | *Ich stelle den Zwerg ans Tor. Er steht am Tor.* | Where something is; den |   |
 | 10 | also for "that is why", and then the verb | like Swedish | *Also machen wir zwei Gärten.* | Time first |   |
 
-## Said before it is taught
+## Said or heard whole, before it is taught
 
 Learned whole. The unit that explains it says so: "You've been saying this since March."
 
@@ -54,13 +54,13 @@ Learned whole. The unit that explains it says so: "You've been saying this since
 | 3 | Vielen Dank! · Schöne Wohnung! · Ich hätte gern … · Können wir bitte die Karte haben? · Wo muss ich raus? · zum Dom · mit der Achtzehn · Mit Karte · Das gefällt mir. · im Mai · Haben Sie das auch in Blau? · Hast du das selbst gemacht? · Bitte machen Sie den Weg frei. · Sie haben ein Paket für mich |
 | 4 | Tut mir leid! · Um wie viel Uhr? · Alles Gute zum Geburtstag! · Das ist für dich. · Was kann ich mitbringen? · Ich kann leider nicht · Da kann ich leider nicht · da kann ich · Von welchem Gleis? · am Samstag · am Freitag · haben Sie das verstanden? · allergisch gegen · ins Kino · in die Stadt · in den Garten · nach Hause · nach Köln · zehn Minuten später · am zwanzigsten Juni |
 | 5 | Gute Besserung! · jeden Tag · Das steht auf dem Zettel. · seit gestern · im Brauhaus · zu Hause · ist mein erster Tag |
-| 6 | Und bei euch? · im Garten · im Kino · in der Stadt · Ich bin nach Köln gefahren. · seit Juli · Ich bin hier geboren. · Wir waren in Köln |
+| 6 | Und bei euch? · Mir ist kalt. · im Garten · im Kino · in der Stadt · Ich bin nach Köln gefahren. · seit Juli · Ich bin hier geboren. · Wir waren in Köln |
 | 7 | von der Leiter · Mein Bein tut weh. · Was tut Ihnen weh? · Ich bin in der …straße · seit zwei Tagen · seit sieben Monaten · seit sechs Jahren · etwas gegen Halsschmerzen |
 | 8 | im dritten Stock |
 
 ## Heard before it is taught
 
-Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (304 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
+Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (308 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
 
 | Unit | Lines |
 |---|---|

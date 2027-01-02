@@ -61,14 +61,14 @@ Nearly everything lies within a quarter of the course from where the books have 
 2. ***Ich weiß nicht*** and ***Ich wohne nicht hier*** to 2. Swedish does the same, so it costs nothing. What Swedish doesn't do, *Ich gieße den Kürbis nicht*, stays in 5
 3. ***sollen*** from 5 to 7, to the doctor, where all the books have it. Five verbs in 5 instead of six
 4. **An ordinary day** is new, with a lesson in 5: *aufstehen, anfangen, frühstücken, schlafen*, and the clock again
-5. **The weather** is new, with a lesson in 6, as moment 46
+5. **The weather** is new, with a lesson in 6, as moment 46. Most of the books have it nearly last. It's what you say to neighbours and family, it needs only *ist* and *war*, and the story needs it there
 6. **Clothes,** the rest of them, in 9, with *passt mir* and *steht dir gut*
-7. **Time first** gets a whole lesson of practice in 4. It was marked as free from Swedish. Swedes who also know English get it wrong all the same, in the one small study there is
+7. **Time first** gets a whole lesson of practice in 4. It was marked as free from Swedish. Swedes who also know English get it wrong now and then all the same, in both small studies there are (20 pupils, and three adults who did in one sentence of seven)
 8. *Renates Kaffee* gets a line in 2
 
 To make room, *doch* moved from 2 to 5, *die Mutter* to 4, *mit* as a word of its own and *wieder* to 7, *das Zimmer* and *niemand* to 8, and *denken* to 9. *Das Fieber* is only understood.  *Abstimmen* and *die Liste* are only understood at first, and used in 10.
 
-**That was the last of the room.** Six lessons in a unit can have something new, and seven in 4. All of them are taken in 2, 4, 5, 6 and 7. Anything more has to replace something.
+**That was the last of the room.** Six lessons in a unit can have something new, and seven in 4. All of them are taken in 2, 4, 5, 6 and 7. Counted in words, 1, 3 and 8 are full too, and only 9 and 10 have any left. Anything more has to replace something.
 
 ## Different on purpose
 
@@ -79,6 +79,7 @@ To make room, *doch* moved from 2 to 5, *die Mutter* to 4, *mit* as a word of it
 | The way to places already in 3, without *zum* and *zur* | You need it on your second day. Learned whole |
 | A flat only in 8 | First a guest, then a tenant |
 | *Sie* explained in 3, heard from 1 | Friends and family come first |
+| *Warten Sie!* already in 3 | The same form as *Sie warten*, turned round, and strangers say it to you there. N and L do the same |
 | *ihr* in 4 | You come alone |
 | *ins, auf den* last, and apart from *im, auf dem* | One half at a time. You say *ins Kino, in die Stadt* whole from 4, and 10 explains them. That leaves little time to repeat it, so the test for the level and the first unit of A2 bring it back |
 | No *würde* | Three of the six have it, nearly last, and the exam wants *ich würde gern*. *Ich möchte* and *ich hätte gern* do the job until A2 |

@@ -59,7 +59,7 @@ In unit 1 you hear the phrases for a guest (the gift, the shoes, the free seat).
 | 29 | Finding a time (*du*) | Hast du am **Freitag** Zeit? · Um sieben? | Ja, da kann ich. · Um wie viel Uhr?\* · Da kann ich leider nicht.\* · Geht auch Samstag? |
 | 30 | Running late (*du*, written too) | Wo bist du? · Kein Problem! | Ich komme zehn Minuten später. · Tut mir leid!\* · Ich bin gleich da. |
 | 31 | Coming along (*du*, *ihr*) | Wir gehen noch was trinken. **Kommst du mit**? | Ja, ich komme mit. · Wo geht ihr hin? · Heute nicht, ich bin müde. |
-| 32 | What you like (*du*) | Was machst du **gern**? · Magst du Fußball? | Ich höre gern Musik. · Ja, sehr. · Nicht so. · Und du? |
+| 32 | What you like (*du*) | Was machst du **gern**? · Magst du Fußball? · Wann stehst du auf? | Ich höre gern Musik. · Ja, sehr. · Nicht so. · Ich stehe um sieben auf. · Ich fange um neun an. · Und du? |
 | 33 | A birthday (*du*) | Oh, danke! · Das ist ja lieb! | Alles Gute zum Geburtstag!\* · Das ist für dich.\* |
 | 34 | The weekend (*du*) | Was hast du am **Wochenende** gemacht? · Wie war's? | Ich habe gearbeitet. · Ich war zu Hause. · Wir waren in Köln. · Schön! · Und du? |
 | 35 | Someone isn't well (*du*) | Ich bin **krank**. · Ich habe Kopfschmerzen. | Was hast du denn? · Gute Besserung!\* · Brauchst du was? |

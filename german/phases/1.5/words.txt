@@ -556,7 +556,7 @@ die Schmerzen ;  ; smärtor ; pain ; s
 etwas gegen … ;  ; något mot … ; something for … ; p
 die Tablette, die Tabletten ;  ; tablett ; pill ; bk
 Halsschmerzen ;  ; ont i halsen ; a sore throat ; sk
-sollen ; soll, sollst, soll ; ska (för att någon har sagt det) ; be supposed to, have been told to ; s
+sollen ; soll, sollst, soll ; ska (för att någon har sagt det) ; be supposed to, have been told to ; sf ; ska, for your own plans (Ich fahre morgen)
 die Apotheke, die Apotheken ;  ; apotek ; pharmacy ; s
 hatschi ;  ; atjo ; atchoo ; k
 der Hals, die Hälse ;  ; hals ; throat, neck ; sk

@@ -23,3 +23,15 @@ The comparison is in [courses.md](../1.3/courses.md). What the reviewers find go
 **Wishes**
 - Story: the message to Derya that you never send is about the weather, and in 8 she reads it aloud: **yes**
 - German: a listening game with letters that fool Swedes (*W/V, O/U, E/I, J/Y, Ü/Y*): **yes**, as practice in 2, and it can come back with other pairs
+
+## Round 2: all three APPROVE
+
+What was left was small, and all of it is in:
+- The order of the lessons in 5, with the ordinary day in it and the note as a lesson with nothing new. *Nicht* in 2 is one remark, so 2 still has six lessons
+- *Genau. Viertel vor.* could be 3.45 or 4.45 → *Genau. Nein: um Viertel vor vier.*
+- *Ich bin heiß* means something else → *Mir ist kalt*, whole, in 6 and again in 9
+- The reasons for *Warten Sie!* in 3 and the weather in 6, both studies of Swedes, and which units are full, in courses.md
+- The jacket was ruined by the hedge. The message you never send is *Heute ist es sehr heiß*. *Das weiß niemand* stays Renate's in 6, and Derya gets a line of her own
+- **Wish**, story: on the first night, when the ticket arrives, Renate says something that isn't about it: **yes**. *Das Passwort funktioniert*
+
+**Approved 2027-01-02.** What they still worry about: units 1 to 8 are full, so a lesson that turns out too hard has nowhere to spread to. *Ins* and *auf den* come last, and depend on A2 to bring them back. And unit 2 is a lot after an easy unit 1. Only somebody doing it can tell.

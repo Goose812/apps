@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** the last reviews of 2.6 (every kind of task, which also finishes 2.2), 2.7 (the doorbells) and 2.5 (the voices). What was found is in the log.md of each. Then 2.8, the whole of phase 2 on a phone, and phase 3. Approved: phase 1, 2.1, 2.3, 2.4.
+- **Working on:** 1.10 (our order beside six real courses, added after the owner asked), 2.8 (the whole of phase 2 on a phone) and 2.5 (the voices: Renate's new tries are made in GitHub Actions, run 53285158022; then the samples, the page and a second review). Approved or let through: phase 1, 2.1 to 2.4, 2.6, 2.7. After that phase 3.
 - **Where things are:** what comes next in the app is decided by next/today.js, tried by check/today.mjs. The look is next/look.css. The game is next/bells.js (rules, answers) and next/game.js (screens), tried by check/bells.mjs. Drawings are code in german/draw/: pictures.mjs for the lesson, bells.mjs for the game, voices.mjs writes the page with the voices. Lesson 1 is phases/1.8/lesson1.mjs, and the sentences outside it phases/2.2/more.mjs; check/build.mjs puts both into the app.
 - **After a change in lesson 1 or judge.js:** check/judge.mjs, lesson.mjs, text.mjs and page.mjs, each with the lesson file after it, and build.mjs.
 - **Pictures for the reviewers:** review/kinds.mjs (every task in every state), review/next.mjs (a walk through it all), review/game.mjs (the game). review/tap.mjs is for the reviewers themselves.

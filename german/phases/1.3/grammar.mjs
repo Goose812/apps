@@ -49,7 +49,7 @@ const WHOLE = {
   3: ['Vielen Dank!', 'Schöne Wohnung!', 'Ich hätte gern …', 'Können wir bitte die Karte haben?', 'Wo muss ich raus?', 'zum Dom', 'mit der Achtzehn', 'Mit Karte', 'Das gefällt mir.', 'im Mai', 'Haben Sie das auch in Blau?', 'Hast du das selbst gemacht?', 'Bitte machen Sie den Weg frei.', 'Sie haben ein Paket für mich'],
   4: ['Tut mir leid!', 'Um wie viel Uhr?', 'Alles Gute zum Geburtstag!', 'Das ist für dich.', 'Was kann ich mitbringen?', 'Ich kann leider nicht', 'Da kann ich leider nicht', 'da kann ich', 'Von welchem Gleis?', 'am Samstag', 'am Freitag', 'haben Sie das verstanden?', 'allergisch gegen', 'ins Kino', 'in die Stadt', 'in den Garten', 'nach Hause', 'nach Köln', 'zehn Minuten später', 'am zwanzigsten Juni'],
   5: ['Gute Besserung!', 'jeden Tag', 'Das steht auf dem Zettel.', 'seit gestern', 'im Brauhaus', 'zu Hause', 'ist mein erster Tag'],
-  6: ['Und bei euch?', 'im Garten', 'im Kino', 'in der Stadt', 'Ich bin nach Köln gefahren.', 'seit Juli', 'Ich bin hier geboren.', 'Wir waren in Köln'],
+  6: ['Und bei euch?', 'Mir ist kalt.', 'im Garten', 'im Kino', 'in der Stadt', 'Ich bin nach Köln gefahren.', 'seit Juli', 'Ich bin hier geboren.', 'Wir waren in Köln'],
   7: ['von der Leiter', 'Mein Bein tut weh.', 'Was tut Ihnen weh?', 'Ich bin in der …straße', 'seit zwei Tagen', 'seit sieben Monaten', 'seit sechs Jahren', 'etwas gegen Halsschmerzen'],
   8: ['im dritten Stock'],
 }
@@ -140,7 +140,7 @@ for (const part of here('units.md').split('\n## ').slice(1)) {
 }
 for (const [u, s] of heard) if (!Object.entries(WHOLE).some(([n, l]) => +n <= u && l.includes(s)) && !/\b(the|you|met|has|her kitchen)\b/i.test(s) && !/Renate's/.test(s) && !read.some((r) => r.includes(flat(s)) || flat(s).includes(r)) && check(u, s).length && !early.some((e) => e[1] === s)) early.push([u, s, check(u, s)])
 early.sort((a, b) => a[0] - b[0])
-const L = { sv: 'like Swedish', 'sv-hard': 'like Swedish, but English gets in the way', half: 'half like Swedish, with a trap', 'new-letters': 'new, small: ten names differ', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
+const L = { sv: 'like Swedish', 'sv-hard': 'like Swedish, but English gets in the way', half: 'half like Swedish, with a trap', 'new-letters': 'new, small: ten names differ, and the vowel in U and Q', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
 writeFileSync(new URL('grammar.md', import.meta.url), `# Grammar, in order
 
 Written by [grammar.mjs](grammar.mjs), which also checks the ${tested} lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \\* is a set phrase.
@@ -149,7 +149,7 @@ Written by [grammar.mjs](grammar.mjs), which also checks the ${tested} lines you
 |---|---|---|---|---|---|
 ${P.map(([u, , n, l, ex, needs, back]) => `| ${u} | ${n} | ${L[l]} | *${ex.replaceAll('*', '\\*')}* | ${needs.map((x) => P[at[x].i][2].split(/[:,]/)[0]).join('; ') || ' '} | ${back.join(', ') || ' '} |`).join('\n')}
 
-## Said before it is taught
+## Said or heard whole, before it is taught
 
 Learned whole. The unit that explains it says so: "You've been saying this since March."
 

@@ -4,7 +4,7 @@
 2 | null | Renate > you, calling out the password: Vier, null, null, drei. – You: Null, null?
 3 | kaufen | You > the man in the shop: Ich kaufe nur den Besen.
 3 | suchen | You > the man in the shop: Ich suche einen Besen.
-3 | der Käse | You > the baker: Und Käse, bitte.
+3 | der Käse | You > the baker, pointing: Ist das Käse? – The baker: Ja, klar. Ein Brötchen mit Käse?
 3 | rot | You > the man with the boots: Haben Sie die auch in Rot?
 4 | spät | You > Kemal, a message from the platform: Der Zug kommt zu spät. Vierzig Minuten!
 4 | die Eltern | Derya > you, on the tram: Wo wohnen deine Eltern?
@@ -29,7 +29,7 @@
 6 | kaputt | Renate: Unser Haus war kaputt.
 6 | damals | Renate > you: Damals war hier noch kein Baum.
 6 | leben | Mila > you, the weekend before: Wie lange leben Bäume?
-8 | niemand | Renate: Das weiß niemand.
+8 | niemand | Derya > you, at the fence, where the second gate could go: Da steht niemand. – You: Doch. Der Zwerg.
 6 | versprochen | Renate > you: Du sagst nichts. – You: Versprochen.
 6 | geschrieben | Mila > you: Hast du Derya geschrieben? – You: Noch nicht.
 6 | schlecht | Mila > you, about the film: Der war schlecht. Aber lang.
@@ -73,7 +73,7 @@
 9 | das Hemd | Renate > Kemal, before the festival: Das Hemd ist sauber. Lass es so.
 9 | passen | You > Renate, in her old jacket from the tram: Sie passt mir. – Renate: Die passt allen. Typisch Bahn.
 9 | Das steht dir gut. | You > Mila, in a hat made of a pumpkin leaf: Das steht dir gut.
-5 | aufstehen | You > Kemal, the evening before: Dann muss ich um vier aufstehen! – Kemal: Genau. Viertel vor.
+5 | aufstehen | You > Kemal, the evening before: Dann muss ich um vier aufstehen! – Kemal: Genau. Nein: um Viertel vor vier.
 5 | frühstücken | You > Kemal, at the brewery: Wann frühstücken wir? – Kemal: Um neun.
 5 | schlafen | You > Kemal: Und wann schläfst du? – Kemal: Im Winter.
 5 | anfangen | Kemal > you, the evening before your day at the brewery: Wir fangen um fünf an.

@@ -754,7 +754,7 @@ Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Perso
 | *etwas gegen …* |  | något mot … | something for … |  |
 | die Tablette, die Tabletten (recognise) |  | tablett | pill | both |
 | Halsschmerzen (recognise) |  | ont i halsen | a sore throat | sv |
-| sollen | soll, sollst, soll | ska (för att någon har sagt det) | be supposed to, have been told to | sv |
+| sollen | soll, sollst, soll | ska (för att någon har sagt det) | be supposed to, have been told to | sv, **trap**: ska, for your own plans (Ich fahre morgen) |
 | die Apotheke, die Apotheken |  | apotek | pharmacy | sv |
 | hatschi (recognise) |  | atjo | atchoo |  |
 | der Hals, die Hälse (recognise) |  | hals | throat, neck | sv |

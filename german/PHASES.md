@@ -131,7 +131,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German, teaching, learner, story, games, words, look.
 
 ### 1.10 The order beside real courses
-*Added 2027-01-02, after the owner asked whether the order rests on real course books.*
+*Added and approved 2027-01-02, after the owner asked whether the order rests on real course books: [the comparison](phases/1.3/courses.md).*
 
 **Makes:** [a comparison](phases/1.3/courses.md) with six courses and the official exam, and the changes it leads to, in the units, the grammar, the moments and the words.
 **Done when:** every difference from most of the courses is either gone or has a reason. The scripts of 1.3 and 1.5 find nothing. No unit got fuller than its limit.
