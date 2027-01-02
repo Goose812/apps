@@ -134,7 +134,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Makes:** two pages for the owner: the story without its secrets, the ten units, a day in the course, and lesson 1 to read.
 **Done when:** everyone from 1.1–1.8 has read all of it in one go and approves. Changes in later steps have been carried back to the earlier ones. The German speaker has been asked to read the sentences from 1.1 and lesson 1; if nobody has, the report says so.
 **Reviewers:** German, teaching, learner, story, words, facts.
-**The owner says yes**, and does lesson 1 as a plain page to read and write in. The day after, they write down what they remember. Fewer than 5 of the 8 words, and it's back to 1.4.
+**The owner says yes**, and does lesson 1 as a plain page to read and write in. The day after, they write down what they remember. Half or less of what was new to them, and it's back to 1.4.
 
 ---
 

@@ -53,7 +53,7 @@ Brewer. Lives on the first floor with his daughter. Garden 21, across the path. 
 7. Dafür gibt es ein Formular. Für das Formular gibt es auch ein Formular.
 8. Probier mal. Und sei ehrlich. Nein, doch nicht.
 9. Auf dem Papier ist das ganz einfach.
-10. Eigentlich sind es 400 Quadratmeter. Eigentlich.
+10. Das sind genau zwanzig Stühle. Ungefähr.
 
 ## Mila Kaya, 8, soon 9
 Kemal's daughter. Has decided to teach you German, since somebody has to.

@@ -20,7 +20,7 @@ export default {
       main: ['Go on: …, … min', 'next'], taps: [['Stop here', 'start'], ['Hear it', 'here', 'The sentence for tonight']] },
     { id: 'review', name: 'Review', run: true, for: 'So that it stays.', shows: 'Yesterday\'s sentence first. Then somebody says something, and you answer.', alone: 'It comes before the lesson by itself. It has its own count, so that you see how little it is.', main: ['Check', 'here'],
       taps: [['Show me', 'here'], ['Can\'t listen now', 'here'], ['The cross', 'start']], after: 'done' },
-    { id: 'test', name: 'Test', run: true, for: 'To see what you can do now.', shows: 'Eighteen tasks. No hints. At the end six lines: *You can …*, or *Practise …, 5 min*. Nothing is locked.', alone: 'A lesson helps you, and a test doesn\'t. You have to know which one you\'re in.', main: ['Check', 'here'],
+    { id: 'test', name: 'Test', run: true, for: 'To see what you can do now.', shows: 'Eighteen tasks. After a first mistake you hear where it is, and it counts all the same, unless it was only spelling. At the end six lines: *You can …*, or *Practise …, 5 min*. Nothing is locked.', alone: 'A lesson helps you, and a test doesn\'t. You have to know which one you\'re in.', main: ['Check', 'here'],
       taps: [['I don\'t know', 'here'], ['Practise …, 5 min', 'practice', 'At the end'], ['The cross', 'start']], after: 'done' },
     { id: 'practice', name: 'Practice', run: true, for: 'Five minutes on one thing.', shows: 'The rule, then seven or eight tasks on it in sentences you haven\'t met.', alone: 'A lesson has something new in it, and this has nothing.', main: ['Check', 'here'],
       taps: [['Show me', 'here'], ['The cross', 'back']], after: 'done' },
@@ -47,8 +47,8 @@ export default {
   ],
   // Five days, tap by tap. What is said after a colon is only for the reader
   days: [
-    ['The very first, on Android', ['Go on', 'lesson: the whole first lesson'], ['Go on', 'done'], ['Stop here', 'start']],
-    ['The very first, on an iPhone', ['Go on', 'install'], ['I\'ll do it here instead', 'start: or you open it from the home screen, and come straight here'], ['Go on', 'lesson']],
+    ['The very first, on Android', ['Begin', 'lesson: the whole first lesson'], ['Go on', 'done'], ['Stop here', 'start']],
+    ['The very first, on an iPhone', ['Begin', 'install'], ['I\'ll do it here instead', 'start: or you open it from the home screen, and come straight here'], ['Begin', 'lesson']],
     ['Day 2', ['Go on', 'review: the sentence from yesterday and eleven more'], ['Go on', 'lesson: the second one'], ['Stop here', 'start']],
     ['Day 20, ten minutes on the bus', ['Go on', 'review'], ['Go on', 'lesson: part 1'], ['The cross', 'start: in the middle of part 2. Tomorrow it goes on there']],
     ['A Sunday with an hour', ['I have … minutes', 'minutes'], ['60', 'here'], ['Go on', 'review'], ['Go on', 'lesson'], ['Go on', 'listen'], ['Go on', 'lesson'], ['Go on', 'done'], ['Stop here', 'start']],
@@ -58,14 +58,14 @@ export default {
   ],
   // What the main button on Start and after a part says. The first one that fits
   next: [
-    ['iPhone, in the browser, nothing done yet', 'install', 'Begin: The third floor, 13 min', 'Your great-aunt Lotte has died and left a mess.'],
-    ['Nothing done yet', 'lesson', 'Begin: The third floor, 13 min', 'Your great-aunt Lotte has died and left a mess.'],
-    ['You left in the middle of something', 'lesson', 'Go on: Not tired, part 2, 4 min', 'Kemal has just said that he isn\'t tired.'],
+    ['iPhone, in the browser, nothing done yet', 'install', 'Begin: The third floor, part 1 of 3, 5 min', 'Your great-aunt Lotte has died and left a mess.'],
+    ['Nothing done yet', 'lesson', 'Begin: The third floor, part 1 of 3, 5 min', 'Your great-aunt Lotte has died and left a mess.'],
+    ['You left in the middle of something', 'lesson', 'Go on: Not tired, part 2 of 3, 4 min', 'Kemal has just said that he isn\'t tired.'],
     ['Two weeks or more since the last time', 'review', 'Go on: 15 things you knew, 4 min', 'Last time Renate looked at the calendar. She still has it.'],
     ['The first time today, and something is due', 'review', 'Go on: yesterday\'s sentence and 11 more, 4 min', 'Yesterday Kemal fell asleep at the table.'],
-    ['The review is done, or nothing was due. The unit has a lesson left', 'lesson', 'Go on: English costs, 13 min', 'Paul is at the door again.'],
+    ['The review is done, or nothing was due. The unit has a lesson left', 'lesson', 'Go on: English costs, part 1 of 3, 5 min', 'Paul is at the door again.'],
     ['All lessons in the unit are done, and it is a new day', 'test', 'Go on: what can you do now? 8 min', 'Komm rein! is done. It was March.'],
-    ['The test is done', 'lesson', 'Go on: the first night, 13 min', 'The light goes out on the stairs, and you don\'t know where your towel is.'],
+    ['The test is done', 'lesson', 'Go on: the first night, part 1 of 3, 5 min', 'The light goes out on the stairs, and you don\'t know where your towel is.'],
     ['Two lessons with new words today already', 'listen', 'Go on: the kitchen without you, 2 min', 'New words are best tomorrow. This has none.'],
   ],
   // What is saved when you leave, and what the main button does then

@@ -4,7 +4,7 @@ Nothing waits for these. Take one, or none. Say what you think in a few words, o
 
 | | What | How | What I'd like to know | Went on with |
 |---|---|---|---|---|
-| 6 | **Lesson 1**, as a grey trial without pictures | [On your phone](https://gooseisloo.se/apps/german/next/), 13 minutes. The voice is the phone's own | Where did you get stuck or bored? The day after, before you look: write down the German you remember | As it is. Fewer than five of the eight new things remembered, and lessons get built in another way |
+| 6 | **Lesson 1**, as a grey trial without pictures | [On your phone](https://gooseisloo.se/apps/german/next/), 13 minutes. The voice is the phone's own | Where did you get stuck or bored? Open it again the day after: it has an empty box for the German you remember | As it is. If you remember half or less of what was new to you, lessons get built in another way |
 | 5 | The whole course on two pages | [Read](phases/1.9/for-the-owner.md), no secrets in it | Is this a course you'd start? What is missing? | As it is |
 | 4 | The people | [Who they are and how they talk](phases/1.2/people.md), no secrets in it | Would you want to sit at a table with them? Who annoys you? | As they are |
 | 1 | Which story | [Three to choose from](phases/1.2/directions.md), five minutes | Does the garden sound like something you'd come back to? | The garden |

@@ -7,14 +7,14 @@ On Start and after everything you finish. The first line that fits.
 
 | When | It leads to | The button | The line above it |
 |---|---|---|---|
-| iPhone, in the browser, nothing done yet | Put it on your home screen | **Begin: The third floor, 13 min** | Your great-aunt Lotte has died and left a mess. |
-| Nothing done yet | Lesson | **Begin: The third floor, 13 min** | Your great-aunt Lotte has died and left a mess. |
-| You left in the middle of something | Lesson | **Go on: Not tired, part 2, 4 min** | Kemal has just said that he isn't tired. |
+| iPhone, in the browser, nothing done yet | Put it on your home screen | **Begin: The third floor, part 1 of 3, 5 min** | Your great-aunt Lotte has died and left a mess. |
+| Nothing done yet | Lesson | **Begin: The third floor, part 1 of 3, 5 min** | Your great-aunt Lotte has died and left a mess. |
+| You left in the middle of something | Lesson | **Go on: Not tired, part 2 of 3, 4 min** | Kemal has just said that he isn't tired. |
 | Two weeks or more since the last time | Review | **Go on: 15 things you knew, 4 min** | Last time Renate looked at the calendar. She still has it. |
 | The first time today, and something is due | Review | **Go on: yesterday's sentence and 11 more, 4 min** | Yesterday Kemal fell asleep at the table. |
-| The review is done, or nothing was due. The unit has a lesson left | Lesson | **Go on: English costs, 13 min** | Paul is at the door again. |
+| The review is done, or nothing was due. The unit has a lesson left | Lesson | **Go on: English costs, part 1 of 3, 5 min** | Paul is at the door again. |
 | All lessons in the unit are done, and it is a new day | Test | **Go on: what can you do now? 8 min** | Komm rein! is done. It was March. |
-| The test is done | Lesson | **Go on: the first night, 13 min** | The light goes out on the stairs, and you don't know where your towel is. |
+| The test is done | Lesson | **Go on: the first night, part 1 of 3, 5 min** | The light goes out on the stairs, and you don't know where your towel is. |
 | Two lessons with new words today already | Listen | **Go on: the kitchen without you, 2 min** | New words are best tomorrow. This has none. |
 
 ## When you leave in the middle
@@ -31,8 +31,8 @@ On Start and after everything you finish. The first line that fits.
 | A new version of the app | The same | The lesson you're in stays as it was until you're done with it |
 
 ## Some days, tap by tap
-- **The very first, on Android:** *Go on* → Lesson (the whole first lesson), *Go on* → The end of a part, a lesson or anything else, *Stop here* → Start
-- **The very first, on an iPhone:** *Go on* → Put it on your home screen, *I'll do it here instead* → Start (or you open it from the home screen, and come straight here), *Go on* → Lesson
+- **The very first, on Android:** *Begin* → Lesson (the whole first lesson), *Go on* → The end of a part, a lesson or anything else, *Stop here* → Start
+- **The very first, on an iPhone:** *Begin* → Put it on your home screen, *I'll do it here instead* → Start (or you open it from the home screen, and come straight here), *Begin* → Lesson
 - **Day 2:** *Go on* → Review (the sentence from yesterday and eleven more), *Go on* → Lesson (the second one), *Stop here* → Start
 - **Day 20, ten minutes on the bus:** *Go on* → Review, *Go on* → Lesson (part 1), *The cross* → Start (in the middle of part 2. Tomorrow it goes on there)
 - **A Sunday with an hour:** *I have … minutes* → I have … minutes, *60*, *Go on* → Review, *Go on* → Lesson, *Go on* → Listen, *Go on* → Lesson, *Go on* → The end of a part, a lesson or anything else, *Stop here* → Start
@@ -119,7 +119,7 @@ On Start and after everything you finish. The first line that fits.
 
 ### Test  
 **For** To see what you can do now.  
-**Shows** Eighteen tasks. No hints. At the end six lines: *You can …*, or *Practise …, 5 min*. Nothing is locked.  
+**Shows** Eighteen tasks. After a first mistake you hear where it is, and it counts all the same, unless it was only spelling. At the end six lines: *You can …*, or *Practise …, 5 min*. Nothing is locked.  
 **Why it isn't part of another** A lesson helps you, and a test doesn't. You have to know which one you're in.  
 **Main button** *Check* → stays here  
 **Also** *I don't know* → stays here · *Practise …, 5 min* → Practice (At the end) · *The cross* → Start  

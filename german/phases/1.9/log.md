@@ -41,3 +41,29 @@ Six reviewers read the files in one go. The plan holds, they say. What they foun
 - Each ability in the unit test names its moment from 1.1: **yes**, 4.2
 - The last screen says what the next lesson starts with: **yes**, 2.3
 - A lesson's conversations as sound only: already granted in 1.8, *Hear it all again, 2 min*
+
+## Round 2. Learner, story, words: APPROVE. German, teaching: CHANGES
+
+| | Who | What | Done |
+|---|---|---|---|
+| 24 | Teaching | *Ich bist Robin. Bist du neu?* got *Right. This time …*. So the one mistake the lesson is about was let through when something right stood beside it. It was so before round 1 too | *ich* and *du* are looked at first, sentence by sentence, in every task, and nothing kind is said before that. The script puts six such mistakes before and after every answer that gets a kind reply |
+| 25 | Teaching | The reply blamed the wrong sentence when there were two | The word beside the wrong one decides: *Ich is right. Look at the word beside it.* The second time: *You wrote ich bist. With ich it's bin.* |
+| 26 | Teaching | *Und du bist?* was called wrong, with an untrue reason | Right. People ask like that too |
+| 27 | German | The app asked for what was already there, when *klar, gut, Entschuldigung* or a name stood beside it | Fixed, and the script tries six such words before and after every answer |
+| 28 | German | *Ich bin neu hier* beside a right answer. *Gern!*, *Herein!*, *Bitte nicht!* in 3.5. *Komm rein!* in 3.4. *Ich heiße Renate* | All right |
+| 29 | German | The generous judge took *Ich bin bitte Robin* and *Ich nein bin Robin* | *Bitte* counts at both ends and beside *komm, rein, ja, nein, danke*. Nothing stands between *ich* and *bin* |
+| 30 | Words | *Right* was said about *Danke nicht* | *The rest is right. This time without nicht.* |
+| 31 | Learner, words | *Robin bin ich*, *Hallo Mila* before you know, *Hallo, Hund!*, *Vie bitter*, *Guden Tak* | A reply each |
+| 32 | Learner, words | The owner couldn't count what they remembered | The trial opens with an empty box the day after, and then shows the eight things. The same measure in all three files |
+| 33 | Learner | With ten minutes a day it's eight months, not five or six | Said so |
+| 34 | Learner | The page didn't say that you need sound, or that the app sometimes can't judge | It does |
+| 35 | Story | Where the parcel ends up, Kemal's hall, the order of lessons 6 and 7, Mila's four weeks, moment 3 in unit 10, a clue on the page about the people | All in |
+| 36 | Words | *Go on: part 2* says a number | *Go on: in the kitchen, 5 min* |
+
+**Not changed:** you know that the man is Kemal before you ask him (learner, a matter of taste). Everybody asks that at a door, and he isn't sure himself.
+
+**Wishes**
+- A day 2 in the trial, with an empty box: **yes**, done
+- The eight new things, to open the day after: **yes**, the same place
+- When a free answer has the wrong *bin* but does what was asked, the person reacts first, and then the app points at the verb: **yes**, in 2.6. It needs the pictures
+- The script tries German words nobody listed: **yes**, done

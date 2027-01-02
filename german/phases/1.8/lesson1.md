@@ -115,6 +115,7 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 - good day / hello / good afternoon / good tag / hello renate → That's English. What was the first thing Paul said?
 - guten → Right so far. One more word.
 - gute tag / gut tag / guter tag / gutes tag → *Tag* is right. Listen to the end of the first word.
+- guden tak / guden tag / guden dag → Those are the two words. Look at the letter in the middle of the first one, and at both ends of the second.
 - guten dag / guten dak / gutten dag → The first word is right. The second starts with a harder sound.
 - guten nacht / gute nacht → That's for bedtime. It's two in the afternoon.
 - Then: She goes on looking.
@@ -205,7 +206,7 @@ New: *Komm rein!* Come in! Swedish *kom in* · *Danke* Thanks. Swedish *tack*
 
 - Right: *Danke* / *Danke, Renate*
 - Right too, with German you haven't had: *Danke, danke*
-- nein danke / nein danke renate → That says you don't want to come in. This time only thank her.
+- nein danke / nein danke renate / danke nein / danke nein danke / danke renate nein → That says you don't want to come in. This time only thank her.
 - tanke → Listen to the first letter. It is softer.
 - tack / tack så mycket → That's Swedish. In German it starts with *D*.
 - thanks / thank you → That's English. The German word is a relative, and starts with *D*.
@@ -242,7 +243,7 @@ Explained under it: *Nächster Halt Küche* Next stop, kitchen · *bitte alle au
 - va / vad / ursäkta / förlåt / vad sa du / vad säger du / va sa du / jag förstår inte → That's Swedish. Think of Renate at the door. What did she say to Paul?
 - sorry / what / pardon / excuse me / what did you say / i don't understand → They'll understand that. Now in German: what did she say to Paul?
 - vi bitte / vie bitte → That's how it sounds. The first letter is written another way.
-- vi bitter / vi bitta → Look at the first letter, and at the end of the second word.
+- vi bitter / vi bitta / vie bitter / vi biter / vi bite / vie biter / vie bite / wi biter / wi bitter → Look at the first letter, and at the end of the second word.
 - bitte wie → Both words are right. Swap them.
 - wie bitter / wie bite / wie bitt / wie biete → The first word is right. Look at the second one.
 - wer bitte / wo bitte / we bitte → The second word is right. Listen to the first one again.
@@ -325,6 +326,7 @@ Tiles: Ja · ich · bin · bist · neu · du
 
 - Right: *Bist du neu?* / *Und du? Bist du neu?*
 - Right too, with German you haven't had: *Bist du auch neu?* / *Und bist du neu?* / *Ich bin neu. Bist du auch neu?* / *Ich bin neu. Bist du neu?* / *Und du? Bist du auch neu?* / *Bist du neu hier?* / *Bist du hier neu?* / *Bist du auch neu hier?* / *Ich bin neu. Und du? Bist du neu?* / *Ich bin neu. Und du? Bist du auch neu?*
+- … hallo mila … / … neu mila … → Right, if that's Mila. You don't know yet. This time without a name.
 - wer bist du / und wer bist du / wie heißt du → Right. This time ask if they're new.
 - und du / ich bin neu und du / ja ich bin neu und du → Right. This time the whole question.
 - bist du ein hund / bist du hund → *Ja!* and a giggle. This time ask if they're new.
@@ -390,6 +392,8 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu
 - Right too, with German you haven't had: *Nein! Ich bin <name>. Und du?* / *Ich bin <name>. Ich bin neu. Und du?* / *Ich bin neu. Ich bin <name>. Und du?* / *Ich bin <name>. Ich bin ein Hund. Und du?* / *Ich bin ein Hund. Ich bin <name>. Und du?* / *Ich bin der <name>. Und du?* / *Ich bin die <name>. Und du?*
 - ich bin ein hund und du / ich bin neu und du / hallo ich bin ein hund und du / hallo ich bin neu und du → Right. This time with your name.
 - ich bin <name> / hallo ich bin <name> / guten tag ich bin <name> → Right. This time ask back too.
+- … hallo mila … / … guten tag mila … → Right, if that's Mila. You don't know yet. This time without a name.
+- … und du bist … → Right. People ask like that too. This time with only two words.
 - und du → Right. This time say who you are first.
 - und du ich bin <name> → Right. This time say who you are first, and then ask.
 - … wer bist du … / … wie heißt du … / … wie heisst du … → Right. This time ask with the two words the table used.
@@ -508,11 +512,12 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 **→ Say you didn't catch it. Then decide.**
 
 - Right: *Wie bitte? Komm rein!* / *Wie bitte? Komm rein, Kemal!* / *Wie bitte? Komm rein, Mila!* / *Wie bitte, Kemal? Komm rein!* / *Wie bitte? Nein!* / *Wie bitte? Nein, danke!* / *Wie bitte? Nein, Kemal!* / *Wie bitte? Nein, Mila!* / *Wie bitte? Nein! Du bist Mila!*
-- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Hallo! Ja!* / *Wie bitte? Nein! Komm rein!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!*
+- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Hallo! Ja!* / *Wie bitte? Gern!* / *Wie bitte? Gerne!* / *Wie bitte? Klar!* / *Wie bitte? Herein!* / *Wie bitte? Bitte nicht!* / *Wie bitte? Nein, bitte nicht!* / *Wie bitte? Komm rein, Hund!* / *Wie bitte? Nein! Komm rein!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!*
 - wie bitte du bist mila / wie bitte bist du mila / wie bitte du bist kemal / wie bitte bist du kemal → Right. She giggles. This time also say if she may come in.
 - du bist mila / bist du mila / bist du kemal / du bist kemal / du bist mila komm rein → Right. She giggles. This time say first that you didn't catch it.
 - wie bitte / wie bitte ah / wie bitte bist du neu → Right. This time also say if she may come in.
-- komm rein / nein / nein danke / nein du bist mila → Right. This time say first that you didn't catch it.
+- … komm nicht rein … → Right, she may not come in. This time say it with *nein*.
+- komm rein / nein / nein danke / nein du bist mila / ja / ja gern / ja gerne / gern / gerne / klar / herein → Right. This time say first that you didn't catch it.
 - bist du neu / bist du neu komm rein / hallo bist du neu → Right. You did ask that. But she mumbled. What do you say when you didn't catch it?
 - was komm rein / bitte komm rein → Right. This time start with the two words Renate used.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
@@ -558,7 +563,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 - Right: *Komm rein, Paul!* / *Paul, komm rein!* / *Guten Tag, Paul. Komm rein!* / *Hallo Paul! Komm rein!*
 - If they had said *Guten Tag. Ich bin … Mila.*, right would be *Komm rein, Mila!*
-- Right too, with German you haven't had: *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!*
+- Right too, with German you haven't had: *Bist du Paul? Komm rein!* / *Du bist Paul. Komm rein!* / *Ah, du bist Paul! Komm rein!* / *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!*
 - komm rein / guten tag komm rein / ja komm rein / bitte komm rein → Right. This time with the name.
 - nein du bist kemal / du bist kemal / bist du kemal / nein kemal / nein bist du kemal / hallo kemal → Right. He knows it too. This time play along, with the name he says.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
@@ -612,6 +617,7 @@ Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila
 - … komm herein … / … komm hinein … → Right. It means the same. This time the shorter word.
 - … kommen sie rein … / … kommen sie herein … → Right, to somebody you don't know. This time the way Renate said it to you.
 - hallo / hallo renate / hallo frau schäfer → Right. This time the way Paul said it.
+- … guten morgen … / … guten abend … → Right at another time of day. It's afternoon.
 - (where you talk about the other one) du neu / du auch neu / … tag du neu … / … hallo du neu … / … kemal du neu … / … paul du neu … → A word is missing. It goes first when you ask.
 - dank / danka / danki / danker / dankt / danken → Look at the end of the word.
 - … hello … / … hallå … / … hej … / … hejsan … → The greeting isn't German yet. You know two that fit.
@@ -621,6 +627,7 @@ Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila
 - (where you talk about yourself) … du bin … / … bin du … / … bist ich … / … du bist <name> … / … du bist neu … / … du bist ein hund … / … du bist auch neu … → Me or you? This is about you. So who goes first?
 - (where you talk about yourself) … ich ben … / … ich been … / … ich binn … / … ich bien … / … ich biin … / … ich bn … / … ich bi … / … ich bim … / … ich bis … / … ich är … / … ich am … / … ich is … / … ich ist … → *Ich* is right. Look at the word after it. It has three letters, and starts with *bi*.
 - ich <name> / hallo ich <name> / guten tag ich <name> / ich <name> und du / hallo ich <name> und du → *Ich* is right, and so is your name. A small word is missing between them.
+- (where you talk about yourself) <name> bin ich / hallo <name> bin ich / guten tag <name> bin ich / <name> bin ich und du → The words are right. Start with *ich*.
 - (where you talk about yourself) … bin ich … → That order asks a question. Who goes first when you answer?
 - (where you talk about the other one) … du bist neu … / … du bist auch neu … / … du bist kemal … / … du bist paul … → That tells them. To ask, let *du* and *bist* change places.
 - (where you talk about the other one) … bin du … / … du bin … → Me or you? You're talking to somebody, so *du* is right. Look at the word beside it.

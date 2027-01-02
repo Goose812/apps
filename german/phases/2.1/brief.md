@@ -14,6 +14,7 @@
 
 **Decided here**
 - **One button for what's next.** It always says what and how long. You never have to choose to get going, and everything else is there if you want to
+- **It offers a part, not a lesson:** *part 1 of 3, 5 min*. The time is true also on a day when that is all you have, and after it comes the same button for part 2
 - **The end of something isn't a page.** It takes the place of the last task
 - **The time is a question you can ask,** on a page of its own, and not something the app asks each day
 - **Nothing is locked** except what would spoil the story: a lesson you haven't got to shows only its name. The first lesson in the next unit can be opened at any time, with a warning about what you'd miss

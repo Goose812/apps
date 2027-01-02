@@ -122,7 +122,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 ## 10. Der Kaffee ist fertig
 **Afterwards you can** stand up and say, in about ten sentences, who you are, what you've done and what you want. And have people over.
 
-- **Moments** 1, 2, 11, 12, 14 and 16, the other way round: you open the door
+- **Moments** 1, 2, 11, 12, 14 and 16, the other way round: you open the door. And 3 for real: Herr Pütz says *Wir können uns duzen*, and this time nobody takes it back
 - **Rules** *ins, in die, ans, auf den*: where something goes (**new**, two lessons; the idea is Swedish *inne* and *in*) · *also* when it means "that's why", and then the verb (like Swedish *alltså*). *Also, wir …* with a comma is "well", and right too · one remark: *Kommt rein! Setzt euch!* when there are several
 - **Words** *denn*. Few others: most of the unit is using what you have
 - **The scene that needs it** before the meeting, Derya leaves you a list without verbs, and you draw the garden. What moves gets an arrow: *Schuppen: hinten **an den** Weg. Kompost: **am** Zaun. Bank: **an den** Baum. Tor: **in den** Zaun.* In the last scene you move the gnome yourself: *Ich stelle den Zwerg ans Tor. Jetzt steht er am Tor.*
@@ -177,4 +177,4 @@ One line each, where the word turns up.
 | 7 | 38, 44 | 5, 22 |
 | 8 | 39, 40, 41, 43 | 7, 19, 27 |
 | 9 | | 16, 23, 33 |
-| 10 | | 1, 2, 11, 12, 14, 16 |
+| 10 | | 1, 2, 3, 11, 12, 14, 16 |

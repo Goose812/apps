@@ -44,10 +44,10 @@ The dividing line in the end goes across, from fence to fence, through the tree.
 
 ## The ten units
 
-Seven months, March to October. Three backdrops per unit. Everything else is a close-up: a counter, a hand with rolls, a list.
+Seven months, March to October. Three backdrops per unit, four in unit 1. Everything else is a close-up: a counter, a hand with rolls, a list.
 
-### 1. Komm rein! (the end of March) *Renate's door · her kitchen · the garden*
-*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens and looks at you until you say something, and then: *Komm rein!* Mila is under the table and comes out with questions. Kemal appears at the door with your suitcase, out of breath, and on top of it a shoebox from the cellar. *Lotte* stands on the lid, and something in it goes clonk. Renate puts it on top of the cupboard, and that's that. They ask who you are and where you come from. Paul with the parcel tries English, and Mila makes him pay for it. On the first floor you meet Frau Nowak from the second, who thinks before every answer, offers you *du*, takes it back, and writes something down. How long are you staying? *Zwei Wochen.* From the window you see the Dom. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate looks at the two weeks in her calendar, and takes the box down herself. In it lies a key with the number 17. She hands it to you and goes ahead alone, without saying where. At the gate stands a gnome. In the garden next door she sits at her table, with two cups. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
+### 1. Komm rein! (the end of March) *Renate's door · her kitchen · Kemal's hall · the garden*
+*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens and looks at you until you say something, and then: *Komm rein!* Mila is under the table and comes out with questions. Kemal appears at the door with your suitcase, out of breath, and on top of it a shoebox from the cellar. *Lotte* stands on the lid, and something in it goes clonk. Renate puts it on top of the cupboard, and that's that. They ask who you are and where you come from. Paul with the parcel tries English, and Mila makes him pay for it. How long are you staying? *Zwei Wochen.* Mila makes it four, in pencil. On the first floor you meet Frau Nowak from the second, who thinks before every answer, offers you *du*, takes it back, and writes something down. From the window you see the Dom. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate looks at the two weeks in her calendar, and takes the box down herself. In it lies a key with the number 17. She hands it to you and goes ahead alone, without saying where. At the gate stands a gnome. In the garden next door she sits at her table, with two cups. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
 **Asks:** what does he mean, no?
 
 ### 2. Setz dich! (the same night, and then April) *Renate's kitchen · the garden · inside the shed*
@@ -204,7 +204,8 @@ Whoever writes a later unit finds these here.
 | Mila's book of what you've said about yourself | lesson 5 | 2 she introduces you from it; 4 your silliest answer is read out at her birthday; 6 you can see that she has corrected it |
 | Frau Nowak's notes | lesson 7 | 3, 7 and 10. After the vote the notebook stands on your shelf: one line a month, some of them from your own answers |
 | Renate's voice in English | lessons 4 and 8 | 3, on the 18 |
-| The parcel for Frau Nowak | lessons 1 and 4, Renate takes it for her | 7, lesson 7: it stands in Kemal's hall, and she thinks about whether it's hers |
+| The parcel for Frau Nowak | lessons 1 and 4, Renate takes it for her | lesson 7: Mila has carried it down to Kemal's hall. Frau Nowak looks at it, and thinks about whether it's hers |
+| Mila's four weeks in pencil on Renate's calendar | lesson 6 | 2: you put off the journey, and Renate goes over the pencil in blue without a word |
 
 ## Where the 45 moments happen
 
@@ -232,6 +233,7 @@ All 45 have a place.
 
 | Backdrop | Units |
 |---|---|
+| Kemal's hall, with three doors | 1 |
 | The garden from the path, in eight months. Other spots in it: Renate's table, the fence, the long table, the noticeboard | all |
 | Renate's door and the stairs, from both sides | 1, 6, 7 |
 | Renate's kitchen | 1, 2, 8 |

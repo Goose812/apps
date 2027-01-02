@@ -50,7 +50,7 @@ function next() {
   if (S.miss.length) { S.miss2 = S.miss; S.miss = []; S.turn = 0; return begin() }
   end()
 }
-function end() { S.done = [...new Set([...S.done, S.part])]; S.at = 'pause'; keep(); draw() }
+function end() { S.done = [...new Set([...S.done, S.part])]; if (S.done.length >= L.parts.length) S.day = today(); S.at = 'pause'; keep(); draw() }
 const missed = () => { if (!S.miss2 && !S.miss.includes(S.i)) S.miss.push(S.i) }
 
 function check(showMe) {
@@ -102,21 +102,27 @@ function draw() {
 const top = (name, count) => el('header', {}, el('button', { type: 'button', className: 'cross', ariaLabel: 'Stop here', textContent: '×', onclick: () => { hush(); S.at = 'start'; keep(); draw() } }), el('b', { textContent: name }), el('span', { textContent: count }))
 const go = (part) => () => { S.part = part; S.i = 0; S.miss = []; S.miss2 = null; S.at = 'lesson'; begin() }
 
-const fresh = () => { S.done = []; S.name = ''; S.mute = false; go(0)() }
+const fresh = () => { S.done = []; S.name = ''; S.mute = false; S.memory = ''; S.shown = false; go(0)() }
+const today = () => new Date().toDateString()
+// The day after: what is still there, before anything is shown
+const memory = () => [el('h2', { textContent: 'What do you remember?' }), p('Write all the German you remember. Spelling doesn\'t count.'), el('textarea', { className: 'long', rows: 6, value: S.memory ?? '', lang: 'de', autocomplete: 'off', spellcheck: false, ariaLabel: 'The German you remember', oninput: (e) => { S.memory = e.target.value; keep() } }),
+  S.shown ? [p('These eight were new:'), el('div', { className: 'tiles' }, L.new.map((x) => btn(`*${x}*`, () => speak([['you', x]])))), p('Count the ones you wrote. Leave out those you knew before the lesson. If you have more than half of the rest, the lesson works.')] : btn('Show the eight things', () => { S.shown = true; keep(); draw() })]
 function start() {
   const mid = S.done.length < L.parts.length && (S.i > 0 || S.miss2 || S.done.length), n = S.done.includes(S.part) ? S.part + 1 : S.part
   return [el('div', { className: 'mid' }, el('h1', { textContent: 'Lesson 1, The third floor' }), p('A trial, without drawings. The grey boxes say what the picture will show. The voice is your phone\'s own, and will be replaced.'), p('You need about 13 minutes, in three parts. You can stop anywhere.'),
     S.unsure.length > 0 && el('details', {}, el('summary', { textContent: `Answers the app couldn't judge: ${S.unsure.length}` }), p('Copy them and send them to whoever makes the app.', 'soft'), el('pre', { textContent: S.unsure.join('\n') })),
-    S.done.length >= L.parts.length && p('You\'ve done all of it. Tomorrow, write down the German you remember before you look again.')),
+    S.done.length >= L.parts.length && (S.day === today() ? p('You\'ve done all of it. Come back tomorrow: then there is an empty box here, for the German you remember.') : memory())),
   mid && S.mute && voices.length && btn('Sound on again', () => { S.mute = false; keep(); draw() }, 'quiet'),
-  el('div', { className: 'bar' }, mid && n < L.parts.length ? btn(`Go on: part ${n + 1}, 5 min`, () => { if (S.done.includes(S.part)) return go(n)(); S.at = 'lesson'; begin() }, 'main') : btn(S.done.length ? 'Do it again, 13 min' : 'Begin: The third floor, 13 min', fresh, 'main'), mid && btn('From the start', fresh, 'quiet'))]
+  el('div', { className: 'bar' }, mid && n < L.parts.length ? btn(`Go on: ${PART[n]}, 5 min`, () => { if (S.done.includes(S.part)) return go(n)(); S.at = 'lesson'; begin() }, 'main') : btn(S.done.length ? 'Do it again, 13 min' : 'Begin: The third floor, 13 min', fresh, 'main'), mid && btn('From the start', fresh, 'quiet'))]
 }
+// The parts are called what happens in them
+const PART = ['at the door', 'in the kitchen', 'a man with your suitcase']
 const CAN = () => ['Guten Tag.', `Ich bin ${S.name || '…'}. Und du?`, 'Wie bitte?', 'Komm rein!', 'Danke.', 'Bist du neu?', 'Ja, ich bin neu.', 'Ich bin ein Hund.']
 function pause() {
   const last = S.part === L.parts.length - 1
   return [top(L.title, ''), el('div', { className: 'mid' }, last && el('button', { type: 'button', className: 'pic', onclick: (e) => { e.currentTarget.firstChild.textContent = 'Clonk, says the box. Mila looks at you.' } }, el('span', { textContent: `Picture: ${L.pics.bells}` })), el('h1', { textContent: last ? 'The lesson is done' : `Part ${S.part + 1} of ${L.parts.length} done` }),
     last && [p(`Now: ${L.now}`), el('h2', { textContent: 'For tonight' }), p(`*${L.tonight}* ${L.when}`), voices.length && p(L.open), el('h2', { textContent: 'You can say' }), el('div', { className: 'tiles' }, CAN().map((x) => btn(`*${x}*`, () => speak([['you', x]])))), S.name && el('label', {}, 'On the doorbell ', el('input', { value: S.name, autocomplete: 'off', onchange: (e) => { S.name = e.target.value.trim() || S.name; keep(); draw() } }))]),
-  el('div', { className: 'bar' }, !last && btn(`Go on: part ${S.part + 2}, 5 min`, go(S.part + 1), 'main'), btn('Stop here', () => { S.at = 'start'; keep(); draw() }, last ? 'main' : ''))]
+  el('div', { className: 'bar' }, !last && btn(`Go on: ${PART[S.part + 1]}, 5 min`, go(S.part + 1), 'main'), btn('Stop here', () => { S.at = 'start'; keep(); draw() }, last ? 'main' : ''))]
 }
 function lesson() {
   const s = step(), list = steps(), mid = [], bar = [], st = now.state, r = now.res

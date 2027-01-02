@@ -44,11 +44,18 @@ export default {
  "free": [
   "Ich bin <name>",
   "Ich bin neu",
+  "Ich bin neu hier",
+  "Ich bin auch neu",
+  "Ich bin auch neu hier",
   "Und du?",
   "Guten Tag",
   "Hallo",
   "Danke",
-  "Wie bitte?"
+  "Wie bitte?",
+  "Ich bin ein Hund",
+  "Freut mich",
+  "Entschuldigung",
+  "Sorry"
  ],
  "extra": [
   "nicht",
@@ -64,7 +71,8 @@ export default {
   "leider",
   "ganz",
   "so",
-  "mal"
+  "mal",
+  "oder"
  ],
  "strict": [
   "danke"
@@ -202,6 +210,11 @@ export default {
    "say": "Right. This time the way Paul said it."
   },
   {
+   "right": true,
+   "if": "~guten morgen|~guten abend",
+   "say": "Right at another time of day. It's afternoon."
+  },
+  {
    "about": "you",
    "has": "neu",
    "if": "du neu|du auch neu|~tag du neu|~hallo du neu|~kemal du neu|~paul du neu",
@@ -247,6 +260,11 @@ export default {
    "has": "<name>",
    "if": "ich <name>|hallo ich <name>|guten tag ich <name>|ich <name> und du|hallo ich <name> und du",
    "say": "*Ich* is right, and so is your name. A small word is missing between them."
+  },
+  {
+   "about": "me",
+   "if": "<name> bin ich|hallo <name> bin ich|guten tag <name> bin ich|<name> bin ich und du",
+   "say": "The words are right. Start with *ich*."
   },
   {
    "about": "me",
@@ -437,6 +455,10 @@ export default {
      {
       "if": "gute tag|gut tag|guter tag|gutes tag",
       "say": "*Tag* is right. Listen to the end of the first word."
+     },
+     {
+      "if": "guden tak|guden tag|guden dag",
+      "say": "Those are the two words. Look at the letter in the middle of the first one, and at both ends of the second."
      },
      {
       "if": "guten dag|guten dak|gutten dag",
@@ -701,7 +723,7 @@ export default {
     ],
     "but": [
      {
-      "if": "nein danke|nein danke renate",
+      "if": "nein danke|nein danke renate|danke nein|danke nein danke|danke renate nein",
       "say": "That says you don't want to come in. This time only thank her."
      }
     ],
@@ -807,7 +829,7 @@ export default {
       "say": "That's how it sounds. The first letter is written another way."
      },
      {
-      "if": "vi bitter|vi bitta",
+      "if": "vi bitter|vi bitta|vie bitter|vi biter|vi bite|vie biter|vie bite|wi biter|wi bitter",
       "say": "Look at the first letter, and at the end of the second word."
      },
      {
@@ -1032,6 +1054,10 @@ export default {
      "Ich bin neu. Und du? Bist du auch neu?"
     ],
     "but": [
+     {
+      "if": "~hallo mila|~neu mila",
+      "say": "Right, if that's Mila. You don't know yet. This time without a name."
+     },
      {
       "if": "wer bist du|und wer bist du|wie heißt du",
       "say": "Right. This time ask if they're new."
@@ -1258,6 +1284,9 @@ export default {
      "Ich bin",
      "Und du?"
     ],
+    "free": [
+     "Hallo Hund"
+    ],
     "sit": "You still don't know who it is.",
     "do": "Say who you are, and ask back.",
     "ok": [
@@ -1282,6 +1311,14 @@ export default {
      {
       "if": "ich bin <name>|hallo ich bin <name>|guten tag ich bin <name>",
       "say": "Right. This time ask back too."
+     },
+     {
+      "if": "~hallo mila|~guten tag mila",
+      "say": "Right, if that's Mila. You don't know yet. This time without a name."
+     },
+     {
+      "if": "~und du bist",
+      "say": "Right. People ask like that too. This time with only two words."
      },
      {
       "if": "und du",
@@ -1609,7 +1646,9 @@ export default {
     "at": "playring",
     "after": "play",
     "free": [
-     "Ich bin Renate"
+     "Ich bin Renate",
+     "Ich heiße Renate",
+     "Komm rein"
     ],
     "ear": true,
     "r": true,
@@ -1699,7 +1738,9 @@ export default {
       "Kemal": "Paul"
      },
      "free": [
-      "Ich bin Renate"
+      "Ich bin Renate",
+      "Ich heiße Renate",
+      "Komm rein"
      ],
      "replies": true,
      "ear": true,
@@ -1733,6 +1774,7 @@ export default {
     ],
     "free": [
      "Ich bin Renate",
+     "Ich heiße Renate",
      "Hallo Mila",
      "Hallo Kemal",
      "Guten Tag Kemal",
@@ -1762,6 +1804,13 @@ export default {
      "Wie bitte? Hallo, komm rein!",
      "Wie bitte? Ja!",
      "Wie bitte? Hallo! Ja!",
+     "Wie bitte? Gern!",
+     "Wie bitte? Gerne!",
+     "Wie bitte? Klar!",
+     "Wie bitte? Herein!",
+     "Wie bitte? Bitte nicht!",
+     "Wie bitte? Nein, bitte nicht!",
+     "Wie bitte? Komm rein, Hund!",
      "Wie bitte? Nein! Komm rein!",
      "Wie bitte? Nein! Du bist Kemal!",
      "Wie bitte? Du bist Mila! Komm rein!",
@@ -1788,7 +1837,11 @@ export default {
       "say": "Right. This time also say if she may come in."
      },
      {
-      "if": "komm rein|nein|nein danke|nein du bist mila",
+      "if": "~komm nicht rein",
+      "say": "Right, she may not come in. This time say it with *nein*."
+     },
+     {
+      "if": "komm rein|nein|nein danke|nein du bist mila|ja|ja gern|ja gerne|gern|gerne|klar|herein",
       "say": "Right. This time say first that you didn't catch it."
      },
      {
@@ -1839,9 +1892,17 @@ export default {
      "to": "Mila Kemal Paul",
      "free": [
       "Ich bin Renate",
+      "Ich heiße Renate",
       "Hallo Mila",
       "Hallo Paul",
       "Hallo Kemal"
+     ],
+     "too": [
+      "Wie bitte? Klar!",
+      "Wie bitte? Gern!",
+      "Wie bitte? Gerne!",
+      "Wie bitte? Herein!",
+      "Wie bitte? Ja!"
      ],
      "but": [
       {
@@ -1932,6 +1993,12 @@ export default {
     "k": "reply",
     "at": "paulring",
     "after": "paulgame",
+    "free": [
+     "Bist du neu?",
+     "Bist du Paul?",
+     "Du bist Paul",
+     "Ich heiße Renate"
+    ],
     "ear": true,
     "m": [
      "Komm rein!"
@@ -1951,6 +2018,9 @@ export default {
      "Hallo Paul! Komm rein!"
     ],
     "too": [
+     "Bist du Paul? Komm rein!",
+     "Du bist Paul. Komm rein!",
+     "Ah, du bist Paul! Komm rein!",
      "Bitte komm rein, Paul!",
      "Komm bitte rein, Paul!",
      "Komm doch rein, Paul!",
@@ -2007,6 +2077,11 @@ export default {
     "again": {
      "at": "milaknock",
      "to": "Renate",
+     "free": [
+      "Bist du neu?",
+      "Bist du Renate?",
+      "Du bist Renate"
+     ],
      "same": {
       "Paul": "Renate",
       "Kemal": "Mila"

@@ -21,7 +21,7 @@ export function check(L) {
     for (const o of [...s.ok, ...(s.too ?? [])]) { const g = judge(s, fill(o, name), { lesson: L, name }); if (g.as !== 'right') no(at, `"${o}" isn't right`) }
     all(s.but, 'but'); all(s.slips, 'slip')
     // Me and you changed places: it has to be a mistake, and the reply has to be the one for this task
-    if (about(s) && s.k !== 'gap') for (const o of s.ok) for (const [a, b, c] of [[/\bich bin\b/i, 'ich bist', 'me'], [/\bich bin\b/i, 'du bin', 'me'], [/\bbist du\b/i, 'bin du', 'you']]) if (about(s) === c && a.test(o)) { const g = judge(s, fill(o.replace(a, b), name), { lesson: L, name }); if (g.as !== 'slip' || !/^Me or you|goes first/.test(g.say)) no(at, `"${o.replace(a, b)}" gives ${g.as}: ${g.say}`) }
+    if (about(s) && s.k !== 'gap') for (const o of s.ok) for (const [a, b, c] of [[/\bich bin\b/i, 'ich bist', 'me'], [/\bich bin\b/i, 'du bin', 'me'], [/\bbist du\b/i, 'bin du', 'you']]) if (about(s) === c && a.test(o)) { const g = judge(s, fill(o.replace(a, b), name), { lesson: L, name }); if (g.as !== 'slip' || !/^Me or you|goes first|is right. Look at the word beside/.test(g.say)) no(at, `"${o.replace(a, b)}" gives ${g.as}: ${g.say}`) }
     // The second sentence, when the first was missed
     const two = s.again?.ok ? second(s) : null
     for (const o of two?.ok ?? []) { const g = judge(two, fill(o, name), { lesson: L, name }); if (g.as !== 'right') no(at, `again: "${o}" isn't right`) }
@@ -55,6 +55,10 @@ export function check(L) {
       for (const f of [...(L.free ?? []), ...(t.free ?? [])]) if (!plain(q).includes(plain(f).split(' ').slice(0, 2).join(' '))) some.add(`${fill(f, name)}. ${q}`.replace('?.', '?')), some.add(`${q.replace(/[.!]?$/, '. ').replace('?. ', '? ')}${fill(f, name)}`)
       for (const x of some) { const g = judge(t, x, { lesson: L, name: n }); if (['slip', 'mark', 'unknown'].includes(g.as) || /can't make that fit|without \*/.test(g.say)) no(at, `${t === two ? 'again: ' : ''}${n ? '' : '(no name yet) '}"${x}" gives ${g.as}: ${g.say}`) }
     }
+    // The mistake the lesson is about, beside everything the app would call right: nothing kind may come first
+    for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const x of [...t.ok, ...(t.but ?? []).flatMap((b) => b.if.split('|').map((y) => y.replace(/^[~?]+/, '')))]) for (const e of ['Ich bist neu', 'Du bin neu', 'Bin du neu?', 'Ich ist neu', 'Ist du neu?', 'Ich bist <name>']) for (const q of [`${x}. ${e}`, `${e}. ${x}`]) { const g = judge(t, fill(q, name), { lesson: L, name }); if (g.as !== 'slip') no(at, `${t === two ? 'again: ' : ''}"${fill(q, name)}" gives ${g.as}: ${g.say}`) }
+    // A German word nobody has listed, somewhere in a right answer: nobody may ask for what is there, or call the word wrong
+    for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const o of t.ok) { const w = fill(o, name).split(' '); for (const x of ['klar', 'gut', 'gern', 'also', 'Entschuldigung', 'super']) for (const k of [0, w.length]) { const q = w.toSpliced(k, 0, x).join(' '), g = judge(t, q, { lesson: L, name }); if (/^Right\. This time (say|greet|thank|a whole)/.test(g.say) || g.as === 'unknown') no(at, `${t === two ? 'again: ' : ''}"${q}" gives ${g.as}: ${g.say}`) } }
     // Two phrases of the lesson in a row, and twice the same mistake: what the app calls wrong then has to be the word that is wrong
     if (['reply', 'turn'].includes(s.k) && (process.argv.includes('--pairs') || process.argv.includes('--why'))) for (const t of [s, two].filter(Boolean)) {
       const all = [...new Set(L.parts.flat().flatMap((x) => (['reply', 'turn', 'say', 'build'].includes(x.k) ? x.ok ?? [] : [])).concat(L.free ?? []).map((x) => fill(x, name)))]

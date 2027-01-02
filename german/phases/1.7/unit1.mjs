@@ -219,7 +219,7 @@ export default {
       now: 'You have boots two sizes too big. You know every door on the first floor, and on Sunday there\'s dinner upstairs.',
       open: 'Frau Nowak on the second floor has written something down.',
       rule: { id: 'ist', text: 'Ich bin, du bist, die Tür ist.', more: 'Nicht goes right after ist too: Die Tür ist nicht links.', from: 'like English is' },
-      happens: 'Frau Nowak stands at the door with a cake tin. She thinks before every answer. Kemal hasn\'t noticed that Mila has come down: she is in the cupboard on the left, looking for your boots. Then you need the toilet. Mila stands facing you and points left. Her left, and it\'s the cupboard again.',
+      happens: 'Frau Nowak stands at the door with a cake tin. She thinks before every answer. Mila has carried her parcel down, and it stands in the hall. Frau Nowak looks at it, and thinks about whether it\'s hers. Kemal hasn\'t noticed that Mila has come down: she is in the cupboard on the left, looking for your boots. Then you need the toilet. Mila stands facing you and points left. Her left, and it\'s the cupboard again.',
       scene: [
         ['Kemal', 'Guten Tag! Wie geht es Ihnen?'],
         ['Frau Nowak', '… Gut. … Und Ihnen?'],
@@ -241,7 +241,7 @@ export default {
         { do: 'She asks how you are. Answer, and ask back.', ok: 'Gut, danke. Und Ihnen?', ear: true, me: true, slip: '*Und dir?* is right to Mila. To Frau Nowak it\'s the other one. She thinks about it for a while' },
         { do: 'She asks if you live here now.', ok: 'Ja, ich wohne oben. / Ja, ich wohne hier. / Nein, ich bleibe zwei Wochen.', ear: true, me: true },
         { do: 'She tries her English on you. Tell her what you want.', ok: 'Ich möchte üben. / Deutsch, bitte. Ich möchte üben.', ear: true, react: '… Gut. … Langsam?' },
-        { do: 'She has thought of something: you could say *du* to each other. You\'d like that.', ok: 'Gern!', ear: true, tiles: true, react: '… Nein. … Noch nicht. (Not yet.)' },
+        { do: 'She has thought of something: you could say *du* to each other. You\'d like that.', ok: 'Ja, gern! / Gern! / Ja!', ear: true, tiles: true, react: '… Nein. … Noch nicht. (Not yet.)' },
         { do: 'She asks where Renate is.', ok: 'Renate ist oben.', r: 'ist', ear: true },
         { do: 'Kemal says dinner is on Sunday. Say you\'ll see him then.', ok: 'Bis Sonntag!' },
       ],

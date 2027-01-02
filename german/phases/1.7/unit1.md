@@ -323,7 +323,7 @@ They talk about how long you're staying, over your head and as at a market. At *
 - **For tonight** *Entschuldigung, wo ist die Toilette?* In somebody's home, or a café.
 - **Rule** *Ich bin, du bist, die Tür ist.* Nicht goes right after ist too: Die Tür ist nicht links. (like English is)
 
-Frau Nowak stands at the door with a cake tin. She thinks before every answer. Kemal hasn't noticed that Mila has come down: she is in the cupboard on the left, looking for your boots. Then you need the toilet. Mila stands facing you and points left. Her left, and it's the cupboard again.
+Frau Nowak stands at the door with a cake tin. She thinks before every answer. Mila has carried her parcel down, and it stands in the hall. Frau Nowak looks at it, and thinks about whether it's hers. Kemal hasn't noticed that Mila has come down: she is in the cupboard on the left, looking for your boots. Then you need the toilet. Mila stands facing you and points left. Her left, and it's the cupboard again.
 
 **First you hear**
 
@@ -358,7 +358,7 @@ Frau Nowak stands at the door with a cake tin. She thinks before every answer. K
   - *Und dir?* is right to Mila. To Frau Nowak it's the other one. She thinks about it for a while
 - She asks if you live here now. → *Ja, ich wohne oben. / Ja, ich wohne hier. / Nein, ich bleibe zwei Wochen.* · by ear · true about you
 - She tries her English on you. Tell her what you want. → *Ich möchte üben. / Deutsch, bitte. Ich möchte üben.* · by ear → … Gut. … Langsam?
-- She has thought of something: you could say *du* to each other. You'd like that. → *Gern!* · by ear → … Nein. … Noch nicht. (Not yet.) · tiles
+- She has thought of something: you could say *du* to each other. You'd like that. → *Ja, gern! / Gern! / Ja!* · by ear → … Nein. … Noch nicht. (Not yet.) · tiles
 - She asks where Renate is. → *Renate ist oben.* · by ear · rule ist
 - Kemal says dinner is on Sunday. Say you'll see him then. → *Bis Sonntag!*
 
