@@ -2,12 +2,13 @@
 
 Status, 2027-01-02: a plan only. Nothing is built, and nothing gets built before the owner says yes.
 
-**The idea.** A German course for someone who already knows Swedish and English. Every new thing starts from what those two languages already give you. Each rule says which one to trust: *follow Swedish*, *follow English*, or *new, neither helps*. Time goes to the third kind. No streaks, no points, no reminders, no price. It takes place in Köln, with stories about the city, German history and the language.
+**The idea.** A German course for someone who already knows Swedish and English. Every rule starts from those two and says which one to follow: *follow Swedish*, *follow English*, or *new* when neither helps. The new things get the most time. The dialogues take place in Köln, and there are stories about the city, German history and the language. There are no streaks, points or reminders, and it's free.
 
 | | |
 |---|---|
 | Name | **German** (plain, like the other apps). Site in `docs/german/`, tools and this plan in `german/` |
-| Look | Livelier than the other apps, as the owner asked: drawn scenes from Köln, strong colours, a helper with a red cap. See [the look](#the-look) and [six sample screens](look.png) |
+| Look | Brauhaus in the dark, beer garden in the light. See [the look](#the-look) and [the samples](look.png) |
+| Words | Plain, with dry humour. Rules in [WRITING.md](WRITING.md) |
 | Kind | Web app, installed from the browser, works offline, no login. Built like Plants |
 | Language | English menus and explanations at first. Swedish is in every lesson as teaching material. A Swedish version of the explanations comes once the teaching style has settled (see 8) |
 
@@ -39,7 +40,7 @@ Nearly all the research is on learners of English, French or Spanish, not German
 
 **After a break** nothing is lost and nothing scolds. Review asks for at most 20 at a time; the most useful come first, and more is your choice.
 
-**An honest word on time.** Goethe-Institut's figures, as quoted in search results (their pages couldn't be opened): about 60–150 lesson hours to A1, 150–260 to A2, 260–490 to B1, all counted from zero. 15 minutes a day is about 90 hours a year. Swedish and English should shorten this, but nobody has measured by how much, so the app promises nothing. It also can't replace talking to people.
+**How long it takes.** Goethe-Institut's figures, as quoted in search results (their pages couldn't be opened): about 60–150 lesson hours to A1, 150–260 to A2, 260–490 to B1, all counted from zero. 15 minutes a day is about 90 hours a year. Swedish and English should shorten this, but nobody has measured by how much, so the app promises nothing. It also can't replace talking to people.
 
 ---
 
@@ -75,7 +76,7 @@ Every rule in the app carries one of three labels:
 | Verb last after *weil, dass, wenn* | New | *eftersom jag inte har tid* = *weil ich keine Zeit **habe*** | Swedish does change the order in such clauses, just not this way |
 | *haben* or *sein* in the perfect | New | *Ich **bin** gegangen*, *jag **har** gått* | |
 | "Yesterday" with the perfect | New | *Ich habe gestern gegessen*. Wrong as *jag har ätit igår* and as *I have eaten yesterday* | |
-| Cases | New, with footholds | *him, whom* were datives once: the *-m* in *ihm, wem, dem* is the same. *honom* works like *ihm* too | Takes the longest. Spread from A1 to B1 |
+| Cases | New, with a few leftovers in English | *him, whom* were datives once: the *-m* in *ihm, wem, dem* is the same. *honom* works like *ihm* too | Takes the longest. Spread from A1 to B1 |
 | Adjective endings | New | | After cases, never before |
 
 ### What research says about word order
@@ -169,7 +170,7 @@ The order differs from ordinary courses. What Swedish gives for free comes early
 | 2 People | Verb endings, questions, *du/Sie*, *haben* | No "do"; English *-s* = *-t* | Family, countries, jobs | Small talk; a profile | Ask five questions |
 | 3 Things | *der/die/das*, *ein*, *kein*, plurals | The gender table above; *hand/händer* | Home, things | A flat described | Describe your room |
 | 4 Time | Numbers, clock, dates | *halb drei*; 21 is "one and twenty" | Numbers, weekdays, months | Opening hours; a plan by phone | Arrange to meet |
-| 5 Food | Accusative: *den, einen*; *möchte*, *es gibt* | *he/him* as foothold | Food, shopping | A menu; ordering | Order a meal |
+| 5 Food | Accusative: *den, einen*; *möchte*, *es gibt* | *he/him* | Food, shopping | A menu; ordering | Order a meal |
 | 6 Can and must | Modal verbs, second verb last | *vill, kan, ska, måste, får* | Free time, rules | Signs; house rules | Say what you can, want and must |
 | 7 My day | Loose verb parts | *gå upp, ringa upp* | Daily life | Someone's day | Tell about your day |
 | 8 Out | Requests, *wo/wohin*, set phrases with dative (*mit dem Zug*) | *var/vart, hemma/hem* | Town, travel | Announcements; a route | Ask the way |
@@ -256,13 +257,13 @@ The Hanse story has to be careful: Köln was a leading member, but the words cam
 4. **Practise** (5 min). From recognising to writing your own, 10–12 tasks.
 5. **Use it** (2 min). One small real thing: answer a message, understand an announcement, say something aloud.
 
-Stop whenever you like; it goes on from there. Review can be done alone on a busy day. The first screen has *Continue*, *Review*, *Köln stories* and *I have this many minutes*. Words, games, checks and grammar are one tap further.
+Stop whenever you like; it goes on from there. Review can be done alone on a busy day. The first screen has *Continue*, *Review*, *Köln stories* and *How long do you have?*. Words, games, checks and grammar are one tap further.
 
 ### When you have an hour
 
 Some days there is time for much more, and then it has to lead somewhere new.
 
-- **Nothing is locked.** The next lesson is always open. No daily limit, no waiting, and review is never a toll gate before something new.
+- **Nothing is locked.** The next lesson is always open. No daily limit, no waiting, and you never have to review before you go on.
 - **What you have just got right doesn't come back the same day.** When review is done, it is done. The app never fills time with repeats.
 - **A long session changes pace.** After each lesson it suggests the next thing, and not the same kind twice in a row: a lesson, then a Köln story, a listening piece, a game with the new words, the next lesson. You can pick something else.
 - **It says what it costs.** New words today mean review tomorrow: "34 new words today. Tomorrow's review is about 8 minutes." After a lot of new words it suggests a story or listening, which is new without adding to the pile. Only a suggestion.
@@ -276,8 +277,8 @@ Pick what you heard · build the sentence from words · fill in the ending · wr
 To translate *into* German you get the sentence in Swedish or English. Where one of them leads you wrong, that one is used more as you improve, so you learn to resist it.
 
 **Mistakes get a reason.** Each task knows the likely wrong answers:
-- *Heute ich trinke Kaffee* → "That is the English order. Think *Idag dricker jag*."
-- *das Brief* → "You may be thinking of *ett brev*. It is *der Brief*."
+- *Heute ich trinke Kaffee* → "The verb goes second: *Heute trinke ich*. Same as *Idag dricker jag*."
+- *das Brief* → "It's *der Brief*. *ett brev* fooled you. It works about 6 times in 10."
 - *Ich werde Lehrer* for "I want to be a teacher" → "That says you are going to be one. *Jag vill bli* = *Ich will Lehrer werden*."
 
 Other right answers are listed for each task and accepted. *ae, oe, ue, ss* for *ä, ö, ü, ß* counts as right, with a note. If the app is unsure, it shows the model answer and lets you judge, rather than calling a right answer wrong.
@@ -341,11 +342,11 @@ On the first screen you tap how long you have: 10, 20, 30 or 60. Then *Watch*, *
 | German | Heute | **trinke** | ich | Kaffee. |
 | English | Today | I | **drink** | coffee. |
 
-> The verb is always the second part of the sentence. You already do this in Swedish.
-> If something else comes first, *ich* moves to after the verb.
-> Don't trust English here. "Today I drink" is the one mistake to watch for.
+> The verb comes second, same as in Swedish.
+> If you start with *heute*, *ich* moves to after the verb.
+> English keeps "I" in front. Don't copy that.
 
-"Second part" doesn't mean second word: *Heute Abend* (this evening) **trinke** *ich Tee*. Swedish does the same: *I kväll* **dricker** *jag te*.
+*Heute Abend* (this evening) counts as one thing: *Heute Abend* **trinke** *ich Tee*.
 
 **Words**
 
@@ -367,10 +368,10 @@ On the first screen you tap how long you have: 10, 20, 30 or 60. Then *Watch*, *
 1. *Listen and pick.* "Jetzt esse ich Brot." → Nu äter jag bröd ✓ / I kväll äter jag bröd / Nu dricker jag vatten
 2. *Build.* Idag äter jag bröd → `ich` `Brot` `heute` `esse` → **Heute esse ich Brot.**
 3. *Build, now from English.* Tomorrow I'm drinking water → **Morgen trinke ich Wasser.**
-   - If you put *Morgen ich trinke*: "That is the English order. In Swedish you'd say *I morgon dricker jag*."
+   - If you put *Morgen ich trinke*: "The verb goes second: *Morgen trinke ich*. *I morgon jag dricker* sounds like you've started already."
    - *Ich trinke morgen Wasser* is also right, and accepted.
 4. *Find the mistake.* "Jetzt ich trinke Kaffee." → **Jetzt trinke ich Kaffee.**
-5. *Crack the word.* pepper, peppar → **Pfeffer**. You haven't learnt this one. What did p turn into?
+5. *Crack the word.* pepper, peppar → **Pfeffer**. p turns into pf.
 6. *Write what you hear.* "Heute trinke ich Wasser."
 
 **Use it**
@@ -400,7 +401,7 @@ The largest risk. Wrong German taught with confidence is worse than none. Lesson
 3. **Related words, by machine.** The shared-root check from part 2.
 4. **Rules, by source.** Each explanation has a link to a grammar that says the same: [grammis](https://grammis.ids-mannheim.de) or [DW](https://learngerman.dw.com/de/grammar). No source, no rule. Facts in the stories need two.
 5. **A second reading.** A separate Claude session that hasn't seen the intention does all tasks, looks for other right answers, unnatural German and wrong Swedish.
-6. **A German speaker.** Gets a link to a plain page with everything German in the unit: sentences, answers and the story, about 20 minutes' reading. For each line: *fine*, or *sounds odd* with a comment. At the end the page makes a text to send back. No grammar knowledge, app or login needed. Until it has been read, the unit says *not yet read by a German speaker*, but can be used.
+6. **A German speaker.** Also tells us if the jokes work. Gets a link to a plain page with everything German in the unit: sentences, answers and the story, about 20 minutes' reading. For each line: *fine*, or *sounds odd* with a comment. At the end the page makes a text to send back. No grammar knowledge, app or login needed. Until it has been read, the unit says *not yet read by a German speaker*, but can be used.
 
 Steps 1–3 run as tests, and a unit that fails isn't published. Each lesson has *Something wrong?*, which copies the task's name so it can be passed on.
 
@@ -495,19 +496,23 @@ tests/german.test.js   runs in npm test, without internet, against checked.json
 - **Starts from its saved copy**, like Plants: raise the version in `sw.js` and `version.json` together. Units and sound have their own store, so an update doesn't fetch everything again.
 - **Progress stays on the phone**, with backup to a file. On iPhone the installed app and Safari keep separate data, and Safari deletes data after 7 days of use without a visit, while installed apps are exempt. So the app suggests installing before you start.
 - **Nothing is sent anywhere.** The page's security rule allows only its own address.
-- **Nothing but a word or sign decides**: colour never says something alone.
+- Right and wrong always have a word or a sign, never only a colour.
 
 ### The look
 
-The owner asked for something more fun than the calm, technical look of the other apps, so this app is an exception to that rule in `CLAUDE.md`. [Six sample screens](look.png), made from [look.html](look.html).
+The owner asked for wood, nature, brewery and something bohemian. This app is an exception to the shared look in `CLAUDE.md`. [Samples](look.png), made from [look.html](look.html).
 
-- **Posters of Köln.** Flat drawings with thick dark lines: the Dom, the Rhine, the bridge, the tram. They change with the time of day and the unit. All drawn for this app, so there are no picture rights to think of.
-- **Colours**: sun yellow `#FFC91F`, Rhine blue `#2453D6`, brick red `#E8432E`, green `#1E9E6A`, ink `#17172B`. Yellow is still the one that says "press here". A dark version with night scenes.
-- **Pictures that teach.** A sentence is a tram and the verb is its engine, always second. At the end of a subordinate clause the engine moves to the back. *der* is a blue circle, *die* a red triangle, *das* a green square, everywhere. The unit is a tram line with stops.
-- **A Heinzelmännchen.** In Köln's legend, these little helpers did people's work at night. He explains mistakes and gives tips. He only turns up when he has something to say: no begging, no sad face, no "I miss you".
-- **Small movements**: the tram rolls off when the sentence is right, the card drops in its box. Off for anyone who has asked their phone for less motion.
-- **Kept from the others**: the fonts, the sizes of things to press, light and dark, how fields work. They still come from `docs/shared/`; the app's own `style.css` adds colours, lines and drawings. Nothing in `docs/shared/` changes, so the other apps look as before.
-- Fun must not cost calm: one drawing per screen, and the German sentence is always the clearest thing on it.
+- **Dark mode is the Brauhaus**: oak walls, lamp light, beer mats, enamel signs, a chalkboard for words.
+- **Light mode is the beer garden**: paper, hops, barley, folk flowers, pictures that look cut in wood.
+- **Same layout in both**, so nobody has to learn the app twice.
+- **Things mean something.** A finished lesson is a full glass on the tray, or a ripe hop. Review is a beer mat with pencil strokes, which is how waiters in Köln keep count. The verb is a barrel and the other words are crates. In subordinate clauses the barrel goes last.
+- **Genders** have a shape as well as a colour: *der* circle, *die* triangle, *das* square.
+- **The helper** is a Heinzelmännchen, from Köln's legend of the little men who did people's work at night. He comments on answers. He never asks where you've been.
+- **Movement** is small: a glass fills, a barrel rolls into place. None for people who have turned motion off on their phone.
+- **Fonts**: Grenze Gotisch for titles and buttons, Vollkorn for everything you read. Both are free (OFL) and get saved in the app. Grenze Gotisch is never used for German you have to spell, because its letters are hard to tell apart.
+- **How it's made**: the drawings are SVG and ours. The wood and paper are saved once as small pictures, so the phone doesn't have to work them out each time.
+- Buttons, fields and sizes still start from `docs/shared/`. Nothing in there changes.
+- Accent colour for the store page: amber `#F2B02E`.
 
 **Swedish explanations.** Writing each lesson twice from the start would double the text to check while the style still changes. So: English first, Swedish when A1 is stable. Every explanation is already stored by language, so nothing has to be rebuilt.
 
@@ -519,7 +524,7 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 
 | Version | What you get | To judge |
 |---|---|---|
-| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, the new look, *I have 30 minutes* with a small shelf, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Is the look fun enough, or too much? Is the voice good enough? Does it work on both kinds of phone? |
+| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, and Kölsch), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, the new look, *I have 30 minutes* with a small shelf, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Are the jokes funny? Is the voice good enough? Does it work on both kinds of phone? |
 | **0.2 Get going** | Units 2–5, about five hours with stories and games. Long sessions, *Three boxes* and *Word train*, writing tasks | Is the pace right, also for a whole hour? |
 | **0.3 A1 done** | Units 6–10, placement check for others who already know some, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
 | **0.4 The cases** | Units 11–15, *your grammar*, *Long words*, longer texts | Do the cases stick? |
@@ -538,7 +543,7 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 **Answered 2027-01-02**
 - Level: close to none, so the course starts at unit 1.
 - For: German friends and family, and perhaps living in Germany later.
-- Look: more fun than the other apps.
+- Look: wood, nature, brewery, bohemian. Texts: plain and a bit funny.
 - Video and podcast tips by time and progress.
 - Time: 10–15 minutes a day, and sometimes an hour that has to bring something new.
 - A German speaker can help.

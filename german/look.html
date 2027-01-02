@@ -2,186 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>German: a look to react to</title>
-<!-- Sample screens only: nothing here works. The drawings are made by hand in SVG, so they are ours to use. -->
+<title>German: the look, dark and light</title>
+<!-- Sample screens only: nothing here works. All drawings are made in this file. Fonts: Grenze Gotisch and Vollkorn (both OFL). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;700&family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400;1,600&display=block">
 <style>
-@font-face { font-family: "Space Grotesk"; src: url(../docs/shared/fonts/space-grotesk-400-700-latin.woff2); font-weight: 400 700; }
-@font-face { font-family: Inter; src: url(../docs/shared/fonts/inter-400-700-latin.woff2); font-weight: 400 700; }
 * { box-sizing: border-box; margin: 0; }
-:root { --sun: #FFC91F; --sun-soft: #FFEDB0; --rhine: #2453D6; --brick: #E8432E; --moss: #1E9E6A; --ink: #17172B; --paper: #FFFFFF; --muted: #5B5B70; --line: #17172B; }
-body { background: #E4E6EE; color: var(--ink); font: 400 16px/1.45 Inter, sans-serif; padding: 40px; }
-.all { display: grid; grid-template-columns: repeat(auto-fit, 390px); gap: 40px; justify-content: center; max-width: 1000px; margin: auto; }
-figure figcaption { font: 600 15px "Space Grotesk"; margin-bottom: 10px; }
-.phone { width: 390px; height: 800px; background: var(--paper); border-radius: 34px; overflow: hidden; position: relative; border: 3px solid var(--ink); display: flex; flex-direction: column; }
-h1, h2, h3, .big { font-family: "Space Grotesk"; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
-svg { display: block; }
-.btn { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 16px; border: 2.5px solid var(--ink); background: var(--sun); font-weight: 700; font-size: 17px; box-shadow: 0 4px 0 var(--ink); color: #17172B; }
-.card { border: 2.5px solid var(--ink); border-radius: 18px; padding: 14px 16px; background: var(--paper); }
-small { color: var(--muted); font-size: 14px; }
-
-/* 1 home */
-.hero { background: var(--sun); position: relative; height: 300px; flex: none; }
-.hero h1 { position: absolute; left: 20px; top: 26px; font-size: 36px; }
-.hero svg { position: absolute; bottom: 0; left: 0; width: 100%; }
-.pad { padding: 20px 20px 0; }
-.stops { display: flex; margin: 16px 2px 20px; position: relative; justify-content: space-between; }
-.stops::before { content: ""; position: absolute; left: 10px; right: 10px; top: 11px; height: 6px; background: linear-gradient(90deg, var(--brick) 25%, #D9DAE3 25%); }
-.stops span { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 5px solid #C4C6D3; background: #fff; }
-.stops .done { border-color: var(--brick); background: var(--brick); } .stops .now { border-color: var(--brick); transform: scale(1.25); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-.two .card { min-height: 104px; } .two strong { font: 700 19px "Space Grotesk"; display: block; }
-
-/* 2 lesson */
-.top { display: flex; align-items: center; gap: 12px; padding: 26px 20px 0; }
-.bar { flex: 1; height: 12px; border: 2.5px solid var(--ink); border-radius: 9px; overflow: hidden; } .bar i { display: block; height: 100%; width: 38%; background: var(--sun); }
-.tag { display: inline-flex; gap: 8px; align-items: center; background: var(--rhine); color: #fff; font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: 99px; }
-.train { display: flex; align-items: flex-end; margin: 6px 0 24px; position: relative; padding-bottom: 9px; border-bottom: 4px solid var(--ink); }
-.car { position: relative; padding: 10px 0 12px; text-align: center; font: 700 18px "Space Grotesk"; border: 2.5px solid var(--ink); border-radius: 9px; background: #fff; flex: 1; margin-right: 9px; color: #17172B; }
-.car:last-child { margin-right: 0; }
-.car::before, .car::after { content: ""; position: absolute; bottom: -9px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3.5px solid var(--ink); }
-.car::before { left: 11px; } .car::after { right: 11px; }
-.engine { background: var(--sun); padding-top: 20px; border-radius: 16px 16px 9px 9px; }
-.engine b { position: absolute; top: -14px; left: 50%; width: 26px; height: 13px; margin-left: -13px; border: 2.5px solid var(--ink); border-bottom: 0; transform: skewX(-18deg); }
-.lang { font-size: 14px; font-weight: 600; margin-bottom: 14px; display: flex; justify-content: space-between; }
-.off .car { background: #ECEDF3; } .off .engine { background: #F7B9AF; }
-.says { display: flex; gap: 10px; align-items: flex-end; }
-.bubble { flex: 1; border: 2.5px solid var(--ink); border-radius: 18px 18px 18px 4px; padding: 12px 14px; background: var(--sun-soft); font-size: 15px; color: #17172B; }
-
-.says > svg { flex: none; }
-.times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-.times span { border: 2.5px solid var(--ink); border-radius: 14px; min-height: 48px; display: grid; place-content: center; font: 700 18px "Space Grotesk"; } .times .on { background: var(--sun); }
-.tip { display: flex; gap: 12px; margin-top: 12px; align-items: center; } .tip .pic { flex: none; width: 74px; height: 74px; border-radius: 14px; border: 2.5px solid var(--ink); display: grid; place-content: center; }
-.tip strong { font: 700 17px/1.2 "Space Grotesk"; display: block; } .tip small { display: block; line-height: 1.35; margin-top: 3px; }
-.kin { display: grid; grid-template-columns: 96px 1fr; gap: 9px 12px; align-items: center; font: 700 22px "Space Grotesk"; } .kin small { font: 500 14px Inter; } .kin mark { background: var(--sun); color: inherit; border-radius: 4px; padding: 0 2px; }
-
-/* 3 game */
-.g { background: #CFE0FF; }
-.letter { margin: 26px auto 0; width: 214px; text-align: center; background: #fff; border: 2.5px solid var(--ink); border-radius: 22px; padding: 20px 14px 16px; transform: rotate(-3deg); box-shadow: 0 7px 0 var(--ink); }
-.letter svg { margin: 0 auto 10px; } .letter .big { font-size: 38px; }
-.boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 16px; margin-top: 34px; }
-.box { border: 2.5px solid var(--ink); border-radius: 6px 6px 18px 18px; color: #fff; text-align: center; padding: 16px 0 14px; font: 700 27px "Space Grotesk"; position: relative; }
-.box::before { content: ""; position: absolute; left: -6px; right: -6px; top: -11px; height: 15px; background: inherit; border: 2.5px solid var(--ink); border-radius: 5px; }
-.box svg { margin: 0 auto 6px; }
-.why { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 3px solid var(--ink); border-radius: 24px 24px 0 0; padding: 20px 20px 24px; }
-
-/* 4 story, dark */
-.dark { --paper: #17172B; --muted: #B9BAD0; color: #F6F5FF; }
-.dark p { font-size: 19px; line-height: 1.5; margin-top: 12px; } .dark u { text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.dark .btn { box-shadow: none; flex: 1; } .ghost { background: transparent !important; color: #fff !important; border-color: #7778A0 !important; }
+body { background: #CFC6B4; color: #2B1A0E; font: 400 17px/1.4 Vollkorn, serif; padding: 36px; }
+.all { display: grid; grid-template-columns: repeat(3, 390px); gap: 34px; width: max-content; margin: auto; }
+.all > h2 { grid-column: 1 / -1; font: 600 40px/1 "Grenze Gotisch"; margin-top: 10px; } .all > h2 small { font: 400 19px Vollkorn; margin-left: 12px; }
+.p { width: 390px; height: 800px; border-radius: 30px; overflow: hidden; position: relative; box-shadow: 0 10px 30px #0006; }
+.p > svg.bg, .p .abs { position: absolute; } .bg { inset: 0; width: 100%; height: 100%; }
+.got { font-family: "Grenze Gotisch"; font-weight: 600; line-height: .95; }
+.c { text-align: center; }
+/* A */
+.a { color: #F4E4C4; background: #2A180D; }
+.plate { position: absolute; left: 24px; right: 24px; bottom: 26px; height: 64px; border-radius: 10px; background: linear-gradient(170deg, #2C5B41, #173726); color: #F7E8C6; display: grid; place-content: center; font: 700 30px/1 "Grenze Gotisch"; letter-spacing: .01em; box-shadow: inset 0 0 0 3px #173726, inset 0 0 0 5px #E7D3A1, 0 5px 10px #0009; }
+.plate::before, .plate::after { content: ""; position: absolute; top: 27px; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FBEFC9, #8A6A2C); } .plate::before { left: 15px; } .plate::after { right: 15px; }
+.slip { background: #EBDDBB; color: #33210F; box-shadow: 0 4px 9px #0008; }
+/* B */
+.b { background: #EFE3CA; color: #33240F; }
+.board { position: absolute; left: 26px; right: 26px; bottom: 28px; height: 64px; }
+.board span { position: absolute; inset: 0; display: grid; place-content: center; font: 700 30px/1 "Grenze Gotisch"; color: #FBF0D8; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
-  <symbol id="dom" viewBox="0 0 130 190">
-    <path d="M6 190V88l5-5V58l6-6L28 2l11 50 6 6v25l5 5v14l15-22 15 22V88l5-5V58l6-6 11-50 11 50 6 6v25l5 5v102z"/>
-    <g fill="var(--w)"><path d="M22 84q6-14 12 0v34H22zM96 84q6-14 12 0v34H96zM17 132q4-9 8 0v42h-8zM31 132q4-9 8 0v42h-8zM91 132q4-9 8 0v42h-8zM105 132q4-9 8 0v42h-8z"/><circle cx="65" cy="118" r="8"/><path d="M57 190v-36q8-16 16 0v36z"/></g>
-  </symbol>
-  <symbol id="martin" viewBox="0 0 70 130"><path d="M10 130V62H4V44L10 26l6 18v4h8L35 2l11 46h8v-4l6-18 6 18v18h-6v68z"/><g fill="var(--w)"><path d="M22 72q5-10 10 0v16H22zM38 72q5-10 10 0v16H38zM22 100q5-10 10 0v16H22zM38 100q5-10 10 0v16H38z"/></g></symbol>
-  <symbol id="heinzel" viewBox="0 0 90 120">
-    <path d="M22 116q-4-38 23-40 27 2 23 40z" fill="#2453D6" stroke="#17172B" stroke-width="3"/>
-    <circle cx="45" cy="58" r="20" fill="#FFD9BF" stroke="#17172B" stroke-width="3"/>
-    <path d="M23 62q0 34 22 38 22-4 22-38-7 8-14 5-8-5-16 0-7 3-14-5z" fill="#fff" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M18 47Q28 20 62 4q4 10-1 14 8 12 11 29-27-9-54 0z" fill="#E8432E" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="64" cy="7" r="6" fill="#FFC91F" stroke="#17172B" stroke-width="3"/>
-    <circle cx="37" cy="55" r="2.6" fill="#17172B"/><circle cx="53" cy="55" r="2.6" fill="#17172B"/><circle cx="45" cy="62" r="4.5" fill="#F39B7F" stroke="#17172B" stroke-width="2"/>
-  </symbol>
+  <filter id="grainH" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .10  0 0 0 0 .045  0 0 0 0 .01  3.2 0 0 0 -1.35"/></filter>
+  <filter id="grainV" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".14 .006" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .06  0 0 0 0 .025  0 0 0 0 .005  3.2 0 0 0 -1.3"/></filter>
+  <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .08  0 .9 0 0 -.36"/></filter>
+  <filter id="blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .34  0 0 0 0 .10  1.1 0 0 0 -.45"/></filter>
+  <filter id="chalk"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+  <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/></filter>
+  <linearGradient id="beer" x1="0" x2="1"><stop offset="0" stop-color="#B96D0C"/><stop offset=".25" stop-color="#F2B02E"/><stop offset=".6" stop-color="#E8981B"/><stop offset="1" stop-color="#9A5508"/></linearGradient>
+  <linearGradient id="oak" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A86B34"/><stop offset=".5" stop-color="#8A5224"/><stop offset="1" stop-color="#5E3413"/></linearGradient>
+  <linearGradient id="keg" x1="0" x2="1"><stop offset="0" stop-color="#6E3C14"/><stop offset=".3" stop-color="#C9843C"/><stop offset=".6" stop-color="#B06D2B"/><stop offset="1" stop-color="#54290B"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFC766" stop-opacity=".62"/><stop offset=".55" stop-color="#F09A2E" stop-opacity=".2"/><stop offset="1" stop-color="#F09A2E" stop-opacity="0"/></radialGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DE97"/><stop offset=".5" stop-color="#C6943A"/><stop offset="1" stop-color="#7C5518"/></linearGradient>
 </defs></svg>
+<div class="all" id="all"></div>
+<script>
+// Small drawing kit. s = seedless wobble, so the picture is the same every time.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const svg = (w, h, inner, style = '', cls = 'abs') => `<svg class="${cls}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;${style}">${inner}</svg>`;
+const g = (x, y, r, s, inner) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+const hop = (c1, c2, line) => { let o = ''; for (let row = 5; row >= 0; row--) { const y = row * 8, n = [2, 3, 3, 3, 2, 1][row], w = 9; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * w; o += `<path d="M${x - 7} ${y}q-1 14 7 19q8-5 7-19z" fill="${(i + row) % 2 ? c1 : c2}" stroke="${line}" stroke-width="1.3"/>`; } } return `<path d="M0-9V2" stroke="${line}" stroke-width="2.4"/>${o}`; };
+const leaf = (c, line) => `<path d="M0 0C-10-4-26-4-32 8-22 10-20 14-22 22-34 22-38 34-34 46-24 42-16 42-10 46-10 58-4 66 0 72 4 66 10 58 10 46 16 42 24 42 34 46 38 34 34 22 22 22 20 14 22 10 32 8 26-4 10-4 0 0z" fill="${c}"/><path d="M0 2V64M0 22L-24 12M0 22L24 12M0 40L-26 38M0 40L26 38" stroke="${line}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const barley = (c, line, n = 7) => { let o = `<path d="M0 0Q4 60 0 130" stroke="${c}" stroke-width="3" fill="none"/>`; for (let i = 0; i < n; i++) { const y = i * 11; for (const d of [-1, 1]) o += `<path d="M0 ${y + 14}q${d * 13}-5 ${d * 11}-20q${-d * 12} 4 ${-d * 11} 20z" fill="${c}" stroke="${line}" stroke-width="1"/><path d="M${d * 11} ${y - 5}l${d * 9}-24" stroke="${c}" stroke-width="1.3"/>`; } return o; };
+const vine = (w, c) => { let o = `<path d="M-10 14Q${w * .25} 52 ${w * .5} 20T${w + 10} 16" fill="none" stroke="${c.stem}" stroke-width="5"/>`; for (let i = 0; i <= 11; i++) { const x = i * w / 11, y = 14 + 18 * Math.sin(i / 11 * Math.PI * 2) * .8 + 6; o += g(x, y, (rnd() - .5) * 90, .5 + rnd() * .22, leaf(i % 2 ? c.l1 : c.l2, c.vein)); if (i % 2) o += g(x + 9, y + 20, (rnd() - .5) * 22, .8 + rnd() * .28, hop(c.h1, c.h2, c.hl)); } return o; };
+const dom = (c, w) => `<path fill="${c}" d="M6 190V88l5-5V58l6-6L28 2l11 50 6 6v25l5 5v14l15-22 15 22V88l5-5V58l6-6 11-50 11 50 6 6v25l5 5v102z"/><g fill="none" stroke="${w}" stroke-width="2.4" stroke-linecap="round"><path d="M28 24v22M23 60v18M33 60v18M102 24v22M97 60v18M107 60v18M17 96v80M39 96v80M91 96v80M113 96v80M28 92v84M102 92v84M54 126v50M76 126v50"/><circle cx="65" cy="118" r="7"/><path d="M58 190v-30q7-14 14 0v30M65 150v40"/></g>`;
+const glass = (full) => `<path d="M3 4h28l-2 88H5z" fill="${full ? 'url(#beer)' : '#F6E6C022'}" stroke="#FFF3D688" stroke-width="2"/>${full ? '<path d="M3 4h28l-.5 18q-6 6-12 1-7 7-14 0z" fill="#FFF6E0"/><path d="M1 6q0-9 9-8 7-6 13 0 9-2 9 8z" fill="#FFFAEC"/><g fill="#FFE9A8"><circle cx="12" cy="52" r="1.5"/><circle cx="21" cy="40" r="1.3"/><circle cx="17" cy="70" r="1.5"/><circle cx="23" cy="64" r="1"/></g>' : ''}<path d="M8 10v74" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/><path d="M5 86h24l-.3 8H5.3z" fill="#FFF3D655"/>`;
+const cap = (t, c, tx, fs = 23) => { let d = ''; for (let i = 0; i < 42; i++) { const a = i / 42 * Math.PI * 2, r = i % 2 ? 33 : 29.5; d += `${i ? 'L' : 'M'}${(36 + r * Math.cos(a)).toFixed(1)} ${(36 + r * Math.sin(a)).toFixed(1)}`; } return `<path d="${d}z" fill="${c[0]}"/><circle cx="36" cy="36" r="25" fill="${c[1]}"/><circle cx="36" cy="36" r="22" fill="none" stroke="${tx}" stroke-width="1.3"/><text x="36" y="44" text-anchor="middle" font-family="Grenze Gotisch" font-weight="700" font-size="${fs}" fill="${tx}">${t}</text>`; };
+const mat = (id, s, ring, mid, ink, extra = '') => svg(s, s, `<defs><path id="${id}" d="M${s / 2} ${s / 2}m-${s / 2 - 25} 0a${s / 2 - 25} ${s / 2 - 25} 0 1 1 ${s - 50} 0a${s / 2 - 25} ${s / 2 - 25} 0 1 1-${s - 50} 0"/><clipPath id="${id}c"><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 3}"/></clipPath></defs><circle cx="${s / 2 + 2}" cy="${s / 2 + 4}" r="${s / 2 - 4}" fill="#0007"/><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 3}" fill="#EFE0BC"/><g clip-path="url(#${id}c)"><rect width="${s}" height="${s}" filter="url(#paper)"/><rect width="${s}" height="${s}" filter="url(#blot)" opacity=".6"/></g><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 10}" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2 - 33}" fill="none" stroke="${ink}" stroke-width="1.5"/><text font-family="Vollkorn" font-weight="700" font-size="14" letter-spacing="2.6" fill="${ink}"><textPath href="#${id}" startOffset="2%">${ring}</textPath></text>${mid}${extra}`, '', '');
+const tally = (n, x, y, c = '#3B3733') => { let o = ''; for (let i = 0; i < n; i++) { const k = Math.floor(i / 5), j = i % 5; o += j < 4 ? `<path d="M${x + k * 42 + j * 8} ${y}l${rnd() * 3 - 1} 25"/>` : `<path d="M${x + k * 42 - 5} ${y + 20}l35-14"/>`; } return `<g stroke="${c}" stroke-width="2.6" stroke-linecap="round" fill="none">${o}</g>`; };
+const crate = (x, t, y = 0) => `<g transform="translate(${x} ${y})"><rect y="18" width="80" height="58" rx="3" fill="url(#oak)"/><rect y="18" width="80" height="58" filter="url(#grainH)"/><path d="M0 37h80M0 57h80" stroke="#3A1E0A" stroke-width="2"/><path d="M6 18v58M74 18v58" stroke="#4C2A10" stroke-width="5"/><rect x="5" y="31" width="70" height="31" rx="2" fill="#EBDDBB"/><text x="40" y="52" text-anchor="middle" font-family="Vollkorn" font-weight="700" font-size="17" fill="#33210F">${t}</text></g>`;
+const keg = (x, t, y = 0, wrong) => `<g transform="translate(${x} ${y})"><path d="M8 0h76q12 38 0 78H8Q-4 38 8 0z" fill="url(#keg)"/><path d="M26 1q-9 38 0 76M46 0v78M66 1q9 38 0 76" stroke="#4A260B" stroke-width="1.6" fill="none"/><path d="M5 11h82M5 67h82" stroke="${wrong ? '#7C7468' : '#D9A94A'}" stroke-width="7"/><rect x="2" y="24" width="88" height="31" rx="3" fill="${wrong ? '#B9AC93' : '#F2B02E'}"/><text x="46" y="46" text-anchor="middle" font-family="Vollkorn" font-weight="700" font-size="19" fill="#2B1607">${t}</text></g>`;
+const row = (w, k, wrong) => { let x = 0, o = ''; w.forEach((t, i) => { if (i === k) { o += keg(x, t, 0, wrong); x += 96; } else { o += crate(x, t, 2); x += 84; } }); return o; };
+const shelf = (y) => `<rect x="0" y="${y}" width="390" height="13" fill="#7A4A20"/><rect x="0" y="${y}" width="390" height="13" filter="url(#grainH)"/><rect x="0" y="${y + 13}" width="390" height="9" fill="#0006"/>`;
+const wallA = `<rect width="390" height="800" fill="#4A2A13"/><rect width="390" height="800" filter="url(#grainV)"/><g stroke="#1B0D04" stroke-width="3"><path d="M78 0v800M156 0v800M234 0v800M312 0v800"/></g><g stroke="#7B4A22" stroke-width="1"><path d="M81 0v800M159 0v800M237 0v800M315 0v800"/></g>`;
+const bg = (i) => `<svg class="bg" viewBox="0 0 390 800">${i}</svg>`;
+const green = { stem: '#4B5A24', l1: '#4F7A37', l2: '#3A6230', vein: '#2A4A22', h1: '#B7C667', h2: '#9DB252', hl: '#5F7430' };
+const ink = '#2F4A2C', terra = '#B4502B', must = '#D99A2B';
+const paperB = `<rect width="390" height="800" fill="#EFE3CA"/><rect width="390" height="800" filter="url(#blot)" opacity=".45"/><rect width="390" height="800" filter="url(#paper)"/>`;
+const flower = (c, m) => { let o = ''; for (let i = 0; i < 8; i++) o += `<path transform="rotate(${i * 45})" d="M0-5Q-9-16 0-25Q9-16 0-5z" fill="${c}"/>`; return o + `<circle r="6.5" fill="${m}"/><circle r="2.4" fill="#33240F"/>`; };
+const sprig = (c) => { let o = `<path d="M0 0Q6-34 0-70" stroke="${c}" stroke-width="3" fill="none"/>`; for (let i = 0; i < 5; i++) for (const d of [-1, 1]) o += `<path d="M2 ${-8 - i * 13}q${d * 15}-3 ${d * 19}-16q${-d * 16} 0 ${-d * 19} 16z" fill="${c}"/>`; return o; };
+const boardB = (c) => svg(338, 64, `<g filter="url(#cut)"><path d="M6 6h326v52H6z" fill="${c}"/><path d="M14 14h310v36H14z" fill="none" stroke="#FBF0D8" stroke-width="2"/></g>`);
+const A = [], B = [];
 
-<div class="all">
-<figure><figcaption>1. The first screen</figcaption>
-<div class="phone">
-  <div class="hero"><h1>Guten Abend!</h1>
-    <svg viewBox="0 0 390 230">
-      <circle cx="320" cy="76" r="36" fill="#fff"/>
-      <g fill="#E8432E" style="--w:#FFC91F"><path d="M0 178v-28l12-12 12 12v-16l12-12 12 12v20l12-12 12 12v24zM252 178v-30l11-11 11 11v-16l12-12 12 12v22l11-11 11 11v-10l12-12 12 12v28zM364 178v-26l13-13 13 13v26z"/></g>
-      <g fill="#17172B" style="--w:#FFC91F"><use href="#dom" x="134" y="12" width="116" height="170"/></g>
-      <g fill="#2453D6" style="--w:#FFC91F"><use href="#martin" x="72" y="66" width="62" height="115"/></g>
-      <rect y="176" width="390" height="60" fill="#2453D6"/>
-      <g fill="none" stroke="#17172B" stroke-width="4"><path d="M222 180q29-46 58 0 29-46 58 0 29-46 58 0M218 180h180"/><path stroke-width="2.5" d="M237 180v-16M251 180v-22M265 180v-16M295 180v-16M309 180v-22M323 180v-16M353 180v-16M367 180v-22M381 180v-16"/></g>
-      <path d="M280 180v18M338 180v18" stroke="#17172B" stroke-width="8"/>
-      <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 204q8-7 16 0t16 0M150 196q8-7 16 0t16 0M182 217q8-7 16 0t16 0M298 214q8-7 16 0t16 0"/></g>
-      <path d="M70 199h68l-9 16H80z" fill="#fff" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/><path d="M84 199v-10h34v10" fill="#E8432E" stroke="#17172B" stroke-width="3"/>
-    </svg></div>
-  <div class="pad">
-    <small style="font-weight:600">A1, unit 1: Hallo</small>
-    <div class="stops"><span class="done"></span><span class="now"></span><span></span><span></span><span></span></div>
-    <h2 style="font-size:25px;margin-bottom:14px">The verb comes second</h2>
-    <div class="btn">Continue, 12 min</div>
-    <div class="two">
-      <div class="card"><svg width="34" height="28" viewBox="0 0 34 28"><rect x="8" y="2" width="24" height="18" rx="4" fill="#2453D6" stroke="#17172B" stroke-width="2.5"/><rect x="2" y="8" width="24" height="18" rx="4" fill="#FFC91F" stroke="#17172B" stroke-width="2.5"/></svg><strong style="margin-top:6px">Review</strong><small>14 words, 4 min</small></div>
-      <div class="card"><svg width="34" height="28" viewBox="0 0 34 28"><path d="M9 2h16l-2 24H11z" fill="#FFC91F" stroke="#17172B" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 2h16l-.6 7H9.6z" fill="#fff" stroke="#17172B" stroke-width="2.5"/></svg><strong style="margin-top:6px">Köln stories</strong><small>1 new</small></div>
-    </div>
-    <h3 style="font-size:19px;margin-top:20px">I have this many minutes</h3>
-    <div class="times"><span>10</span><span>20</span><span>30</span><span>60</span></div>
-  </div>
-</div></figure>
+/* ── A: in the Brauhaus ── */
+let caps = ''; ['10', '20', '30', '60'].forEach((t, i) => { caps += g(190 + i * 48, 700, i * 7 - 9, .68, cap(t, ['url(#brass)', '#7E1F17'], '#F7E3B4', 27)); });
+A.push(bg(`${wallA}<circle cx="195" cy="210" r="290" fill="url(#glow)"/>
+  <g transform="translate(0 -12)">${vine(390, green)}</g>
+  <g transform="translate(55 84)"><path d="M0 18Q140-16 280 18V86Q140 120 0 86z" fill="#0007" transform="translate(3 6)"/><path d="M0 18Q140-16 280 18V86Q140 120 0 86z" fill="#1E4630"/><path d="M8 25Q140-7 272 25V80Q140 111 8 80z" fill="none" stroke="#E7D3A1" stroke-width="2.5"/><text x="140" y="68" text-anchor="middle" font-family="Grenze Gotisch" font-weight="700" font-size="50" fill="#F7E3B4">Guten Abend</text></g>
+  <g transform="translate(70 226)"><path d="M122-8h6v136h-6z" fill="url(#brass)"/><circle cx="125" cy="-14" r="10" fill="none" stroke="#D9A94A" stroke-width="5"/>
+    ${[0, 1, 2, 3, 4].map((i) => `<g transform="translate(${8 + i * 50} 30)">${glass(i < 1)}</g>`).join('')}
+    <rect x="-6" y="104" width="262" height="24" rx="5" fill="url(#oak)"/><rect x="-6" y="104" width="262" height="24" filter="url(#grainH)"/></g>
+  <rect y="352" width="390" height="448" fill="#9A6230"/><rect y="352" width="390" height="448" filter="url(#grainH)"/><path d="M0 352h390" stroke="#C98D4C" stroke-width="4"/><path d="M0 502h390M0 654h390" stroke="#4A2710" stroke-width="2.5"/>
+  ${caps}`),
+  `<div class="abs c" style="top:331px;left:0;right:0;font-weight:600;font-size:15px;color:#FBEBCB;text-shadow:0 1px 2px #000">Unit 1: one down, four to go</div>`,
+  `<div class="abs" style="left:8px;top:368px;transform:rotate(-5deg)">${mat('m1', 240, 'CONTINUE · 12 MINUTES · WEITER ·', `<g font-family="Grenze Gotisch" font-weight="700" fill="#7E1F17" text-anchor="middle"><text x="120" y="102" font-size="38">The verb</text><text x="120" y="136" font-size="38">comes</text><text x="120" y="170" font-size="38">second</text></g>`, '#7E1F17')}</div>`,
+  `<div class="abs" style="left:236px;top:486px;transform:rotate(9deg)">${mat('m2', 150, 'REVIEW · 4 MINUTES ·', `<text x="75" y="70" text-anchor="middle" font-family="Grenze Gotisch" font-weight="700" font-size="21" fill="#1E4630">14 words</text>${tally(9, 42, 77)}`, '#1E4630')}</div>`,
+  `<div class="abs slip" style="left:20px;top:640px;width:150px;height:170px;transform:rotate(-3deg);padding:14px 12px;border-top:5px double #7E1F17"><div class="got" style="font-size:30px;color:#7E1F17">Köln stories</div><div style="font-size:15px;margin-top:6px;line-height:1.3">Why they say <i>Appel</i> here</div></div>`,
+  `<div class="abs" style="left:190px;right:0;top:662px;white-space:nowrap;font-weight:600;font-size:15.5px;color:#FBEBCB;text-shadow:0 1px 3px #000">How long do you have?</div>`);
 
-<figure><figcaption>2. A rule: the verb is the engine, always second</figcaption>
-<div class="phone">
-  <div class="top"><div class="big" style="font-size:22px">×</div><div class="bar"><i></i></div></div>
-  <div class="pad" style="padding-top:22px">
-    <span class="tag"><svg width="20" height="14" viewBox="0 0 20 14"><rect width="20" height="14" rx="2" fill="#1464B4"/><path d="M6 0h3v14H6zM0 5.5h20v3H0z" fill="#FFCD00"/></svg>Follow Swedish</span>
-    <h2 style="font-size:30px;margin:14px 0 26px">The engine goes second</h2>
-    <div class="lang"><span>Swedish</span></div>
-    <div class="train"><div class="car">Idag</div><div class="car engine"><b></b>dricker</div><div class="car">jag</div><div class="car">kaffe</div></div>
-    <div class="lang"><span>German</span></div>
-    <div class="train"><div class="car">Heute</div><div class="car engine"><b></b>trinke</div><div class="car">ich</div><div class="car">Kaffee</div></div>
-    <div class="lang"><span>English</span><span style="color:#C22E1B">engine in the wrong place</span></div>
-    <div class="train off"><div class="car">Today</div><div class="car">I</div><div class="car engine"><b></b>drink</div><div class="car">coffee</div></div>
-    <div class="says"><svg width="76" height="102"><use href="#heinzel" width="76" height="102"/></svg><div class="bubble">You already do this in Swedish. Just don't let English drive.</div></div>
-  </div>
-  <div style="padding:20px;margin-top:auto"><div class="btn">Try it</div></div>
-</div></figure>
+A.push(bg(`${wallA}<circle cx="195" cy="330" r="330" fill="url(#glow)"/>
+  <g transform="translate(23 196)">${row(['Idag', 'dricker', 'jag', 'kaffe'], 1)}</g>${shelf(274)}
+  <g transform="translate(23 332)">${row(['Heute', 'trinke', 'ich', 'Kaffee'], 1)}</g>${shelf(410)}
+  <g transform="translate(23 468)" opacity=".82">${row(['Today', 'I', 'drink', 'coffee'], 2, true)}</g>${shelf(546)}`),
+  `<div class="abs" style="left:24px;right:20px;top:28px"><div style="font-weight:600;color:#F2B02E;font-size:17px">Follow Swedish</div><div class="got" style="font-size:45px;margin-top:4px">The verb always comes second</div></div>`,
+  ...[['Swedish', 166, ''], ['German', 303, ''], ['English', 440, 'wrong place']].map(([t, y, n]) => `<div class="abs" style="left:24px;right:24px;top:${y}px;font-size:16px;font-weight:600;display:flex;justify-content:space-between;text-shadow:0 1px 3px #000"><span>${t}</span><span style="color:#FFB49A">${n}</span></div>`),
+  `<div class="abs slip" style="left:40px;right:40px;top:586px;transform:rotate(-1.5deg);padding:12px 18px;font-size:17px">The barrel is the verb. It goes second, same as in Swedish. <i>Idag jag dricker kaffe</i> is what you say after eight Kölsch.</div>`,
+  `<div class="plate">Try it</div>`);
 
-<figure><figcaption>3. A game: three boxes</figcaption>
-<div class="phone g">
-  <div class="top"><div class="big" style="font-size:22px">×</div><h2 style="font-size:22px">Three boxes</h2></div>
-  <div class="letter"><svg width="104" height="74" viewBox="0 0 104 74"><rect x="3" y="3" width="98" height="68" rx="8" fill="#FFEDB0" stroke="#17172B" stroke-width="4"/><path d="M5 8l47 36L99 8" fill="none" stroke="#17172B" stroke-width="4" stroke-linejoin="round"/><circle cx="52" cy="42" r="10" fill="#E8432E" stroke="#17172B" stroke-width="3.5"/></svg><div class="big">Brief</div><small>ett brev, a letter</small></div>
-  <div class="boxes">
-    <div class="box" style="background:var(--rhine)"><svg width="26" height="26"><circle cx="13" cy="13" r="11" fill="#fff"/></svg>der</div>
-    <div class="box" style="background:var(--brick)"><svg width="28" height="26"><path d="M14 2l13 23H1z" fill="#fff"/></svg>die</div>
-    <div class="box" style="background:#14794F"><svg width="26" height="26"><rect x="2" y="2" width="22" height="22" rx="2" fill="#fff"/></svg>das</div>
-  </div>
-  <div class="why"><div class="says" style="margin-bottom:16px"><svg width="66" height="88"><use href="#heinzel" width="66" height="88"/></svg><div><h3 style="font-size:22px;margin-bottom:6px">It's <span style="color:var(--rhine)">der</span> Brief</h3><p style="font-size:15px">You put it in <b>das</b>, maybe because of <i>ett</i> brev. That guess works about 6 times in 10. Not this time.</p></div></div><div class="btn">Next word</div></div>
-</div></figure>
+const chalkApple = `<g filter="url(#chalk)" fill="none" stroke="#F3EBDA" stroke-width="4" stroke-linecap="round"><path d="M85 52C60 30 14 40 14 92c0 46 32 82 54 82 8 0 11-4 17-4s9 4 17 4c22 0 54-36 54-82 0-52-46-62-71-40z" fill="#C4553A" fill-opacity=".55"/><path d="M85 52c0-16 4-32 16-44"/><path d="M96 34c8-20 30-26 48-20-6 20-28 30-48 20z" fill="#7FA35A" fill-opacity=".6"/><path d="M36 86c2-12 9-19 19-21M32 104v6M60 150l10 6M120 150l12-14M126 120l10-14" stroke-width="3"/></g>`;
+A.push(bg(`${wallA}<circle cx="195" cy="180" r="280" fill="url(#glow)"/><rect x="18" y="32" width="354" height="650" rx="6" fill="url(#oak)"/><rect x="18" y="32" width="354" height="650" filter="url(#grainV)"/><rect x="35" y="49" width="320" height="616" rx="3" fill="#20261F"/><rect x="35" y="49" width="320" height="616" filter="url(#blot)" opacity=".16"/><g transform="translate(112 66)">${chalkApple}</g>
+   <g filter="url(#chalk)" stroke="#F3EBDA" stroke-width="2" opacity=".75"><path d="M62 372h266" /><path d="M62 590h266"/></g>`),
+  `<div class="abs c" style="left:36px;right:36px;top:258px;color:#F3EBDA"><div class="got" style="font-size:62px"><span style="color:#F2B02E">der</span> Apfel</div><div style="font-size:19px;margin-top:6px">two: die Äpfel</div></div>`,
+  `<div class="abs" style="left:66px;right:60px;top:388px;color:#F3EBDA;display:grid;grid-template-columns:96px 1fr;row-gap:3px;align-items:baseline;font-size:17px">${[['Swedish', 'ä', 'pp', 'le'], ['English', 'a', 'pp', 'le'], ['in Köln', 'A', 'pp', 'el'], ['German', 'A', 'pf', 'el']].map((r) => `<span>${r[0]}</span><span style="font:700 31px/1.45 Vollkorn">${r[1]}<u style="color:#F2B02E;text-decoration:none">${r[2]}</u>${r[3]}</span>`).join('')}</div>`,
+  `<div class="abs c" style="left:50px;right:50px;top:604px;color:#F3EBDA;font-size:18px">Now guess the German for <i>peppar</i></div>`,
+  `<div class="plate">Guess</div>`);
 
-<figure><figcaption>4. A Köln story, in the dark version</figcaption>
-<div class="phone dark">
-  <svg viewBox="0 0 390 330" style="flex:none">
-    <rect width="390" height="330" fill="#2453D6"/><circle cx="330" cy="58" r="32" fill="#FFC91F"/><circle cx="317" cy="50" r="28" fill="#2453D6"/>
-    <g fill="#fff"><circle cx="50" cy="60" r="3"/><circle cx="96" cy="110" r="2"/><circle cx="350" cy="150" r="3"/><circle cx="196" cy="60" r="2"/><circle cx="30" cy="160" r="2"/></g>
-    <g fill="#17172B" style="--w:#FFC91F"><use href="#dom" x="92" y="34" width="203" height="297"/></g>
-    <g stroke="#E8432E" stroke-width="5" fill="none"><path d="M304 330V134M270 134h104M304 112l-32 22M304 112l66 22M304 112v22M362 134v44"/></g><rect x="351" y="178" width="22" height="18" fill="#FFC91F" stroke="#17172B" stroke-width="3"/>
-    <path d="M0 330v-40l20-20 20 20v-16l18-18 18 18v56zM318 330v-44l18-18 18 18v-10l18-18 18 18v54z" fill="#E8432E"/>
-  </svg>
-  <div class="pad"><small style="font-weight:600">Story, unit 4: numbers and years</small>
-    <h2 style="font-size:31px;margin-top:8px">632 years of building</h2>
-    <p>Im Jahr <u>1248</u> beginnt der Bau. Im Jahr <u>1880</u> ist der Dom fertig. Heute ist er <u>157 Meter</u> hoch.</p>
-    <p style="font-size:15px;color:var(--muted)">Tap a word to see it in Swedish and English.</p></div>
-  <div style="display:flex;gap:12px;padding:20px;margin-top:auto"><div class="btn ghost">Listen</div><div class="btn">Go on</div></div>
-</div></figure>
-<figure><figcaption>5. "I have 30 minutes"</figcaption>
-<div class="phone">
-  <div class="top"><div class="big" style="font-size:22px">×</div><h2 style="font-size:24px">I have this many minutes</h2></div>
-  <div class="pad" style="padding-top:12px">
-    <div class="times"><span>10</span><span>20</span><span class="on">30</span><span>60</span></div>
-    <div class="times" style="grid-template-columns:repeat(3,1fr)"><span class="on" style="font-size:16px">Watch</span><span style="font-size:16px">Listen</span><span style="font-size:16px">Anything</span></div>
-    <div class="says" style="margin:20px 0 4px"><svg width="62" height="83"><use href="#heinzel" width="62" height="83"/></svg><div class="bubble">You're on word order in unit 1. These three take 25 minutes together.</div></div>
-    <div class="tip"><div class="pic" style="background:var(--rhine)"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M8 4l22 13L8 30z" fill="#fff" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/></svg></div><div><strong>Basic Word Order in German</strong><small>8 min, in English. Goes with today's lesson.</small></div></div>
-    <div class="tip"><div class="pic" style="background:var(--brick)"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M8 4l22 13L8 30z" fill="#fff" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/></svg></div><div><strong>Nicos Weg, 1: Hallo!</strong><small>2 min, in German. A story with easy words.</small></div></div>
-    <div class="tip"><div class="pic" style="background:var(--moss)"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M8 4l22 13L8 30z" fill="#fff" stroke="#17172B" stroke-width="3" stroke-linejoin="round"/></svg></div><div><strong>Introduce Yourself in Slow German</strong><small>15 min, in German. A little harder.</small></div></div>
-    <p style="font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:20px">Show me others</p>
-  </div>
-  <div style="padding:20px;margin-top:auto"><div class="btn">Start with the first</div></div>
-</div></figure>
+/* ── B: the beer garden ── */
+const frame = (w, h) => `<path d="M0 0h${w}v${h}H0z" fill="none" stroke="${ink}" stroke-width="3"/><path d="M7 7h${w - 14}v${h - 14}H7z" fill="none" stroke="${terra}" stroke-width="1.6"/>`;
+const print = { stem: ink, l1: '#3E6B3A', l2: ink, vein: '#EFE3CA', h1: '#A9B657', h2: '#C3C873', hl: ink };
+let hops = ''; for (let i = 0; i < 5; i++) { const x = 44 + i * 75, y = 398 + Math.sin(i * 1.7) * 8; hops += g(x + 18, y - 6, i % 2 ? 50 : -50, .34, leaf(ink, '#EFE3CA')) + g(x, y, 0, .95, i < 1 ? hop('#A9B657', '#C3C873', ink) : hop('#EFE3CA', '#EFE3CA', '#7E8A62')); }
+let capsB = ''; ['10', '20', '30', '60'].forEach((t, i) => { capsB += g(30 + i * 86, 722, i * 5 - 7, .98, cap(t, [[terra, ink, must, '#7A3B52'][i], [terra, ink, must, '#7A3B52'][i]], '#FBF0D8', 25)); });
+B.push(bg(`${paperB}<g filter="url(#cut)">
+   <path d="M40 318V150Q40 24 195 24T350 150V318z" fill="#E7B75A"/><circle cx="195" cy="138" r="82" fill="#F3D68E"/>
+   <g stroke="#F3D68E" stroke-width="3">${[...Array(13)].map((_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M${195 + 92 * Math.cos(a)} ${138 + 92 * Math.sin(a)}L${195 + 112 * Math.cos(a)} ${138 + 112 * Math.sin(a)}"/>`; }).join('')}</g>
+   <g transform="translate(122 76) scale(1.12 1.15)">${dom(ink, '#E7B75A')}</g>
+   <path d="M40 290Q120 270 195 288T350 284V318H40z" fill="#4B7A78"/><path d="M60 300q12-7 24 0t24 0M160 304q12-7 24 0t24 0M262 300q12-7 24 0t24 0" stroke="#EFE3CA" stroke-width="2.6" fill="none"/>
+   ${g(62, 168, -6, .98, barley(terra, '#E7B75A'))}${g(86, 196, 5, .8, barley('#8E3B1E', '#E7B75A'))}${g(330, 168, 6, .98, barley(terra, '#E7B75A'))}${g(306, 196, -5, .8, barley('#8E3B1E', '#E7B75A'))}
+   <path d="M40 318V150Q40 24 195 24T350 150V318z" fill="none" stroke="${ink}" stroke-width="6"/>
+   ${g(46, 316, -40, .9, sprig(ink))}${g(344, 316, 40, .9, sprig(ink))}${g(44, 316, 0, .95, flower(terra, must))}${g(346, 316, 0, .95, flower(terra, must))}${g(40, 66, 0, .8, flower('#7A3B52', must))}${g(350, 66, 0, .8, flower('#7A3B52', must))}${g(40, 108, 180, .5, sprig(ink))}${g(350, 108, 180, .5, sprig(ink))}
+   <path d="M-5 396Q90 376 195 392T395 388" fill="none" stroke="${ink}" stroke-width="3.5"/>${hops}
+  </g>${capsB.replace(/^/, '<g filter="url(#cut)">') + '</g>'}`),
+  `<div class="abs c got" style="left:0;right:0;top:332px;font-size:47px;color:${terra}">Guten Morgen</div>`,
+  `<div class="abs" style="left:26px;top:468px">${svg(338, 100, `<g filter="url(#cut)"><path d="M4 4h330v92H4z" fill="${ink}"/><path d="M13 13h312v74H13z" fill="none" stroke="#E7B75A" stroke-width="2"/>${g(40, 50, 0, .8, flower('#E7B75A', terra))}${g(298, 50, 0, .8, flower('#E7B75A', terra))}</g>`, '', '')}</div><div class="abs c" style="left:80px;right:80px;top:488px;color:#FBF0D8"><div class="got" style="font-size:29px">The verb comes second</div></div><div class="abs c" style="left:26px;right:26px;top:536px;color:#F3D68E;font-size:0"></div>`,
+  `<div class="abs c" style="left:30px;width:156px;top:590px"><div class="got" style="font-size:31px;color:${terra}">Review</div><div style="font-size:16px">14 words, 4 minutes</div></div><div class="abs c" style="right:30px;width:156px;top:590px"><div class="got" style="font-size:31px;color:${terra}">Köln stories</div><div style="font-size:16px">1 new</div></div>`,
+  `<div class="abs c" style="left:0;right:0;top:682px;font-weight:600;font-size:17px">How long do you have?</div>`);
 
-<figure><figcaption>6. A word, and its relatives</figcaption>
-<div class="phone">
-  <div style="background:#BFEBD6;height:300px;flex:none;display:grid;place-content:center;border-bottom:3px solid var(--ink)"><svg width="170" height="186" viewBox="0 0 170 186"><path d="M85 52C60 30 14 40 14 92c0 46 32 82 54 82 8 0 11-4 17-4s9 4 17 4c22 0 54-36 54-82 0-52-46-62-71-40z" fill="#E8432E" stroke="#17172B" stroke-width="5"/><path d="M85 52c0-16 4-32 16-44" fill="none" stroke="#17172B" stroke-width="7" stroke-linecap="round"/><path d="M96 34c8-20 30-26 48-20-6 20-28 30-48 20z" fill="#1E9E6A" stroke="#17172B" stroke-width="5" stroke-linejoin="round"/><path d="M38 84c2-14 10-22 22-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div>
-  <div class="pad"><h2 style="font-size:38px"><span style="color:var(--rhine)">der</span> Apfel</h2><small style="font-size:16px">two: die Äpfel</small>
-    <div class="card" style="margin-top:18px"><div class="kin"><small>Swedish</small><span>ä<mark>pp</mark>le</span><small>English</small><span>a<mark>pp</mark>le</span><small>in Köln</small><span>A<mark>pp</mark>el</span><small>German</small><span>A<mark>pf</mark>el</span></div></div>
-    <p style="font-size:16px;margin-top:16px">The old <b>p</b> became <b>pf</b>. Now guess: what is <i>peppar</i>, pepper?</p></div>
-  <div style="display:flex;gap:12px;padding:20px;margin-top:auto"><div class="btn" style="flex:1;background:#fff">Listen</div><div class="btn" style="flex:1">Guess</div></div>
-</div></figure>
-</div>
+const plank = (x, t, c, tx, w) => `<path d="M${x} 8h${w}v50h-${w}z" fill="${c}"/><path d="M${x + 5} 14h${w - 10}M${x + 5} 52h${w - 10}" stroke="${tx}" stroke-width="1.6"/>`;
+const kegB = (x, wrong) => `<path d="M${x + 6} 0h84q12 33 0 67h-84q-12-34 0-67z" fill="${wrong ? '#A39A84' : must}"/><path d="M${x + 1} 10h94M${x + 1} 57h94" stroke="${wrong ? '#6F6855' : '#7A4413'}" stroke-width="6"/>`;
+const rowB = (w, k, wrong) => { let x = 0, a = '', t = ''; w.forEach((s, i) => { const kg = i === k, W = kg ? 96 : 77; a += kg ? kegB(x, wrong) : plank(x, s, wrong ? '#C9BD9F' : '#FBF2DC', wrong ? '#8B8167' : ink, W); t += `<text x="${x + W / 2}" y="40" text-anchor="middle" font-family="Vollkorn" font-weight="700" font-size="18" fill="#2B1A0E">${s}</text>`; x += W + 5; }); return `<g filter="url(#cut)">${a}</g>${t}`; };
+const gnome = `<path d="M14 120Q8 74 46 72 84 74 78 120z" fill="${ink}"/><circle cx="46" cy="58" r="19" fill="#E9BE93"/><path d="M24 62q-4 42 22 50 26-8 22-50-8 9-14 5-8-5-16 0-7 4-14-5z" fill="#FBF2DC"/><path d="M19 50Q26 22 50-4 72 22 74 50 46 38 19 50z" fill="${terra}"/><path d="M31 38l8-16M46 36V12M60 38l-7-18" stroke="#E7B75A" stroke-width="2"/><circle cx="39" cy="56" r="2.4" fill="#33240F"/><circle cx="53" cy="56" r="2.4" fill="#33240F"/><circle cx="46" cy="63" r="4.5" fill="${terra}"/><path d="M36 84v24M46 96v20M56 84v24" stroke="#CDBE98" stroke-width="2"/>`;
+B.push(bg(`${paperB}<g filter="url(#cut)">${g(-4, 4, 0, 1, `<path d="M0 12Q100 30 200 12T400 12" stroke="${ink}" stroke-width="3.5" fill="none"/>`)}${[28, 104, 182, 260, 338].map((x, i) => g(x, 16, i % 2 ? 12 : -14, .5, leaf(i % 2 ? ink : '#3E6B3A', '#EFE3CA')) + g(x + 36, 20, 0, .78, hop('#A9B657', '#C3C873', ink))).join('')}</g>
+   <g transform="translate(20 264)">${rowB(['Idag', 'dricker', 'jag', 'kaffe'], 1)}</g><g transform="translate(20 370)">${rowB(['Heute', 'trinke', 'ich', 'Kaffee'], 1)}</g><g transform="translate(20 476)">${rowB(['Today', 'I', 'drink', 'coffee'], 2, true)}</g>
+   <g filter="url(#cut)"><g transform="translate(20 566) scale(.98)">${gnome}</g></g>`),
+  `<div class="abs c" style="left:20px;right:20px;top:92px"><div style="font-weight:700;color:${ink}">Follow Swedish</div><div class="got" style="font-size:45px;color:${terra};margin-top:4px">The verb always comes second</div></div>`,
+  ...[['Swedish', 234, ''], ['German', 340, ''], ['English', 446, 'wrong place']].map(([t, y, n]) => `<div class="abs" style="left:22px;right:22px;top:${y}px;font-size:16px;font-weight:600;display:flex;justify-content:space-between"><span>${t}</span><span style="color:${terra}">${n}</span></div>`),
+  `<div class="abs" style="left:126px;right:26px;top:584px;font-size:18px">The barrel is the verb. It goes second, same as in Swedish. <i>Idag jag dricker kaffe</i> is what you say after eight Kölsch.</div>`,
+  `<div class="board">${boardB(ink)}<span>Try it</span></div>`);
+
+const branch = `<path d="M330-6Q250 40 190 52T70 40" stroke="#6B4222" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M190 52q4 20 0 34" stroke="#6B4222" stroke-width="5" fill="none"/>${g(250, 36, 30, .01, '')}
+  ${[[110, 46, 150], [148, 52, 20], [232, 42, 165], [268, 22, 25], [84, 42, 60]].map(([x, y, r], i) => g(x, y, r, 1, `<path d="M0 0Q26-26 62 0Q26 26 0 0z" fill="${i % 2 ? '#3E6B3A' : ink}"/><path d="M6 0H54M18 0l9-9M18 0l9 9M32 0l8-7M32 0l8 7" stroke="#EFE3CA" stroke-width="1.8" fill="none"/>`)).join('')}
+  <path d="M190 92c-20-16-62-8-62 38 0 40 28 70 46 70 7 0 10-3 16-3s9 3 16 3c18 0 46-30 46-70 0-46-42-54-62-38z" fill="${terra}"/><path d="M146 110c-6 14-6 30-1 44M158 104c-7 18-7 38 0 58" stroke="#EFC18F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M232 128c3 20-3 38-14 52M222 120c3 20-2 36-10 50" stroke="#7E2F15" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  ${[0, 1, 2, 3, 4].map((i) => g(70, 40, i * 72, .55, '<path d="M0-4Q-16-20 0-34Q16-20 0-4z" fill="#F6DCD0" stroke="#B4502B" stroke-width="2"/>')).join('')}<circle cx="70" cy="40" r="5" fill="${must}"/>`;
+B.push(bg(`${paperB}<g filter="url(#cut)"><g transform="translate(18 24)">${frame(354, 654)}</g>${[[18, 24], [372, 24], [18, 678], [372, 678]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="#EFE3CA"/>` + g(x, y, 0, .7, flower(terra, must))).join('')}<g transform="translate(6 44)">${branch}</g><path d="M60 384h270M60 594h270" stroke="${ink}" stroke-width="2"/></g>`),
+  `<div class="abs c" style="left:30px;right:30px;top:262px"><div class="got" style="font-size:62px"><span style="color:${terra}">der</span> Apfel</div><div style="font-size:19px;margin-top:6px;font-style:italic">two: die Äpfel</div></div>`,
+  `<div class="abs" style="left:66px;right:60px;top:394px;display:grid;grid-template-columns:96px 1fr;row-gap:3px;align-items:baseline;font-size:17px">${[['Swedish', 'ä', 'pp', 'le'], ['English', 'a', 'pp', 'le'], ['in Köln', 'A', 'pp', 'el'], ['German', 'A', 'pf', 'el']].map((r) => `<i>${r[0]}</i><span style="font:700 31px/1.45 Vollkorn">${r[1]}<span style="color:${terra}">${r[2]}</span>${r[3]}</span>`).join('')}</div>`,
+  `<div class="abs c" style="left:50px;right:50px;top:610px;font-size:18px">Now guess the German for <i>peppar</i></div>`,
+  `<div class="board">${boardB(terra)}<span>Guess</span></div>`);
+
+// A and B hold loose pieces: each bg starts a new phone.
+const phones = (list, cls) => list.join('').split('<svg class="bg"').slice(1).map((s) => `<div class="p ${cls}"><svg class="bg"${s}</div>`).join('');
+document.getElementById('all').innerHTML = `<h2>A. In the Brauhaus<small>when your phone is in dark mode</small></h2>${phones(A, 'a')}<h2>B. The beer garden<small>when your phone is in light mode</small></h2>${phones(B, 'b')}`;
+</script>
 </body></html>
