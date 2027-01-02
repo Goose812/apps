@@ -11,10 +11,10 @@ concurrency: { group: 'german-voices-${{ github.ref }}', cancel-in-progress: tru
 jobs:
   say:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix: { which: [piper, parler, renate, puetz, kemal, mila, course] }
+      matrix: { which: [piper, renate, puetz, kemal, mila, paul, nowak, course] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -22,11 +22,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox > /dev/null
       - run: |
           pip install -q faster-whisper
-          case ${{ matrix.which }} in
-            piper) pip install -q piper-tts ;;
-            parler) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q git+https://github.com/huggingface/parler-tts.git ;;
-            *) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
-          esac
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ${{ matrix.which == 'piper' && 'piper-tts transformers' || 'qwen-tts' }}
       - run: mkdir -p out && python german/phases/2.5/try.py ${{ matrix.which }} out 2>&1 | tee out/said.txt; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
         if: always()

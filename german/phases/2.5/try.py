@@ -8,20 +8,23 @@ OWN = {
     "puetz": ["Guten Tag. Nummer siebzehn? Nein. Nein, nein, nein.", "Sehen Sie die Farbe? Das ist kein Orange. Das ist Gold.", "Ich bin nicht böse. Ich bin enttäuscht. Das dauert länger."],
     "kemal": ["Genau genommen darfst du das nicht. Aber ich habe meine Brille nicht auf.", "Vielleicht. Also nein. Also vielleicht.", "Das sind genau zwanzig Stühle. Ungefähr."],
     "mila": ["Warum redest du so langsam? Bist du müde?", "Was ist in dem Glas? Machen wir es auf? Nur ein bisschen?", "Das ist falsch. Aber es klingt schön."],
+    "paul": ["Guten Tag. Ich bin Paul!", "Äh, ich habe ein Paket. Nein, warte, ich habe zwei.", "Die Nummer neunzehn gibt es gar nicht, oder?"],
+    "nowak": ["Das stimmt leider nicht. Es waren zwölf.", "Ich habe das aufgeschrieben. Mit dem Datum.", "Guten Morgen. Sie haben etwas verloren."],
     "course": ["Die Tür ist schon zu. Das Tor ist schön.", "Ich möchte zwei Brötchen, bitte.", "Der Hund, die Hunde. Die Straße, die Straßen."],
 }
-# Who it could be for, and how they should sound. Two tries each
+# Who it could be for, how high they should speak (Hz, the middle), and how they should sound. Three tries each, and the one that is nearest and clearest goes on
 DESIGN = {
-    "renate-a": ("renate", "A German woman of seventy-one, native speaker of standard German. Low, dry, slightly rough voice with a hard edge, like somebody who announced tram stops for thirty years. Clear, short, unhurried. Kind underneath, never sweet."),
-    "renate-b": ("renate", "An elderly German woman, native German speaker, deep smoky alto, brisk and matter-of-fact, crisp consonants, no smile in the voice but warm."),
-    "puetz-a": ("puetz", "A German man of sixty-three, native speaker of standard German. Broad, deep, resonant bass-baritone. Solemn and self-important, like the chairman of a small club giving a speech. Slow and very clear."),
-    "puetz-b": ("puetz", "A portly older German man, native German speaker, full chesty voice, pompous and proud, rounded vowels, measured pace."),
-    "kemal-a": ("kemal", "A German man of thirty-six, native speaker of standard German. Medium-high light tenor, soft, careful and a little worried, friendly, speaks precisely."),
-    "kemal-b": ("kemal", "A man in his mid-thirties, native German speaker, gentle slightly hoarse voice, thoughtful, hesitant at the ends of sentences, natural everyday speech."),
-    "mila-a": ("mila", "A German girl of eight, native German speaker. Bright, high, clear child's voice, curious and very sure of herself, natural everyday speech."),
-    "mila-b": ("mila", "A cheeky nine-year-old girl, native German speaker, slightly husky child's voice, lively, clear pronunciation."),
-    "course-a": ("course", "A German woman of forty, native speaker of standard German, radio presenter. Warm, neutral, very clear pronunciation, calm pace, for learners."),
-    "course-b": ("course", "A German man of forty-five, native speaker of standard German, audiobook narrator. Calm, neutral, very clear pronunciation, for learners."),
+    "renate-c": ("renate", 165, "An old German woman, seventy-five years old, native speaker of standard German. Very low pitched, gravelly, husky contralto voice of a lifelong smoker, dry and matter-of-fact. Short clear sentences, no smile, kind underneath."),
+    "renate-d": ("renate", 175, "Elderly female voice, over seventy, deep and raspy with a slight tremble of age, stern tram conductor, brisk, dry humour, native German."),
+    "puetz-a": ("puetz", 95, "A German man of sixty-three, native speaker of standard German. Broad, deep, resonant bass-baritone. Solemn and self-important, like the chairman of a small club giving a speech. Slow and very clear."),
+    "puetz-b": ("puetz", 105, "A portly older German man, native German speaker, full chesty voice, pompous and proud, rounded vowels, measured pace."),
+    "kemal-c": ("kemal", 135, "A man in his mid-thirties, native German speaker, gentle light baritone, thoughtful and a little worried, hesitant at the ends of sentences, natural everyday speech, close to the microphone."),
+    "mila-c": ("mila", 310, "A cheeky eight-year-old girl, native German speaker, bright clear child's voice, lively and very sure of herself, natural everyday speech."),
+    "paul-a": ("paul", 150, "A German boy of nineteen, native German speaker, young light male voice, friendly, shy and slightly out of breath, natural everyday speech."),
+    "paul-b": ("paul", 145, "A young man of twenty, native speaker of standard German, boyish tenor, polite, a bit nervous and hurried, as if he had just run up the stairs."),
+    "nowak-a": ("nowak", 200, "A German woman of fifty-eight, native speaker of standard German, librarian. Quiet, precise, cool and soft-spoken, mid pitch, every consonant exact, no hurry."),
+    "nowak-b": ("nowak", 195, "A reserved middle-aged German woman, native German speaker, thin clear voice, very correct and formal, calm."),
+    "course-c": ("course", 195, "A German woman of forty, native speaker of standard German, radio presenter. Warm, neutral alto, very clear pronunciation, calm pace, for learners."),
 }
 which, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 
@@ -37,33 +40,25 @@ def piper():
         except Exception as e: print("no", v, repr(e)[:200])
     for v in VOICE:
         # mls has 236 speakers: try every eleventh
-        for s in (range(0, 236, 11) if "mls" in v else [None]):
+        for s in (range(0, 236, 23) if "mls" in v else [None]):
             who = {"course": OWN["course"]}
             yield f"{v.split('-', 1)[1]}{'' if s is None else f'-{s}'}", "course", lambda t, v=v, s=s: say(v, t, length_scale=1.1, **({} if s is None else {"speaker_id": s}))
-
-def parler():
-    import torch
-    from parler_tts import ParlerTTSForConditionalGeneration
-    from transformers import AutoTokenizer
-    name = "parler-tts/parler-tts-mini-multilingual-v1.1"; m = ParlerTTSForConditionalGeneration.from_pretrained(name); t1 = AutoTokenizer.from_pretrained(name); t2 = AutoTokenizer.from_pretrained(m.config.text_encoder._name_or_path)
-    for n in ["Nicole", "Christopher", "Megan", "Michelle"]:
-        d = t2(f"{n}'s voice is calm and very clear, at a slightly slow pace, with no background noise.", return_tensors="pt")
-        def say(t, d=d):
-            p = t1(t, return_tensors="pt"); torch.manual_seed(7)
-            a = m.generate(input_ids=d.input_ids, attention_mask=d.attention_mask, prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask)
-            return m.config.sampling_rate, a.cpu().numpy().squeeze().astype(numpy.float32)
-        yield f"parler-{n.lower()}", "course", say
 
 def qwen(person):
     import gc, torch
     from qwen_tts import Qwen3TTSModel
-    torch.manual_seed(7); mine = {k: v for k, v in DESIGN.items() if v[0] == person}; text = " ".join(OWN[person][:2]); seeds = {}
+    mine = {k: v for k, v in DESIGN.items() if v[0] == person}; text = " ".join(OWN[person][:2]); seeds = {}
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
-    for k, (_, how) in mine.items(): w, sr = m.generate_voice_design(text=text, language="German", instruct=how, max_new_tokens=400); seeds[k] = (w[0], sr); print("designed", k, len(w[0]) / sr, flush=True)
+    for k, (_, want, how) in mine.items():
+        tries = []
+        for seed in range(1, 4):
+            torch.manual_seed(seed); w, sr = m.generate_voice_design(text=text, language="German", instruct=how, max_new_tokens=300); f = keep(k, f"seed{seed}", sr, w[0]); ps = pitch(f)
+            mid, h = float(numpy.median(ps)) if ps else 0, hears(f, text); tries.append((abs(mid - want) / want + (1 - h) * 3, seed, mid, h, w[0], sr)); print("designed", k, seed, round(mid), "Hz, heard", round(h, 2), round(len(w[0]) / sr, 1), "s", flush=True)
+        best = min(tries, key=lambda x: x[0]); seeds[k] = (best[4], best[5]); print("chosen", k, best[1], flush=True)
     del m; gc.collect()
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
     for k, seed in seeds.items():
-        keep(k, "seed", *seed[::-1]); p = m.create_voice_clone_prompt(ref_audio=seed, ref_text=text)
+        torch.manual_seed(7); p = m.create_voice_clone_prompt(ref_audio=seed, ref_text=text)
         def say(t, p=p):
             w, sr = m.generate_voice_clone(text=t, language="German", voice_clone_prompt=p, max_new_tokens=200); return sr, w[0]
         yield k, person, say
@@ -84,9 +79,23 @@ def pitch(f):
         a = numpy.correlate(w, w, "full")[1023:]; lo, hi = 16000 // 450, 16000 // 65; k = lo + int(a[lo:hi].argmax())
         if a[k] > .5 * a[0]: ps.append(16000 / k)
     return ps
+def hears(f, text): got = " ".join(s.text for s in ears.transcribe(load(f), language="de", beam_size=5)[0]); return difflib.SequenceMatcher(None, plain(got), plain(text)).ratio()
+# Which sounds somebody hears who doesn't know the words, and how much two voices are alike (only to compare, nothing of it goes into the app)
+import torch
+from huggingface_hub import hf_hub_download
+from transformers import AutoFeatureExtractor, AutoModelForAudioXVector, AutoModelForCTC
+IPA, WHO = "facebook/wav2vec2-lv-60-espeak-cv-ft", "microsoft/wavlm-base-plus-sv"
+ipa, ipain, sounds = AutoModelForCTC.from_pretrained(IPA), AutoFeatureExtractor.from_pretrained(IPA), {v: k for k, v in json.load(open(hf_hub_download(IPA, "vocab.json"), encoding="utf8")).items()}
+who, whoin = AutoModelForAudioXVector.from_pretrained(WHO), AutoFeatureExtractor.from_pretrained(WHO)
+@torch.no_grad()
+def phones(x):
+    ids = ipa(ipain(x, sampling_rate=16000, return_tensors="pt").input_values).logits[0].argmax(-1).tolist(); said = [i for n, i in enumerate(ids) if n == 0 or i != ids[n - 1]]
+    return " ".join(sounds[i] for i in said if not sounds[i].startswith("<"))
+@torch.no_grad()
+def voiceprint(x): e = who(**whoin(x, sampling_rate=16000, return_tensors="pt")).embeddings[0]; return [round(float(v), 4) for v in torch.nn.functional.normalize(e, dim=0)]
 result = {}
-for voice, person, say in (piper() if which == "piper" else parler() if which == "parler" else qwen(which)):
-    import time; t0 = time.time(); right, heard, ps, size, secs = 0, {}, [], 0, 0
+for voice, person, say in (piper() if which == "piper" else qwen(which)):
+    import time; t0 = time.time(); right, heard, ps, size, secs, ear, prints = 0, {}, [], 0, 0, {}, []
     for n, t in enumerate(LINES + OWN[person]):
         best = None
         for _ in range(2 if which not in ("piper",) else 1):
@@ -96,8 +105,8 @@ for voice, person, say in (piper() if which == "piper" else parler() if which ==
             if best is None or like > best[0]: best = (like, got, rate, sound)
             if like == 1: break
         if not best: continue
-        f = keep(voice, n, *best[2:]); ps += pitch(f); size += f.stat().st_size; secs += len(best[3]) / best[2]
+        f = keep(voice, n, *best[2:]); ps += pitch(f); x = load(f); ear[t] = phones(x); prints += [voiceprint(x)] if len(x) > 20000 else []; size += f.stat().st_size; secs += len(best[3]) / best[2]
         if best[0] == 1: right += n < 10
         else: heard[t] = best[1]
-    result[voice] = {"for": person, "right": right, "of": 10, "heard": heard, "pitch": round(float(numpy.median(ps))) if ps else 0, "low": round(float(numpy.percentile(ps, 10))) if ps else 0, "high": round(float(numpy.percentile(ps, 90))) if ps else 0, "seconds": round(secs, 1), "bytes": size, "took": round(time.time() - t0)}
-    print(voice, json.dumps(result[voice], ensure_ascii=False), flush=True); (out / f"{which}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8")
+    result[voice] = {"for": person, "right": right, "of": 10, "heard": heard, "pitch": round(float(numpy.median(ps))) if ps else 0, "low": round(float(numpy.percentile(ps, 10))) if ps else 0, "high": round(float(numpy.percentile(ps, 90))) if ps else 0, "seconds": round(secs, 1), "bytes": size, "took": round(time.time() - t0), "sounds": ear, "voice": prints}
+    print(voice, {k: v for k, v in result[voice].items() if k not in ('sounds', 'voice')}, flush=True); (out / f"{which}.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8")
