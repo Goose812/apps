@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmdirSync, statSync, existsSync
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { open } from '../../tests/browser.mjs'
+import { ears } from './ears.mjs'
 const [who, ...taps] = process.argv.slice(2), dir = path.join(tmpdir(), 'german-taps'), lock = path.join(dir, 'lock'), file = path.join(dir, `${who.replace(/\W/g, '')}.json`); mkdirSync(dir, { recursive: true })
 for (let n = 0; ; n++) { try { mkdirSync(lock); break } catch { try { if (Date.now() - statSync(lock).mtimeMs > 120000) { rmdirSync(lock); continue } } catch { continue } if (n > 600) throw new Error('somebody else has the browser'); await new Promise((r) => setTimeout(r, 500)) } }
 process.on('exit', () => { try { rmdirSync(lock) } catch { /* gone */ } })
@@ -16,7 +17,7 @@ const b = await open(), out = []
 { const click = b.click; b.click = async (...a) => { if (a[0].startsWith('.bar')) await b.sleep(320); return click(...a) } } // a new button waits a moment before it can be tapped
 const SCREEN = `(()=>{const o=[];const go=(n)=>{for(const c of n.childNodes){if(c.nodeType===3){if(c.textContent.trim())o.push(c.textContent.trim().replace(/\\s+/g,' '));continue}if(c.nodeType!==1||!c.getClientRects().length)continue;const t=(c.getAttribute('aria-label')||c.innerText||'').trim().replace(/\\s*\\n\\s*/g,' / ');if(c.tagName==='BUTTON'||c.tagName==='SUMMARY'||c.tagName==='A'){o.push('['+t+']'+(c.disabled?' (off)':'')+(c.ariaPressed==='true'?' (chosen)':'')+(c.ariaExpanded==='true'?' (open)':''));continue}if(c.matches('textarea,input')){o.push('<field: '+(c.value||c.placeholder||'empty')+'>');continue}if(/^(P|H1|H2|LI)$/.test(c.tagName)&&!c.querySelector('button,input')){o.push((c.tagName[0]==='H'?'# ':'')+c.innerText.trim());continue}if(c.className==='line'){o.push(c.innerText.replace(/\\s*\\n\\s*/,': '));continue}go(c)}};const a=document.querySelector('#app');go(a);const m=a.querySelector('.mid'),h=m?m.scrollHeight-m.clientHeight:0;if(h>4)o.push('('+h+' px more when you scroll)');return o.join('\\n')})()`
 try {
-  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__said=[];${`const v=${mute ? '[]' : "[{lang:'de-DE',name:'test',localService:true}]"};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:(u)=>window.__said.push(u.text),cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t};`}` })
+  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: ears(mute) })
   if (iphone) await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari' })
   await b.size(360, low ? 330 : 640, 1); await b.goto('german/next/')
   await b.js(`(()=>{localStorage.clear();const w=${JSON.stringify(was)};if(w){localStorage.setItem('german.next.v2',w.store);if(w.at?.s!=='start'){history.replaceState({s:'start'},'');history.pushState(w.at,'')}}else history.replaceState(null,'')})()`); await b.goto('german/next/')

@@ -430,7 +430,7 @@ From documentation and bug reports. **Nothing has been tried on a phone yet.**
 So listening works fully, and speaking means saying it, hearing yourself beside the model and judging for yourself. The app can't grade pronunciation, and says so.
 
 **Where the sound comes from**
-- Made beforehand with [Piper](https://github.com/OHF-Voice/piper1-gpl) and the German voice `thorsten-medium`, whose recordings are free for anything (CC0). Labelled as a computer voice. It runs in GitHub Actions, so it costs nothing and doesn't load anyone's PC. Not `thorsten-high`: that one is built on recordings meant for research only.
+- From 0.2 on: made beforehand with Qwen3-TTS, a voice for each person, see [the voices](phases/2.5/voices.md). 0.1 uses [Piper](https://github.com/OHF-Voice/piper1-gpl) and the German voice `thorsten-medium`, whose recordings are free for anything (CC0). Labelled as a computer voice. It runs in GitHub Actions, so it costs nothing and doesn't load anyone's PC. Not `thorsten-high`: that one is built on recordings meant for research only.
 - Real people for the most important words, from Wikimedia Commons. 49 of 50 tried nouns had a recording, most CC BY-SA, so a credits page names each speaker. It also gives several voices, which is good for the ear.
 - Compared in 0.1 with a speech recogniser: whole sentences are clear, very short words are not. So each text gets up to five takes and the clearest is kept, and short words come from a real person where there is a recording. `german/check/heard.json` lists the texts the recogniser still misheard: listen to those first.
 - Whether the computer voice is good enough is the first thing to listen to in version 0.1.

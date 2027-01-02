@@ -29,11 +29,16 @@ export function play(R, A) {
   R.seed ??= Math.floor(Math.random() * 1e9)
   const step = () => fit(raw())
   const keep = () => A.keep(R)
-  const begin = () => { if (R.done || skip(raw())) return next(); now = { tries: R.tries ?? 0, others: 0, text: '', parts: ['', ''], built: [], pick: null, state: 'ask', res: null, wrong: [] }; keep(); A.draw(); const s = step(); if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s)) }
+  // Everything on the screen is saved, so that the same screen is there when the app is opened again. After an answer too: what happens then is part of the story
+  const place = () => `${R.again ? `again${R.turn}` : R.at}`, save = () => { if (now && !over) { R.now = { ...now, place: place() }; A.keep(R) } }
+  const begin = () => {
+    if (R.now?.place === place() && !(now || skip(raw()))) { now = R.now; A.draw(); const s = step(); if (now.state === 'ask' && !now.found) { if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s)) } return }
+    if (R.done || skip(raw())) return next(); now = { tries: R.tries ?? 0, others: 0, text: '', parts: ['', ''], built: [], pick: null, state: 'ask', res: null, wrong: [] }; keep(); A.draw(); const s = step(); if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s))
+  }
   // The three lines of a lie, in the order you see them
   const told3 = (s) => mix(s.says).map((x) => [s.who, x])
   const next = () => {
-    hush(); tape.drop(); R.done = false; R.tries = 0
+    hush(); tape.drop(); R.done = false; R.tries = 0; R.now = null
     if (R.again) { R.turn++; if (R.turn >= R.again.length) { R.again = null; return R.at < A.steps.length ? begin() : end() } return begin() }
     R.at++
     // What went wrong comes back before the last scene, so that the story ends with its ending
@@ -113,6 +118,7 @@ export function play(R, A) {
   }
 
   function view() {
+    save()
     const s = step(), mid = [], bar = [], st = now.state, r = now.res
     mid.push(picture(s))
     if (S.mute && hasVoice() && !R.at && !R.again && !lines(s).length) mid.push(flip('mute', null, null, '', 'Sound on again'))
@@ -151,7 +157,7 @@ export function play(R, A) {
     // The ones you can take lie under your thumb, and each leaves its place empty
     if (s.k === 'build') { const [row, rest] = tiles(); if (st !== 'copy') mid.push(row); if (rest && can) bar.push(rest) }
     const filled = () => (s.k === 'gap' ? now.parts.every((x) => x.trim()) : s.k === 'build' ? now.built.length && !now.built.includes(null) : s.k === 'order' ? now.built.length === s.ok[0].split(' · ').length : picks && !now.found ? now.pick : s.k === 'say' ? true : now.text.trim())
-    const field = (v, set, c) => A.field(v, (x) => { set(x); const b = document.getElementById('check'); if (b) b.disabled = !filled() }, c)
+    const field = (v, set, c) => A.field(v, (x) => { set(x); save(); const b = document.getElementById('check'); if (b) b.disabled = !filled() }, c)
     if (s.k === 'gap' && st !== 'copy') mid.push(gapLine(s, live))
     function gapLine(s, open) { let n = 0; return el('div', { lang: 'de', className: 'gaps' }, s.show.split(' – ').map((line) => el('p', {}, line.split('___').flatMap((x, a, all) => { if (a === all.length - 1) return [x]; const k = n++; return [x, open ? field(now.parts[k], (v) => { now.parts[k] = v; hide() }, 'gap') : el('b', { textContent: (st === 'done' ? s.ok[0].split(', ')[k] : now.parts[k]) || '…' })] })))) }
     // Without sound you read the line, and it goes away when you begin to write

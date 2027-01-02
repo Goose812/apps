@@ -77,3 +77,36 @@ The reviewers also looked again at what round 3 of [2.2](../2.2/log.md) had foun
 - Mila's hand as a page about you: **yes**, unit 1 (4.x)
 
 New since then and not yet seen by anybody: seventeen drawings for lesson 1, in place of the boxes with words.
+
+## Round 3: teaching, games and look approve. German: CHANGES
+
+**Replies**
+1. *Ich bin Robin. Ich bin aus Schweden.* got "She wants your name first", which wasn't true → "Right. This time only your name."
+2. *Nein, du bist nicht Kemal!*, *Nie!* and *Niemals!* were refused where they're right → right
+3. *Ich bin Katze* passed as a name, and *eine Katze* didn't pass at all → the other way round
+4. *Hej* at your own door was "one word too many" → "*Hej* is Swedish. You know a German one." A friend's name with a small letter is understood
+5. Right German that wasn't finished counted as a mistake in three places → it costs nothing, and says what is missing
+6. In a dictation the reason was what a phrase is for → that it wasn't in it this time. *Ich bist Mila* to Mila says who *ich* is
+7. About fifteen more of the answers they tried have a reply of their own
+
+**Practice and review** (games)
+8. Six of the eight screens in practice were the same each time → another order every time, and every other task has its other sentence
+9. A listening task you missed in the review came back exactly the same, just after the answer → it comes back as its other sentence. What you write comes back as it was
+10. Some lines only made sense in the middle of the lesson → they have another line outside it
+11. Half of Mila's lies weren't said by anybody, and she couldn't be spoken to → they are hers now
+
+**Drawings** (look)
+12. Mila was only hair in the last door scene → her head and the hand behind her ear are seen
+13. The bell you should ring was cut off on small phones, and the names were under 16 px → the board is wider and the picture is cut further down
+14. *Du bist* was an open hand that looked like a handshake → a finger that points at you
+15. Mila pointed at Kemal when she rang → there is a bell under her finger
+16. Smaller things: Paul's sleeve, the telephone cord, the cushion that looked like a collar, her ear on the box, Kemal's apron
+
+**Closing the app**
+17. Found while the round went on: closing right after an answer skipped what happened next, and lost what you had written → the same screen comes back, with everything on it. A walk through the lesson that closes the app on every screen is in the checks (`next.mjs … close`)
+
+**Wishes**
+- The coffee grinder stands still when Renate has turned it off: **yes**, done
+- A line from Mila about her lie at the end of practice: **yes**, done
+- A set with two lies, or none: **yes**, unit 1 (4.x), when there are more words to lie with
+- Another hint when the same wrong answer comes twice: **yes**, 3.2

@@ -12,6 +12,7 @@ Written by german/check/page.mjs from lesson1.mjs. Change that. The general mist
 ## The pictures
 - **street:** A street in the afternoon, seen from the pavement. A door with four bells. At the edge a suitcase, and the toes of two boots that are yours. It's drawn from your eyes: you are never in it. The app sets the names on the bells. *With the keyboard open: the bells.*
 - **stairs:** The stairs from below. Paul from behind, in a peaked cap, holds a parcel up to an open door. In the door a tall thin woman in profile, long nose, short hair brushed up. Her hands are at her sides. *With the keyboard open: Paul.*
+- **grinderoff:** The same, but the coffee grinder stands still. *With the keyboard open: Renate and her hand.*
 - **grinder:** The same door, at an angle, so that you see past her into the kitchen. The woman holds a hand behind her ear. Behind her, on a worktop, a coffee grinder shakes so that the beans jump. *With the keyboard open: Renate and her hand.*
 - **door:** The same door, close. The woman fills it. She looks at you. Her hand is on the handle. *With the keyboard open: Renate.*
 - **dooropen:** The same door, wide open, and she has stepped aside. Light from a kitchen. Her elbow is bent, and she points in with a soup ladle. *With the keyboard open: Renate.*
@@ -31,13 +32,13 @@ Written by german/check/page.mjs from lesson1.mjs. Change that. The general mist
 - **playring:** The kitchen. The suitcase in the middle of the floor, with the shoebox on it. Mila half turned away, so that you see her cheek, one ear and all her hair. One finger presses a bell nobody can see. Kemal on the edge of a chair, with his cap on and the pencil behind his ear. *With the keyboard open: Mila.*
 - **play:** The same. Mila has turned round. She has Kemal's rolled cap down over her eyes. It sits in front of the tuft, and the hair sprays out behind and above it. Under it you see her nose and the gap in her teeth. His pencil is behind her ear, and her chin is pressed to her chest. Kemal is bareheaded, and his ears stick out more than ever. *With the keyboard open: Mila.*
 - **playring2:** Mila alone in the doorway, from the chest up, her chin down in her collar. No cap and no pencil. *With the keyboard open: Mila.*
-- **hall:** The hall. Renate at a telephone on the wall, in profile, a finger in her other ear. Behind her a tall cupboard. When 3.6 is answered, and in its second try, the shoebox stands on top of it. *With the keyboard open: Renate and the telephone.*
+- **hall:** The hall. Renate at a telephone on the wall, in profile. Behind her a tall cupboard. When 3.6 is answered, and in its second try, the shoebox stands on top of it. *With the keyboard open: Renate and the telephone.*
 - **hall2:** The same hall. Now the shoebox stands on top of the tall cupboard. *With the keyboard open: the shoebox.*
 - **paulring:** Kemal in the doorway, very straight, his cap on, the pencil back behind his ear, both hands behind his back. Mila on a chair, her arms folded. The suitcase lies on its side. The shoebox is gone. *With the keyboard open: Kemal.*
 - **paulgame:** The same. Now he holds out a cushion like a parcel. It has round corners, a button in the middle and a tassel at each corner. *With the keyboard open: Kemal and the cushion.*
 - **milaknock:** Mila in the doorway, her chin on her chest, one hand up to knock. *With the keyboard open: Mila.*
 - **miladoor:** The open door from inside, seen from the hall. Mila from behind, a hand behind her ear like Renate. On the landing Paul bends down to her with empty hands, his face towards you. *With the keyboard open: Mila and Paul.*
-- **bells:** Two pictures, one above the other. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app. Both are as wide as the phone, and each is at most 150 px high at 360×640. *With the keyboard open: the slip.*
+- **bells:** Two pictures, one above the other. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the side of the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app. Both are as wide as the phone, and each is at most 150 px high at 360×640. *With the keyboard open: the slip.*
 
 On the word cards: *Komm rein!* an open door and a hand that waves you in · *Wie bitte?* a hand behind an ear · *neu* the cactus in its paper · *Danke* two hands take a parcel from two others. The other words have none.
 
@@ -139,12 +140,14 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 - Right too, with German you haven't had: *Ich bin <name>. Und du?* / *Ich bin der <name>* / *Ich bin die <name>*
 - <name> → Right. This time a whole sentence.
 - … und sie … → Right. This time only your name.
-- … ich bin <name> aus … / … ich bin <name> und ich … → Right. This time only your name.
+- … ich bin <name> aus … / … ich bin <name> und ich … / … ich bin <name> ich bin … / … ich bin <name> ich komme … / … ich bin <name> ich wohne … → Right. This time only your name.
 - … ich komme … / … ich wohne … / … ich suche … / … ich lerne … / … ich lebe … → Right. This time your name first.
 - … ich heis <name> … / … ich heiß <name> … / … ich heise <name> … / … ich hei <name> … → That's another way to say it. Paul's was shorter. Look at his line once more.
 - … jag är <name> … / … jag heter <name> … / … mitt namn är <name> … → That's Swedish. Think of Paul at the door. What did he say before his name?
 - … i am <name> … / … i'm <name> … / … my name is <name> … → That's English. Think of Paul at the door. What did he say before his name?
 - ich bin / guten tag ich bin → Right so far. Your name is missing.
+- … mein name <name> … → A word is missing there. Paul's way is shorter. What did he say before his name?
+- <name> ich bin / <name> bin ich → The words are right. Start with *ich*.
 - … ich bin gut … / … ich bin neu … / … ich bin ein hund … / … ich bin müde … / … ich bin svensk … / … ich bin von … / … ich bin aus … / … ich bin schwede … / … ich bin schwedin … / … ich bin hier … / … ich bin nicht … / … ich bin krank … / … ich bin student … / … ich bin glücklich … / … ich bin froh … / … ich bin da … / … ich bin nachbar … / … ich bin familie … / … ich bin lottes … / … ich bin dein … / … ich bin ihr … / … ich bin mieter … / … ich bin gast … → She wants your name first.
 - … ich bin paul … → Paul has just left. And who are you?
 - … ich bin renate … → That's her name. And yours?
@@ -154,7 +157,7 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 
 ### 1.7 Say it first · true about you
 
-*Picture: grinder*
+*Picture: grinder, and grinderoff when it's answered*
 
 **She can't hear you. The coffee grinder is still on. So, louder.**
 
@@ -218,7 +221,7 @@ New: *Komm rein!* Come in! Swedish *kom in* · *Danke* Thanks. Swedish *tack*
 - Right too, with German you haven't had: *Danke, danke*
 - nein danke / nein danke renate / danke nein / danke nein danke / danke renate nein → That says you don't want to come in. This time only thank her.
 - tanke → Listen to the first letter. It is softer.
-- tack / tack så mycket → That's Swedish. In German it starts with *D*.
+- tak / takk / tack / tack så mycket → That's Swedish. In German it starts with *D*.
 - thanks / thank you → That's English. The German word is a relative, and starts with *D*.
 - dank → There's one more letter at the end.
 - bitte / bitte schön → That's what she could say back. What do you say first?
@@ -316,10 +319,11 @@ Tiles: Ja · ich · bin · bist · neu · du
 - Right: *Ja, ich bin neu* / *Ich bin neu*
 - ja / ja bin ich / nein / nein danke → Right. This time a whole sentence, with the new word.
 - … du bist … → Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?
-- ^bin ich / ^ja bin ich neu → That order asks a question. Who goes first when you answer?
+- ^bin ich / ^ja bin ich neu → That order asks a question. When you tell somebody, who goes first?
 - … ich bin du … → *Ich bin* is right. Look at the word after it.
 - … bist du neu … → That asks back. Answer first. Who is it about?
 - neu / ja neu → The word is right. Now say who is new.
+- … nein ich bin neu … → You say no, and then that you are new. Which is it?
 - ja ich neu / ich neu → A small word is missing in the middle.
 - neu ich bin / ja neu ich bin / neu bin ich → The words are right. Start with who it is.
 - … bin ich … → The words are right. Start with who it is.
@@ -387,7 +391,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu
 - nein → Right. This time say who you are as well.
 - … du bist … → Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?
 - … ja ich bin … / ja → Listen again. Is that your name?
-- ^bin ich / ^ja bin ich neu / ^ja bin ich ein / ^nein bin ich → That order asks a question. Who goes first when you answer?
+- ^bin ich / ^ja bin ich neu / ^ja bin ich ein / ^nein bin ich → That order asks a question. When you tell somebody, who goes first?
 - … bin ich … → The words are right. Start with who it is.
 - … ich bin hund … → A small word is missing before the dog.
 - … ich ein hund … / … ich neu … → A small word is missing after *ich*.
@@ -455,7 +459,8 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu
 - danke → Right. This time ask if he's Kemal too.
 - bist du kemal → Right. This time thank him first.
 - bist du kemal danke → Right. This time thank him first, and then ask.
-- danke kemal → Right. This time ask him.
+- danke kemal / hallo kemal danke / guten tag kemal danke → Right. This time ask him.
+- … danke wer bist du … / … danke wie heißt du … → Right. This time use his name: is he Kemal?
 - danke schön bist du kemal / vielen dank bist du kemal → Right. This time only the short word, and the question.
 - … sind sie kemal … → Right, to somebody you don't know. Here everybody says *du*.
 - ich bin <name> und du / hallo ich bin <name> und du / danke ich bin <name> und du → Right. This time thank him, and ask if he's Kemal.
@@ -491,7 +496,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - ich bin neu und du / ich bin ein hund und du → Right. This time with *ja* or *nein* first.
 - nein ich bin neu / ja ich bin ein hund → Right. This time ask back too.
 - … ja ich bin neu … / … nein ich bin ein hund … / … nein ich bin hund … → Listen again. What does he think you are?
-- ^bin ich / ^ja bin ich ein / ^nein bin ich → That order asks a question. Who goes first when you answer?
+- ^bin ich / ^ja bin ich ein / ^nein bin ich → That order asks a question. When you tell somebody, who goes first?
 - … bin ich … → The words are right. Start with who it is.
 - … ich bin hund … → A small word is missing before the dog.
 - … ich bin du … → *Ich bin* is right. Look at the word after it.
@@ -514,6 +519,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - If they had said *Ich bin Mila.*, right would be *Guten Tag, Mila. Bist du neu?*
 - Right too, with German you haven't had: *Hallo, Kemal. Bist du neu?* / *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
 - guten tag bist du neu / hallo bist du neu / guten tag ich bin renate bist du neu → Right. This time with the name she says.
+- hallo ich bin renate / hallo renate / guten tag ich bin renate → Right so far. Now greet them by name, and ask if they're new.
 - guten tag kemal / hallo kemal / guten tag kemal ich bin renate → Right. This time ask if he's new too.
 - bist du neu / kemal bist du neu / bist du neu kemal → Right. This time greet him first.
 - du bist mila / nein du bist mila / bist du mila / nein bist du mila → Right. She knows it too. This time play along, with the name she says.
@@ -537,8 +543,8 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 **→ Say you didn't catch it. Then decide.**
 
 - Right: *Wie bitte? Komm rein!* / *Wie bitte? Komm rein, Kemal!* / *Wie bitte? Komm rein, Mila!* / *Wie bitte, Kemal? Komm rein!* / *Wie bitte? Nein!* / *Wie bitte? Nein, danke!* / *Wie bitte? Nein, Kemal!* / *Wie bitte? Nein, Mila!* / *Wie bitte? Nein! Du bist Mila!*
-- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Hallo! Ja!* / *Wie bitte? Gern!* / *Wie bitte? Gerne!* / *Wie bitte? Klar!* / *Wie bitte? Na klar!* / *Wie bitte? Natürlich!* / *Wie bitte? Nö!* / *Wie bitte? Nee!* / *Wie bitte? Raus!* / *Wie bitte? Auf keinen Fall!* / *Wie bitte? Herein!* / *Wie bitte? Bitte nicht!* / *Wie bitte? Nein, bitte nicht!* / *Wie bitte? Komm rein, Hund!* / *Wie bitte? Nein! Komm rein!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!*
-- wie bitte du bist mila / wie bitte bist du mila / wie bitte du bist kemal / wie bitte bist du kemal → Right. She giggles. This time also say if she may come in.
+- Right too, with German you haven't had: *Wie bitte? Bitte komm rein!* / *Wie bitte? Komm bitte rein!* / *Wie bitte? Danke, nein!* / *Wie bitte, Mila? Komm rein!* / *Wie bitte? Hallo Mila! Komm rein!* / *Wie bitte? Hallo Kemal! Komm rein!* / *Wie bitte? Hallo, komm rein!* / *Wie bitte? Ja!* / *Wie bitte? Hallo! Ja!* / *Wie bitte? Gern!* / *Wie bitte? Gerne!* / *Wie bitte? Klar!* / *Wie bitte? Na klar!* / *Wie bitte? Natürlich!* / *Wie bitte? Nö!* / *Wie bitte? Nee!* / *Wie bitte? Raus!* / *Wie bitte? Auf keinen Fall!* / *Wie bitte? Herein!* / *Wie bitte? Bitte nicht!* / *Wie bitte? Nein, bitte nicht!* / *Wie bitte? Komm rein, Hund!* / *Wie bitte? Nein! Komm rein!* / *Wie bitte? Nein! Du bist Kemal!* / *Wie bitte? Du bist Mila! Komm rein!* / *Wie bitte? Bist du Mila? Komm rein!* / *Wie bitte? Du bist Kemal! Komm rein!* / *Wie bitte? Bist du Kemal? Komm rein!* / *Wie bitte? Bist du neu? Komm rein!* / *Wie bitte? Nein, du bist Mila! Komm rein!* / *Wie bitte? Du bist Mila! Nein!* / *Wie bitte? Bist du Kemal? Nein!* / *Wie bitte? Bist du Mila? Nein!* / *Wie bitte? Nein, du bist nicht Kemal!* / *Wie bitte? Du bist nicht Kemal! Komm rein!* / *Wie bitte? Du bist nicht Kemal! Nein!* / *Wie bitte? Nie!* / *Wie bitte? Niemals!*
+- wie bitte du bist mila / wie bitte bist du mila / wie bitte du bist kemal / wie bitte bist du kemal / wie bitte du bist nicht kemal → Right. She giggles. This time also say if she may come in.
 - du bist mila / bist du mila / bist du kemal / du bist kemal / du bist mila komm rein → Right. She giggles. This time say first that you didn't catch it.
 - wie bitte / wie bitte ah / wie bitte bist du neu → Right. This time also say if she may come in.
 - … komm nicht rein … → Right, she may not come in. This time say it with *nein*.
@@ -546,6 +552,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - bist du neu / bist du neu komm rein / hallo bist du neu → Right. You did ask that. But she mumbled. What do you say when you didn't catch it?
 - was komm rein / bitte komm rein / entschuldigung komm rein / entschuldigung / entschuldigung nein → Right. This time start with the two words Renate used.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
+- wie bitte kom / wie bitte komm / kom → One letter is missing: *Komm* has two *m*. And one more word comes after it.
 - wie bitte rein → The last word is right. One is missing before it.
 - … komm in … / … kom in … / … come in … → *Komm* is how it starts. Think of Renate at the door. What was her last word?
 - … komm rain … / … komm rhein … → It sounds right. The last word is written another way.
@@ -590,6 +597,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - If they had said *Guten Tag. Ich bin … Mila.*, right would be *Komm rein, Mila!*
 - Right too, with German you haven't had: *Bist du Paul? Komm rein!* / *Du bist Paul. Komm rein!* / *Ah, du bist Paul! Komm rein!* / *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!*
 - komm rein / guten tag komm rein / ja komm rein / bitte komm rein → Right. This time with the name.
+- … frau schäfer … → Right. That's her too. This time with the name she says.
 - nein du bist kemal / du bist kemal / bist du kemal / nein kemal / nein bist du kemal / hallo kemal → Right. He knows it too. This time play along, with the name he says.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
 - … komm rein kemal … / … kemal komm rein … / … kom rein kemal … → *Komm rein* is right. But who does he say he is?
@@ -606,7 +614,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 *Picture: paulgame*
 
-**Paul? You don't believe a word of it.**
+**Paul? With a cushion for a parcel? You don't believe a word of it.**
 
 **→ Say who you are. Ask back, aloud.**
 
@@ -658,7 +666,7 @@ Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila
 - (where you talk about yourself) … ich är … / … ich am … / … ich is … / … ich ist … → *Ich* is right. What did Paul say between *ich* and his name?
 - ich <name> / hallo ich <name> / guten tag ich <name> / ich <name> und du / hallo ich <name> und du → *Ich* is right, and so is your name. A small word is missing between them.
 - (where you talk about yourself) <name> bin ich / hallo <name> bin ich / guten tag <name> bin ich / <name> bin ich und du → The words are right. Start with *ich*.
-- (where you talk about yourself) ^bin ich / ^ja bin ich / ^nein bin ich / ^hallo bin ich / ^guten tag bin ich → That order asks a question. Who goes first when you answer?
+- (where you talk about yourself) ^bin ich / ^ja bin ich / ^nein bin ich / ^hallo bin ich / ^guten tag bin ich → That order asks a question. When you tell somebody, who goes first?
 - (where you talk about yourself) … bin ich … → The words are right. Start with who it is.
 - (where you talk about the other one) … du bist neu … / … du bist auch neu … / … du bist kemal … / … du bist paul … → That tells them. To ask, let *du* and *bist* change places.
 - (where you talk about the other one) … ich bin kemal … / … ich bin paul … / … ich bin mila … → That says it's you. You're asking somebody else. So which little word do you need?

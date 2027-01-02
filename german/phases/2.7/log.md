@@ -34,3 +34,36 @@
 - Listen to them again when it's solved: **yes**, done
 - A clock you can turn on: **yes**, 4.4
 - Grey out the notes that no longer fit in *You ask*: **no**. Working that out is the game
+
+## Round 2: games, teaching, ease and learner approve. German: CHANGES
+
+**German**
+1. *Ich komme auch aus Köln* was told that *aus* was missing → right, and they say *Ach, du auch!*
+2. The neighbour who won't hear a question twice didn't answer *… Und du?* at all → answers, and every sentence in the check is now tried on that one too
+3. *Ich bin trött. Und du?* was taken for a name → a hint about the word, and the whole sentence after the second time
+4. *Bist du möde?* ended in another question → in *Bist du müde?*
+5. Two sentences with a comma or *und* between, about twenty more right questions, and fifteen slips that Swedes make → answered as they should be, and in the check
+6. *Warum?* gave away who was tired → *Warum nicht?* from everybody until the shutters are up
+
+**The game**
+7. *Hallo* in front got you past the neighbour who won't hear it twice → a greeting doesn't make it another question
+8. *Neu?* alone could win an evening → it's answered once, with the whole question beside it. After that they want the whole one
+9. *One more house* never counted as solved → it does
+10. After *Nein!* in *You only hear them* nothing sent you back to listen → it says so, and what you missed can be heard again
+11. Once everybody is heard, the help said *Tap somebody, and listen* → *Tap somebody, then their window*
+12. The first wrong floor went nowhere → its word goes to review. *Stock* has no card yet: it gets one in lesson 3 (4.1)
+
+**The screen**
+13. A screen reader heard nothing after Ring → what happened, who said what, and what to do
+14. With large text the hint hid above the field and the notes under the house → both are seen
+15. What to do after the first *Nein!* stood last, below the fold → it stands first
+16. A tap on somebody you hadn't heard moved a plate too, when a window was chosen → the first tap only plays them
+
+**Wishes**
+- A line before the second evening about the one ring: **yes**, done
+- *Gute Nacht* at a window: **yes**, done
+- Your own plates beside the right ones after a lost house: **yes**, 3.2
+- "You needed four. Three would have been enough": **no**. It would make a score of it
+- The questions you wrote, each with its sound, at the end of the evening: **yes**, 3.5
+- *Undo*: **no**. A plate can be moved for nothing
+- Windows with something worth asking about afterwards: **yes**, unit 2, when there are more questions

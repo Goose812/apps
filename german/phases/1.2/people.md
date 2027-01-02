@@ -78,4 +78,4 @@ One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts. From unit 
 
 ## Voices
 
-Chosen in 2.5: [the voices](../2.5/voices.md), with their licences. They're made from descriptions in words, so none of them is a real person's.
+Chosen in 2.5: [the voices](../2.5/voices.md), with their licences. They're made from descriptions in words, not from anybody's recording.

@@ -1,4 +1,7 @@
 import { PICS, SIGNS } from './pictures.js'
+import ALL from './heard.js'
+import { bits, file, lines } from './lines.js'
+export { lines }
 // Small helpers for the screens. *stars* mean German
 export const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const k of kids.flat(3)) if (k || k === 0) e.append(k); return e }
 export const text = (t) => String(t).split('*').map((x, n) => (n % 2 ? el('i', { lang: 'de', textContent: x }) : x))
@@ -14,30 +17,35 @@ export function pic(name, words, short = '', me = '') {
   const b = el('div', { className: 'pic', role: 'img', ariaLabel: words ? `Picture: ${words}` : '' }, draw(P.svg)); if (P.words) b.firstChild.insertAdjacentHTML('beforeend', P.words.map(([x, y, size, t, side], n) => `<text class="f-ink" x="${x}" y="${y}" text-anchor="${side ?? 'start'}" data-n="${n}"></text>`).join('')), b.querySelectorAll('text').forEach((e, n) => { const [, , size, t] = P.words[n], s = t.replace('<name>', me || '…'); e.textContent = s; e.style.fontSize = `${t === '<name>' ? Math.max(15, Math.min(size, 470 / s.length)) : size}px` }); b.style.setProperty('--at', P.at); return b
 }
 
-// The phone's own voice, until the real ones are chosen in 2.5
+// The recordings of german/sound, each in its person's voice. What has none is said by the phone's own German voice, if there is one
+const HEARD = window.noRecordings ? new Set() : ALL // for trying the app without sound
 let voices = []
 const find = () => { voices = (window.speechSynthesis?.getVoices() ?? []).filter((v) => /^de/i.test(v.lang)) }
 find(); window.speechSynthesis?.addEventListener?.('voiceschanged', find)
-export const hasVoice = () => voices.length > 0
-const PITCH = { Renate: .8, Mila: 1.7, 'The table': 1.7, Kemal: .7, Paul: 1.1 }
+/** Is there sound at all? With lines: can just these be heard. german/sound/lines.mjs sees to it that everything in the lessons is recorded */
+export const hasVoice = (ls, name) => voices.length > 0 || (ls ? ls.every(([who, de]) => cut(who, de, name).every((x) => HEARD.has(file(who, x)))) : HEARD.size > 0)
+/** The phone itself can say anything you give it */
+export const canSay = () => voices.length > 0
+// Paul may have your name. What was recorded whole stays whole
+const cut = (who, de, name) => (HEARD.has(file(who, de)) ? [de] : bits(de, name))
+const PITCH = { Renate: .8, Mila: 1.7, 'The table': 1.7, Kemal: .7, Paul: 1.1 }, VOICE = new Audio(), wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
+let turn2 = 0, player = null
+// One element for everything: an iPhone lets it go on by itself once a tap has started it
+const play1 = (src, rate) => new Promise((ok, no) => { VOICE.onended = ok; VOICE.onpause = () => VOICE.ended || no(); VOICE.onerror = no; VOICE.src = src; VOICE.playbackRate = VOICE.defaultPlaybackRate = rate; VOICE.play().catch(no) })
+const say1 = (who, de, rate) => new Promise((ok) => { const u = new SpeechSynthesisUtterance(de); u.lang = 'de-DE'; u.voice = voices.find((v) => v.localService) ?? voices[0]; u.pitch = PITCH[who] ?? 1; u.rate = rate; u.onend = u.onerror = ok; speechSynthesis.speak(u) })
 /** lines: [[who, what]]. then: what happens when all of it has been said */
-export function speak(ls, { S, slow, then } = {}) {
-  if (!voices.length) return
-  speechSynthesis.cancel(); let last
-  for (const [who, de] of ls) { if (de === '…') continue; const u = new SpeechSynthesisUtterance(de.replaceAll('…', ',')); u.lang = 'de-DE'; u.voice = voices.find((v) => v.localService) ?? voices[0]; u.pitch = PITCH[who] ?? 1; u.rate = slow ? .6 : S?.opts?.slow ? .75 : .9; last = u; speechSynthesis.speak(u) }
-  if (last && then) last.onend = then
+export async function speak(ls, { S, slow, then } = {}) {
+  hush(); const mine = turn2, rate = slow ? .68 : S?.opts?.slow ? .8 : .92, // they were recorded at the speed of a German kitchen
+     all = ls.flatMap(([who, de], n) => cut(who, de, S?.name).map((x, k) => ({ who, x, f: HEARD.has(file(who, x)) && `sound/${file(who, x)}.mp3`, gap: k ? 550 : n ? 350 : 0 }))).filter((x) => x.f || voices.length)
+  for (const { f } of all.slice(1)) if (f) fetch(f).catch(() => {})
+  for (const { who, x, f, gap } of all) {
+    if (gap) await wait(gap / rate); if (mine !== turn2) return
+    try { await (f ? play1(f, rate) : say1(who, x, rate)) } catch { if (mine !== turn2) return }
+    if (mine !== turn2) return
+  }
+  then?.()
 }
-let player = null
-export const hush = () => { player?.pause(); window.speechSynthesis?.cancel() }
-/** 'Paul: Guten Tag. – Renate: Wie bitte?' as [who, what] */
-export function lines(s) {
-  if (!s.de) return []
-  const [who, other] = (s.who ?? '').split(' > ')
-  // Whoever comes to the door speaks first, and the rest is the other one's
-  if (s.k === 'order') return s.de.split(' · ').map((x, n) => [n ? other : who, x])
-  if (!/(^|– )[\p{L} ]+: /u.test(s.de)) return s.de.split(' · ').map((x) => [who, x])
-  return s.de.split(' – ').map((x) => { const m = /^([\p{L} ]+): (.*)$/u.exec(x); return m ? [m[1], m[2]] : [who, x] })
-}
+export const hush = () => { turn2++; player?.pause(); VOICE.pause(); window.speechSynthesis?.cancel() }
 
 /** Your own voice, for as long as the task is there */
 let rec = null, url = '', stream = null, turn = 0

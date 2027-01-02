@@ -2915,6 +2915,10 @@ export default {
     "say": "Right in the morning. It's evening."
    },
    {
+    "if": "hallo|hallo ich bin <name>|ich bin <name>|guten abend",
+    "say": "Right so far. Now ask your friend in."
+   },
+   {
     "if": "~guten tag",
     "say": "Right earlier in the day. It's evening, and it's a friend. This time without it."
    },
@@ -2924,6 +2928,10 @@ export default {
    }
   ],
   "slips": [
+   {
+    "if": "~hej|~hejsan|~hallå|~tja",
+    "say": "*Hej* is Swedish. You know a German one."
+   },
    {
     "if": "~kom in",
     "say": "That's Swedish. In German the first word has two *m*. What did Renate say at the door?"
@@ -2969,6 +2977,7 @@ export default {
   "w": [
    "Bist du"
   ],
+  "bye": "Mila says that she could be Kemal, if the beard was hers.",
   "caught": "That's the lie. Mila looks at the ceiling.",
   "sit": "Mila wants to keep the cap. She says three things.",
   "says": [
@@ -3037,6 +3046,10 @@ export default {
   ],
   "react": "*Schade.* (A pity.) She keeps the cap on.",
   "again": {
+   "to": "Mila",
+   "who": "Mila",
+   "alone": "Mila has three new ones for you.",
+   "bye": "Mila says that everybody has been new once. She was too, before the biscuits.",
    "says": [
     "Ich bin Mila.",
     "Ich bin neu.",
@@ -3070,6 +3083,14 @@ export default {
     {
      "if": "~ich bin <name>",
      "say": "Right. This time say that you're new."
+    },
+    {
+     "if": "~ich bin auch neu",
+     "say": "*Auch* says that she is new too. This time without it."
+    },
+    {
+     "if": "~du bist mila",
+     "say": "Right, she is. This time say who is new."
     }
    ],
    "slips": [
@@ -3089,6 +3110,7 @@ export default {
    "Ich bin",
    "Bist du"
   ],
+  "bye": "Mila says that you could be Mila, if you practised.",
   "caught": "That's the lie. Mila has to sit down.",
   "sit": "Mila says three things. She wants to know if you're paying attention.",
   "says": [
@@ -3174,6 +3196,10 @@ export default {
   ],
   "react": "She nods, and makes a note of it on her hand.",
   "again": {
+   "to": "Mila",
+   "who": "Mila",
+   "alone": "Mila has three new ones for you.",
+   "bye": "Mila says that there can be two of you. She would like your room.",
    "says": [
     "Du bist neu.",
     "Ich bin <name>.",

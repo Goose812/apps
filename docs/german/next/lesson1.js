@@ -130,6 +130,7 @@ export default {
  "pics": {
   "street": "A street in the afternoon, seen from the pavement. A door with four bells. At the edge a suitcase, and the toes of two boots that are yours. It's drawn from your eyes: you are never in it. The app sets the names on the bells.",
   "stairs": "The stairs from below. Paul from behind, in a peaked cap, holds a parcel up to an open door. In the door a tall thin woman in profile, long nose, short hair brushed up. Her hands are at her sides.",
+  "grinderoff": "The same, but the coffee grinder stands still.",
   "grinder": "The same door, at an angle, so that you see past her into the kitchen. The woman holds a hand behind her ear. Behind her, on a worktop, a coffee grinder shakes so that the beans jump.",
   "door": "The same door, close. The woman fills it. She looks at you. Her hand is on the handle.",
   "dooropen": "The same door, wide open, and she has stepped aside. Light from a kitchen. Her elbow is bent, and she points in with a soup ladle.",
@@ -149,18 +150,19 @@ export default {
   "playring": "The kitchen. The suitcase in the middle of the floor, with the shoebox on it. Mila half turned away, so that you see her cheek, one ear and all her hair. One finger presses a bell nobody can see. Kemal on the edge of a chair, with his cap on and the pencil behind his ear.",
   "play": "The same. Mila has turned round. She has Kemal's rolled cap down over her eyes. It sits in front of the tuft, and the hair sprays out behind and above it. Under it you see her nose and the gap in her teeth. His pencil is behind her ear, and her chin is pressed to her chest. Kemal is bareheaded, and his ears stick out more than ever.",
   "playring2": "Mila alone in the doorway, from the chest up, her chin down in her collar. No cap and no pencil.",
-  "hall": "The hall. Renate at a telephone on the wall, in profile, a finger in her other ear. Behind her a tall cupboard. When 3.6 is answered, and in its second try, the shoebox stands on top of it.",
+  "hall": "The hall. Renate at a telephone on the wall, in profile. Behind her a tall cupboard. When 3.6 is answered, and in its second try, the shoebox stands on top of it.",
   "hall2": "The same hall. Now the shoebox stands on top of the tall cupboard.",
   "paulring": "Kemal in the doorway, very straight, his cap on, the pencil back behind his ear, both hands behind his back. Mila on a chair, her arms folded. The suitcase lies on its side. The shoebox is gone.",
   "paulgame": "The same. Now he holds out a cushion like a parcel. It has round corners, a button in the middle and a tassel at each corner.",
   "milaknock": "Mila in the doorway, her chin on her chest, one hand up to knock.",
   "miladoor": "The open door from inside, seen from the hall. Mila from behind, a hand behind her ear like Renate. On the landing Paul bends down to her with empty hands, his face towards you.",
-  "bells": "Two pictures, one above the other. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app. Both are as wide as the phone, and each is at most 150 px high at 360×640."
+  "bells": "Two pictures, one above the other. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the side of the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app. Both are as wide as the phone, and each is at most 150 px high at 360×640."
  },
  "strip": {
   "street": "the bells",
   "stairs": "Paul",
   "grinder": "Renate and her hand",
+  "grinderoff": "Renate and her hand",
   "door": "Renate",
   "dooropen": "Renate",
   "paul": "Paul's face",
@@ -313,7 +315,7 @@ export default {
   {
    "about": "me",
    "if": "^bin ich|^ja bin ich|^nein bin ich|^hallo bin ich|^guten tag bin ich",
-   "say": "That order asks a question. Who goes first when you answer?"
+   "say": "That order asks a question. When you tell somebody, who goes first?"
   },
   {
    "about": "me",
@@ -625,7 +627,7 @@ export default {
       "say": "Right. This time only your name."
      },
      {
-      "if": "~ich bin <name> aus|~ich bin <name> und ich",
+      "if": "~ich bin <name> aus|~ich bin <name> und ich|~ich bin <name> ich bin|~ich bin <name> ich komme|~ich bin <name> ich wohne",
       "say": "Right. This time only your name."
      },
      {
@@ -649,6 +651,14 @@ export default {
      {
       "if": "ich bin|guten tag ich bin",
       "say": "Right so far. Your name is missing."
+     },
+     {
+      "if": "~mein name <name>",
+      "say": "A word is missing there. Paul's way is shorter. What did he say before his name?"
+     },
+     {
+      "if": "<name> ich bin|<name> bin ich",
+      "say": "The words are right. Start with *ich*."
      },
      {
       "if": "~ich bin gut|~ich bin neu|~ich bin ein hund|~ich bin müde|~ich bin svensk|~ich bin von|~ich bin aus|~ich bin schwede|~ich bin schwedin|~ich bin hier|~ich bin nicht|~ich bin krank|~ich bin student|~ich bin glücklich|~ich bin froh|~ich bin da|~ich bin nachbar|~ich bin familie|~ich bin lottes|~ich bin dein|~ich bin ihr|~ich bin mieter|~ich bin gast",
@@ -697,6 +707,7 @@ export default {
     "k": "say",
     "story": true,
     "at": "grinder",
+    "after": "grinderoff",
     "whole": true,
     "me": true,
     "m": [
@@ -864,7 +875,7 @@ export default {
       "say": "Listen to the first letter. It is softer."
      },
      {
-      "if": "tack|tack så mycket",
+      "if": "tak|takk|tack|tack så mycket",
       "say": "That's Swedish. In German it starts with *D*."
      },
      {
@@ -1128,6 +1139,7 @@ export default {
     "who": "The table > you",
     "de": "Bist du neu?",
     "sit": "The table is still waiting for an answer.",
+    "alone": "Mila is under the table again, and asks what she asked the first day.",
     "do": "Answer the table.",
     "tiles": [
      "Ja",
@@ -1154,7 +1166,7 @@ export default {
      },
      {
       "if": "^bin ich|^ja bin ich neu",
-      "say": "That order asks a question. Who goes first when you answer?"
+      "say": "That order asks a question. When you tell somebody, who goes first?"
      },
      {
       "if": "~ich bin du",
@@ -1167,6 +1179,10 @@ export default {
      {
       "if": "neu|ja neu",
       "say": "The word is right. Now say who is new."
+     },
+     {
+      "if": "~nein ich bin neu",
+      "say": "You say no, and then that you are new. Which is it?"
      },
      {
       "if": "ja ich neu|ich neu",
@@ -1223,6 +1239,7 @@ export default {
     ],
     "from": "Ich bin neu.",
     "sit": "Whoever it is seems to know the kitchen well.",
+    "alone": "Mila is under the table again. Today she says that she is the table.",
     "do": "Ask the table if it's new.",
     "call": [
      "Hund"
@@ -1382,6 +1399,7 @@ export default {
     "de": "Und du? Bist du Mila?",
     "do": "Answer with *ja* or *nein* first.",
     "sit": "There is a name in the table's question. You may be a dog too.",
+    "alone": "The table has another question. You may be a dog too.",
     "deaf": {
      "said": "Bist du neu?",
      "ok": "Ja, ich bin neu"
@@ -1427,7 +1445,7 @@ export default {
      },
      {
       "if": "^bin ich|^ja bin ich neu|^ja bin ich ein|^nein bin ich",
-      "say": "That order asks a question. Who goes first when you answer?"
+      "say": "That order asks a question. When you tell somebody, who goes first?"
      },
      {
       "if": "~bin ich",
@@ -1491,7 +1509,7 @@ export default {
        "say": "Right. This time say that you're new as well."
       },
       {
-       "if": "ja ich bin <name>",
+       "if": "ja ich bin <name>|ja ich bin ein hund|ja ich bin ein hund und du",
        "say": "Right. But he asked if you're new. Say that too."
       },
       {
@@ -1511,6 +1529,8 @@ export default {
       "Nein, ich bin Kemal",
       "Nein, ich bin Mila",
       "Nein, ich bin Paul",
+      "Nein, ich bin eine Katze",
+      "Nein, ich bin ein Kaktus",
       "Ja, ich bin neu hier",
       "Ja, ich bin auch neu",
       "Ja, ich bin neu. Und du?",
@@ -1570,6 +1590,7 @@ export default {
      "Hund"
     ],
     "sit": "You still don't know who it is.",
+    "alone": "The table says that it has forgotten who you are.",
     "do": "Say who you are, and ask back.",
     "ok": [
      "Ich bin <name>. Und du?",
@@ -1766,8 +1787,12 @@ export default {
       "say": "Right. This time thank him first, and then ask."
      },
      {
-      "if": "danke kemal",
+      "if": "danke kemal|hallo kemal danke|guten tag kemal danke",
       "say": "Right. This time ask him."
+     },
+     {
+      "if": "~danke wer bist du|~danke wie heißt du",
+      "say": "Right. This time use his name: is he Kemal?"
      },
      {
       "if": "danke schön bist du kemal|vielen dank bist du kemal",
@@ -1920,7 +1945,7 @@ export default {
      },
      {
       "if": "^bin ich|^ja bin ich ein|^nein bin ich",
-      "say": "That order asks a question. Who goes first when you answer?"
+      "say": "That order asks a question. When you tell somebody, who goes first?"
      },
      {
       "if": "~bin ich",
@@ -1968,6 +1993,7 @@ export default {
       }
      ],
      "sit": "He has got his breath back, and asks you again. You needn't tell the truth.",
+     "alone": "Kemal stops you on the stairs. You needn't tell the truth.",
      "do": "Answer in a whole sentence, and ask back.",
      "but": [
       {
@@ -1991,7 +2017,7 @@ export default {
        "say": "Right. This time the whole sentence, starting with *ich*."
       },
       {
-       "if": "ja|ja und du",
+       "if": "ja|ja und du|nein|nein und du",
        "say": "Right. This time a whole sentence."
       },
       {
@@ -2019,6 +2045,8 @@ export default {
       "Nein, ich bin Mila. Und du?",
       "Nein, ich bin Paul. Und du?",
       "Nein, ich bin Kemal. Und du?",
+      "Nein, ich bin eine Katze. Und du?",
+      "Nein, ich bin ein Kaktus. Und du?",
       "Ja, ich bin neu hier. Und du?",
       "Ja, ich bin auch neu. Und du?",
       "Ja, ich bin neu. Ich bin <name>. Und du?",
@@ -2095,6 +2123,10 @@ export default {
       "say": "Right. This time with the name she says."
      },
      {
+      "if": "hallo ich bin renate|hallo renate|guten tag ich bin renate",
+      "say": "Right so far. Now greet them by name, and ask if they're new."
+     },
+     {
       "if": "guten tag kemal|hallo kemal|guten tag kemal ich bin renate",
       "say": "Right. This time ask if he's new too."
      },
@@ -2161,6 +2193,7 @@ export default {
      },
      "react": "The doorbell giggles.",
      "sit": "She rings again, with an even deeper voice.",
+     "alone": "Mila is playing visitor again, with a very deep voice.",
      "do": "Greet him, and ask if he's new.",
      "ok": [
       "Guten Tag, Paul. Bist du neu?",
@@ -2240,11 +2273,16 @@ export default {
      "Wie bitte? Nein, du bist Mila! Komm rein!",
      "Wie bitte? Du bist Mila! Nein!",
      "Wie bitte? Bist du Kemal? Nein!",
-     "Wie bitte? Bist du Mila? Nein!"
+     "Wie bitte? Bist du Mila? Nein!",
+     "Wie bitte? Nein, du bist nicht Kemal!",
+     "Wie bitte? Du bist nicht Kemal! Komm rein!",
+     "Wie bitte? Du bist nicht Kemal! Nein!",
+     "Wie bitte? Nie!",
+     "Wie bitte? Niemals!"
     ],
     "but": [
      {
-      "if": "wie bitte du bist mila|wie bitte bist du mila|wie bitte du bist kemal|wie bitte bist du kemal",
+      "if": "wie bitte du bist mila|wie bitte bist du mila|wie bitte du bist kemal|wie bitte bist du kemal|wie bitte du bist nicht kemal",
       "say": "Right. She giggles. This time also say if she may come in."
      },
      {
@@ -2276,6 +2314,10 @@ export default {
      {
       "if": "~kom rain|~kom rajn|~kåm rein",
       "say": "It sounds right. It has two *m*, and then *e* before *i*."
+     },
+     {
+      "if": "wie bitte kom|wie bitte komm|kom",
+      "say": "One letter is missing: *Komm* has two *m*. And one more word comes after it."
      },
      {
       "if": "wie bitte rein",
@@ -2329,6 +2371,16 @@ export default {
       {
        "if": "wie bitte nein|wie bitte nein danke",
        "say": "Right. This time let her in."
+      },
+      {
+       "if": "wie bitte nein du bist nicht kemal|wie bitte du bist nicht kemal|wie bitte nie|wie bitte niemals",
+       "say": "Right. This time let her in."
+      }
+     ],
+     "slips": [
+      {
+       "if": "wie bitte kom|wie bitte komm|kom",
+       "say": "One letter is missing: *Komm* has two *m*. And one more word comes after it."
       }
      ],
      "react": "She comes in, and bows to the cactus.",
@@ -2485,6 +2537,10 @@ export default {
       "say": "Right. This time with the name."
      },
      {
+      "if": "~frau schäfer",
+      "say": "Right. That's her too. This time with the name she says."
+     },
+     {
       "if": "nein du bist kemal|du bist kemal|bist du kemal|nein kemal|nein bist du kemal|hallo kemal",
       "say": "Right. He knows it too. This time play along, with the name he says."
      }
@@ -2582,7 +2638,7 @@ export default {
      "Ich bin",
      "Und du?"
     ],
-    "sit": "Paul? You don't believe a word of it.",
+    "sit": "Paul? With a cushion for a parcel? You don't believe a word of it.",
     "do": "Say who you are. Ask back, aloud.",
     "ok": [
      "Ich bin <name>. Und du?"

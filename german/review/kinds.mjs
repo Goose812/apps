@@ -4,6 +4,7 @@ import { mkdirSync, rmdirSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { open } from '../../tests/browser.mjs'
+import { ears } from './ears.mjs'
 const [dir, W, H, ...how] = process.argv.slice(2), lock = path.join(tmpdir(), 'german-taps', 'lock'); mkdirSync(dir, { recursive: true }); mkdirSync(path.dirname(lock), { recursive: true })
 for (let n = 0; ; n++) { try { mkdirSync(lock); break } catch { try { if (Date.now() - statSync(lock).mtimeMs > 120000) { rmdirSync(lock); continue } } catch { continue } if (n > 1200) throw new Error('somebody else has the browser'); await new Promise((r) => setTimeout(r, 500)) } }
 process.on('exit', () => { try { rmdirSync(lock) } catch { /* gone */ } })
@@ -32,7 +33,7 @@ async function go(kind) {
   await b.goto('german/next/'); await b.sleep(200)
 }
 try {
-  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `${big ? "new MutationObserver((l,o)=>{if(document.documentElement){document.documentElement.style.fontSize='130%';o.disconnect()}}).observe(document,{childList:true});" : ''}const v=${how.includes('silent') ? '[]' : "[{lang:'de-DE',name:'test',localService:true}]"};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:()=>{},cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t}` })
+  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `${big ? "new MutationObserver((l,o)=>{if(document.documentElement){document.documentElement.style.fontSize='130%';o.disconnect()}}).observe(document,{childList:true});" : ''}${ears(how.includes('silent'))}` })
   await b.cdp('Emulation.setFocusEmulationEnabled', { enabled: true }); await b.size(+W, +H, 1); await b.goto('german/next/')
   for (const kind of Object.keys(ALL).filter((k) => (!only || only.includes(k)) && !(k === 'order' && how.includes('silent')))) {
     const [, wrong, right, other] = ALL[kind]; try {

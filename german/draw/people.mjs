@@ -66,7 +66,7 @@ export function mila(mood = 'calm', { crumbs = true, body = true, proud = false,
     ...ks('ink', ['M67 158L74 161', 'M67 164L72 166', 'M133 158L126 161', 'M133 164L128 166'], THIN, { fine: true }),
     ...(crumbs ? [[72, 211, 2.6], [88, 222, 1.8], [93, 226, 3], [121, 214, 2.2]].flatMap(([x, y, r]) => o('straw', x, y, r, r * .8, 5)) : []),
     // somebody else's cap, down over her eyes. Her hair doesn't fit in it
-    ...(hat ? [...at(0, 62, 1, CAP, -3), ...at(8, 52, 1, PENCIL)] : []),
+    ...(hat ? [...at(0, 62, 1, [...CAP, ...CONE], -3), ...at(8, 52, 1, PENCIL)] : []),
   ];
 }
 /** Mila turned away: all you get is hair, one ear and a cheek */
@@ -80,6 +80,7 @@ export function milaBack() {
 
 /** Kemal: ears that stick out, a small rolled cap, a short beard, a pencil. He worries */
 const CAP = at(4, -14, 1, [...s('ink', 'M58 88Q54 46 100 42Q146 46 142 88z'), ...s('straw', 'M50 78Q100 66 150 78L150 94Q100 82 50 94z'), ...ks('ink', ['M62 78L58 91', 'M76 75L73 87', 'M90 73L88 85', 'M104 73L104 85', 'M118 74L120 86', 'M132 76L136 89'], THIN), ...ks('cream', ['M74 64Q82 52 96 50', 'M120 52Q130 58 133 66'], THIN)], 4);
+const CONE = at(50, 72, 1, [...k('ink', 'M0 -8Q-4 -18 -1 -25', THIN, { blunt: .7 }), ...s('leaf', 'M0 -14L-9 -24L-20 -22L-16 -14L-20 -8L-8 -8z'), ...[[0, 17, 5], [-5, 11, 7], [5, 11, 7], [-8, 3, 8], [8, 3, 8], [0, 5, 8], [-4, -4, 8], [4, -4, 8]].flatMap(([x, y, r]) => s('leaf', `M${x - r} ${y - r}Q${x} ${y - r - 4} ${x + r} ${y - r}Q${x + r} ${y + 3} ${x} ${y + r + 2}Q${x - r} ${y + 3} ${x - r} ${y - r}z`))], 10);
 const PENCIL = [...s('terra', 'M134 100L178 75L183 83L139 108z'), ...s('cream', 'M178 75L195 70L183 83z'), ...o('ink', 194, 71, 2.2, 2.2, 5)];
 export function kemal(mood = 'worried', { bare = false, look } = {}) {
   return [
@@ -98,7 +99,7 @@ export function kemal(mood = 'worried', { bare = false, look } = {}) {
     ...s('ink', 'M60 98Q62 76 84 78L96 90L98 80L110 91L112 80L124 90L128 78Q138 84 140 98L132 88L60 88z'),
     ...(bare ? [...s('ink', 'M58 94Q50 70 66 58L64 48L76 52L82 42L92 49L102 40L110 49L122 43L126 54L138 52L136 64Q148 76 142 96L134 90Q100 96 68 90L58 96z'), ...ks('cream', ['M74 72Q80 62 92 58', 'M126 72Q122 62 112 57'], THIN)] : [...CAP, ...PENCIL,
     // a hop cone in his cap: that's what he brews with
-    ...at(50, 72, 1, [...k('ink', 'M0 -8Q-4 -18 -1 -25', THIN, { blunt: .7 }), ...s('leaf', 'M0 -14L-9 -24L-20 -22L-16 -14L-20 -8L-8 -8z'), ...[[0, 17, 5], [-5, 11, 7], [5, 11, 7], [-8, 3, 8], [8, 3, 8], [0, 5, 8], [-4, -4, 8], [4, -4, 8]].flatMap(([x, y, r]) => s('leaf', `M${x - r} ${y - r}Q${x} ${y - r - 4} ${x + r} ${y - r}Q${x + r} ${y + 3} ${x} ${y + r + 2}Q${x - r} ${y + 3} ${x - r} ${y - r}z`))], 10)]),
+    ...CONE]),
     ...eyes(100, 114, 19, mood, { up: 13, look: look ?? [0, 0] }), ...(mood === 'worried' ? k('ink', 'M99 98L101 104', THIN, { blunt: .3 }) : []), ...nose(100, 118, 22, 9), ...mouth(100, 164, 8, mood),
   ];
 }

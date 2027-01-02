@@ -25,7 +25,7 @@ function one(a, b) {
   return a.length === b.length && a.length - i - j === 2 && a[i] === b[i + 1] && a[i + 1] === b[i] ? 'swapped' : ''
 }
 // Words that are never somebody's name: how the same thing starts in the learner's other languages, and what else people are
-const OTHER = "i i'm am my name is the jag är heter mitt namn hej hello hi and you och dig inte ej ingen not no gut gute hier nicht nich kein keine von aus svensk svenska schwedisch schwede schwedin swedish müde krank student studentin lehrer lehrerin hungrig allein fertig spät sie ist sind der die das ein eine auch sehr so es da glücklich froh traurig nachbar nachbarin lottes mein meine dein deine ihr enkel enkelin mieter freund freundin gast ingenieur ingenieurin schweden köln deutscher deutsche familie neffe nichte und oder aber ein neu neue ny new hund deutsch englisch komme wohne suche lebe lerne spreche arbeite mag habe möchte will kann gehe brauche wie wer wo was geht geht's nach från from en ett trött tired happy glad old gammal här here nett kind snäll heiße heisse heiss heißt heisst".split(' ')
+const OTHER = "i i'm am my name is the jag är heter mitt namn hej hello hi and you och dig inte ej ingen not no gut gute hier nicht nich kein keine von aus svensk svenska schwedisch schwede schwedin swedish müde krank student studentin lehrer lehrerin hungrig allein fertig spät sie ist sind der die das ein eine auch sehr so es da glücklich froh traurig katze kaktus tisch mann frau mädchen junge kind nachbar nachbarin lottes mein meine dein deine ihr enkel enkelin mieter freund freundin gast ingenieur ingenieurin schweden köln deutscher deutsche familie neffe nichte und oder aber ein neu neue ny new hund deutsch englisch komme wohne suche lebe lerne spreche arbeite mag habe möchte will kann gehe brauche wie wer wo was geht geht's nach från from en ett trött tired happy glad old gammal här here nett kind snäll heiße heisse heiss heißt heisst".split(' ')
 const SV = 'hej hejsan hallå tack jag är heter mitt namn och dig ny god dag vad va'.split(' '), EN = "hello i i'm am my is thanks thank you and new what".split(' ')
 const FOREIGN = OTHER.slice(0, OTHER.indexOf('gut'))
 export const WORDS = (L) => new Set([OTHER, L && [L.new, L.know, L.old, L.names, L.rule?.forms]].flat(2).filter(Boolean).flatMap((w) => plain(w).split(' ')))
@@ -85,7 +85,7 @@ function align(o, got, real, strict) {
 const start = (o, got) => { const a = plain(o).split(' '), b = got.split(' '), i = a.findIndex((w, n) => w !== b[n]); return i < 0 ? a.length : i }
 export const about = (s) => s.about ?? (/\bich bin\b/i.test(s.ok?.[0] ?? '') ? 'me' : /\bbist du\b/i.test(s.ok?.[0] ?? '') ? 'you' : '')
 // The sentence that comes when the first one was missed. It has only its own replies and the common ones
-const CLEAR = ['why', 'free', 'to', 'show', 'tiles', 'react', 'ear', 'de', 'who', 'r', 'wrong', 'deaf', 'quiet', 'enough', 'after', 'hide', 'sound', 'lines', 'friend', 'later', 'truth']
+const CLEAR = ['why', 'free', 'to', 'show', 'tiles', 'react', 'ear', 'de', 'who', 'r', 'wrong', 'deaf', 'quiet', 'enough', 'after', 'hide', 'sound', 'lines', 'friend', 'later', 'truth', 'alone', 'bye']
 const swap = (t, map) => (Object.keys(map).length ? t.replace(new RegExp(`(?<!\\p{L})(${Object.keys(map).join('|')})(?!\\p{L})`, 'giu'), (w) => { const k = Object.keys(map).find((x) => x === w) ?? Object.keys(map).find((x) => x.toLowerCase() === w); return k ? (k === w ? map[k] : map[k].toLowerCase()) : w }) : t)
 export function second(s) {
   const a = s.again; if (!a) return s
@@ -103,7 +103,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const oks = (s.ok ?? []).map(mine), hit = raw.find((o) => same(o, got, name, nobody))
   if (hit) return { as: 'right', say: 'Right.', was: show(mine(hit)) }
   // In your own life it's somebody the app has never heard of
-  if (s.friend && G.length > 2 && !(s.but ?? []).some((b) => fits(b.if, text, name, nobody))) { const i = seen.findIndex((w, n) => /^\p{Lu}/u.test(w) && !nobody.has(G[n]) && !/^(bin|heiße|heisse)$/.test(G[n - 1] ?? '') && (n ? !new RegExp(`[.!?]\\s*${w}`).test(text) : /^\S+\s*[,!]/.test(text))); if (i >= 0) { const r = judge({ ...s, friend: false }, text.replace(seen[i], ''), { lesson: L, name, tries }); return r.as === 'right' ? { ...r, was: text.trim() } : r } }
+  if (s.friend && G.length > 2 && !(s.but ?? []).some((b) => fits(b.if, text, name, nobody))) { const i = seen.findIndex((w, n) => /^\p{Lu}/u.test(w) && !nobody.has(G[n]) && !/^(bin|heiße|heisse)$/.test(G[n - 1] ?? '') && (n ? !new RegExp(`[.!?]\\s*${w}`).test(text) : /^\S+\s*[,!]/.test(text))); if (i < 0 && /^(?:hallo |guten abend )?komm rein \p{Ll}{2,}$/u.test(got) && !nobody.has(G.at(-1)) && !/^(?:schnell|bitte|doch|mal|jetzt|los|endlich|ruhig|gern|gerne|sofort|da|so|freund|freundin)$/.test(G.at(-1))) return { as: 'near', say: 'Right. A name has a capital letter:', was: text.trim().replace(/(\p{L})(\p{L}+[.!]*)$/u, (_, a, b) => a.toUpperCase() + b) }; if (i >= 0) { const r = judge({ ...s, friend: false }, text.replace(seen[i], ''), { lesson: L, name, tries }); return r.as === 'right' ? { ...r, was: text.trim() } : r } }
   // First of all ich and du, sentence by sentence, in every task and however much is right around them. Nothing kind is said before this
   const LIKE = new Set('ist bis ben binn är am are is'.split(' ').filter((w) => ![L?.new, L?.know, L?.old].flat().some((x) => x && plain(x) === w)))
   const broken = (typed || s.k === 'build') && ((L?.rule?.forms ?? []).includes('bist') || (L?.old ?? []).includes('bist')) ? text.split(/[.!?,;:…]+/).map((x) => plain(x).split(' ')).flatMap((w) => w.flatMap((v, i) => { const near = [w[i - 1], w[i + 1]], who = { bin: ['du', 'ich'], bist: ['ich', 'du'] }[v]; return (who ? near.includes(who[0]) && !near.includes(who[1]) : LIKE.has(v) && (near.includes('ich') || near.includes('du'))) ? [[near[0] === 'ich' || near[0] === 'du' ? `${near[0]} ${v}` : `${v} ${near[1]}`, near.includes('ich') && !(LIKE.has(v) && near[0] === 'du') ? 'ich' : 'du']] : [] }))[0] : undefined
@@ -138,6 +138,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const because = () => {
     const mine = (s.why ?? []).find((x) => fits(x.if, text, name, nobody)); if (mine) return mine.say
     if (broken && alone < 2 && about(s) === 'you' && broken[1] === 'ich' && !oks.some((o) => has(plain(o), 'ich'))) return "You wrote *ich*. That's yourself. To somebody else it's *bist du*."
+    if (broken && alone < 2 && broken[1] === 'ich' && has(plain(near), 'du bist') && !has(plain(near), 'ich')) return "You wrote *ich*. That's yourself. To somebody else it's *du bist*."
     if (broken && alone < 2 && about(s) === 'me' && broken[1] === 'du') return `You wrote *${cap(broken[0])}*. About yourself it's *ich bin*.`
     if (broken && (alone > 1 || !about(s))) return `You wrote *${cap(broken[0])}*. With *${broken[1]}* it's *${{ ich: 'bin', du: 'bist' }[broken[1]]}*.`
     if (mixed) return 'You had the same words in another order.'
@@ -145,6 +146,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
     const phrase = Object.entries(L?.does ?? {}).find(([p]) => ` ${got}`.endsWith(` ${plain(p)}`) && !has(plain(near), plain(p)))
     if (about(s) === 'me' && !has(plain(near), 'du bist') && !has(got, 'ich bin') && / du bist( |$)(?!.*(paul|kemal|mila|renate))/.test(` ${got}`)) return "You wrote *du bist*. About yourself it's *ich bin*."
     if (about(s) === 'you' && /(^| )(ich bin|bin ich)( |$)/.test(got) && !has(plain(near), 'ich bin') && !/(^| )(bist|du)( |$)/.test(got)) return "You wrote about yourself. To somebody else it's *bist du*."
+    if (phrase && off.length > 1 && s.k === 'write') return `*${phrase[0].replace(/[?!.]$/, '')}* wasn't in it this time.`
     if (phrase && off.length > 1) return `*${phrase[0]}* ${phrase[1]}`
     // Only when most of it was right can the words be compared one by one
     if (off.filter(([k]) => k !== 'more').length > best.met && A.length > 1) return ''
