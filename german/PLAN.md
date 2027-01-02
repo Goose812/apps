@@ -1,6 +1,6 @@
 # German: the plan
 
-Status, 2027-01-02: 0.1 is built, on the owner's yes. What it left out is at the end of part 9. Nothing after 0.1 gets built before the owner has tried it and says go on.
+Status, 2027-01-02: 0.1 is built, and **the owner and all eight reviewers found it not good enough**. The work now goes in phases that have to be approved: [PHASES.md](PHASES.md), [REVIEW.md](REVIEW.md), [RULES.md](RULES.md). Where this plan says something else about lessons, the order of the units, games or the roadmap, those three count. Phase 1 rewrites parts 3 and 4 here.
 
 **The idea.** A German course for someone who already knows Swedish and English. Every rule starts from those two and says which one to follow: *follow Swedish*, *follow English*, or *new* when neither helps. The new things get the most time. The dialogues take place in Köln, and there are stories about the city, German history and the language. There are no streaks, points or reminders, and it's free.
 
@@ -213,25 +213,12 @@ The order differs from ordinary courses. What Swedish gives for free comes early
 
 The people in the dialogues live in Köln, and the places are real: the Dom, the Rhine, the Brauhaus, the tram. About every third unit also has a **story**, on German history or the history of the language, mostly seen from Köln. A story is a reading text at the unit's own level, so it is practice too. It can be skipped.
 
-Köln suits this course for a special reason. The sound shifts in part 2 came from the south and faded out around here, so the local dialect, Kölsch, kept some old sounds. Some of those are the same as in Swedish:
-
-| Swedish | Kölsch | Standard German | |
-|---|---|---|---|
-| äpple | Appel | Apfel | p kept |
-| upp | op | auf | p kept |
-| vad | wat | was | t kept, as in "what" |
-| det | dat | das | t kept, as in "that" |
-| hus | Huus | Haus | the old long u |
-| mus | Muus | Maus | the same |
-| – (make) | maache | machen | here Kölsch *did* shift |
-
-So one city shows how German became German. Kölsch is there to be recognised and enjoyed. It is always marked as dialect, never asked for in a check, and never mixed up with the standard German that is taught. Word forms are from Wiktionary; a Kölsch speaker should look at them too.
+**No Kölsch.** The owner decided 2027-01-02 that teaching the dialect is too much. The city and its history stay. The beer may still be called Kölsch.
 
 | Unit | Story | Practises |
 |---|---|---|
-| 1 | *Appel, Huus, dat*: why Köln sounds a little Swedish | Sound shifts |
 | 4 | Köln in five dates: 50, 1248, 1880, 1945, today | Numbers and years |
-| 5 | In the Brauhaus. *Kölsch* is both the beer and the language | Ordering |
+| 5 | In the Brauhaus | Ordering |
 | 9 | Karneval. The first Rosenmontag parade was in 1823 | Telling what happened |
 | 12 | Inside the Dom, up the tower | *in dem* and *in den* |
 | 14 | The Hanseatic League, and why Swedish has *betala* and *förstå* | Past tense |
@@ -522,6 +509,8 @@ The owner asked for wood, nature, brewery and something bohemian. This app is an
 ---
 
 ## 9. Roadmap
+
+**Replaced by [PHASES.md](PHASES.md).** Kept for what each version was meant to hold.
 
 Each version is useful by itself. Each ends with the owner trying it before the next.
 
