@@ -88,7 +88,7 @@ A.push(bg(`${wallA}<circle cx="195" cy="330" r="330" fill="url(#glow)"/>
   <g transform="translate(23 196)">${row(['Idag', 'dricker', 'jag', 'kaffe'], 1)}</g>${shelf(274)}
   <g transform="translate(23 332)">${row(['Heute', 'trinke', 'ich', 'Kaffee'], 1)}</g>${shelf(410)}
   <g transform="translate(23 468)" opacity=".82">${row(['Today', 'I', 'drink', 'coffee'], 2, true)}</g>${shelf(546)}`),
-  `<div class="abs" style="left:24px;right:20px;top:28px"><div style="font-weight:600;color:#F2B02E;font-size:17px">Follow Swedish</div><div class="got" style="font-size:45px;margin-top:4px">The verb always comes second</div></div>`,
+  `<div class="abs" style="left:24px;right:20px;top:28px"><div style="font-weight:600;color:#F2B02E;font-size:17px">Follow Swedish</div><div class="got" style="font-size:45px;margin-top:4px">The verb comes second</div></div>`,
   ...[['Swedish', 166, ''], ['German', 303, ''], ['English', 440, 'wrong place']].map(([t, y, n]) => `<div class="abs" style="left:24px;right:24px;top:${y}px;font-size:16px;font-weight:600;display:flex;justify-content:space-between;text-shadow:0 1px 3px #000"><span>${t}</span><span style="color:#FFB49A">${n}</span></div>`),
   `<div class="abs slip" style="left:40px;right:40px;top:586px;transform:rotate(-1.5deg);padding:12px 18px;font-size:17px">The barrel is the verb. It goes second, same as in Swedish. <i>Idag jag dricker kaffe</i> is what you say after eight Kölsch.</div>`,
   `<div class="plate">Try it</div>`);
@@ -128,7 +128,7 @@ const gnome = `<path d="M14 120Q8 74 46 72 84 74 78 120z" fill="${ink}"/><circle
 B.push(bg(`${paperB}<g filter="url(#cut)">${g(-4, 4, 0, 1, `<path d="M0 12Q100 30 200 12T400 12" stroke="${ink}" stroke-width="3.5" fill="none"/>`)}${[28, 104, 182, 260, 338].map((x, i) => g(x, 16, i % 2 ? 12 : -14, .5, leaf(i % 2 ? ink : '#3E6B3A', '#EFE3CA')) + g(x + 36, 20, 0, .78, hop('#A9B657', '#C3C873', ink))).join('')}</g>
    <g transform="translate(20 264)">${rowB(['Idag', 'dricker', 'jag', 'kaffe'], 1)}</g><g transform="translate(20 370)">${rowB(['Heute', 'trinke', 'ich', 'Kaffee'], 1)}</g><g transform="translate(20 476)">${rowB(['Today', 'I', 'drink', 'coffee'], 2, true)}</g>
    <g filter="url(#cut)"><g transform="translate(20 566) scale(.98)">${gnome}</g></g>`),
-  `<div class="abs c" style="left:20px;right:20px;top:92px"><div style="font-weight:700;color:${ink}">Follow Swedish</div><div class="got" style="font-size:45px;color:${terra};margin-top:4px">The verb always comes second</div></div>`,
+  `<div class="abs c" style="left:20px;right:20px;top:92px"><div style="font-weight:700;color:${ink}">Follow Swedish</div><div class="got" style="font-size:45px;color:${terra};margin-top:4px">The verb comes second</div></div>`,
   ...[['Swedish', 234, ''], ['German', 340, ''], ['English', 446, 'wrong place']].map(([t, y, n]) => `<div class="abs" style="left:22px;right:22px;top:${y}px;font-size:16px;font-weight:600;display:flex;justify-content:space-between"><span>${t}</span><span style="color:${terra}">${n}</span></div>`),
   `<div class="abs" style="left:126px;right:26px;top:584px;font-size:18px">The barrel is the verb. It goes second, same as in Swedish. <i>Idag jag dricker kaffe</i> is what you say after eight Kölsch.</div>`,
   `<div class="board">${boardB(ink)}<span>Try it</span></div>`);
