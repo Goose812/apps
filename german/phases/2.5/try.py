@@ -94,6 +94,14 @@ def phones(x):
 @torch.no_grad()
 def voiceprint(x): e = who(**whoin(x, sampling_rate=16000, return_tensors="pt")).embeddings[0]; return [round(float(v), 4) for v in torch.nn.functional.normalize(e, dim=0)]
 result = {}
+# "compare": how alike are the voices on the listening page, and what does somebody hear who doesn't know the words
+if which == "compare":
+    every, look = {}, pathlib.Path("docs/german/next/voices")
+    for v in sorted({f.stem[:-2] for f in look.glob("*.mp3")}):
+        fs = sorted(look.glob(v + "-*.mp3")); ps = [p for f in fs for p in pitch(f)]; every[v] = voiceprint(numpy.concatenate([load(f) for f in fs]))
+        result[v] = {"pitch": round(float(numpy.median(ps))), "sounds": [phones(load(f)) for f in fs], "heard": [" ".join(s.text for s in ears.transcribe(load(f), language="de", beam_size=5)[0]).strip() for f in fs]}
+    for v in every: result[v]["like"] = {w: round(float(numpy.dot(every[v], every[w])), 2) for w in every if w != v}
+    (out / "compare.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf8"); sys.exit()
 for voice, person, say in (piper() if which == "piper" else qwen(which)):
     import time; t0 = time.time(); right, heard, ps, size, secs, ear, prints = 0, {}, [], 0, 0, {}, []
     for n, t in enumerate(LINES + OWN[person]):

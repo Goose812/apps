@@ -14,7 +14,8 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix: { which: [piper, renate, puetz, kemal, mila, paul, nowak, course] }
+      # To make voices: piper, renate, puetz, kemal, mila, paul, nowak, course
+      matrix: { which: [compare] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -23,7 +24,7 @@ jobs:
       - run: |
           pip install -q faster-whisper
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ${{ matrix.which == 'piper' && 'piper-tts transformers' || 'qwen-tts' }}
+          pip install -q ${{ (matrix.which == 'piper' && 'piper-tts transformers') || (matrix.which == 'compare' && 'transformers') || 'qwen-tts' }}
       - run: mkdir -p out && python german/phases/2.5/try.py ${{ matrix.which }} out 2>&1 | tee out/said.txt; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
         if: always()
