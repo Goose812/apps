@@ -153,7 +153,7 @@ export default {
   "paulgame": "The same. Now he holds out a cushion like a parcel. It has round corners, a button in the middle and a tassel at each corner.",
   "milaknock": "Mila in the doorway, her chin on her chest, one hand up to knock.",
   "miladoor": "The open door from inside, seen from the hall. Mila from behind, a hand behind her ear like Renate. On the landing Paul bends down to her with empty hands, his face towards you.",
-  "bells": "Two pictures, one above the other, both as wide as the phone, and each at most 150 px high at 360×640. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app."
+  "bells": "Two pictures, one above the other. Above: the bells, and under the top one a slip of paper with your name, in a child's handwriting, as wide as the plate. A long name goes on two lines, never under 16 px. If you said you were a dog, there's a dog beside it. Below: the hall, close. Mila from the chest up, her ear against the shoebox on top of the cupboard. LOTTE stands on the rim of the lid, in capital letters, set by the app. Both are as wide as the phone, and each is at most 150 px high at 360×640."
  },
  "strip": {
   "street": "the bells",
@@ -268,7 +268,7 @@ export default {
    "about": "me",
    "has": "neu",
    "if": "~ich bin nue|~ich bin noi|~ich bin noj|~ich bin noy|~ich bin nei|~ich bin nui|~ich bin neuh|~ich bin nju|~ich bin nö|~ich bin nou|~ich bin new|~ich bin ny",
-   "say": "The rest is right. Look at how *neu* begins and ends: three letters, with *eu* at the end."
+   "say": "*Ich bin* is right. Look at how the word after it is written. The table used it when it asked you."
   },
   {
    "about": "me",
@@ -410,8 +410,8 @@ export default {
     "form": "neutral",
     "de": "Paul: Guten Tag. Ich bin Paul. – Renate: Wie bitte? – Paul: Ich bin Paul! – Renate: Ah. Danke.",
     "how": "The same four lines, now with text. And now you see why. She has the coffee grinder on.",
-    "deaf": {
-     "how": "Then he finds the right door. And now you see why she can't hear him. She has the coffee grinder on."
+    "quiet": {
+     "how": "The same four lines. And now you see why she can't hear him. She has the coffee grinder on."
     },
     "means": {
      "Guten Tag": "Hello. Swedish *god dag*, but people still say it",
@@ -631,10 +631,28 @@ export default {
     "who": "Renate > you",
     "form": "neutral",
     "de": "Wie bitte?",
-    "sit": "She can't hear you. The coffee grinder is still on.",
-    "do": "Say hello and your name, aloud and slowly.",
+    "sit": "She can't hear you. The coffee grinder is still on. So, louder.",
+    "do": "Greet her like Paul did. Say your name.",
     "ok": [
-     "Guten Tag. Ich bin <name>"
+     "Guten Tag. Ich bin <name>",
+     "Guten Tag, Renate. Ich bin <name>"
+    ],
+    "too": [
+     "Guten Tag. Ich heiße <name>"
+    ],
+    "but": [
+     {
+      "if": "ich bin <name>|ich heiße <name>",
+      "say": "Right. This time say hello first, the way Paul did."
+     },
+     {
+      "if": "hallo ich bin <name>|hallo renate ich bin <name>|hi ich bin <name>|hallo ich heiße <name>|hallo|hallo renate",
+      "say": "Right. This time the way Paul said it."
+     },
+     {
+      "if": "guten tag|guten tag renate",
+      "say": "Right so far. This time with your name after it."
+     }
     ],
     "react": "She goes in and turns off the coffee grinder. *Ah!* She steps aside. *Komm rein!*"
    },
@@ -745,6 +763,9 @@ export default {
      "Danke"
     ],
     "sit": "Paul is gone again. She still holds the door for you.",
+    "quiet": {
+     "sit": "She still holds the door for you."
+    },
     "do": "Thank her.",
     "ok": [
      "Danke",
@@ -905,7 +926,7 @@ export default {
     "means": {
      "Hallo": "Hello, hi. Fits nearly everywhere",
      "Bist du": "Are you",
-     "neu": "new. Swedish *ny*"
+     "neu": "new. Swedish *ny*. It sounds like *noy*: German writes that sound *eu*"
     }
    },
    {
@@ -923,6 +944,28 @@ export default {
     },
     "do": "Listen, and fill in both.",
     "sit": "Two people you have heard today.",
+    "quiet": {
+     "line": false,
+     "sit": "Two people you have met today.",
+     "slips": [
+      {
+       "if": "bin, bin",
+       "say": "The first is right. Which word goes with *du*?"
+      },
+      {
+       "if": "bist, bist",
+       "say": "The second is right. Which word goes with *ich*?"
+      },
+      {
+       "if": "bin, ist|bin, is|bin, best",
+       "say": "The first is right. In the second, look at the start and the end."
+      },
+      {
+       "if": "ist, bist|ist, ist",
+       "say": "The first word starts with a letter you left out, and ends with another one."
+      }
+     ]
+    },
     "show": "Ich ___ Paul. – ___ du neu?",
     "ok": [
      "bin, Bist"
@@ -1214,18 +1257,8 @@ export default {
     "do": "Answer with *ja* or *nein* first.",
     "sit": "There is a name in the table's question. You may be a dog too.",
     "deaf": {
-     "sit": "The table asks you something. You may be a dog too.",
      "said": "Bist du neu?",
-     "ok": "Ja, ich bin neu",
-     "too": [
-      "Nein, ich bin ein Hund"
-     ],
-     "slips": [
-      {
-       "if": "~nein ich bin neu|ja ich bin ein hund",
-       "say": "It asks if you're new. Is that a yes or a no?"
-      }
-     ]
+     "ok": "Ja, ich bin neu"
     },
     "tiles": [
      "Ja",
@@ -1370,6 +1403,10 @@ export default {
      {
       "if": "ich bin ein hund und du|ich bin neu und du|hallo ich bin ein hund und du|hallo ich bin neu und du",
       "say": "Right. This time with your name."
+     },
+     {
+      "if": "~ich bin nue|~ich bin noi|~ich bin nei|~ich bin nui|~ich bin neuh",
+      "say": "Right so far, if you mean that you're new. This time with your name."
      },
      {
       "if": "ich bin <name>|hallo ich bin <name>|guten tag ich bin <name>",
@@ -1592,16 +1629,7 @@ export default {
     "do": "Answer in a whole sentence, and ask back.",
     "deaf": {
      "said": "Bist du neu?",
-     "ok": "Ja, ich bin neu. Und du?",
-     "too": [
-      "Nein, ich bin ein Hund. Und du?"
-     ],
-     "slips": [
-      {
-       "if": "~nein ich bin neu|~ja ich bin ein hund",
-       "say": "He asks if you're new. Is that a yes or a no?"
-      }
-     ]
+     "ok": "Ja, ich bin neu. Und du?"
     },
     "tiles": [
      "Ja",
@@ -1643,6 +1671,16 @@ export default {
      {
       "if": "nein ich bin neu|ja ich bin ein hund",
       "say": "Right. This time ask back too."
+     }
+    ],
+    "why": [
+     {
+      "if": "~nein ich bin ein hund|~nein ich bin hund",
+      "say": "You said no, and then that you are one."
+     },
+     {
+      "if": "~ja ich bin neu",
+      "say": "He asked if you're a dog. *Ja* says that you are."
      }
     ],
     "slips": [
@@ -1765,18 +1803,12 @@ export default {
     ],
     "deaf": {
      "said": "Ich bin Mila.",
-     "ok": "Guten Tag, Mila. Bist du neu?",
-     "too": [
-      "Hallo, Mila. Bist du neu?",
-      "Guten Tag. Bist du neu, Mila?",
-      "Guten Tag, Mila. Ich bin Renate. Bist du neu?",
-      "Guten Tag, Mila. Bist du auch neu?"
-     ]
+     "ok": "Guten Tag, Mila. Bist du neu?"
     },
     "but": [
      {
       "if": "guten tag bist du neu|hallo bist du neu|guten tag ich bin renate bist du neu",
-      "say": "Right. This time with the name you heard."
+      "say": "Right. This time with the name she says."
      },
      {
       "if": "guten tag kemal|hallo kemal|guten tag kemal ich bin renate",
@@ -1841,11 +1873,7 @@ export default {
      "de": "Ich bin Paul.",
      "deaf": {
       "said": "Ich bin Kemal.",
-      "ok": "Guten Tag, Kemal. Bist du neu?",
-      "too": [
-       "Hallo, Kemal. Bist du neu?",
-       "Guten Tag. Bist du neu, Kemal?"
-      ]
+      "ok": "Guten Tag, Kemal. Bist du neu?"
      },
      "react": "The doorbell giggles.",
      "sit": "She rings again, with an even deeper voice.",
@@ -2117,12 +2145,7 @@ export default {
     "do": "Ask him in, by name.",
     "deaf": {
      "said": "Guten Tag. Ich bin … Mila.",
-     "ok": "Komm rein, Mila!",
-     "too": [
-      "Mila, komm rein!",
-      "Hallo Mila! Komm rein!",
-      "Guten Tag, Mila. Komm rein!"
-     ]
+     "ok": "Komm rein, Mila!"
     },
     "ok": [
      "Komm rein, Paul!",
@@ -2218,12 +2241,7 @@ export default {
      "de": "Ich bin Renate.",
      "deaf": {
       "said": "Ich bin Paul.",
-      "ok": "Komm rein, Paul!",
-      "too": [
-       "Paul, komm rein!",
-       "Hallo Paul, komm rein!",
-       "Guten Tag, Paul. Komm rein!"
-      ]
+      "ok": "Komm rein, Paul!"
      },
      "react": "She comes in, and looks for the coffee.",
      "sit": "Mila knocks. Her voice is very deep.",
@@ -2251,6 +2269,12 @@ export default {
     "do": "Say who you are. Ask back, aloud.",
     "ok": [
      "Ich bin <name>. Und du?"
+    ],
+    "but": [
+     {
+      "if": "ich bin <name> bist du paul|ich bin <name> bist du kemal|ich bin <name> du bist kemal|ich bin <name> wer bist du",
+      "say": "Right. This time ask back with the two short words."
+     }
     ],
     "react": "*Ich bin … Kemal.* He isn't good at this."
    },

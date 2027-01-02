@@ -2900,7 +2900,7 @@ export default {
   "slips": [
    {
     "if": "~komm in|~kom in",
-    "say": "That's Swedish. The German starts the same, with two *m*. What did Renate say at the door?"
+    "say": "That's Swedish. In German the first word has two *m*. What did Renate say at the door?"
    },
    {
     "if": "~come in",
@@ -2946,10 +2946,16 @@ export default {
    "Du bist <name>."
   ],
   "lie": 1,
+  "nods": [
+   "Mila nods. You are new, and you said so yourself.",
+   "",
+   "Mila nods, and holds up her hand. Your name is on it."
+  ],
   "do": "Tap the one that isn't true.",
-  "hint": "That one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
+  "hint": "So that one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
   "to": "Mila",
   "fix": "Tell her what's true.",
+  "enough": "du bist mila",
   "ok": [
    "Du bist Mila",
    "Nein, du bist Mila"
@@ -2975,8 +2981,8 @@ export default {
   ],
   "slips": [
    {
-    "if": "~ich bin mila|~ich bin nicht",
-    "say": "This is about her, and you're talking to her. So who goes first?"
+    "if": "~ich bin mila|ich bin nicht kemal|nein ich bin nicht kemal|~ich bin nicht mila",
+    "say": "This is about her, and you're talking to her. So which word goes first?"
    }
   ],
   "why": [
@@ -3002,11 +3008,17 @@ export default {
    "Du bist <name>."
   ],
   "lie": 1,
+  "nods": [
+   "Mila points at herself, and nods.",
+   "",
+   "Mila nods, and holds up her hand. Your name is on it."
+  ],
   "do": "Tap the one that isn't true.",
-  "hint": "That one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
+  "hint": "So that one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
   "me": true,
   "to": "Mila",
   "fix": "Tell her who you are.",
+  "enough": "ich bin <name>",
   "ok": [
    "Ich bin <name>",
    "Nein, ich bin <name>"
@@ -3020,7 +3032,9 @@ export default {
    "Nein, ich heiße <name>",
    "Nein, du bist Mila",
    "Nein, du bist Mila. Ich bin <name>.",
-   "Du bist Mila. Ich bin <name>."
+   "Du bist Mila. Ich bin <name>.",
+   "Ich bin nicht Mila. Du bist Mila.",
+   "Nein, ich bin nicht Mila. Du bist Mila."
   ],
   "but": [
    {
@@ -3032,8 +3046,8 @@ export default {
     "say": "Right, that's Mila. This time say who you are."
    },
    {
-    "if": "ich bin neu|nein ich bin neu",
-    "say": "Right. This time your name."
+    "if": "ich bin neu|nein ich bin neu|~ich bin nue|~ich bin noi|~ich bin nei|~ich bin nui",
+    "say": "Right so far. This time your name."
    }
   ],
   "slips": [
@@ -3052,11 +3066,11 @@ export default {
   ],
   "why": [
    {
-    "if": "~bin mila",
+    "if": "~ich bin mila",
     "say": "You wrote *Mila*. That isn't you."
    },
    {
-    "if": "~du bist",
+    "if": "~du bist <name>|~du bist neu|~du bist nicht",
     "say": "You wrote *du bist*. About yourself it's *ich bin*."
    }
   ],

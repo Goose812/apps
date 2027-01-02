@@ -83,3 +83,28 @@ Solved since round 1, they say: nothing plays by itself with the sound off, clos
 - Mila reacts to the line you tapped: **yes**, 2.6
 
 Every path walked by machine: right, one mistake, two mistakes, with and without a voice. Nothing stuck. The tap tool can now fill two gaps and show the screen as low as with a keyboard.
+
+## Round 3: games CHANGES, words CHANGES, ease CHANGES, learner CHANGES
+
+Solved since round 2, they say: closing after a mistake, *Show me* before the name is known, the tests from All lessons, the field and the button with a keyboard up. The reasons for mistakes with *bin* and *bist* were true every time.
+
+**Without sound** (ease, words, games; the third round in a row)
+1. Without sound other sentences were swapped in, and replies written for the spoken ones kept turning up → **no more swapping**. Without sound you read the line the others hear. What can only be done by listening is left out. Three tasks have their own text for it
+
+**What the app says to an answer**
+2. *Ich bin Robin* to "say hello and your name": "This time only your name after it", over and over (learner, major) → "Right. This time say hello first"
+3. *Hallo, ich bin Robin* was refused there, though it does what the task says (learner, major) → the task now asks for Paul's greeting, and *Hallo* gets "Right. This time the way Paul said it"
+4. The lie didn't accept *Ich bin Robin und du bist Mila*, and gave a reason for *du bist* that wasn't true → both fixed
+5. The hint for *neu* gave the word away, and nobody said how the sound is written → the hint is shorter, and the word card says that German writes the sound *eu*
+6. *Ich bin nue* counted as a name in two tasks → a bad spelling is never a name
+7. *Kom in*, *Bist du Paul?* in 3.8, *Nein, ich bin ein Hund* → a reply each
+
+**Smaller**
+8. Names at the top of practice and listening pieces, capital letters in filled-in gaps and in the name, the review count after one answer, pictures at 130%, "Who goes first?", the first tap after changing the name did nothing → all fixed
+9. Review asked for what had been solved at the second try the evening before → those come last now
+
+**Wishes**
+- A line about how *eu* sounds: **yes**, done
+- Review says "Yesterday *neu* was hard. Once more": **yes**, 3.5, where review gets its words
+
+**How it ends.** The texts and replies above are the same in the finished look, so the reviewers of 2.6 look at them there instead of in grey.

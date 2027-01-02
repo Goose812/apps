@@ -20,12 +20,12 @@ async function answer(s, right) {
   const ok = right ? s.ok[0].replaceAll('<name>', 'Robin') : null
   if (s.k === 'say') return press(voices ? 'Hear it' : 'Show it')
   if (s.k === 'do' || s.k === 'catch') return b.click('.choices button', right ? ok : (s.pick ?? s.show.split(' · ')).find((x) => !s.ok.includes(x))).then(() => press('Check'))
-  if (s.k === 'order') { const list = s.ok[0].split(' · '); if (!right) list.reverse(); await b.js(`(()=>{let e;while(e=document.querySelector('.choices.built button'))e.click()})()`); for (const x of list) await b.click('.choices:not(.built) button', x); return press('Check') }
+  if (s.k === 'order') { const list = s.ok[0].split(' · '); if (!right) list.reverse(); await b.js(`(()=>{let e;while(e=document.querySelector('.lines.built button'))e.click()})()`); for (const x of list) await b.click('.lines:not(.built) button', x); return press('Check') }
   if (s.k === 'build') { await b.js(`(()=>{let e;while(e=document.querySelector('.tiles.built button'))e.click()})()`); const ws = (right ? ok : 'neu').match(/[\p{L}]+/gu), left = async (w) => b.js(`(()=>{const e=[...document.querySelectorAll('.tiles:not(.built) button')].find(e=>e.textContent.toLowerCase()===${JSON.stringify(w.toLowerCase())});if(!e)throw new Error('no tile ${w}');e.click()})()`); for (const w of ws) await left(w); return press('Check') }
   if (s.k === 'gap') { const v = right ? ok.split(', ') : ['bist', 'bin'], c = await b.js(`document.querySelectorAll('.mid input').length`); for (let i = 0; i < c; i++) await b.js(`(()=>{const f=document.querySelectorAll('.mid input')[${i}];f.value=${JSON.stringify(v[i])};f.dispatchEvent(new Event('input'))})()`); return press('Check') }
   await put(right ? ok : 'Gurke'); return press('Check')
 }
-const again = async (pi) => { for (let j = 0; j < 12 && await b.js(`/to try again/.test(document.querySelector('header')?.innerText)`); j++) { await see(`Part ${pi + 1}, once more`, j === 0); await press('Show me'); await see(`Part ${pi + 1}, once more, shown`, false); await on() } }
+const again = async (pi) => { for (let j = 0; j < 12 && await b.js(`/Again: /.test(document.querySelector('header')?.innerText)`); j++) { await see(`Part ${pi + 1}, once more`, j === 0); await press('Show me'); await see(`Part ${pi + 1}, once more, shown`, false); await on() } }
 const silent = (s) => (s.deaf && !voices ? { ...s, ok: s.deaf.ok ? [s.deaf.ok] : s.ok } : s); let voices = 0
 try {
   if (how.includes('voice')) await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `const v=[{lang:'de-DE',name:'test',localService:true}];Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:()=>{},cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t}` })
@@ -46,6 +46,6 @@ try {
     await again(pi)
     await see(`Part ${pi + 1} done`, true); await b.sleep(350); if (pi < 2) await press('Go on')
   }
-  await b.click('button.pic'); await see('The box tapped', false); await press('Stop here'); await see('Start, when it is done', true)
+  await b.click('button.box2'); await see('The box tapped', false); await press('Stop here'); await see('Start, when it is done', true)
 } catch (e) { bad.push(`stopped: ${e.message}`); await see('Where it stopped', true).catch(() => {}) } finally { await b.close?.() }
 writeFileSync(`${out}/walk.txt`, log.join('\n')); console.log([...new Set(bad), ...b.errors].join('\n') || 'nothing in the way'); console.log(`${log.length} screens, ${n} pictures`); process.exit(0)

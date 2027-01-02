@@ -7,6 +7,7 @@
 //   ok: right answers. but: [{if, say}] right German that misses the task. slips: [{if, say}] likely mistakes. again: {sit, do, ok} the same words later, in another sentence.
 //   hint: what the app says after the first wrong pick or order. fast: a line that is meant to be too fast to follow; once a lesson, and no task may need its words.
 //   deaf: {said, ok} for every ear task but writing down: another likely line they could have said here, and the answer that would be right then. With order, ok is the same pieces in another order that makes sense.
+//   quiet: what the app says instead without sound: {sit, how, hint, slips}, and line: false when the line itself would give the answer. Otherwise the line is shown as text.
 //   again on an ear task has who, de, ear and deaf too, so that a missed line is heard again.
 //   react: what somebody in the picture does, or [{if, then}] when it depends on the answer.
 //   ear: the answer can't be found without listening. whole: a whole sentence. me: true about yourself. r: needs the rule's choice. notice: where the learner sees the rule before it is told.
