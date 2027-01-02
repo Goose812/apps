@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 1.3, second round of the panel; log in phases/1.3/log.md. 1.4 has a first version and goes to its panel at the same time (games, teaching, ease of use, learner, German, story).
+- **Working on:** 1.3 third version (findings of round 2 in task output wbch4nwaa), then 1.4 second version (round 1 in wk6we55ux). 1.5 has a first draft of the list, phases/1.5/words.txt, without a script yet.
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.
 - **The owner is asleep or busy. Nothing waits.** Things to try go on TO-TEST.md. Feature wishes: decide, and log them.
 - **The owner is the learner:** no endings or secrets in messages.

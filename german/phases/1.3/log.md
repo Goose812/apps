@@ -24,3 +24,20 @@ Wishes: every sentence in the script, **yes**, done. False friends, one line eac
 
 Checked: the gardens of the green belt lie on the old fortress ground ([one](https://de.wikipedia.org/wiki/K%C3%B6lner_Gr%C3%BCng%C3%BCrtel), [two](https://de.wikipedia.org/wiki/Festungsring_K%C3%B6ln)). That the city owns the land isn't proven, so nobody says it. The brick wall is invented.
 
+## Round 2. Teaching, German and story: changes again, mostly small
+
+| | Who | What | Done |
+|---|---|---|---|
+| 16 | All | The script didn't read spoken lines. *Isst sie keine Gurken?* slipped through | It reads 268 more lines now: what they say in 1.1, the story, units.md. What is early in them is on a list, with a translation |
+| 17 | Teaching | Nobody says that the coffee is *er* | Unit 2, and *ihn* for things in 5 |
+| 18 | Teaching | *dieser, welcher, euer, jeder, Kommt!* nowhere | 3, 4 and 10; *jeder* to A2 |
+| 19 | Teaching | Plans with a place, before *ins* | Five phrases in 4, three in 6 |
+| 20 | Teaching | Unit 5 has three new rules, not two | Split, with the lesson order. *Komm!* goes to 7 |
+| 21 | Teaching | Unit 1's words, unit 6's three lessons, words for taking part | Done. The numbers are counted in 1.5 |
+| 22 | German | *gehört der Festung*; *sein* isn't *sin*; *seit* takes the present; where *nicht* stops; *konnte* | Changed |
+| 23 | Story | Units 8 and 10 still worked without their grammar | *auf dem Schrank, nicht im Schrank*. The sketch: *am Kompost, an den Weg* |
+| 24 | Story | 1396 was only mentioned | Renate says it over coffee, and means you |
+| 25 | Story | What happens to someone who reads the note right | The same words as in the story |
+
+Wishes: the three likely mistakes per unit, **yes**, done (*You'd say*). Mila's list of the gnome in unit 8, **yes**, in the story now. A table of lessons per unit, **yes**, in 1.7 for unit 1 and in step U1 for the rest.
+
