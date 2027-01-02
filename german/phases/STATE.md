@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 2.2, all screens in grey, in docs/german/next/. What comes next is always decided by next/today.js, and check/today.mjs tries it with made-up people. 2.1 is approved. Phase 1 is approved, all nine steps. After a change in lesson 1 or judge.js: check/judge.mjs (`--pairs` now and then), lesson.mjs, text.mjs, page.mjs and build.mjs.
+- **Working on:** 2.2, all screens in grey, in docs/german/next/. What comes next is always decided by next/today.js, and check/today.mjs tries it with made-up people. 2.1 and 2.3 are approved. The drawings are code: german/draw/, `node german/draw/sheet.mjs <folder>` makes the page and pictures. Phase 1 is approved, all nine steps. After a change in lesson 1 or judge.js: check/judge.mjs (`--pairs` now and then), lesson.mjs, text.mjs, page.mjs and build.mjs.
 - **The repo is public.** Before every push: `node german/check/private.mjs`. Reviewers' sample answers have had the owner's name in them, so sample names are Robin or Anna.
 - **The trial** is docs/german/next/, lesson 1 in grey. `node german/review/next.mjs <folder> [wrong] [130]` walks through it once in a hidden browser. lesson1.js there is written by check/build.mjs.
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.

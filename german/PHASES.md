@@ -156,6 +156,8 @@ Something to tap, at an address of its own that nothing links to, with storage o
 **Reviewers:** ease of use, learner, games. **The owner taps through it on a phone.**
 
 ### 2.3 The people and one scene
+**Approved.** What was found and fixed: [log](phases/2.3/log.md)
+
 **Makes:** all the regulars as black shapes side by side. Two of them in three versions, and the owner picks. Then those two with four faces each, and one finished scene with three states, in light and dark.
 **Done when:** rules 41, 42 and 45. Each person is recognised as a black shape, at 48 px, and in the scene. From the picture alone, a new viewer picks the right description for each. Asked what the people remind them of, the viewer names no other app or brand.
 **Reviewers:** look, story (are these the people I wrote?). **The owner picks.**

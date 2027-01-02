@@ -72,7 +72,7 @@ Kemal's daughter. Has decided to teach you German, since somebody has to.
 
 ## Who turns up now and then
 
-One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts. From unit 4. Laughs before the joke is over. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. **Paul**, who brings parcels, usually to the wrong door (unit 1, and then now and again). Young, round face, no beard, a peaked cap pushed back, hair stuck to his forehead, a bag across his chest. People in shops, offices and trams, each once.
+One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts. From unit 4. Laughs before the joke is over. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. **Paul**, who brings parcels, usually to the wrong door (unit 1, and then now and again). Young, a few hairs on his chin that aren't a beard yet, a peaked cap pushed back and round to one side, hair stuck to his forehead, a bag across his chest. People in shops, offices and trams, each once.
 
 **The gnome** is the only one with a pointed hat.
 
