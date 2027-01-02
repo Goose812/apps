@@ -53,13 +53,13 @@ Deutsch ;  ; tyska ; German ; b
 lernen ; lerne, lernst, lernt ; lära sig ; learn ; b
 Ich möchte üben. ;  ; jag vill öva ; I want to practise ; sp
 Englisch ;  ; engelska ; English ; bk
-Nicht so schnell, bitte. ;  ; inte så fort, tack ; not so fast, please ; spk
+Nicht so schnell, bitte. ;  ; inte så fort, tack ; not so fast, please ; fpk ; snäll, kind (nett)
 Du sprichst ja Deutsch! ;  ; du pratar ju tyska! ; you speak German! ; pk
 lieber ;  ; hellre ; rather ; k
 @ 5 Mila asks again (nothing new)
 @ 6 How long
 wie lange ;  ; hur länge ; how long ; b
-bleiben ; bleibe, bleibst, bleibt ; stanna, bli ; stay ; s
+bleiben ; bleibe, bleibst, bleibt ; stanna (kvar) ; stay ; sf ; bli, become (werden)
 bis ;  ; till, tills ; until ;
 die Woche, die Wochen ;  ; vecka ; week ; b
 eins bis vier ;  ; ett, två, tre, fyra ; one to four (=4) ; b
@@ -82,15 +82,15 @@ Ist hier noch frei? ; ; är det ledigt här? ; is this seat free? ; pk
 Das ist für euch. ; ; det är till er ; this is for you ; pk
 @ 8 Number seventeen (nothing new)
 fertig ;  ; färdig ; finished, ready ; sk
-der Dom, die Dome ;  ; domkyrka ; cathedral ; sk
-die Nummer, die Nummern ;  ; nummer ; number ; bk
-der Schlüssel, die Schlüssel ;  ; nyckel ; key ; sk
+der Dom, die Dome ;  ; domkyrka ; cathedral ; sfk ; dome (die Kuppel)
+Nummer siebzehn ;  ; nummer sjutton ; number seventeen ; bpk
+der Schlüssel, die Schlüssel ;  ; nyckel ; key ; k
 
 = 2
 @ breakfast and a towel
 + Guten Tag, gut, müde, Setz dich!, danke, bitte, hier, wo, die Tür, links, oben, die Toilette
 der Kaffee, - ;  ; kaffe ; coffee ; b
-die Milch, - ;  ; mjölk ; milk ; b
+die Milch, - ;  ; mjölk ; milk ; bk
 das Brot, die Brote ;  ; bröd ; bread ; b
 heiß ;  ; het ; hot ; bk
 Guten Morgen ;  ; god morgon ; good morning ; b
@@ -111,8 +111,6 @@ die Tochter, die Töchter ;  ; dotter ; daughter ; bk
 mein ;  ; min ; my ; b
 dein ;  ; din ; your ; s
 die Frau, die Frauen ;  ; fru, kvinna ; woman, wife, Mrs ; sk
-der Opa, die Opas ;  ; farfar, morfar ; grandpa ; k
-die Oma, die Omas ;  ; farmor, mormor ; grandma ; k
 ein Freund von … ;  ; en kompis till … (en kvinna: eine Freundin von …) ; a friend of … ; bp
 @ the table
 + kommen, Komm rein!, noch mal, ein bisschen, sehr, Und du?, nicht, Und dir?
@@ -120,9 +118,9 @@ trinken ; trinke, trinkst, trinkt ; dricka ; drink ; b
 essen ; esse, isst, isst ; äta ; eat ; b
 das Wasser, - ;  ; vatten ; water ; b
 das Bier, die Biere ;  ; öl ; beer ; e
-die Suppe, die Suppen ;  ; soppa ; soup ; b
+die Suppe, die Suppen ;  ; soppa ; soup ; bk
 noch was ;  ; något mer ; something more ; pk
-satt ;  ; mätt ; full ;
+satt ;  ; mätt ; full ; f ; satt, sat
 lecker ;  ; god (om mat) ; tasty ; s
 mit ;  ; med ; with ; s
 Guten Appetit! ;  ; smaklig måltid ; enjoy your meal ; bk
@@ -158,7 +156,6 @@ die Gurke, die Gurken ;  ; gurka ; cucumber ; sk
 der Garten, die Gärten ;  ; trädgård ; garden ; e
 das Glas, die Gläser ;  ; glas, burk ; glass, jar ; bk
 klemmen ; klemme, klemmst, klemmt ; kärva, klämma ; be stuck ; sk
-für ;  ; för, till ; for ; bk
 fünf bis zwölf ;  ; fem till tolv ; five to twelve (=8) ; b
 @ going home, and staying after all
 + bleiben, bis, die Woche, wie lange, der Sonntag, Wie geht's?, Und Ihnen?, Das habe ich nicht verstanden., Ich möchte üben.
@@ -189,7 +186,6 @@ der Kürbis, die Kürbisse ;  ; pumpa ; pumpkin ; k
 stören ; störe, störst, stört ; störa ; disturb ; sk
 Mit freundlichen Grüßen ;  ; med vänliga hälsningar ; yours sincerely ; pk
 Vorsitzender ;  ; ordförande ; chairman ; k
-der Mai, - ;  ; maj ; May ; bk
 die Erde, - ;  ; jord ; earth, soil ; bk
 weg ;  ; borta ; gone ; ek
 @ the shop
@@ -203,7 +199,7 @@ kosten ; kostet ; kosta ; cost ; b
 der Euro, die Euros ;  ; euro ; euro. After a number: zehn Euro ; b
 alles ;  ; allt ; everything ; b
 welcher ;  ; vilken ; which ; b
-dieser ;  ; den här ; this ; e
+dieser ;  ; den här ; this ; ek
 kaufen ; kaufe, kaufst, kauft ; köpa ; buy ; s
 viel ;  ; mycket ; much, a lot ;
 suchen ; suche, suchst, sucht ; leta efter, söka ; look for ; b
@@ -211,11 +207,11 @@ suchen ; suche, suchst, sucht ; leta efter, söka ; look for ; b
 + das Brot, die Milch, Guten Morgen, essen, lecker, und
 das Brötchen, die Brötchen ;  ; småfranska ; roll ; s
 Ich hätte gern … ;  ; jag skulle vilja ha … ; I'd like … ; p
-möchten ; möchte, möchtest, möchte ; vilja ha ; would like ;
+möchten ; möchte, möchtest, möchte ; skulle vilja (ha) ; would like (to) ; 
 mit Karte ;  ; med kort ; by card ; bp
 nur ;  ; bara ; only ;
 einundzwanzig bis hundert ;  ; tjugoett till hundra ; twenty-one to a hundred (=3) ; b
-Sonst noch was? ;  ; var det bra så? ; anything else? ; pk
+Sonst noch was? ;  ; något mer? ; anything else? ; pk
 bar ;  ; kontant ; in cash ; fk ; bar, the place
 die Tüte, die Tüten ;  ; påse ; bag ; k
 ohne ;  ; utan ; without ;
@@ -225,20 +221,20 @@ Schönen Tag noch! ;  ; ha en fin dag ; have a nice day ; pk
 Auf Wiedersehen! ;  ; hej då, på återseende ; goodbye ; pk
 @ boots
 + aber, die Frau, das Kind, Kann ich kurz duschen?, Es war sehr schön., komisch, Echt?, als
+für ;  ; för, till ; for ; b
 der Schuh, die Schuhe ;  ; sko ; shoe ; b
 groß ;  ; stor ; big ; e
 klein ;  ; liten ; small ; s
-blau ;  ; blå ; blue ; b
+blau ;  ; blå ; blue ; bk
 schwarz ;  ; svart ; black ; sk
 die Größe, die Größen ;  ; storlek ; size ; k
 Kann ich Ihnen helfen? ;  ; kan jag hjälpa er? ; can I help you? ; bpk
 Ich schaue nur. ;  ; jag tittar bara ; I'm just looking ; p
-rosa ;  ; rosa ; pink ; sk
 glauben ; glaube, glaubst, glaubt ; tro ; think, believe ; e
 rot ;  ; röd ; red ; b
 grün ;  ; grön ; green ; bk
 @ the 18
-+ trinken, das Bier, das Wasser, die Oma, Was machen wir heute?, Tschüss!, Bis bald!, mit, die Mutter, Guten Abend, Ach so!
++ trinken, das Bier, das Wasser, Was machen wir heute?, Tschüss!, Bis bald!, mit, die Mutter, Guten Abend, Ach so!
 die Bahn, die Bahnen ;  ; tåg, spårvagn ; train, tram ; s
 weit ;  ; långt ; far ; sk
 fahren ; fahre, fährst, fährt ; åka, köra ; go, drive ; s
@@ -247,7 +243,6 @@ Vielen Dank! ;  ; tack så mycket ; thank you very much ; bpk
 jetzt ;  ; nu ; now ;
 Wo muss ich raus? ;  ; var ska jag gå av? ; where do I get off? ; p
 dann ;  ; sedan, då ; then ; e
-die Haltestelle, die Haltestellen ;  ; hållplats ; stop ; sk
 die Baustelle, die Baustellen ;  ; vägarbete, bygge ; building site ; k
 rechts ;  ; till höger ; on the right ; e
 der Bahnhof, die Bahnhöfe ; ; station ; station ; sk
@@ -263,7 +258,7 @@ zusammen ;  ; tillsammans ; together ; sk
 klar ;  ; visst ; sure ; bk
 Stimmt so. ;  ; det är jämnt ; keep the change ; pk
 Hast du das selbst gemacht? ;  ; har du gjort den själv? ; did you make it yourself? ; spk
-Das gefällt mir. ;  ; det gillar jag ; I like that ; p
+Das gefällt mir. ;  ; det gillar jag ; I like that ; pk
 Schöne Wohnung! ;  ; fin lägenhet! ; nice flat! ; p
 
 = 4
@@ -289,7 +284,7 @@ morgen ;  ; i morgon ; tomorrow ; b
 Wo treffen wir uns? ;  ; var ses vi? ; where shall we meet? ; sp
 Macht nichts. ;  ; det gör inget ; never mind ; pk
 Alles klar. ;  ; okej, uppfattat ; all right ; pk
-Keine Ahnung. ;  ; ingen aning ; no idea ; bpk
+Keine Ahnung. ;  ; ingen aning ; no idea ; spk
 @ the platform
 + die Bahn, fahren, weit, Wo muss ich raus?, dann, groß, klein, schwarz, Sie, suchen, rot, glauben, Welche Linie fährt zum Dom?
 der Zug, die Züge ;  ; tåg ; train ; s
@@ -309,6 +304,7 @@ der Bahnhof, die Bahnhöfe ;  ; station ; station ; s
 fragen ; frage, fragst, fragt ; fråga ; ask ; s
 die Fahrkarte, die Fahrkarten ;  ; biljett ; ticket ; k
 beruflich ;  ; i yrket ; for a living ; k
+die Haltestelle, die Haltestellen ;  ; hållplats ; stop ; sk
 @ clock and calendar
 + nur, einundzwanzig bis hundert, kosten, der Euro, mit Karte, zahlen, Können wir bitte die Karte haben?, Ihr, welcher, dieser, jetzt, Vielen Dank!, dreizehn bis zwanzig, getrennt
 die Uhr, die Uhren ;  ; klocka ; clock, o'clock ; s
@@ -318,7 +314,8 @@ Viertel vor und nach ;  ; kvart i, kvart över ; quarter to, quarter past ;
 der Monat, die Monate ;  ; månad ; month ; b
 Januar bis Dezember ;  ; januari till december ; January to December (=4) ; b
 am zwanzigsten Juni ;  ; den tjugonde juni ; on 20 June ; bpk
-Um wie viel Uhr? ;  ; hur dags? ; what time? ; p
+Um wie viel Uhr? ;  ; hur dags? ; what time? ; pk
+wann ;  ; när ; when ; e
 @ hedge and tape measure
 + die Hecke, hoch, der Weg, der Müll, der Besen, der Baum, stören, die Gießkanne, machen, blau, der Schuh, Ich schaue nur., viel, rechts
 schneiden ; schneide, schneidest, schneidet ; klippa, skära ; cut ; sk
@@ -328,10 +325,10 @@ mal ;  ; gånger ; times ; k
 immer ;  ; alltid ; always ;
 helfen ; helfe, hilfst, hilft ; hjälpa ; help ; b
 stimmen ; stimmt ; stämma ; be right ; sk
-der Schuppen, die Schuppen ;  ; skjul ; shed ; ek
+der Schuppen, die Schuppen ;  ; skjul ; shed ; k
 der Nachbar, die Nachbarn ;  ; granne ; neighbour ; e
 @ the birthday
-+ möchten, das Paket, Das gefällt mir., Schöne Wohnung!
++ möchten, das Paket, Das gefällt mir., Schöne Wohnung!, für
 es gibt ;  ; det finns ; there is ;
 Alles Gute zum Geburtstag! ;  ; grattis på födelsedagen ; happy birthday ; p
 Das ist für dich. ;  ; den är till dig ; this is for you ; p
@@ -354,6 +351,8 @@ der Name, die Namen ;  ; namn ; name ; b
 die Eltern ;  ; föräldrar ; parents ; s
 das Handy, die Handys ;  ; mobil ; mobile phone ; f ; handy, useful
 der Sohn, die Söhne ;  ; son ; son ; bk
+der Opa, die Opas ;  ; farfar, morfar ; grandpa ; k
+die Oma, die Omas ;  ; farmor, mormor ; grandma ; k
 
 = 5
 @ what you like
@@ -361,14 +360,15 @@ der Sohn, die Söhne ;  ; son ; son ; bk
 mögen ; mag, magst, mag ; tycka om ; like ; s
 lieber und am liebsten ;  ; hellre, helst ; rather, most of all ;
 hören ; höre, hörst, hört ; höra, lyssna ; hear, listen ; b
-die Musik, - ;  ; musik ; music ; b
-der Fußball, - ;  ; fotboll ; football ; b
+die Musik, - ;  ; musik ; music ; bk
+der Fußball, - ;  ; fotboll ; football ; bk
 spielen ; spiele, spielst, spielt ; spela, leka ; play ; s
 das Wochenende, die Wochenenden ;  ; helg ; weekend ; b
 oft ;  ; ofta ; often ; b
 kennen ; kenne, kennst, kennt ; känna (någon), känna till ; know (somebody) ; s
+gern ;  ; gärna ; gladly: ich höre gern, I like listening ; s
 @ a day at the brewery
-+ um, die Uhr, halb drei, Viertel vor und nach, Montag bis Freitag, messen, ihr, mitkommen, Um wie viel Uhr?, warten, der Name, Wohin damit?, Alles Gute zum Geburtstag!
++ um, die Uhr, halb drei, Viertel vor und nach, Montag bis Freitag, messen, ihr, mitkommen, Um wie viel Uhr?, warten, der Name, Wohin damit?, Alles Gute zum Geburtstag!, wann
 können ; kann, kannst, kann ; kunna ; can ; b
 müssen ; muss, musst, muss ; måste ; must ; b
 dürfen ; darf, darfst, darf ; få ; be allowed to ;
@@ -416,7 +416,7 @@ Was hast du denn? ;  ; vad är det med dig? ; what's the matter? ; p
 der Kopf, die Köpfe ;  ; huvud ; head ; f ; kopp, cup (die Tasse)
 die Kopfschmerzen ;  ; huvudvärk ; headache ;
 der Arzt, die Ärzte ;  ; läkare ; doctor ; k
-das Bett, die Betten ;  ; säng ; bed ; e
+das Bett, die Betten ;  ; säng ; bed ; b
 das Fieber, - ;  ; feber ; fever ; b
 @ the noticeboard
 + die Nummer, Ich buchstabiere: …, der Meter, mal, schneiden
@@ -445,7 +445,7 @@ wirklich ;  ; verkligen ; really ; s
 enttäuscht ;  ; besviken ; disappointed ; k
 das Kilo, die Kilos ;  ; kilo ; kilo. After a number: zehn Kilo ; bk
 @ the weekend
-+ das Wochenende, hören, die Musik, der Fußball, spielen, mögen, lieber und am liebsten, zu Hause, noch nicht, schon, heute ist mein erster Tag, die Arbeit, der Sommer, oft, das Bett, funktionieren, der Preis
++ das Wochenende, hören, die Musik, der Fußball, spielen, mögen, lieber und am liebsten, zu Hause, noch nicht, schon, heute ist mein erster Tag, die Arbeit, der Sommer, oft, das Bett, funktionieren, der Preis, gern
 ich war ; war, warst, war ; jag var ; I was ; b
 ich hatte ; hatte, hattest, hatte ; jag hade ; I had ; b
 gearbeitet ;  ; arbetat ; worked ; s
@@ -480,7 +480,7 @@ sitzen ; sitze, sitzt, sitzt ; sitta ; sit ; b
 erzählen ; erzähle, erzählst, erzählt ; berätta ; tell ;
 lange ;  ; länge ; for a long time ; b
 noch ;  ; fortfarande ; still ;
-das Foto, die Fotos ;  ; foto ; photo ; b
+das Foto, die Fotos ;  ; foto ; photo ; bk
 @ Renate's story
 ihr (her) ;  ; hennes ; her ;
 das Haus, die Häuser ;  ; hus ; house ; b
@@ -529,6 +529,7 @@ das Pflaster, die Pflaster ;  ; plåster ; plaster ; b
 der Gips, - ;  ; gips ; plaster cast ; sk
 hinter ;  ; bakom ; behind ; ek
 der Schnaps, die Schnäpse ;  ; snaps ; spirits ; bk
+sehen ; sehe, siehst, sieht ; se ; see ; b
 @ the waiting room
 + lange, die Leute, gefragt, erzählen, die Frage, die Person, gelesen, das Buch, geschrieben, wieder
 seit ;  ; sedan, i (om tid) ; since, for ;
@@ -542,6 +543,7 @@ Halsschmerzen ;  ; ont i halsen ; a sore throat ; sk
 die Apotheke, die Apotheken ;  ; apotek ; pharmacy ; s
 hatschi ;  ; atjo ; atchoo ; k
 der Hals, die Hälse ;  ; hals ; throat, neck ; sk
+sprechen ; spreche, sprichst, spricht ; prata, tala ; speak ; b
 @ orders from a chair
 + gegossen, kochen, die Tasse, letzt, sein
 der Stuhl, die Stühle ;  ; stol ; chair ; s
@@ -590,10 +592,10 @@ warm ;  ; varm ; warm ; b
 natürlich ;  ; självklart ; of course ; sk
 der Zwerg, die Zwerge ;  ; dvärg, tomte ; gnome ; b
 das Beet, die Beete ;  ; rabatt, land ; bed (in a garden) ; e
-der Schrank, die Schränke ;  ; skåp ; cupboard ; s
-der Schlüssel, die Schlüssel ;  ; nyckel ; key ; s
+der Schrank, die Schränke ;  ; skåp ; cupboard ; 
+der Schlüssel, die Schlüssel ;  ; nyckel ; key ; 
 @ an empty flat
-+ das Loch, die Hand, zu viel, genug, mehr, weniger, liegen, tausend, geblieben
++ das Loch, die Hand, zu viel, genug, mehr, weniger, liegen, tausend, geblieben, sehen
 die Wohnung, die Wohnungen ;  ; lägenhet ; flat ;
 frei ;  ; ledig, fri ; free ; b
 die Miete, die Mieten ;  ; hyra ; rent ;
@@ -607,7 +609,7 @@ der Balkon, die Balkone ;  ; balkong ; balcony ; bk
 die Kaution, die Kautionen ;  ; deposition ; deposit ; fk ; caution
 das Geld, - ;  ; pengar ; money ; f ; gäld, debt
 @ the form and the office
-+ die Straße, von, der Arzt, das Ende, die Apotheke, etwas gegen …
++ die Straße, von, der Arzt, das Ende, die Apotheke, etwas gegen …, sprechen
 sich anmelden ; melde mich an, meldest dich an, meldet sich an ; anmäla sig ; register ; p
 das Amt, die Ämter ;  ; myndighet ; office (of the state) ; s
 die Adresse, die Adressen ;  ; adress ; address ; b
@@ -705,7 +707,7 @@ sterben ; sterbe, stirbst, stirbt ; dö ; die ; k
 @ two cups
 + offen, das Geheimnis, schlafen, gewesen, froh, ehrlich
 endlich ;  ; äntligen ; at last ; s
-die Einladung, die Einladungen ;  ; inbjudan ; invitation ; s
+die Einladung, die Einladungen ;  ; inbjudan ; invitation ; 
 gebraucht ;  ; behövt ; needed ; s
 der Herr, die Herren ;  ; herre, herr ; gentleman, Mr ; s
 duzen ; duze, duzt, duzt ; dua ; say du to ; s

@@ -13,13 +13,22 @@
 **Done when**
 1. Rule 1: 400 to 480 to use, and in unit 1 at most 8 and 4 a lesson. By script.
 2. Rule 4: every word comes back in the next unit, in a named situation. By script. By lesson in 1.7 for unit 1.
-3. Rule 8: a made-up learner never has more than 25 sentences to review. By script, with the scheduler the app uses, 20 runs each at 88 and 80 right answers in 100, with 2 and 1.5 due words a sentence. When more than 20 sentences wait, the next lesson brings no new words.
+3. Rule 8: a made-up learner never has more than 25 sentences to review. By script, with the scheduler the app uses, 20 runs each at 88 and 80 right answers in 100, with 2 and 1.5 due words a sentence. When more than 20 sentences wait, the next lesson brings no new words. At most 25 are served in a day, and the script says how many are waiting.
 4. Everything you say in 1.1 and everything that can be read in 1.2 is made of words from the list. By script.
 5. Every word to use is said by somebody in 1.1 to 1.4 or in lines.txt. By script.
 6. Every article, plural and form is looked up, and every difference has a reason.
 7. Words that get mixed up aren't new in the same lesson.
 
-**What changes from the plan:** about 100 to recognise became about 170. It's what strangers say and what stands on signs, plus garden words that matter for the story and little else. No unit has over 32, and no lesson in unit 1 over 4.
+**What changes from the plan:** about 100 to recognise became about 180. It's what strangers say and what stands on signs, plus garden words that matter for the story and little else. No unit has over 32, and no lesson in unit 1 over 4.
+
+**How long the course takes** with a lesson a day: 81 days at the fastest. Somebody with 80 right in 100 and few due words in a sentence needs about 114, and has 39 days without new words on the way.
+
+**For later steps to settle**
+- 1.7: *Bis Montag* in lesson 6 stands on your ticket, since *Montag* is only recognised there
+- 3.3: what a day without new words holds when the unit has no such lesson left. The story mustn't just stop
+- Planning unit 2: *Ich bin … Jahre alt* with your own age as one phrase, since the numbers only go to twelve there
+- Planning unit 3: *der Weg* (long e) and *weg* (short e) in different lessons, and said once
+- Planning units 9 and 10: the neighbour carries five words that come back. Share them out
 
 **Pronouns** (*er, sie, es, wir, mich, dich, ihn*) come with their rule in units 2, 5 and 9 and are reviewed by that rule's tasks, so they have no line of their own. *euch, ihnen, mir, dir, ihm, uns* do, because they come as words first.
 

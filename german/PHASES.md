@@ -99,6 +99,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** teaching, German, story.
 
 ### 1.6 How the app talks
+*Approved 2027-01-02: [the rules](WRITING.md) and [49 samples](phases/1.6/samples.txt), with a script that counts.*
 **Makes:** WRITING.md brought up to date: one name for each thing in the app, the grammar words we use and how each is explained, a pattern for what it says after a mistake, length limits, where jokes go. With 20 sample texts of all kinds.
 **Done when**
 - The samples pass rules 46–48.

@@ -5,30 +5,34 @@ what | Before a task, unit 1 | She's too fast. You didn't catch a word.
 what | Before a task, unit 2 | Renate comes round with the pot for the third time.
 do | Before a task | Say you're full.
 do | Before a task | Ask Mila where she lives.
-word | Unit 1, first time | *Wohne* is a **verb**, a word like *come, live* or *am*. Every sentence has one. Its last letters change. That bit is the **ending**.
+word | Unit 1, first time | *Wohne* is a **verb**, a word like *come, live* or *am*. Every whole sentence has one. Its last letters change. They are the **ending**.
 word | Unit 2, first time | *Hund* is a **noun**: you can put *the* before it. In German every noun starts with a capital.
-word | Unit 4, first time | *Ich komme mit.* The *mit* belongs to the verb but goes last, like *up* in *I get up*. That is its **loose part**.
-word | Unit 7, first time | *mit dem Hund, mit der Leiter*: we call this **the mit form**. Books say dative.
+word | Unit 2, first time | *Kaffee* is a **der-word**: its *the* is *der*. There are **die-words** and **das-words** too.
+word | Unit 3, first time | *die Hunde*: for **more than one**, *the* is *die*, and the noun often changes too. After *mit* it's something else.
+word | Unit 3, first time | *Der* becomes *den* for what you take, have, drink, need or see: *den Kuchen*. That's **the den form**. Not after *ist* or *mit*. Books say accusative.
+word | Unit 4, first time | *Mitkommen* is to come along: *Ich komme heute mit.* The *mit* belongs to the verb but goes last, like *up* in *I get up*. That is its **loose part**.
+word | Unit 7, first time | *Mit* before a noun changes *the*. *Der* and *das* become *dem*, *die* becomes *der*: *mit dem Hund, mit der Leiter*. More than one: *mit den Hunden*. This is **the mit form**. Books say dative.
 rule | Unit 1 | *Ich wohne. Du wohnst.* With *ich* the verb ends in -e, with *du* in -st. Swedish has one form for both: *jag bor, du bor*. Ask yourself: am I talking about me or you?
-more | Unit 1, under the rule | *Heißen* gets only -t: *du heißt*. The ß already sounds like s. *Bin* and *bist* go their own way.
-rule | Unit 2 | Swedish has two kinds of noun, *en* and *ett*. German has three. You see which by the word for *the*: *der, die* or *das*. Learn the two together: *der Kaffee*.
-more | Unit 2, under the rule | You can't tell from Swedish: *en bok*, but *das Buch*.
-rule | Unit 3 | *Der Kuchen ist gut. Ich nehme den Kuchen.* *Der* becomes *den* for what you take, have, want, need or see. Ask yourself: would *him* fit in English?
-more | Unit 3, under the rule | *Ein* becomes *einen* too. *Die* and *das* stay. After *ist* it's always *der*: *Das ist der Kuchen.*
-rule | Unit 5 | *Ich muss nicht* is Swedish *behöver inte*: I don't have to. *Ich darf nicht* is *får inte*: I'm not allowed to. English *must not* looks like the first and means the second.
+more | Unit 1, under the rule | *Heißen* gets only -t: *du heißt*. The ß already sounds like s. Learn *ich bin, du bist* as they are.
+rule | Unit 2 | Swedish has two kinds of noun, *en* and *ett*. German has three. The word for *the* shows which: *der, die* or *das*. Learn it with the noun: *der Kaffee*.
+more | Unit 2, under the rule | Most *en* words aren't das-words, but *en handduk* is *das Handtuch*.
+rule | Unit 3 | *Der Kuchen ist gut. Ich nehme den Kuchen.* *Der* becomes *den* for what you take, have, drink, need or see. If the cake were a man, would you say *he* or *him*? *Him* means *den*.
+more | Unit 3, under the rule | *Ein* becomes *einen* only with der-words: *einen Kuchen*, but *ein Brot*. *Die* and *das* stay. After *ist* it's *der*.
+rule | Unit 5 | *Ich muss nicht* is Swedish *behöver inte*: I don't have to. *Ich darf nicht* is *får inte*: I'm not allowed to. English *must not* means the second. Ask yourself: is it forbidden, or only not needed?
 mistake | First time, *Ich wohnst hier* | Me or you? You're talking about yourself, so *ich* is right. Look at the ending of *wohnst*.
-mistake | First time, *Ich nehme der Kuchen* | What do you take? The cake. Look at *der*.
-mistake | First time, *Das ist den Kuchen* | Nobody takes it here, you only say what it is. Look at *den*.
-mistake | First time, *die Kaffee* | *Kaffee* isn't a die-word. Think of what Renate called over her shoulder at breakfast.
-mistake | First time, *du esst* | This verb also changes in the middle. Think of what Renate asks when your plate is full.
+mistake | First time, *Ich nehme der Kuchen* | You take the cake. Would it be *he* or *him*? Look at *der*.
+mistake | First time, *Das ist den Kuchen* | You only say what it is. English *that's him* leads you wrong here. Think of Swedish *det är han*. Look at *den*.
+mistake | First time, *die Kaffee* | *Kaffee* isn't a die-word. Renate called over her shoulder: *Vorsicht, ___ ist heiß!* Which word?
+mistake | First time, *du esst* | The ending is right. With *du*, this verb changes in the middle too. Renate asked Mila: *___ du nichts?*
+mistake | Second time, *die Kaffee* | *der Kaffee*. // No rule helps here. It comes back tomorrow.
 mistake | First time, misheard *wohnst* as *wohnt* | The verb is right. Listen to the end of it again.
-mistake | First time, *Morgen ich komme* | The words are right. One thing goes first, and then the verb. Swedish does the same.
+mistake | First time, *Morgen ich komme* | The words are right. *Morgen* is first, so what comes next? Swedish does the same.
 mistake | Second time, *Morgen ich komme* | *Morgen komme ich.* // *Morgen* is first, so the verb comes next, before *ich*.
 mistake | Nearly right, *Bruder* written small | Nouns start with a capital: *Bruder*.
 mistake | Right, but only *Ja* | Right. This time a whole sentence, starting with *ja*.
 mistake | Right, but the name was asked for | Right. This time with his name.
-mistake | The app doesn't know the answer | I can't judge this one. This is right: // *Ich habe keinen Hunger.*
-note | The word *wer* | *Wer* looks like *where* but means who. *Wo* sounds a bit like *who* but means where.
+mistake | The app doesn't know the answer | I can't judge this one. Here is one that's right: // *Ich habe keinen Hunger.*
+note | The word *wer* | *Wer* means who, and *wo* means where. They look like the English words the wrong way round.
 note | The word *der Besen* | English has an old word for it: *besom*, a broom made of twigs.
 note | True answer, unknown place | *Kiruna* isn't on my list, so I can't check it. The rest is right.
 app | End of a part | Part 1 of 3 done. // Go on: in the kitchen, 5 min · Stop here
@@ -40,7 +44,7 @@ app | Can't listen now | The sound is off. Six tasks will wait until you can lis
 app | I have 30 minutes, watching | Each of these fits in 30 minutes. You know most of the words in the first one.
 app | On an iPhone, before the first lesson | Put this app on your home screen first. In Safari, tap Share, then Add to Home Screen. Otherwise the phone may delete what you've done.
 app | The doorbells, first time | Kemal has polished the name plates and doesn't know where they go. Listen to the neighbours, and put the plates back.
-app | Test, 13 of 16 | 13 of 16, and that's enough for unit 4. The three you missed are all about *den*. // Practise *den*, 5 min · Go on to unit 4
+app | Test, 15 of 18 | 15 of 18, so that's done. The three you missed are all about *den*, and unit 4 uses it a lot. // Practise *den*, 5 min · Go on: unit 4, 13 min
 app | A word that won't stick | *Vielleicht* is a stubborn one. Here it is in another sentence.
 koeln | Unit 1 | The cathedral was begun in 1248 and called finished in 1880. There is still scaffolding on it. People in Köln say the world ends on the day it's done, so nobody hurries.
 koeln | Unit 6, no jokes | At the end of the war most of the old town lay in ruins. Many people had no home, and some lived in their gardens for years. The small houses there were not meant for winter.

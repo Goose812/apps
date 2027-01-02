@@ -1,11 +1,11 @@
 # The words
 
-Written by [words.mjs](words.mjs) from [words.txt](words.txt). **455** to use and **173** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
+Written by [words.mjs](words.mjs) from [words.txt](words.txt). **451** to use and **179** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
 
 | Unit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| To use | 48 | 50 | 50 | 56 | 48 | 49 | 43 | 47 | 40 | 24 |
-| To recognise | 28 | 31 | 32 | 27 | 13 | 10 | 17 | 9 | 4 | 2 |
+| To use | 48 | 48 | 48 | 56 | 47 | 48 | 45 | 47 | 40 | 24 |
+| To recognise | 28 | 30 | 32 | 31 | 15 | 11 | 17 | 9 | 4 | 2 |
 
 ## 1
 
@@ -73,7 +73,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **455** to use an
 | lernen | lerne, lernst, lernt | lära sig | learn | both |
 | *Ich möchte üben.* |  | jag vill öva | I want to practise | sv |
 | Englisch (recognise) |  | engelska | English | both |
-| *Nicht so schnell, bitte.* (recognise) |  | inte så fort, tack | not so fast, please | sv |
+| *Nicht so schnell, bitte.* (recognise) |  | inte så fort, tack | not so fast, please | **trap**: snäll, kind (nett) |
 | *Du sprichst ja Deutsch!* (recognise) |  | du pratar ju tyska! | you speak German! |  |
 | lieber (recognise) |  | hellre | rather |  |
 
@@ -85,7 +85,7 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **455** to use an
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | wie lange |  | hur länge | how long | both |
-| bleiben | bleibe, bleibst, bleibt | stanna, bli | stay | sv |
+| bleiben | bleibe, bleibst, bleibt | stanna (kvar) | stay | sv, **trap**: bli, become (werden) |
 | bis |  | till, tills | until |  |
 | die Woche, die Wochen |  | vecka | week | both |
 | eins bis vier |  | ett, två, tre, fyra | one to four | both |
@@ -116,9 +116,9 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **455** to use an
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | fertig (recognise) |  | färdig | finished, ready | sv |
-| der Dom, die Dome (recognise) |  | domkyrka | cathedral | sv |
-| die Nummer, die Nummern (recognise) |  | nummer | number | both |
-| der Schlüssel, die Schlüssel (recognise) |  | nyckel | key | sv |
+| der Dom, die Dome (recognise) |  | domkyrka | cathedral | sv, **trap**: dome (die Kuppel) |
+| *Nummer siebzehn* (recognise) |  | nummer sjutton | number seventeen | both |
+| der Schlüssel, die Schlüssel (recognise) |  | nyckel | key |  |
 
 ## 2
 
@@ -129,7 +129,7 @@ Comes back: Guten Tag · gut · müde · Setz dich! · danke · bitte · hier ·
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | der Kaffee, - |  | kaffe | coffee | both |
-| die Milch, - |  | mjölk | milk | both |
+| die Milch, - (recognise) |  | mjölk | milk | both |
 | das Brot, die Brote |  | bröd | bread | both |
 | heiß (recognise) |  | het | hot | both |
 | Guten Morgen |  | god morgon | good morning | both |
@@ -155,8 +155,6 @@ Comes back: heißen · ich bin · neu · Freut mich! · wohnen · in · bist du 
 | mein |  | min | my | both |
 | dein |  | din | your | sv |
 | die Frau, die Frauen (recognise) |  | fru, kvinna | woman, wife, Mrs | sv |
-| der Opa, die Opas (recognise) |  | farfar, morfar | grandpa |  |
-| die Oma, die Omas (recognise) |  | farmor, mormor | grandma |  |
 | *ein Freund von …* |  | en kompis till … (en kvinna: eine Freundin von …) | a friend of … | both |
 
 ### the table
@@ -169,9 +167,9 @@ Comes back: kommen · Komm rein! · noch mal · ein bisschen · sehr · Und du? 
 | essen | esse, isst, isst | äta | eat | both |
 | das Wasser, - |  | vatten | water | both |
 | das Bier, die Biere |  | öl | beer | en |
-| die Suppe, die Suppen |  | soppa | soup | both |
+| die Suppe, die Suppen (recognise) |  | soppa | soup | both |
 | *noch was* (recognise) |  | något mer | something more |  |
-| satt |  | mätt | full |  |
+| satt |  | mätt | full | **trap**: satt, sat |
 | lecker |  | god (om mat) | tasty | sv |
 | mit |  | med | with | sv |
 | Guten Appetit! (recognise) |  | smaklig måltid | enjoy your meal | both |
@@ -217,7 +215,6 @@ Comes back: Entschuldigung · eins bis vier
 | der Garten, die Gärten |  | trädgård | garden | en |
 | das Glas, die Gläser (recognise) |  | glas, burk | glass, jar | both |
 | klemmen (recognise) | klemme, klemmst, klemmt | kärva, klämma | be stuck | sv |
-| für (recognise) |  | för, till | for | both |
 | fünf bis zwölf |  | fem till tolv | five to twelve | both |
 
 ### going home, and staying after all
@@ -258,7 +255,6 @@ Comes back: der Garten · alt · wer · die Birne · der Vater · mein · oder �
 | stören (recognise) | störe, störst, stört | störa | disturb | sv |
 | *Mit freundlichen Grüßen* (recognise) |  | med vänliga hälsningar | yours sincerely |  |
 | Vorsitzender (recognise) |  | ordförande | chairman |  |
-| der Mai, - (recognise) |  | maj | May | both |
 | die Erde, - (recognise) |  | jord | earth, soil | both |
 | weg (recognise) |  | borta | gone | en |
 
@@ -277,7 +273,7 @@ Comes back: der Kaffee · heiß · was · haben · noch was · das Glas · Wie h
 | der Euro, die Euros |  | euro | euro. After a number: zehn Euro | both |
 | alles |  | allt | everything | both |
 | welcher |  | vilken | which | both |
-| dieser |  | den här | this | en |
+| dieser (recognise) |  | den här | this | en |
 | kaufen | kaufe, kaufst, kauft | köpa | buy | sv |
 | viel |  | mycket | much, a lot |  |
 | suchen | suche, suchst, sucht | leta efter, söka | look for | both |
@@ -290,11 +286,11 @@ Comes back: das Brot · die Milch · Guten Morgen · essen · lecker · und
 |---|---|---|---|---|
 | das Brötchen, die Brötchen |  | småfranska | roll | sv |
 | *Ich hätte gern …* |  | jag skulle vilja ha … | I'd like … |  |
-| möchten | möchte, möchtest, möchte | vilja ha | would like |  |
+| möchten | möchte, möchtest, möchte | skulle vilja (ha) | would like (to) |  |
 | *mit Karte* |  | med kort | by card | both |
 | nur |  | bara | only |  |
 | einundzwanzig bis hundert |  | tjugoett till hundra | twenty-one to a hundred | both |
-| *Sonst noch was?* (recognise) |  | var det bra så? | anything else? |  |
+| *Sonst noch was?* (recognise) |  | något mer? | anything else? |  |
 | bar (recognise) |  | kontant | in cash | **trap**: bar, the place |
 | die Tüte, die Tüten (recognise) |  | påse | bag |  |
 | ohne |  | utan | without |  |
@@ -309,22 +305,22 @@ Comes back: aber · die Frau · das Kind · Kann ich kurz duschen? · Es war seh
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
+| für |  | för, till | for | both |
 | der Schuh, die Schuhe |  | sko | shoe | both |
 | groß |  | stor | big | en |
 | klein |  | liten | small | sv |
-| blau |  | blå | blue | both |
+| blau (recognise) |  | blå | blue | both |
 | schwarz (recognise) |  | svart | black | sv |
 | die Größe, die Größen (recognise) |  | storlek | size |  |
 | *Kann ich Ihnen helfen?* (recognise) |  | kan jag hjälpa er? | can I help you? | both |
 | *Ich schaue nur.* |  | jag tittar bara | I'm just looking |  |
-| rosa (recognise) |  | rosa | pink | sv |
 | glauben | glaube, glaubst, glaubt | tro | think, believe | en |
 | rot |  | röd | red | both |
 | grün (recognise) |  | grön | green | both |
 
 ### the 18
 
-Comes back: trinken · das Bier · das Wasser · die Oma · Was machen wir heute? · Tschüss! · Bis bald! · mit · die Mutter · Guten Abend · Ach so!
+Comes back: trinken · das Bier · das Wasser · Was machen wir heute? · Tschüss! · Bis bald! · mit · die Mutter · Guten Abend · Ach so!
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -336,7 +332,6 @@ Comes back: trinken · das Bier · das Wasser · die Oma · Was machen wir heute
 | jetzt |  | nu | now |  |
 | *Wo muss ich raus?* |  | var ska jag gå av? | where do I get off? |  |
 | dann |  | sedan, då | then | en |
-| die Haltestelle, die Haltestellen (recognise) |  | hållplats | stop | sv |
 | die Baustelle, die Baustellen (recognise) |  | vägarbete, bygge | building site |  |
 | rechts |  | till höger | on the right | en |
 | der Bahnhof, die Bahnhöfe (recognise) |  | station | station | sv |
@@ -357,7 +352,7 @@ Comes back: die Suppe · satt · arbeiten · die Schwester · der Bruder · die 
 | klar (recognise) |  | visst | sure | both |
 | *Stimmt so.* (recognise) |  | det är jämnt | keep the change |  |
 | *Hast du das selbst gemacht?* (recognise) |  | har du gjort den själv? | did you make it yourself? | sv |
-| *Das gefällt mir.* |  | det gillar jag | I like that |  |
+| *Das gefällt mir.* (recognise) |  | det gillar jag | I like that |  |
 | *Schöne Wohnung!* |  | fin lägenhet! | nice flat! |  |
 
 ## 4
@@ -388,7 +383,7 @@ Comes back: brauchen · nehmen · kein · Ich hätte gern … · das Brötchen �
 | *Wo treffen wir uns?* |  | var ses vi? | where shall we meet? | sv |
 | *Macht nichts.* (recognise) |  | det gör inget | never mind |  |
 | *Alles klar.* (recognise) |  | okej, uppfattat | all right |  |
-| *Keine Ahnung.* (recognise) |  | ingen aning | no idea | both |
+| *Keine Ahnung.* (recognise) |  | ingen aning | no idea | sv |
 
 ### the platform
 
@@ -413,6 +408,7 @@ Comes back: die Bahn · fahren · weit · Wo muss ich raus? · dann · groß · 
 | fragen | frage, fragst, fragt | fråga | ask | sv |
 | die Fahrkarte, die Fahrkarten (recognise) |  | biljett | ticket |  |
 | beruflich (recognise) |  | i yrket | for a living |  |
+| die Haltestelle, die Haltestellen (recognise) |  | hållplats | stop | sv |
 
 ### clock and calendar
 
@@ -427,7 +423,8 @@ Comes back: nur · einundzwanzig bis hundert · kosten · der Euro · mit Karte 
 | der Monat, die Monate |  | månad | month | both |
 | Januar bis Dezember |  | januari till december | January to December | both |
 | *am zwanzigsten Juni* (recognise) |  | den tjugonde juni | on 20 June | both |
-| *Um wie viel Uhr?* |  | hur dags? | what time? |  |
+| *Um wie viel Uhr?* (recognise) |  | hur dags? | what time? |  |
+| wann |  | när | when | en |
 
 ### hedge and tape measure
 
@@ -442,12 +439,12 @@ Comes back: die Hecke · hoch · der Weg · der Müll · der Besen · der Baum �
 | immer |  | alltid | always |  |
 | helfen | helfe, hilfst, hilft | hjälpa | help | both |
 | stimmen (recognise) | stimmt | stämma | be right | sv |
-| der Schuppen, die Schuppen (recognise) |  | skjul | shed | en |
+| der Schuppen, die Schuppen (recognise) |  | skjul | shed |  |
 | der Nachbar, die Nachbarn |  | granne | neighbour | en |
 
 ### the birthday
 
-Comes back: möchten · das Paket · Das gefällt mir. · Schöne Wohnung!
+Comes back: möchten · das Paket · Das gefällt mir. · Schöne Wohnung! · für
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -477,6 +474,8 @@ Comes back: möchten · das Paket · Das gefällt mir. · Schöne Wohnung!
 | die Eltern |  | föräldrar | parents | sv |
 | das Handy, die Handys |  | mobil | mobile phone | **trap**: handy, useful |
 | der Sohn, die Söhne (recognise) |  | son | son | both |
+| der Opa, die Opas (recognise) |  | farfar, morfar | grandpa |  |
+| die Oma, die Omas (recognise) |  | farmor, mormor | grandma |  |
 
 ## 5
 
@@ -489,16 +488,17 @@ Comes back: der Samstag · die Zeit · heute · gehen · das Fleisch · der Hung
 | mögen | mag, magst, mag | tycka om | like | sv |
 | lieber und am liebsten |  | hellre, helst | rather, most of all |  |
 | hören | höre, hörst, hört | höra, lyssna | hear, listen | both |
-| die Musik, - |  | musik | music | both |
-| der Fußball, - |  | fotboll | football | both |
+| die Musik, - (recognise) |  | musik | music | both |
+| der Fußball, - (recognise) |  | fotboll | football | both |
 | spielen | spiele, spielst, spielt | spela, leka | play | sv |
 | das Wochenende, die Wochenenden |  | helg | weekend | both |
 | oft |  | ofta | often | both |
 | kennen | kenne, kennst, kennt | känna (någon), känna till | know (somebody) | sv |
+| gern |  | gärna | gladly: ich höre gern, I like listening | sv |
 
 ### a day at the brewery
 
-Comes back: um · die Uhr · halb drei · Viertel vor und nach · Montag bis Freitag · messen · ihr · mitkommen · Um wie viel Uhr? · warten · der Name · Wohin damit? · Alles Gute zum Geburtstag!
+Comes back: um · die Uhr · halb drei · Viertel vor und nach · Montag bis Freitag · messen · ihr · mitkommen · Um wie viel Uhr? · warten · der Name · Wohin damit? · Alles Gute zum Geburtstag! · wann
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -564,7 +564,7 @@ Comes back: Tut mir leid! · helfen · Das ist für dich. · Ich komme zehn Minu
 | der Kopf, die Köpfe |  | huvud | head | **trap**: kopp, cup (die Tasse) |
 | die Kopfschmerzen |  | huvudvärk | headache |  |
 | der Arzt, die Ärzte (recognise) |  | läkare | doctor |  |
-| das Bett, die Betten |  | säng | bed | en |
+| das Bett, die Betten |  | säng | bed | both |
 | das Fieber, - |  | feber | fever | both |
 
 ### the noticeboard
@@ -605,7 +605,7 @@ Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort 
 
 ### the weekend
 
-Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis
+Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis · gern
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -653,7 +653,7 @@ Comes back: warum · denken · stehen · der Regen · regnen · zeigen · die Ko
 | erzählen | erzähle, erzählst, erzählt | berätta | tell |  |
 | lange |  | länge | for a long time | both |
 | noch |  | fortfarande | still |  |
-| das Foto, die Fotos |  | foto | photo | both |
+| das Foto, die Fotos (recognise) |  | foto | photo | both |
 
 ### Renate's story
 
@@ -720,6 +720,7 @@ Comes back: gestern · kaputt · der Fehler · ich war · ich hatte · böse · 
 | der Gips, - (recognise) |  | gips | plaster cast | sv |
 | hinter (recognise) |  | bakom | behind | en |
 | der Schnaps, die Schnäpse (recognise) |  | snaps | spirits | both |
+| sehen | sehe, siehst, sieht | se | see | both |
 
 ### the waiting room
 
@@ -738,6 +739,7 @@ Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Perso
 | die Apotheke, die Apotheken |  | apotek | pharmacy | sv |
 | hatschi (recognise) |  | atjo | atchoo |  |
 | der Hals, die Hälse (recognise) |  | hals | throat, neck | sv |
+| sprechen | spreche, sprichst, spricht | prata, tala | speak | both |
 
 ### orders from a chair
 
@@ -806,12 +808,12 @@ Comes back: kalt · die Heizung · der Termin · seit · Was ist passiert? · ge
 | natürlich (recognise) |  | självklart | of course | sv |
 | der Zwerg, die Zwerge |  | dvärg, tomte | gnome | both |
 | das Beet, die Beete |  | rabatt, land | bed (in a garden) | en |
-| der Schrank, die Schränke |  | skåp | cupboard | sv |
-| der Schlüssel, die Schlüssel |  | nyckel | key | sv |
+| der Schrank, die Schränke |  | skåp | cupboard |  |
+| der Schlüssel, die Schlüssel |  | nyckel | key |  |
 
 ### an empty flat
 
-Comes back: das Loch · die Hand · zu viel · genug · mehr · weniger · liegen · tausend · geblieben
+Comes back: das Loch · die Hand · zu viel · genug · mehr · weniger · liegen · tausend · geblieben · sehen
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -830,7 +832,7 @@ Comes back: das Loch · die Hand · zu viel · genug · mehr · weniger · liege
 
 ### the form and the office
 
-Comes back: die Straße · von · der Arzt · das Ende · die Apotheke · etwas gegen …
+Comes back: die Straße · von · der Arzt · das Ende · die Apotheke · etwas gegen … · sprechen
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -979,7 +981,7 @@ Comes back: offen · das Geheimnis · schlafen · gewesen · froh · ehrlich
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | endlich |  | äntligen | at last | sv |
-| die Einladung, die Einladungen |  | inbjudan | invitation | sv |
+| die Einladung, die Einladungen |  | inbjudan | invitation |  |
 | gebraucht |  | behövt | needed | sv |
 | der Herr, die Herren |  | herre, herr | gentleman, Mr | sv |
 | duzen | duze, duzt, duzt | dua | say du to | sv |

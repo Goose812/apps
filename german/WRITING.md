@@ -13,7 +13,7 @@ Write like a friend who knows German and is sitting across the table. Read it al
 5. Use "is" and "has".
 6. Show an example before explaining. Often the example is enough.
 7. Use the same word for the same thing every time.
-8. Buttons say what happens: "Try it", "Next word".
+8. Buttons say what happens: "Show me", "Try again".
 9. When something is wrong: first where and why. The right sentence comes the second time. See *After a mistake*.
 
 ## Don't
@@ -65,29 +65,29 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 | **The shelf** | What you've found and can open again: notes, letters, Mila's book | Inventory, collection |
 | **Words** | Every word you've met, to look up | Vocabulary, dictionary |
 | **Rules** | Every rule you've met, to look up | Grammar |
-| **Watch and listen** | Videos and podcasts that fit your time | Resources, media |
+| **Videos and podcasts** | The ones that fit your time | Watch and listen, resources |
 | **Unit** | Eight or so lessons, one month in the story | Chapter, course |
 | **I have … minutes** | Plans your time: 5, 15, 30 or 60 | Session, planner |
 | **Settings** | Sound, light, saving what you've done | Options, preferences |
 
-**Buttons:** *Check · Show me · Try again · Next · Go on · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Can't talk now.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
+**Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Can't talk now.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
 
 **An answer is** *Right*, and nothing else for the same thing. When it's right but something else was asked: *Right. This time* and then exactly what is missing. Never "the long way".
 
 ## Grammar words
 
-These and no others. Each is explained the first time, in the words below, on a line of its own that isn't counted in the 40. After that, a tap on the word shows the same line again, in rules and after mistakes too.
+These and no others. Each is explained the first time, with an example from the lesson, on a line of its own that isn't counted in the 40. After that, a tap on the word shows the line below, in rules and after mistakes too.
 
 | We say | Explained as | First in |
 |---|---|---|
-| **verb** | A word like *come, live, have* or *am*. Every sentence has one | 1 |
+| **verb** | A word like *come, live, have* or *am*. Every whole sentence has one | 1 |
 | **ending** | The last letters, which change: *wohn**e**, wohn**st*** | 1 |
 | **noun** | A word you can put *the* before. In German it always starts with a capital | 2 |
 | **der-word, die-word, das-word** | German has three words for *the*. Every noun has its own | 2 |
 | **more than one** | *Dogs, apples.* Books say plural | 3 |
-| **the den form** | *Der* becomes *den* for what you take, have, want, need or see, and *ein* becomes *einen*. Where *him* would fit in English. Books say accusative | 3 |
+| **the den form** | *Der* becomes *den* for what you take, have, drink, want, need or see, and with a der-word *ein* becomes *einen*. Not after *ist* or *mit*. Books say accusative | 3 |
 | **loose part** | The bit of a verb that goes last: *Ich komme **mit**.* Like *up* in *I get up*. After *kann* or *möchte* it stays on: *Ich möchte mitkommen* | 4 |
-| **the mit form** | After *mit* and some other words *der* and *das* become *dem*, and *die* becomes *der*: *mit dem Hund, mit der Leiter*. Books say dative | 7 |
+| **the mit form** | Before a noun, *mit* and some other words change the word for *the*. *Der* and *das* become *dem*, *die* becomes *der*: *mit dem Hund, mit der Leiter*. More than one: *mit den Hunden*. Books say dative | 7 |
 
 *Sentence, question, word, letter* and *sound* need no explaining. Everything else is said in plain words: "telling what happened" for the past, "telling somebody what to do" for orders, "asking" for word order in questions. What books call it stands in *Rules*, in grey, for those who want to look it up.
 
@@ -95,12 +95,12 @@ These and no others. Each is explained the first time, in the words below, on a 
 
 1. **Where it is.** Point at the word: "Look at *bist*."
 2. **Why,** in one reason, and it has to be true for exactly this answer.
-3. If no rule gives the answer (*der, die* or *das*, a vowel that changes, something misheard), send them back to where they met it: "Think of what Renate said at breakfast." With its sound.
+3. If no rule gives the answer (*der, die* or *das*, a vowel that changes, something misheard), show the line where they met it with the form left out: "*Vorsicht, ___ ist heiß!* Which word?" Its sound comes only on a tap, and then the word goes to review even if the answer is right. Something misheard is played again at once.
 4. First time: don't say the right one. Second time: the whole sentence, then what was wrong in yours.
 5. At most 25 words, not counting the right sentence.
 6. Never *Oops, almost, sorry, don't worry*. Never anything about the learner. What's wrong is in the sentence.
 
-**A rule ends with a question** you can ask yourself, and the first hint asks the same one. So the rule isn't only what changes, it's how to choose.
+**A rule ends with a question** you can ask yourself, and the first hint asks the same one. So it says how to choose, too. Where there's nothing to work out (*der, die, das*) it ends with what to learn. A word that looks like the rule's but follows another gets a note where it first comes. *Mit* and *helfen*: "After *mit* it's something else. Unit 7 explains it." *Es gibt* and *kosten*: "After *es gibt* it's always the den form: *Es gibt einen Kuchen*." With *ist* a hint never asks about *him*, since English says *that's him*. It uses Swedish *det är han*. From unit 7 you look for *mit* and the others first, from unit 9 for *helfen, danken, gehören* and *gefallen* too, and ask about *him* only if there is none.
 
 **Every rule is tried** before it goes in, on five words the learner knows and on the one that fits worst. They stand in the lesson file under `tried`.
 
@@ -117,6 +117,8 @@ A Swedish mistake is named as that: "That's the Swedish order. In German the sec
 | What happens, before a task | 15 words |
 | What to do | 8 words |
 | The opening of a lesson | 40 words |
+| A grammar word, the first time | 35 words |
+| Anything else the app says | 45 words |
 | The piece about Köln in a unit | 120 words |
 
 `node german/check/text.mjs` counts these, and finds grammar words and habits that aren't allowed.

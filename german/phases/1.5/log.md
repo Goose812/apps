@@ -24,3 +24,20 @@
 | 18 | Story, German | Lines without a listener or a sense | Rewritten. Lines say who listens |
 
 Wishes. For each trap, what it looks like, **yes**. Small reactions (*Kein Problem, Keine Ahnung, Macht nichts, Alles klar, Ich weiß nicht*), **yes**, units 2 to 5; *Genau* and *Ach so!* are to use. Who is listening, and where, **yes** for new and changed lines; the lessons do it for all (rule 12).
+
+## Round 2. All three want changes, most of them one line each
+
+| | Who | What | Done |
+|---|---|---|---|
+| 19 | Teaching | *gern, wann, für* never asked for. No *sprechen*, no *sehen* | To use: *für* in 3, *wann* in 4, *gern* in 5, *sprechen* and *sehen* in 7 |
+| 20 | Teaching | 50 words don't fit in six lessons of 8 | At most 48, and 56 in unit 4, which has nine lessons. *Suppe, Milch, Paket, blau, Musik, Fußball, Foto, Um wie viel Uhr?* are only recognised |
+| 21 | Teaching | More than 4 a lesson to recognise | Rule 1 says it now: a lesson with nothing new to use may have 4 as well. At most 32 a unit |
+| 22 | Teaching | The script cut the day at 25 before it printed | It counts what is waiting. On a typical worst day 19 to 30, in the worst of 80 runs 36. It fails if a typical run has more than 25 on day 30 or 60 |
+| 23 | Teaching | Row 6 above said more than was measured | The brief says how long each of the four needs: 81 to 114 days. What fills a day without new words goes to 3.3 |
+| 24 | Teaching | *Ich hätte gern* made *gern* count as known | Only single words count as free to use. A phrase covers only itself. 50 of 173 lines in 1.1 hold a word not to use yet, and the script lists them |
+| 25 | German | *bleiben* as *bli*, and *Sonst noch was?* as *var det bra så?*, which takes the opposite answer | *stanna*, with the trap. *något mer?* |
+| 26 | German | *schnell, satt, Dom* are traps. Marks on *Schlüssel, Schrank, Einladung, Schuppen, Ahnung, Bett* | Changed |
+| 27 | Story | Three new lines broke the story: a girl who can read the note, a cup already drunk, a message too early | Rewritten as proposed |
+| 28 | Story, German | Who asks for a lift in a house where he lives, *euch* to a stranger, and six lines without an occasion | A new neighbour with a moving box, *Sie*, and who and where for the rest |
+
+Wish. *Ich bin im Winter geboren. Das ist nicht kalt.* **Yes.**

@@ -31,6 +31,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const x of [...(s.but ?? []), ...(s.slips ?? [])]) say('mistake', x.say, w)
       // Rule 16: the first hint doesn't say the form that is missing
       for (const x of s.slips ?? []) for (const f of L.rule?.strict ?? []) { const has = (t) => new RegExp(`(^|[^\\p{L}])${f}([^\\p{L}]|$)`, 'iu').test(t); if (has(x.say) && s.ok.some(has) && !has(x.if)) { n++; bad.push(`${w}: the hint for "${x.if}" gives "${f}" away`) } }
+      // ... nor any other German word in *stars* that is in the right answer and missing from theirs
+      for (const x of s.slips ?? []) { const ws = (v) => v.toLowerCase().match(/[\p{L}]+/gu) ?? [], ok = new Set(s.ok.flatMap(ws)), theirs = new Set(ws(x.if)); for (const f of [...x.say.matchAll(/\*([^*]+)\*/g)].flatMap((g) => ws(g[1]))) if (ok.has(f) && !theirs.has(f)) { n++; bad.push(`${w}: the hint for "${x.if}" names "${f}"`) } }
       if (s.again) { say('what', s.again.sit, w); say('do', s.again.do, w) }
     }))
   }

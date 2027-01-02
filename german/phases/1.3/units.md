@@ -17,7 +17,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 
 - **Moments** 1, 2, 3, 5, 6, 7, 8, 10, 12
 - **Rules, one lesson each** *ich -e, du -st* (**new**) · *bin, bist, ist* · asking without "do" (like Swedish) · *nicht* after *bin* (like Swedish)
-- **Words** numbers 1 to 12, *siebzehn* for the key, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. The sounds *ch*, *ei/ie*, *z*, each where it turns up
+- **Words** numbers 1 to 4, *Nummer siebzehn* for the key. 5 to 12 come in unit 2, the rest up to a hundred in 3, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. The sounds *ch*, *ei/ie*, *z*, each where it turns up
 - **The scene that needs it** everyone in the kitchen asks *you*, and you ask back. *Wo wohnst du? – Ich wohne hier.*
 - **You'd say** *Du wohnst hier.* about yourself · *Ich bin gut* (for *Mir geht's gut*) · *Wo bist du?* for *who*
 - **Without it** you answer *Wohnst du hier?* with *Du wohnst hier*, and Mila looks under the table to see whom you mean.

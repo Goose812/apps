@@ -2,7 +2,7 @@
 
 **Gets made**
 - [WRITING.md](../../WRITING.md): new are *One name per thing*, *Grammar words*, *After a mistake* and *How long*. The rest is from before
-- [samples.txt](samples.txt): 45 texts of all kinds, as they would stand in the app
+- [samples.txt](samples.txt): 49 texts of all kinds, as they would stand in the app
 - `check/text.mjs`: counts words, and finds grammar words and habits that aren't allowed. Every lesson is run through it from now on, and lesson 1 already is
 
 **Doesn't get made:** all the texts of the app. They come with each step.

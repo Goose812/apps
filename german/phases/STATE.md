@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 1.4 is approved. 1.5 (phases/1.5/words.txt, run words.mjs) and 1.6 (WRITING.md, phases/1.6/samples.txt, run check/text.mjs) are both with their first panel. Then 1.7. What later steps must settle from 1.4 stands at the end of its log.
+- **Working on:** 1.6 is approved. 1.5 (phases/1.5/words.txt, run words.mjs) is in its third round, and its new words still have to be looked up (lookup.mjs asks only for what's new, and the site wants an hour's pause between goes). 1.7 (phases/1.7/unit1.mjs, run check/unit.mjs) is with its first panel. Then 1.8. What later steps must settle stands at the end of 1.4's log and in 1.5's brief.
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.
 - **The owner is asleep or busy. Nothing waits.** Things to try go on TO-TEST.md. Feature wishes: decide, and log them.
 - **The owner is the learner:** no endings or secrets in messages.

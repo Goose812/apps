@@ -21,10 +21,9 @@
 6 | gesehen | Mila: Im Kino habe ich nichts gesehen. Ich bin klein.
 6 | gekocht | Kemal: Ich habe gekocht. Es war nicht gut.
 6 | letzt | Mila: Was hast du letztes Wochenende gemacht?
-6 | das Buch | Kemal > you, with Mila's school book: Das Buch ist zum Üben.
+6 | das Buch | Kemal > you, putting down the club's old book: Das Buch ist zum Üben.
 6 | die Tasse | You, at Renate's table: Noch eine Tasse?
 6 | erzählen | Renate: Ich erzähle es dir.
-6 | das Foto | Renate > you, her table: Woher hast du das Foto?
 6 | das Haus | Renate: Unser Haus war kaputt.
 6 | kaputt | Renate: Unser Haus war kaputt.
 6 | damals | Renate > you: Damals war hier noch kein Baum.
@@ -40,7 +39,7 @@
 7 | die Apotheke | The doctor: Die Apotheke ist gleich hier.
 7 | der Stuhl | Herr Pütz > you, when you want to move him into the sun: Nein! Der Stuhl bleibt hier.
 7 | weniger | Herr Pütz: Weniger Wasser! – Mehr Wasser!
-7 | wachsen | Herr Pütz: Da! Er wächst.
+7 | wachsen | Herr Pütz > you, pointing over the fence at the pumpkin nobody planted: Da! Er wächst.
 7 | tausend | Herr Pütz: Tausend Jahre? Mehr!
 7 | das Ende | Renate: Der Sommer ist zu Ende.
 8 | reparieren | Derya: Ich repariere Aufzüge. Keine Heizungen.
@@ -59,38 +58,40 @@
 9 | ehrlich | Kemal: Ehrlich? Ich habe es gewusst.
 9 | das Fest | Mila: Das Fest ist am Samstag.
 9 | gewonnen | Herr Pütz: Ich habe gewonnen. Ein bisschen.
-9 | das Geheimnis | Mila: Das war ein Geheimnis!
-9 | gewesen | Herr Pütz: Sie sind das gewesen!
-9 | die Idee | Herr Pütz: Die Idee war gut.
+9 | das Geheimnis | Mila > Herr Pütz, who has told everybody about the coffee grounds: Das war ein Geheimnis!
+9 | gewesen | Herr Pütz > Renate, when the sheet from the jar has been read: Sie sind das gewesen!
+9 | die Idee | Herr Pütz > you, about the names on the card: Die Idee war gut.
 9 | gegeben | Mila > you: Renate hat ihm Kaffee gegeben! Und er trinkt!
 9 | das Geschenk | Mila > everybody, with the jar: Das Glas war mein Geschenk! Seit Juni!
 9 | die Mauer | You > Derya, down in the hole: Da ist eine Mauer. – Derya: Das ist Köln. Da ist immer was.
 9 | dafür | Kemal: Dreizehn sind dafür.
-9 | der Mann | Kemal > you and Derya: Ein Mann sagt: Der Baum muss weg.
+9 | der Mann | Kemal > you and Derya: Ein Mann fragt: Und der Baum?
 9 | froh | Derya: Dann habe ich einen Garten, aber froh bin ich nicht.
 9 | traurig | Mila: Ist Renate traurig?
-10 | endlich | Mila: Endlich!
+10 | endlich | Mila > everybody, when the last guest comes through the gate: Endlich!
 10 | legen | Derya > you: Ich lege die Liste auf den Tisch.
 10 | geholfen | You, in the speech: Ihr habt mir geholfen.
 10 | der Kühlschrank | You: Der Kuchen steht im Kühlschrank.
 10 | der Gast | Herr Pütz: Der Gast hat drei Minuten.
+7 | sprechen | The doctor > you: Sprechen Sie langsam. Ich verstehe Sie.
+7 | sehen | The doctor > you: Ich sehe nichts. Das ist gut.
 # Words that come back where it isn't obvious how: +unit | word | who > to whom: line
 +5 | Alles Gute zum Geburtstag! | Kemal > a guest at the next table, who has a candle in his cake: Alles Gute zum Geburtstag!
-+5 | messen | Kemal > you, with two beer glasses: Nicht messen. Trinken.
-+5 | der Bahnhof | You > Derya, a message: Ich fahre nicht zum Bahnhof.
-+5 | das Handy | Mila > you, when the note is wet: Mach ein Foto. Mit dem Handy.
++5 | messen | You > Kemal, who holds a ruler to a beer glass: Nicht messen. Trinken.
++5 | der Bahnhof | Mila > you, looking at your suitcase: Fährst du heute zum Bahnhof? – You: Nein. Ich bleibe.
++5 | das Handy | Kemal > you, in the garden after the sixth day: Hast du kein Handy? – You: Doch. Aber das funktioniert hier nicht.
 +6 | der Preis | Mila > you, at the cinema: Der Preis ist falsch. Ich bin ein Kind!
 +6 | der Kürbis | You > Herr Pütz: Wie geht es dem Kürbis?
-+7 | abstimmen | Kemal > Renate, on the balcony: Und wann stimmen wir ab?
-+7 | die Tasse | Herr Pütz > you, from his chair: Die Tasse ist leer.
-+7 | geboren | Renate > you: Mein Bruder ist im Winter geboren.
++7 | abstimmen | Renate > you, in the door on the cold evening: Im Oktober stimmen wir ab. Und es ist schon kalt.
++7 | die Tasse | You > Herr Pütz, in his chair: Eine Tasse Kaffee? – Herr Pütz: Nein. Nein, nein, nein.
++7 | geboren | Renate > you, in the door with the cold heater: Ich bin im Winter geboren. Das ist nicht kalt.
 +8 | die Leiter | Herr Pütz > Derya: Ich bin von der Leiter gefallen. Nicht schlimm.
 +8 | das Pflaster | Derya > Herr Pütz: Brauchen Sie ein Pflaster?
 +8 | der Römer | Herr Pütz > Derya: Ein Römer! Hier!
 +8 | die Sonne | The man with the flat > you: Hier haben Sie Sonne. Im Juni.
-+9 | im dritten Stock | You, with a bag of tomatoes > a neighbour: Ich wohne im dritten Stock. Die sind für euch.
-+9 | der Aufzug | The neighbour > you: Mit dem Aufzug? – You: Wir haben keinen.
-+9 | Die Heizung geht nicht. | The neighbour > you: Danke. Und unsere Heizung geht nicht.
++9 | im dritten Stock | You, with a bag of tomatoes > a new neighbour: Ich wohne im dritten Stock. Die sind für Sie.
++9 | der Aufzug | The new neighbour, a moving box in his arms > you: Und wo ist der Aufzug? – You: Wir haben keinen.
++9 | Die Heizung geht nicht. | The new neighbour > you: Danke. Und meine Heizung geht nicht.
 +9 | reparieren | You > the neighbour: Derya kann sie reparieren.
 +9 | die Miete | The neighbour > you: Die Miete ist zu hoch. Aber die Tomaten sind gut.
 +9 | der Keller | Renate > you: Der Rest kommt in den Keller.

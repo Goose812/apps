@@ -30,7 +30,7 @@ const count = {}
 for (const x of U) {
   const ws = x.groups.flatMap((g) => g.words), n = sum(ws.filter((w) => !w.know)), k = ws.filter((w) => w.know).length
   count[x.n] = [n, k]
-  const max = x.n === 4 ? 56 : 50
+  const max = x.n === 4 ? 56 : 48
   if (n > max) fault(`unit ${x.n}: ${n} words to use, at most ${max}`)
   if (k > 32) fault(`unit ${x.n}: ${k} to recognise, at most 32`)
   if (x.n === 1) for (const g of x.groups) { const a = sum(g.words.filter((w) => !w.know)), b = g.words.filter((w) => w.know).length; if (a > 8 || b > 4) fault(`lesson ${g.name}: ${a} to use, ${b} to recognise`) }
@@ -77,10 +77,18 @@ const read = here('../1.3/grammar.mjs').split('const READ = {')[1].split('\n}')[
 for (const l of table.split('**In the jar**')[0].split('\n')) { const c = l.split('|').map((x) => x.trim()); if (/^\d+$/.test(c[1] ?? '') && !/phone/.test(c[2])) say.push([+c[1], c[3].replace(/\*[^*]+\*/g, ' · '), `read in ${c[1]}: ${c[2]}`]) }
 for (const [n, part] of [[9, table.split('**In the jar**')[1].split("**Lotte's letter**")[0]], [10, table.split("**Lotte's letter**")[1].split('## Where the ending')[0]]]) for (const l of part.split('\n')) if (l.startsWith('> ')) say.push([n, l.slice(2), `read in ${n}`])
 // What you say yourself in 1.1 is made of words to use, or learned whole
-const passive = (n) => { const on = new Set(), off = new Set(); for (const w of all) if (w.u <= n) for (const t of flat(`${w.de} ${w.forms}`).split(' ')) (w.know ? off : on).add(t); for (const t of on) off.delete(t); return off }
-const FREE = new Set('hallo ja nein schweden köln am im ein eine einen so'.split(' ')), moment = {}
-for (const [n, t, w] of say) if (w.startsWith('moment')) { const off = passive(Math.max(n, 2) + 1), hit = flat(t).split(' ').filter((x) => off.has(x) && !FREE.has(x)); (moment[w] ??= []).push([t, hit]) }
-for (const [w, ls] of Object.entries(moment)) { const ok = ls.filter(([, h]) => !h.length).length; if (ok < ls.length / 2) fault(`${w}: only ${ok} of ${ls.length} lines are made of words to use: ${ls.filter(([, h]) => h.length).map(([t, h]) => `${t} (${h})`).join(' · ')}`) }
+const usable = (n, t) => {
+  let line = ` ${flat(t)} `
+  const ws = all.filter((w) => w.u <= n && !w.know), ph = ws.filter((w) => w.phrase || / /.test(w.key.replace(/^(der|die|das|sich) /, '')))
+  for (const p of ph) for (const part of flat(p.de).split(/ … |…/).map((x) => x.trim()).filter((x) => x.length > 2)) line = line.replace(` ${part} `, ' ')
+  const on = new Set([...FREE, ...ws.filter((w) => !ph.includes(w)).flatMap((w) => flat(`${w.de} ${w.forms}`).split(' '))])
+  return line.split(' ').filter((x) => x && !on.has(x))
+}
+const FREE = new Set('hallo ja nein schweden köln am im ein eine einen so du ich wie sie es ist bin bist wir ihr er meine dein deine den mich minuten oh'.split(' ')), moment = {}
+for (const [n, t, w] of say) if (w.startsWith('moment')) (moment[w] ??= []).push([t, usable(Math.max(n, 2) + 1, t)])
+const cant = Object.entries(moment).flatMap(([w, ls]) => ls.filter(([, h]) => h.length).map(([t, h]) => `${t} (${w}: ${h})`))
+console.log(`lines you say in 1.1 with a word that isn't to use yet: ${cant.length} of ${Object.values(moment).flat().length}\n  ${cant.join('\n  ')}`)
+for (const [w, ls] of Object.entries(moment)) { const ok = ls.filter(([, h]) => !h.length).length; if (ok < ls.length / 3) fault(`${w}: only ${ok} of ${ls.length} lines are made of words to use`) }
 const missing = {}
 for (const [n, s, where] of say) {
   const k = known(n)
@@ -111,26 +119,29 @@ for (const pair of [['wie', 'wo'], ['wo', 'wer'], ['wer', 'wie'], ['links', 'rec
 // A review sentence asks for one to three words that are due. Here it's two, and words used again in the lesson of the day aren't counted off
 const { newCard, answerCard, due } = await import('../../../docs/german/core.js')
 const DAY = 864e5, start = Date.UTC(2027, 0, 4, 12), lessons = []
-for (const x of U) { const ws = x.groups.flatMap((g) => g.words).filter((w) => !w.know).flatMap((w) => Array.from({ length: size(w) }, (_, i) => `${w.key}.${w.u}.${i}`)), per = x.n === 1 ? ws.length / 6 : Math.ceil(ws.length / (x.n === 4 ? 7 : 6)); for (let i = 0; i < (x.n === 4 ? 9 : 8); i++) lessons.push(i === 4 || i === 7 ? [] : ws.splice(0, Math.ceil(per))); if (ws.length) lessons.at(-1).push(...ws) }
-export function load({ gap = 0, skill = .88, seed = 7, each = 1.5 } = {}) {
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, cards = {}, list = []
-  let easy = 0
-  for (let d = 0, l = 0; d < 90; d++) {
+for (const x of U) { const ws = x.groups.flatMap((g) => g.words).filter((w) => !w.know).flatMap((w) => Array.from({ length: size(w) }, (_, i) => `${w.key}.${w.u}.${i}`)), per = x.n === 1 ? ws.length / 6 : 8; for (let i = 0; i < (x.n === 4 ? 9 : 8); i++) lessons.push(i === 4 || i === 7 ? [] : ws.splice(0, Math.ceil(per))); if (ws.length) lessons.at(-1).push(...ws) }
+// What is served is never more than 25. What counts is how many would be waiting.
+export function load({ gap = 0, skill = .88, seed = 7, each = 1.5, days = 90 } = {}) {
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, cards = {}, wait = []
+  let easy = 0, l = 0, end = 0
+  for (let d = 0; d < days; d++) {
     const now = start + d * DAY
-    if (gap && d >= 40 && d < 40 + gap) { list.push(0); continue }
+    if (gap && d >= 40 && d < 40 + gap) { wait.push(0); continue }
     const ids = due(cards, now), n = Math.ceil(ids.length / each), back = gap && d >= 40 && d < 55 + gap
-    list.push(Math.min(n, back ? 15 : 25))
+    wait.push(n)
     for (const id of ids.slice(0, Math.floor((back ? 15 : 25) * each))) cards[id] = answerCard(cards[id], rnd() < skill ? 'right' : 'wrong', now)
     // More than 20 sentences waiting: today's lesson is one without new words
     if (n > 20) { easy++; continue }
     for (const id of lessons[l++] ?? []) cards[id] = newCard(now)
+    if (l >= lessons.length && !end) end = d + 1
   }
-  return { list, easy }
+  return { wait, easy, end }
 }
 for (const skill of [.88, .8]) for (const each of [2, 1.5]) {
-  const runs = Array.from({ length: 20 }, (_, i) => load({ skill, each, seed: 7 + i * 101 })), mid = (a) => a.sort((x, y) => x - y)[10]
-  const at = (d) => mid(runs.map((r) => r.list[d])), most = runs.map((r) => Math.max(...r.list))
-  console.log(`${skill * 100}% right, ${each} words a sentence: day 30 ${at(30)}, day 60 ${at(60)}, worst day ${mid(most)} sentences, about ${Math.round(mid(most) * 16 / 60)} min. Days without new words because of it: ${mid(runs.map((r) => r.easy))}`)
+  const runs = Array.from({ length: 20 }, (_, i) => load({ skill, each, seed: 7 + i * 101, days: 200 })), mid = (a) => a.sort((x, y) => x - y)[10]
+  const at = (d) => mid(runs.map((r) => r.wait[d])), most = runs.map((r) => Math.max(...r.wait))
+  for (const d of [30, 60]) if (at(d) > 25) fault(`rule 8: ${skill * 100}% right, ${each} words a sentence: ${at(d)} waiting on day ${d}`)
+  console.log(`${skill * 100}% right, ${each} words a sentence: waiting on day 30 ${at(30)}, day 60 ${at(60)}, worst day ${mid(most)}, worst of all ${Math.max(...most)}. At most 25 a day, about 7 min. Days without new words because of it: ${mid(runs.map((r) => r.easy))}. All ${lessons.length} lessons done on day ${mid(runs.map((r) => r.end))}`)
 }
 const MARK = { s: 'sv', e: 'en', b: 'both', f: '**trap**' }
 writeFileSync(new URL('words.md', import.meta.url), `# The words

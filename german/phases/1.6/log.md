@@ -21,3 +21,34 @@
 | 15 | Words | Telegram in the opening, *You got none of it*, *Put German on your home screen* | Rewritten |
 
 Wishes. Tap a grammar word and see its line, **yes**, in rules and after mistakes. A rule ends with a question, and the first hint asks the same, **yes**. Five words each rule was tried on, written in the lesson file, **yes**, the script asks for it. A script that stops a first hint from giving the answer away, **yes**, for the forms the rule is about.
+
+## Round 2. Words approves, the other three want changes
+
+| | Who | What | Done |
+|---|---|---|---|
+| 16 | Learner, teaching, words | *The mit form* was named and not explained | The line says what changes, and the same words stand in WRITING.md |
+| 17 | Learner | No sample for *der-word, more than one, the den form* | Three more, 49 in all |
+| 18 | Teaching | The line you're sent back to says the answer aloud | It comes with a gap. Its sound only on a tap, and then the word goes to review |
+| 19 | German | *ein becomes einen too* gives *einen Brot* | Only with der-words, in both places |
+| 20 | German, teaching | *Him* fits after *mit* and *helfen* too, and there it's wrong | *Not after ist or mit* in the line. A note where *mit* and *helfen* first come. From unit 7, *mit* and its friends are looked for first |
+| 21 | Learner | A cake isn't *him* | *If the cake were a man, would you say* he *or* him? The hints ask the same |
+| 22 | Teaching, learner | Rules without a question at the end | *muss nicht* and *darf nicht* have one. Where nothing can be worked out, the rule ends with what to learn |
+| 23 | Teaching | *You can't tell from Swedish* throws away what help there is | A hint, with the exception they know: *en handduk*, *das Handtuch* |
+| 24 | German | More than one after *mit*, *every sentence has a verb*, how *wo* sounds | Changed as proposed |
+| 25 | Teaching | All three about *den* wrong, and still *that's enough* | It says that unit 4 uses it a lot. 1.7 says what the test does with it |
+| 26 | Words | *Listen* and *Watch and listen*, buttons that weren't on the list, two lengths missing, five stiff lines | Videos and podcasts. Rewritten |
+
+## Round 3. The learner and teaching approve. German: *with this wording in, I have no major left*
+
+| | Who | What | Done |
+|---|---|---|---|
+| 27 | All three | *He or him?* after *ist* leads to the mistake, since English says *that's him* | The hint uses Swedish *det är han*. WRITING.md says never to ask about *him* there |
+| 28 | German, learner | *Die becomes der* isn't true for more than one | *mit den Hunden*, in the sample too |
+| 29 | German, teaching | *es gibt, kosten, helfen, danken, gehören, gefallen* need notes of their own | Listed in WRITING.md, with the unit |
+| 30 | Learner | *Ich komme mit* is too short to show that *mit* goes last | *Ich komme heute mit* |
+| 31 | German | Two versions of each explanation | The first time with an example from the lesson, after that the line in the table |
+| 32 | Learner, teaching, German | Six small wordings | As proposed |
+
+Wish. A script that also stops hints outside the rule from naming the right word: **yes**.
+
+**Approved 2027-01-02.** The samples show kinds of text. The texts of each lesson are reviewed in its own step.

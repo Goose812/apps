@@ -6,7 +6,7 @@ Put together from the reviews of version 0.1 ([the reports](phases/0/)). The num
 
 ## Teaching
 
-1. **S** At most 8 new words or phrases to learn in a lesson, plus 4 that only need recognising because they look alike. One lesson in four has none. That makes 400 to 480 words in ten units.
+1. **S** At most 8 new words or phrases to learn in a lesson, plus 4 that only need recognising because they look alike. One lesson in four has nothing new to use, and at most 4 to recognise. That makes 400 to 480 words in ten units.
 2. **S** Never two word cards in a row, and never more than two steps without having to answer. At most 30% of the steps have no task.
 3. **S** New words come at most 4 at a time. Each is asked for within 3 steps of its meaning being shown, and again at least 5 steps later. At least 5 meetings in its lesson, 3 of them from memory. One sentence counts for every word in it. Picking a translation isn't from memory.
 4. **S** It comes back in 2 of the next 3 lessons and once in the next unit (not for the last unit). Review doesn't count.
