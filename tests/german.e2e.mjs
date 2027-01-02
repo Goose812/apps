@@ -35,13 +35,13 @@ try {
     if (n === 0) await play(miss); // what went wrong comes back once at the end
     assert.match(await b.text(), /Done/); assert.ok((await state()).done[`a1-01/${l.id}`]);
   }
-  await go('#/check'); for (const s of unit.check.steps) await play(s, s.can === 'nouns');
+  await go('#/check'); for (const s of unit.check.steps) await play(s, s.t === 'box');
   const st = await state(); assert.equal(st.can.order, true); assert.equal(st.can.nouns, false); assert.match(await b.text(), /Look again at lesson 4/);
   assert.equal(Object.keys(st.cards).length, unit.lessons.flatMap((l) => l.steps).filter((s) => s.t === 'word' || s.keep).length);
   console.log('unit 1 played through,', Object.keys(st.cards).length, 'cards made');
 
-  await go('#/review'); assert.match(await b.text(), /Nothing to review/);
-  await b.js(`(()=>{const s=JSON.parse(localStorage['german.v1']);for(const c of Object.values(s.cards))c.due-=864e5;localStorage['german.v1']=JSON.stringify(s)})()`); await go('#/'); await b.cdp('Page.reload'); await b.sleep(600);
+  await go('#/'); await go('#/review'); assert.match(await b.text(), /Nothing to review/);
+  await b.js(`(()=>{const s=JSON.parse(localStorage['german.v1']);for(const c of Object.values(s.cards))c.due-=864e5;localStorage['german.v1']=JSON.stringify(s)})()`); await b.cdp('Page.reload'); await b.sleep(600); await go('#/');
   assert.match(await b.text(), /20 words/); await go('#/review');
   for (let i = 0; i < 20; i++) {
     const t = await b.js(`document.querySelector('[data-step]').dataset.step`), asked = await b.js(`document.querySelector('.step').innerText`);

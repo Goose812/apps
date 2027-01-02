@@ -1,6 +1,6 @@
 # German: the plan
 
-Status, 2027-01-02: a plan only. Nothing is built, and nothing gets built before the owner says yes.
+Status, 2027-01-02: 0.1 is built, on the owner's yes. What it left out is at the end of part 9. Nothing after 0.1 gets built before the owner has tried it and says go on.
 
 **The idea.** A German course for someone who already knows Swedish and English. Every rule starts from those two and says which one to follow: *follow Swedish*, *follow English*, or *new* when neither helps. The new things get the most time. The dialogues take place in Köln, and there are stories about the city, German history and the language. There are no streaks, points or reminders, and it's free.
 
@@ -478,18 +478,21 @@ docs/german/           the app
   index.html style.css app.js text.js sw.js version.json manifest.webmanifest icons/
   core.js              judging answers, picking what comes next. No screen code, so it can be tested
   fsrs.js              when to ask again (packed, with its licence)
-  store.js             progress on the phone (IndexedDB), backup and restore
+  store.js             progress on the phone (localStorage: it stays small), backup and restore
+  art.js               the drawings, made by german/draw/
   course/index.json    levels and units
   read.html            the page for the German speaker, made from the same files
   course/a1-01.json    one file per unit: lessons, tasks, text, sources, who has read it
   words.json           all words: article, plural, forms, Swedish, English, related or not
   links.json           videos and podcasts
-  sound/a1-01/*.mp3    and sound/credits.json
+  sound/*.mp3          and sound/credits.json
 german/                not part of the site
   PLAN.md LINKS.md
-  check/               looks words up, runs LanguageTool, checks links; writes checked.json
+  check/               looks words up (words.json) and runs LanguageTool (language.json)
+  draw/                makes the drawings
   voice/               makes the sound files
-tests/german.test.js   runs in npm test, without internet, against checked.json
+tests/german.test.js   runs in npm test, without internet, against the two files in check/
+tests/german.e2e.mjs   plays a whole unit in Chrome
 ```
 
 - **Lessons are data, not code.** A new unit is a file. The tests refuse a word without a check, a task without an answer, or a rule without a source.
@@ -508,12 +511,12 @@ The owner asked for wood, nature, brewery and something bohemian. This app is an
 - **Genders** have a shape as well as a colour: *der* circle, *die* triangle, *das* square.
 - **The helper** is a Heinzelmännchen, from Köln's legend of the little men who did people's work at night. He comments on answers. He never asks where you've been.
 - **Movement** is small: a hop ripens, a barrel rolls into place. None for people who have turned motion off on their phone.
-- **Fonts**: Grenze Gotisch for titles and buttons, Vollkorn for everything you read. Both are free (OFL) and get saved in the app. Grenze Gotisch is never used for German you have to spell, because its letters are hard to tell apart.
+- **Fonts**: Grenze Gotisch for titles and buttons, Vollkorn for everything you read. Both are free (OFL) and get saved in the app. A German word in Grenze Gotisch always has the same word in Vollkorn below it, because the old letters are hard to tell apart.
 - **How it's made**: the drawings are SVG and ours. The paper and wood are saved once as small pictures, so the phone doesn't have to work them out each time.
 - Buttons, fields and sizes still start from `docs/shared/`. Nothing in there changes.
 - Accent colour for the store page: amber `#F2B02E`.
 
-**Swedish explanations.** Writing each lesson twice from the start would double the text to check while the style still changes. So: English first, Swedish when A1 is stable. Every explanation is already stored by language, so nothing has to be rebuilt.
+**Swedish explanations.** Writing each lesson twice from the start would double the text to check while the style still changes. So: English first, Swedish when A1 is stable. Every unit says which language its explanations are in. A Swedish version becomes a second file with the same ids, so nothing has to be rebuilt.
 
 ---
 
@@ -524,12 +527,14 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 | Version | What you get | To judge |
 |---|---|---|
 | **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, and Kölsch), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, the new look, *I have 30 minutes* with a small shelf, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Are the jokes funny? Is the voice good enough? Does it work on both kinds of phone? |
-| **0.2 Get going** | Units 2–5, about five hours with stories and games. Long sessions, *Three boxes* and *Word train*, writing tasks | Is the pace right, also for a whole hour? |
+| **0.2 Get going** | First a small cast with a voice and a drawing each (the owner's wish): two to four people who keep coming back, starting with Lina and Jupp. Needs more German voices that sound good and have the right licence. Then units 2–5, about five hours with stories and games. Long sessions, *Three boxes* and *Word train*, writing tasks | Is the pace right, also for a whole hour? |
 | **0.3 A1 done** | Units 6–10, placement check for others who already know some, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
 | **0.4 The cases** | Units 11–15, *your grammar*, *Long words*, longer texts | Do the cases stick? |
 | **0.5 A2 done** | Units 16–20, level check, Swedish explanations for A1 | |
 | **0.6–0.8 B1** | Ten units in three rounds, more listening and reading | |
 | **1.0** | A1–B1 complete, all read by a German speaker | |
+
+**Not in 0.1, though the plan mentions it:** adding your own words, the monthly link check, and an update notice when a new version is ready (it comes the next time the app is opened).
 
 **Left for later:** B2, the phone checking your speech, sync between phones, a conversation partner (AI), special vocabulary for work or studies, an Android app in the store (the web app does the same).
 

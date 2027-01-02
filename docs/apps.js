@@ -70,6 +70,19 @@ export const apps = [
     },
   },
   {
+    name: 'German', path: 'german/', icon: 'german/icons/icon.svg',
+    en: {
+      line: 'German, by way of Swedish and English.',
+      text: 'You know more German than you think. Short lessons show what works as in Swedish, what works as in English and what is new, with Köln as the home town. No account, no ads and nobody who misses you if you skip a day.',
+      news: 'First version: unit 1, with four lessons, a check and a story about why Köln says Appel. No German speaker has read it yet.',
+    },
+    sv: {
+      line: 'Tyska, via svenska och engelska.',
+      text: 'Du kan mer tyska än du tror. Korta lektioner visar vad som är som på svenska, vad som är som på engelska och vad som är nytt, med Köln som hemstad. Inget konto, ingen reklam och ingen som saknar dig om du hoppar över en dag. Förklaringarna är på engelska.',
+      news: 'Första versionen: kapitel 1, med fyra lektioner, ett prov och en historia om varför Köln säger Appel. Ingen tyskspråkig har läst det än.',
+    },
+  },
+  {
     name: 'Remote', path: 'remote/', icon: 'remote/icon.svg', androidOnly: true,
     android: 'https://github.com/Goose812/apps/releases/download/remote/remote.apk',
     en: {
