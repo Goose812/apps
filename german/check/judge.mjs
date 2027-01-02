@@ -57,6 +57,8 @@ export function check(L) {
     }
     // The mistake the lesson is about, beside everything the app would call right: nothing kind may come first
     for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const x of [...t.ok, ...(t.but ?? []).flatMap((b) => b.if.split('|').map((y) => y.replace(/^[~?]+/, '')))]) for (const e of ['Ich bist neu', 'Du bin neu', 'Bin du neu?', 'Ich ist neu', 'Ist du neu?', 'Ich bist <name>']) for (const q of [`${x}. ${e}`, `${e}. ${x}`]) { const g = judge(t, fill(q, name), { lesson: L, name }); if (g.as !== 'slip') no(at, `${t === two ? 'again: ' : ''}"${fill(q, name)}" gives ${g.as}: ${g.say}`) }
+    // Und du bist? is how people ask too. It's never a mistake about ich and du
+    for (const t of [s, two]) if (t) for (const o of t.ok ?? []) if (/Und du\?$/.test(o) && s.k !== 'say') { const q = fill(o, name).replace(/Und du\?$/, 'Und du bist?'), g = judge(t, q, { lesson: L, name }); if (g.as !== 'but') no(at, `${t === two ? 'again: ' : ''}"${q}" gives ${g.as}: ${g.say}`) }
     // A German word nobody has listed, somewhere in a right answer: nobody may ask for what is there, or call the word wrong
     for (const t of [s, two]) if (['reply', 'turn'].includes(t?.k)) for (const o of t.ok) { const w = fill(o, name).split(' '); for (const x of ['klar', 'gut', 'gern', 'also', 'Entschuldigung', 'super']) for (const k of [0, w.length]) { const q = w.toSpliced(k, 0, x).join(' '), g = judge(t, q, { lesson: L, name }); if (/^Right\. This time (say|greet|thank|a whole)/.test(g.say) || g.as === 'unknown') no(at, `${t === two ? 'again: ' : ''}"${q}" gives ${g.as}: ${g.say}`) } }
     // Two phrases of the lesson in a row, and twice the same mistake: what the app calls wrong then has to be the word that is wrong

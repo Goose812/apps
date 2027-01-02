@@ -1037,6 +1037,9 @@ export default {
     ],
     "sit": "Whoever it is seems to know the kitchen well.",
     "do": "Ask if they're new.",
+    "call": [
+     "Hund"
+    ],
     "ok": [
      "Bist du neu?",
      "Und du? Bist du neu?"
@@ -1287,6 +1290,9 @@ export default {
     "free": [
      "Hallo Hund"
     ],
+    "call": [
+     "Hund"
+    ],
     "sit": "You still don't know who it is.",
     "do": "Say who you are, and ask back.",
     "ok": [
@@ -1409,6 +1415,9 @@ export default {
     ],
     "sit": "He is out of breath from the stairs.",
     "do": "Thank him, and ask if he's Kemal.",
+    "free": [
+     "Komm rein"
+    ],
     "ok": [
      "Danke! Bist du Kemal?",
      "Danke, bist du Kemal?",
@@ -1547,6 +1556,10 @@ export default {
       "say": "Right. This time say what you are, and then ask back with *Und du?*"
      },
      {
+      "if": "~und du bist",
+      "say": "Right. People ask like that too. This time with only two words."
+     },
+     {
       "if": "~bist du ein hund|~bist du neu|~bist du auch neu",
       "say": "Right. This time ask back with only two words."
      },
@@ -1602,6 +1615,10 @@ export default {
      "sit": "He has got his breath back, and asks you again.",
      "do": "Answer in a whole sentence, and ask back.",
      "but": [
+      {
+       "if": "~und du bist",
+       "say": "Right. People ask like that too. This time with only two words."
+      },
       {
        "if": "~bist du ein hund|~bist du neu|~bist du auch neu",
        "say": "Right. This time ask back with only two words."
@@ -1665,14 +1682,14 @@ export default {
     "ok": [
      "Guten Tag, Kemal. Bist du neu?",
      "Guten Tag, Kemal. Ich bin Renate. Bist du neu?",
-     "Guten Tag. Bist du neu, Kemal?"
+     "Guten Tag. Bist du neu, Kemal?",
+     "Hallo, Kemal. Bist du neu?"
     ],
     "too": [
      "Guten Tag, Kemal! Bist du auch neu?",
      "Guten Tag, Kemal! Bist du neu hier?",
      "Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?",
      "Kemal, guten Tag! Bist du neu?",
-     "Hallo, Kemal. Bist du neu?",
      "Hallo, Kemal. Bist du auch neu?",
      "Hallo, Kemal. Ich bin Renate. Bist du neu?"
     ],
@@ -1769,6 +1786,9 @@ export default {
    {
     "k": "reply",
     "at": "play",
+    "call": [
+     "Hund"
+    ],
     "m": [
      "Wie bitte?"
     ],
@@ -1849,7 +1869,7 @@ export default {
       "say": "Right. You did ask that. But she mumbled. What do you say when you didn't catch it?"
      },
      {
-      "if": "was komm rein|bitte komm rein",
+      "if": "was komm rein|bitte komm rein|entschuldigung komm rein|entschuldigung|entschuldigung nein",
       "say": "Right. This time start with the two words Renate used."
      }
     ],
@@ -1994,6 +2014,7 @@ export default {
     "at": "paulring",
     "after": "paulgame",
     "free": [
+     "Ich bin Renate",
      "Bist du neu?",
      "Bist du Paul?",
      "Du bist Paul",

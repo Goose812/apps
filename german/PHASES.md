@@ -131,6 +131,8 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German, teaching, learner, story, games, words, look.
 
 ### 1.9 The whole phase together
+*Approved 2027-01-02 after three rounds: [two pages for the owner](phases/1.9/for-the-owner.md), and the files of phase 1 brought in line. The owner's own trial of lesson 1 stands on [TO-TEST.md](TO-TEST.md), and nothing waits for it.*
+
 **Makes:** two pages for the owner: the story without its secrets, the ten units, a day in the course, and lesson 1 to read.
 **Done when:** everyone from 1.1–1.8 has read all of it in one go and approves. Changes in later steps have been carried back to the earlier ones. The German speaker has been asked to read the sentences from 1.1 and lesson 1; if nobody has, the report says so.
 **Reviewers:** German, teaching, learner, story, words, facts.

@@ -462,6 +462,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - Right: *Nein, ich bin neu. Und du?* / *Ja, ich bin ein Hund. Und du?*
 - If they had said *Bist du neu?*, right would be *Ja, ich bin neu. Und du?*
 - ja bist du ein hund / nein bist du ein hund / ja bist du neu / nein bist du neu / ja und du bist du neu / nein und du bist du neu / ja und du bist du ein hund / nein und du bist du ein hund → Right. This time say what you are, and then ask back with *Und du?*
+- … und du bist … → Right. People ask like that too. This time with only two words.
 - … bist du ein hund … / … bist du neu … / … bist du auch neu … → Right. This time ask back with only two words.
 - ja / nein / ja und du / nein und du → Right. This time a whole sentence.
 - ich bin neu und du / ich bin ein hund und du → Right. This time with *ja* or *nein* first.
@@ -485,9 +486,9 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 **→ Greet them by name. Ask if they're new.**
 
-- Right: *Guten Tag, Kemal. Bist du neu?* / *Guten Tag, Kemal. Ich bin Renate. Bist du neu?* / *Guten Tag. Bist du neu, Kemal?*
+- Right: *Guten Tag, Kemal. Bist du neu?* / *Guten Tag, Kemal. Ich bin Renate. Bist du neu?* / *Guten Tag. Bist du neu, Kemal?* / *Hallo, Kemal. Bist du neu?*
 - If they had said *Ich bin Mila.*, right would be *Guten Tag, Mila. Bist du neu?*
-- Right too, with German you haven't had: *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
+- Right too, with German you haven't had: *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
 - guten tag bist du neu / hallo bist du neu / guten tag ich bin renate bist du neu → Right. This time with the name you heard.
 - guten tag kemal / hallo kemal / guten tag kemal ich bin renate → Right. This time ask if he's new too.
 - bist du neu / kemal bist du neu / bist du neu kemal → Right. This time greet him first.
@@ -519,7 +520,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … komm nicht rein … → Right, she may not come in. This time say it with *nein*.
 - komm rein / nein / nein danke / nein du bist mila / ja / ja gern / ja gerne / gern / gerne / klar / herein → Right. This time say first that you didn't catch it.
 - bist du neu / bist du neu komm rein / hallo bist du neu → Right. You did ask that. But she mumbled. What do you say when you didn't catch it?
-- was komm rein / bitte komm rein → Right. This time start with the two words Renate used.
+- was komm rein / bitte komm rein / entschuldigung komm rein / entschuldigung / entschuldigung nein → Right. This time start with the two words Renate used.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
 - wie bitte rein → The last word is right. One is missing before it.
 - … komm in … / … kom in … / … come in … → *Komm* is how it starts. Think of Renate at the door. What was her last word?

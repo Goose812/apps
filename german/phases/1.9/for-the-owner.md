@@ -47,7 +47,7 @@ With only ten minutes you do the old things and one part. The next one waits for
 
 ## A day with an hour
 
-Two lessons, with a game between them. Then something to only listen to: what happens in the house without you. After two lessons with new words the app suggests something else, because more than that doesn't stick. You can go on all the same.
+Two lessons. Between them a game, and something to only listen to: what happens in the house without you. Then a piece about Köln, and a lesson with nothing new in it. After two lessons with new words the app suggests something else, because more than that doesn't stick. You can go on all the same.
 
 *I have … minutes* plans this for you. When you know enough, it also picks a video or podcast that fits the time.
 

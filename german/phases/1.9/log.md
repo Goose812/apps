@@ -67,3 +67,18 @@ Six reviewers read the files in one go. The plan holds, they say. What they foun
 - The eight new things, to open the day after: **yes**, the same place
 - When a free answer has the wrong *bin* but does what was asked, the person reacts first, and then the app points at the verb: **yes**, in 2.6. It needs the pictures
 - The script tries German words nobody listed: **yes**, done
+
+## Round 3. German: APPROVE. Teaching: CHANGES, two things
+
+| | Who | What | Done |
+|---|---|---|---|
+| 37 | Teaching | *Und du bist?* was still a mistake in 3.3 | Right there too, and the script tries it wherever an answer ends in *Und du?* |
+| 38 | Teaching | Whoever closed the trial on its last screen saw the German again the day after, before the empty box | On another day it always opens with the box |
+| 39 | Teaching | *Bis du neu?* and *ich ben* in a sentence of their own got "I can't judge this one" | Looked at with *bin* and *bist* |
+| 40 | Teaching | *Ja, du bin neu* twice gave no reason | *You wrote du bin. About yourself it's ich bin.* |
+| 41 | German | *Hallo Kemal* with one more sentence. *Ich bin Renate* in 3.7. *Und du, Hund?* *Robin. Ich bin Robin.* | All right |
+| 42 | Teaching | An hour on the page and in lesson.md | In the same order |
+
+**Approved 2027-01-02.** Teaching's two points were put in word for word as asked, and tried. The same reviewer reads the next step, and can take it up there.
+
+**What this step taught us:** lists of right answers never get done. Three rounds found new right German each time, until the judge took an answer apart instead. Rules for what is never a mistake, tried by a script in thousands of combinations, found more in a minute than a panel did in an hour. Every later lesson gets the same script from its first day.

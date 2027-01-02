@@ -162,4 +162,8 @@ function lesson() {
   if (st === 'copy') bar.push(btn('Next', () => { if (now.text.trim() && plain(now.text) !== plain(r.was) && !now.copied) { now.copied = now.text; return draw() } next() }, 'main'))
   return [top(L.title, count), el('div', { className: 'mid' }, mid.filter(Boolean)), el('div', { className: 'bar' }, bar)]
 }
+// Another day: the box for what you remember comes before anything that shows the German
+const newDay = () => { if (S.at === 'lesson' || S.done.length < L.parts.length || S.day === today()) return false; S.at = 'start'; keep(); return true }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !S.shown && newDay()) draw() })
+newDay()
 if (S.at === 'lesson') begin(); else draw()
