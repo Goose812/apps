@@ -1,0 +1,332 @@
+[
+ {
+  "file": "course-bist-du",
+  "who": "course",
+  "de": "Bist du"
+ },
+ {
+  "file": "course-bist-du-neu-q",
+  "who": "course",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "course-danke",
+  "who": "course",
+  "de": "Danke"
+ },
+ {
+  "file": "course-danke-x",
+  "who": "course",
+  "de": "Danke!"
+ },
+ {
+  "file": "course-danke-x-bist-du-kemal-q",
+  "who": "course",
+  "de": "Danke! Bist du Kemal?"
+ },
+ {
+  "file": "course-danke-x-bist-du-paul-q",
+  "who": "course",
+  "de": "Danke! Bist du Paul?"
+ },
+ {
+  "file": "course-danke-x-komm-rein-x",
+  "who": "course",
+  "de": "Danke! Komm rein!"
+ },
+ {
+  "file": "course-du-bist-mila",
+  "who": "course",
+  "de": "Du bist Mila"
+ },
+ {
+  "file": "course-ein-hund-q-wie-bitte-q-nein-danke",
+  "who": "course",
+  "de": "Ein Hund? Wie bitte? Nein, danke"
+ },
+ {
+  "file": "course-guten-tag",
+  "who": "course",
+  "de": "Guten Tag"
+ },
+ {
+  "file": "course-guten-tag-ein-hund-q-nein-x",
+  "who": "course",
+  "de": "Guten Tag. Ein Hund? Nein!"
+ },
+ {
+  "file": "course-guten-tag-ich-bin",
+  "who": "course",
+  "de": "Guten Tag. Ich bin"
+ },
+ {
+  "file": "course-guten-tag-kemal-bist-du-neu-q",
+  "who": "course",
+  "de": "Guten Tag, Kemal. Bist du neu?"
+ },
+ {
+  "file": "course-guten-tag-paul-bist-du-neu-q",
+  "who": "course",
+  "de": "Guten Tag, Paul. Bist du neu?"
+ },
+ {
+  "file": "course-hallo",
+  "who": "course",
+  "de": "Hallo"
+ },
+ {
+  "file": "course-hund",
+  "who": "course",
+  "de": "Hund"
+ },
+ {
+  "file": "course-ich-bin",
+  "who": "course",
+  "de": "Ich bin"
+ },
+ {
+  "file": "course-ich-bin-neu",
+  "who": "course",
+  "de": "Ich bin neu"
+ },
+ {
+  "file": "course-ja",
+  "who": "course",
+  "de": "ja"
+ },
+ {
+  "file": "course-ja-ich-bin-neu",
+  "who": "course",
+  "de": "Ja, ich bin neu"
+ },
+ {
+  "file": "course-ja-ich-bin-neu-und-du-q",
+  "who": "course",
+  "de": "Ja, ich bin neu. Und du?"
+ },
+ {
+  "file": "course-komm-rein-paul-x",
+  "who": "course",
+  "de": "Komm rein, Paul!"
+ },
+ {
+  "file": "course-komm-rein-renate-x",
+  "who": "course",
+  "de": "Komm rein, Renate!"
+ },
+ {
+  "file": "course-komm-rein-x",
+  "who": "course",
+  "de": "Komm rein!"
+ },
+ {
+  "file": "course-nein",
+  "who": "course",
+  "de": "nein"
+ },
+ {
+  "file": "course-nein-ich-bin-ein-hund",
+  "who": "course",
+  "de": "Nein, ich bin ein Hund"
+ },
+ {
+  "file": "course-nein-ich-bin-neu-und-du-q",
+  "who": "course",
+  "de": "Nein, ich bin neu. Und du?"
+ },
+ {
+  "file": "course-neu",
+  "who": "course",
+  "de": "neu"
+ },
+ {
+  "file": "course-und-du-q",
+  "who": "course",
+  "de": "Und du?"
+ },
+ {
+  "file": "course-wie-bitte-q",
+  "who": "course",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "course-wie-bitte-q-komm-rein-x",
+  "who": "course",
+  "de": "Wie bitte? Komm rein!"
+ },
+ {
+  "file": "kemal-bist-du-ein-hund-q",
+  "who": "kemal",
+  "de": "Bist du ein Hund?"
+ },
+ {
+  "file": "kemal-bist-du-neu-q",
+  "who": "kemal",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "kemal-guten-tag-ich-bin",
+  "who": "kemal",
+  "de": "Guten Tag. Ich bin"
+ },
+ {
+  "file": "kemal-paul",
+  "who": "kemal",
+  "de": "Paul."
+ },
+ {
+  "file": "mila-bist-du-neu-q",
+  "who": "mila",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "mila-du-bist",
+  "who": "mila",
+  "de": "Du bist"
+ },
+ {
+  "file": "mila-du-bist-mila",
+  "who": "mila",
+  "de": "Du bist Mila."
+ },
+ {
+  "file": "mila-du-bist-neu",
+  "who": "mila",
+  "de": "Du bist neu."
+ },
+ {
+  "file": "mila-hallo-x-bist-du-neu-q",
+  "who": "mila",
+  "de": "Hallo! Bist du neu?"
+ },
+ {
+  "file": "mila-ich-bin",
+  "who": "mila",
+  "de": "Ich bin"
+ },
+ {
+  "file": "mila-ich-bin-ein-hund-und-du-q",
+  "who": "mila",
+  "de": "Ich bin ein Hund. Und du?"
+ },
+ {
+  "file": "mila-ich-bin-kemal",
+  "who": "mila",
+  "de": "Ich bin Kemal."
+ },
+ {
+  "file": "mila-ich-bin-mila",
+  "who": "mila",
+  "de": "Ich bin Mila."
+ },
+ {
+  "file": "mila-ich-bin-neu",
+  "who": "mila",
+  "de": "Ich bin neu."
+ },
+ {
+  "file": "mila-ich-bin-paul",
+  "who": "mila",
+  "de": "Ich bin Paul."
+ },
+ {
+  "file": "mila-ich-bin-renate",
+  "who": "mila",
+  "de": "Ich bin Renate."
+ },
+ {
+  "file": "mila-komm-rein-x",
+  "who": "mila",
+  "de": "Komm rein!"
+ },
+ {
+  "file": "mila-und-du-q-bist-du-mila-q",
+  "who": "mila",
+  "de": "Und du? Bist du Mila?"
+ },
+ {
+  "file": "mila-wie-bitte-q",
+  "who": "mila",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "paul-bist-du-neu-q",
+  "who": "paul",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "paul-guten-tag-ich-bin-paul",
+  "who": "paul",
+  "de": "Guten Tag. Ich bin Paul."
+ },
+ {
+  "file": "paul-ich-bin-paul",
+  "who": "paul",
+  "de": "Ich bin Paul."
+ },
+ {
+  "file": "paul-ich-bin-paul-x",
+  "who": "paul",
+  "de": "Ich bin Paul!"
+ },
+ {
+  "file": "renate-ah-danke",
+  "who": "renate",
+  "de": "Ah. Danke."
+ },
+ {
+  "file": "renate-danke-x",
+  "who": "renate",
+  "de": "Danke!"
+ },
+ {
+  "file": "renate-ein-hund-q",
+  "who": "renate",
+  "de": "Ein Hund?"
+ },
+ {
+  "file": "renate-ein-hund-q-nein-danke-x",
+  "who": "renate",
+  "de": "Ein Hund? Nein, danke!"
+ },
+ {
+  "file": "renate-guten-tag",
+  "who": "renate",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "renate-hallo-paul-komm-rein-x",
+  "who": "renate",
+  "de": "Hallo, Paul. Komm rein!"
+ },
+ {
+  "file": "renate-komm-rein-x",
+  "who": "renate",
+  "de": "Komm rein!"
+ },
+ {
+  "file": "renate-naechster-halt-kueche-bitte-alle-aussteigen-x",
+  "who": "renate",
+  "de": "Nächster Halt: Küche. Bitte alle aussteigen!"
+ },
+ {
+  "file": "renate-nein-danke",
+  "who": "renate",
+  "de": "Nein, danke."
+ },
+ {
+  "file": "renate-nein-danke-x",
+  "who": "renate",
+  "de": "Nein, danke!"
+ },
+ {
+  "file": "renate-nein-x",
+  "who": "renate",
+  "de": "Nein!"
+ },
+ {
+  "file": "renate-wie-bitte-q",
+  "who": "renate",
+  "de": "Wie bitte?"
+ }
+]

@@ -1,0 +1,45 @@
+name: German sound
+# Records what german/sound/lines.json asks for and the app doesn't have yet. Runs on other branches than main, and publishes nothing:
+#   gh run download <id> -D somewhere
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['german/sound/**', '.github/workflows/german-sound.yml']
+permissions:
+  contents: read
+concurrency: { group: 'german-sound-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: |
+          curl -sSL -o lt.zip https://languagetool.org/download/LanguageTool-stable.zip
+          unzip -q lt.zip
+          (cd LanguageTool-*/ && exec java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081) > lt.log 2>&1 &
+          for i in $(seq 60); do curl -s localhost:8081/v2/languages > /dev/null && break; sleep 1; done
+          mkdir -p out && python3 german/sound/language.py | tee out/language.txt
+      - uses: actions/upload-artifact@v7
+        with: { name: 'sound-language', path: out, retention-days: 14 }
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: { who: [renate, mila, paul, kemal, course] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng > /dev/null
+      - run: |
+          pip install -q faster-whisper
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts
+      - run: mkdir -p out && python german/sound/say.py ${{ matrix.who }} out 2>&1 | tee out/${{ matrix.who }}.txt; exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'sound-${{ matrix.who }}', path: out, retention-days: 14 }
