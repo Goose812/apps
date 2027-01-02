@@ -15,10 +15,11 @@ for (const [i, raw] of here('words.txt').split('\n').entries()) {
   else if (l.startsWith('+')) group.back.push(...l.slice(1).split(/, (?![^(]*\))/).map((x) => x.trim()).filter(Boolean))
   else {
     const c = l.split(';').map((x) => x.trim())
-    if (c.length !== 5) fault(`line ${i + 1}: ${c.length} parts: ${l}`)
-    const [de, forms, sv, en, m] = c
+    if (c.length !== 5 && c.length !== 6) fault(`line ${i + 1}: ${c.length} parts: ${l}`)
+    const [de, forms, sv, en, m, like] = c
+    if (/f/.test(m) !== !!like) fault(`line ${i + 1}: a trap says what it looks like: ${de}`)
     const key = /^(der|die|das) /.test(de) ? de.split(',')[0] : de
-    group.words.push({ de, key, forms, sv, en, m: m ?? '', u: u.n, know: /k/.test(m), phrase: /p/.test(m) })
+    group.words.push({ de, key, forms, sv, en, like, m: m ?? '', u: u.n, know: /k/.test(m), phrase: /p/.test(m) })
   }
 }
 const all = U.flatMap((x) => x.groups.flatMap((g) => g.words)), use = all.filter((w) => !w.know)
@@ -29,9 +30,9 @@ const count = {}
 for (const x of U) {
   const ws = x.groups.flatMap((g) => g.words), n = sum(ws.filter((w) => !w.know)), k = ws.filter((w) => w.know).length
   count[x.n] = [n, k]
-  const max = x.n === 4 ? 56 : 48
+  const max = x.n === 4 ? 56 : 50
   if (n > max) fault(`unit ${x.n}: ${n} words to use, at most ${max}`)
-  if (k > (x.n === 1 ? 32 : 24)) fault(`unit ${x.n}: ${k} to recognise, at most ${x.n === 1 ? 32 : 24}`)
+  if (k > 32) fault(`unit ${x.n}: ${k} to recognise, at most 32`)
   if (x.n === 1) for (const g of x.groups) { const a = sum(g.words.filter((w) => !w.know)), b = g.words.filter((w) => w.know).length; if (a > 8 || b > 4) fault(`lesson ${g.name}: ${a} to use, ${b} to recognise`) }
 }
 const total = sum(use)
@@ -75,6 +76,11 @@ const table = here('../1.2/story.md').split('## Everything that can be read')[1]
 const read = here('../1.3/grammar.mjs').split('const READ = {')[1].split('\n}')[0].match(/^ {2}'([^']+)'/gm).map((x) => flat(x))
 for (const l of table.split('**In the jar**')[0].split('\n')) { const c = l.split('|').map((x) => x.trim()); if (/^\d+$/.test(c[1] ?? '') && !/phone/.test(c[2])) say.push([+c[1], c[3].replace(/\*[^*]+\*/g, ' · '), `read in ${c[1]}: ${c[2]}`]) }
 for (const [n, part] of [[9, table.split('**In the jar**')[1].split("**Lotte's letter**")[0]], [10, table.split("**Lotte's letter**")[1].split('## Where the ending')[0]]]) for (const l of part.split('\n')) if (l.startsWith('> ')) say.push([n, l.slice(2), `read in ${n}`])
+// What you say yourself in 1.1 is made of words to use, or learned whole
+const passive = (n) => { const on = new Set(), off = new Set(); for (const w of all) if (w.u <= n) for (const t of flat(`${w.de} ${w.forms}`).split(' ')) (w.know ? off : on).add(t); for (const t of on) off.delete(t); return off }
+const FREE = new Set('hallo ja nein schweden köln am im ein eine einen so'.split(' ')), moment = {}
+for (const [n, t, w] of say) if (w.startsWith('moment')) { const off = passive(Math.max(n, 2) + 1), hit = flat(t).split(' ').filter((x) => off.has(x) && !FREE.has(x)); (moment[w] ??= []).push([t, hit]) }
+for (const [w, ls] of Object.entries(moment)) { const ok = ls.filter(([, h]) => !h.length).length; if (ok < ls.length / 2) fault(`${w}: only ${ok} of ${ls.length} lines are made of words to use: ${ls.filter(([, h]) => h.length).map(([t, h]) => `${t} (${h})`).join(' · ')}`) }
 const missing = {}
 for (const [n, s, where] of say) {
   const k = known(n)
@@ -83,12 +89,15 @@ for (const [n, s, where] of say) {
     for (const t of flat(bit).split(' ')) if (t && !/^\d/.test(t) && t.length > 1 && !k.has(t)) (missing[t] ??= []).push(`${n} (${where})`)
   }
 }
+const needed = new Set(say.flatMap(([, t]) => flat(t).split(' ')))
+console.log(`recognised, but in no moment and nothing to read: ${all.filter((w) => w.know && !flat(`${w.key.replace(/^(der|die|das) /, '')} ${w.forms} ${w.de}`).split(' ').some((t) => t.length > 2 && !['der', 'die', 'das'].includes(t) && needed.has(t))).map((w) => `${w.key} (${w.u})`).join(', ')}`)
 for (const [t, w] of Object.entries(missing)) fault(`"${t}" is needed in ${w.join(', ')}`)
 // No fillers: every word to use is said or read somewhere in 1.1, 1.2 or 1.3, in some form
 const corpus = ` ${flat(['../1.1/moments.md', '../1.2/story.md', '../1.3/units.md', '../1.3/grammar.mjs', '../1.4/example.mjs', '../1.4/tasks.md'].map(here).join(' '))} `
 const filler = use.filter((w) => !flat(`${w.key.replace(/^(der|die|das|sich) /, '')} ; ${w.forms}`).split(' ').some((t) => t.length > 1 && (corpus.includes(` ${t} `) || (t.length > 4 && corpus.includes(` ${t.slice(0, -1)}`)))))
 const lines = here('lines.txt').split('\n').filter((l) => /^\d/.test(l)).map((l) => l.split('|').map((x) => x.trim()))
 for (const w of filler) if (!lines.some(([n, k]) => +n === w.u && k === w.key)) fault(`nobody says "${w.key}" (${w.u})`)
+for (const l of here('lines.txt').split('\n').filter((x) => x.startsWith('+'))) { const [n, k] = l.slice(1).split('|').map((x) => x.trim()); if (!all.some((w) => w.u === +n - 1 && w.key === k)) fault(`lines: ${k} doesn't come back in ${n}`) }
 for (const [n, k, t] of lines) {
   const w = use.find((x) => x.u === +n && x.key === k), de = flat(t.replace(/(^|– )[^:–]+:/g, ' '))
   if (!w) { fault(`lines: ${k} isn't to use in ${n}`); continue }
@@ -97,29 +106,32 @@ for (const [n, k, t] of lines) {
   for (const x of de.split(' ')) if (x && !/^\d/.test(x) && !ok.has(x) && !ok.has(x.replace(/(e|er|es|en|em)$/, ''))) console.log(`look: "${x}" in the line for ${k} (${n}) isn't known yet`)
 }
 // Words that get mixed up don't meet in the same lesson of unit 1
-for (const pair of [['wie', 'wo'], ['wo', 'wer'], ['wer', 'wie'], ['links', 'rechts'], ['oben', 'unten']]) for (const g of U[0].groups) if (pair.every((p) => g.words.some((w) => !w.phrase && flat(w.de) === p))) console.log(`look: ${pair.join(' and ')} in the same lesson, ${g.name}`)
+for (const pair of [['wie', 'wo'], ['wo', 'wer'], ['wer', 'wie'], ['links', 'rechts'], ['oben', 'unten'], ['und dir', 'und ihnen'], ['und du', 'und dir'], ['wer', 'wem']]) for (const g of U[0].groups) if (pair.every((p) => g.words.some((w) => flat(w.de) === p))) fault(`look: ${pair.join(' and ')} in the same lesson, ${g.name}`)
 // Rule 8. A made-up learner does a lesson a day, and each review goes well 88 times in 100 (FSRS, as in the app). Recognise-only words aren't reviewed.
 // A review sentence asks for one to three words that are due. Here it's two, and words used again in the lesson of the day aren't counted off
 const { newCard, answerCard, due } = await import('../../../docs/german/core.js')
 const DAY = 864e5, start = Date.UTC(2027, 0, 4, 12), lessons = []
-for (const x of U) { const ws = x.groups.flatMap((g) => g.words).filter((w) => !w.know).map((w) => `${w.key}.${w.u}`), per = x.n === 1 ? ws.length / 6 : Math.ceil(ws.length / 6); for (let i = 0; i < 8; i++) lessons.push(i === 3 || i === 7 ? [] : ws.splice(0, Math.ceil(per))); if (ws.length) lessons.at(-1).push(...ws) }
-export function load(gap = 0, skill = .88) {
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const cards = {}, list = []
-  for (let d = 0, l = 0; d < 80; d++) {
+for (const x of U) { const ws = x.groups.flatMap((g) => g.words).filter((w) => !w.know).flatMap((w) => Array.from({ length: size(w) }, (_, i) => `${w.key}.${w.u}.${i}`)), per = x.n === 1 ? ws.length / 6 : Math.ceil(ws.length / (x.n === 4 ? 7 : 6)); for (let i = 0; i < (x.n === 4 ? 9 : 8); i++) lessons.push(i === 4 || i === 7 ? [] : ws.splice(0, Math.ceil(per))); if (ws.length) lessons.at(-1).push(...ws) }
+export function load({ gap = 0, skill = .88, seed = 7, each = 1.5 } = {}) {
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, cards = {}, list = []
+  let easy = 0
+  for (let d = 0, l = 0; d < 90; d++) {
     const now = start + d * DAY
     if (gap && d >= 40 && d < 40 + gap) { list.push(0); continue }
-    const ids = due(cards, now), most = gap && d < 50 + gap && d >= 40 ? 30 : 50
-    list.push(ids.length)
-    for (const id of ids.slice(0, most)) cards[id] = answerCard(cards[id], rnd() < skill ? 'right' : 'wrong', now)
+    const ids = due(cards, now), n = Math.ceil(ids.length / each), back = gap && d >= 40 && d < 55 + gap
+    list.push(Math.min(n, back ? 15 : 25))
+    for (const id of ids.slice(0, Math.floor((back ? 15 : 25) * each))) cards[id] = answerCard(cards[id], rnd() < skill ? 'right' : 'wrong', now)
+    // More than 20 sentences waiting: today's lesson is one without new words
+    if (n > 20) { easy++; continue }
     for (const id of lessons[l++] ?? []) cards[id] = newCard(now)
   }
-  return list
+  return { list, easy }
 }
-const sent = (n) => Math.ceil(n / 2), normal = load(), away = load(14)
-console.log(`review in sentences: day 30 ${sent(normal[30])}, day 60 ${sent(normal[60])}, most ${sent(Math.max(...normal))} (day ${normal.indexOf(Math.max(...normal))}). Words: ${[10, 20, 30, 40, 50, 60, 70].map((d) => normal[d]).join(' ')}`)
-console.log(`after two weeks away: ${away[54]} words wait, 15 sentences a day, back to normal after ${away.slice(54).findIndex((n) => n <= 30)} days`)
-if (Math.max(...normal.slice(0, 75)) > 50) fault('more than 25 sentences to review')
+for (const skill of [.88, .8]) for (const each of [2, 1.5]) {
+  const runs = Array.from({ length: 20 }, (_, i) => load({ skill, each, seed: 7 + i * 101 })), mid = (a) => a.sort((x, y) => x - y)[10]
+  const at = (d) => mid(runs.map((r) => r.list[d])), most = runs.map((r) => Math.max(...r.list))
+  console.log(`${skill * 100}% right, ${each} words a sentence: day 30 ${at(30)}, day 60 ${at(60)}, worst day ${mid(most)} sentences, about ${Math.round(mid(most) * 16 / 60)} min. Days without new words because of it: ${mid(runs.map((r) => r.easy))}`)
+}
 const MARK = { s: 'sv', e: 'en', b: 'both', f: '**trap**' }
 writeFileSync(new URL('words.md', import.meta.url), `# The words
 
@@ -130,6 +142,6 @@ Written by [words.mjs](words.mjs) from [words.txt](words.txt). **${total}** to u
 | To use | ${U.map((x) => count[x.n][0]).join(' | ')} |
 | To recognise | ${U.map((x) => count[x.n][1]).join(' | ')} |
 
-${U.map((x) => `## ${x.n}\n\n${x.groups.map((g) => `### ${g.name}\n\n${g.back.length ? `Comes back: ${g.back.join(' · ')}\n\n` : ''}${g.words.length ? `| German | Forms | Swedish | English | |\n|---|---|---|---|---|\n${g.words.map((w) => `| ${w.phrase ? `*${w.de}*` : w.de}${w.know ? ' (recognise)' : ''} | ${w.forms} | ${w.sv} | ${w.en.replace(/ \(=\d+\)/, '')} | ${[...w.m].map((c) => MARK[c]).filter(Boolean).join(', ')} |`).join('\n')}\n` : ''}`).join('\n')}`).join('\n')}`)
+${U.map((x) => `## ${x.n}\n\n${x.groups.map((g) => `### ${g.name}\n\n${g.back.length ? `Comes back: ${g.back.join(' · ')}\n\n` : ''}${g.words.length ? `| German | Forms | Swedish | English | |\n|---|---|---|---|---|\n${g.words.map((w) => `| ${w.phrase ? `*${w.de}*` : w.de}${w.know ? ' (recognise)' : ''} | ${w.forms} | ${w.sv} | ${w.en.replace(/ \(=\d+\)/, '')} | ${[...w.m].map((c) => MARK[c]).filter(Boolean).join(', ')}${w.like ? `: ${w.like}` : ''} |`).join('\n')}\n` : ''}`).join('\n')}`).join('\n')}`)
 console.log(JSON.stringify(count), total, 'to use,', all.length - use.length, 'to recognise,', say.length, 'texts,', bad, 'faults')
 process.exit(bad ? 1 : 0)

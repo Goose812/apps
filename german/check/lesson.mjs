@@ -1,5 +1,5 @@
 // Counts what can be counted in a lesson. node german/check/lesson.mjs <lesson file> [the next lessons, in order]
-// A lesson: { id, title, tonight, when: a moment to say it, before, now, open, new: [], know: [], old: [], names: [], rule: {id, text, more, forms: [], strict: []: words and endings where one wrong letter is a mistake}, parts: [[step, ...], ...], draft }
+// A lesson: { id, title, tonight, when: a moment to say it, before, now, open, new: [], know: [], old: [], names: [], rule: {id, text, more, forms: [], tried: [] five known words and the one that fits worst, strict: []: words and endings where one wrong letter is a mistake}, parts: [[step, ...], ...], draft }
 // A step: { k: kind, ... }
 //   who: 'Renate > you'. form: 'du' (default), 'Sie' or 'neutral'. de: German heard or read. tr: untaught words in it, with what they mean.
 //   sit: what happens, at most 15 words. do: what to do, at most 8 words, starting with one of DO.
@@ -106,6 +106,7 @@ export function count(L) {
       if (L.rule.forms.some((f) => has([s.sit, s.do].join(' '), f))) no(9, `${at(s)}: gives the form away`)
     }
     if (!L.rule.strict?.length) no(13, 'the rule doesn\'t say where one wrong letter is a mistake')
+    if (!(L.rule.tried?.length >= 5)) no(13, 'the rule hasn\'t been tried on five words')
     fact.rule = `${r.length} tasks, ${kinds.size} kinds`
     if (r.length < 6) no(7, `${r.length} tasks need the rule`)
     if (kinds.size < 3) no(7, `${kinds.size} kinds of task need the rule`)

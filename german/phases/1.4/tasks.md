@@ -83,7 +83,7 @@ Written with words from units 1 to 3. *Blank* is the chance when the German is u
 7. Kemal, a beer mat on his glass: *Ich bin satt. · Ich möchte noch ein Bier. · Das Glas ist leer.* → *Du möchtest kein Bier mehr*, also *kein Bier*, *nicht noch ein Bier*
 8. The man in the shoe shop, pink boots in his hand: *Die Schuhe sind groß. · Die Schuhe sind schwarz. · Die Schuhe sind neu.* → *Die Schuhe sind nicht schwarz*, also *rosa*, *pink*
 9. Herr Pütz in June, with a pumpkin the size of an egg: *Ich habe einen Kürbis. · Er ist orange. · Er ist groß.* → *Er ist klein*, also *nicht groß*
-10. Mila, your key in her hand: *Das ist ein Schlüssel. · Das ist mein Schlüssel. · Das ist Nummer siebzehn.* → *Das ist nicht dein Schlüssel.* If you write *Das ist mein Schlüssel*: "Correct when you say it, and it's also what Mila said. Start with *Das ist nicht* …"
+10. Mila, your key in her hand: *Das ist ein Schlüssel. · Das ist mein Schlüssel. · Das ist Nummer siebzehn.* → *Das ist nicht dein Schlüssel.* If you write *Das ist mein Schlüssel*: "Right when you say it, and it's also what Mila said. Start with *Das ist nicht* …"
 
 ## Examples of the ones you write
 

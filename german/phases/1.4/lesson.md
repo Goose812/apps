@@ -10,7 +10,7 @@ One goal, something you could say tonight. About 13 minutes, in three parts of 4
 | 5–6 | 2 | **Something happens.** A new person, or something goes wrong. 2 to 4 more new words |
 | 6–9 | 2 | **You see the rule before it's told.** Two lines you've heard, side by side, with the one thing that differs left out. You fill it in. Then the rule, and right away tasks where you have to choose |
 | 9–12 | 3 | **Old and new mixed.** Somebody wants to know something about you. At least once there are two right answers that lead to different things, and yours can still be seen on the last picture |
-| 12–13 | 3 | **The people from the start again, sound only,** and this time it goes differently. The last picture is the first one with something changed by you, and one thing left open. Under it stands the sentence for tonight, with its sound and when to use it: *Komm rein!* When somebody rings |
+| 12–13 | 3 | **The people from the start again, sound only,** and this time it goes differently. The last picture is the first one with something changed by you, and one thing left open. Under it stands the sentence for tonight, with its sound and when to use it: *Komm rein!* When a friend is at the door |
 
 The people who talk have names, and they want something. Nobody comes in only to give you a task.
 
@@ -48,7 +48,7 @@ The app goes through this list from the top and takes the first line that fits. 
 | | What you see | Buttons | Counts as |
 |---|---|---|---|
 | **Right** | Somebody in the picture reacts. The sentence with its sound. No praise beyond *Right* | Next | right |
-| **Right German that misses the task** | *Correct. This time the long way.* | Try again, at most twice. Then the sentence is shown | no miss |
+| **Right German that misses the task** | *Right. This time a whole sentence.* | Try again, at most twice. Then the sentence is shown | no miss |
 | **A known mistake, first time** | Where it is and why, without the answer: *You're talking about yourself, so* ich *is right. Look at the word after it.* | Try again · Show me | nothing yet. Right at the second try counts as right, and if it was about the lesson's rule it also goes to review |
 | **One letter wrong where it matters, first time,** and not on the list | *Look at the end of* wohns. Or, if it isn't at the end: *One letter in* ben *is wrong.* | Try again · Show me | the same |
 | **Wrong tiles or order, first time** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
@@ -58,7 +58,7 @@ The app goes through this list from the top and takes the first line that fits. 
 | **An umlaut missing,** if that makes no other word (*schon* and *mochte* are other words) | The same, twice for each word. The third time it's a mistake | Next | right |
 | **Fill in and Write what you hear: anything else, first time** | What's right stays. The first word that isn't is marked. *Listen again from here* plays slowly from the word before it. In *Fill in* only if the gap isn't about the rule | Try again · Show me | nothing yet |
 | **Say it first** | The sound. Was yours the same? *Show me* gives the sentence with sound and text, and you say it after | I had it · Not quite. After *Show me*: Next | nothing · for review |
-| **Kinds 7, 9 and 10: written, not known to the app, and not a mistake it has already pointed at** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
+| **Kinds 7, 9 and 10: written, not known to the app, and not a mistake it has already pointed at** | *I can't judge this one. This is right:* and the sentence | I had it · Not quite | right · for review |
 | **Wrong again, or *Show me*** | The full sentence with sound, and what was wrong in yours. Then it's hidden, and you write it once, or build it once if it had tiles. If that isn't the same, both stand under each other with the difference marked. *Next* works either way, also with nothing written. Not counted | Next | a miss: it comes back once at the end of the part with another sentence, and in tomorrow's review |
 
 **Never "nearly right":** what the task or the lesson's rule is about, and endings. *Du wohns, du sprechst, du fahrst* and *Haben sie* to a stranger are mistakes, even if only one letter is off. Each lesson file lists them under `strict`, and the script refuses a rule without it. A question mark counts only where it changes what is said: *Du bist neu?*
@@ -75,7 +75,7 @@ The app goes through this list from the top and takes the first line that fits. 
 
 The app asks, and you answer with the truth: your name, where you live, whether you're tired.
 
-- **Names and words it doesn't know** go through, with a line under: "I don't know *Skellefteå*. I'll believe you."
+- **Names and words it doesn't know** go through, with a line under: "*Kiruna* isn't on my list, so I can't check it. The rest is right."
 - **Words it knows** have to fit. Each question has a list. *Ich bin gut, ich bin kalt, ich habe dreißig Jahre* and *ich wohne in USA* are common mistakes, and each has its answer: *Mir geht's gut*, *Mir ist kalt*, *Ich bin dreißig*, *in den USA*. *Ich bin dreißig Jahre* and *Ich bin dreißig Jahre alt* are right.
 - **What they say back** depends on the answer. *Ich bin müde* gets *Setz dich!*, and *Ich bin nicht müde* gets *Gut. Dann trag das.* When the app can't tell, each of them has lines of their own that always fit. Renate: *So, so.* Mila: *Echt?* Kemal: *Ah ja? Aha.* (*Schön* only for words the app knows are good news.) Herr Pütz: *Aha. Interessant.*
 - **Your name** is written, since no voice here can say it: on the doorbell, in Mila's book, on the club's list.
