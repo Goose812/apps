@@ -7,7 +7,7 @@ Status, 2027-01-02: a plan only. Nothing is built, and nothing gets built before
 | | |
 |---|---|
 | Name | **German** (plain, like the other apps). Site in `docs/german/`, tools and this plan in `german/` |
-| Look | Brauhaus in the dark, beer garden in the light. See [the look](#the-look) and [the samples](look.png) |
+| Look | Woodcut prints with hops and folk flowers: on paper in light mode, on dark wood in dark mode. See [the look](#the-look) and [the samples](look.png) |
 | Words | Plain, with dry humour. Rules in [WRITING.md](WRITING.md) |
 | Kind | Web app, installed from the browser, works offline, no login. Built like Plants |
 | Language | English menus and explanations at first. Swedish is in every lesson as teaching material. A Swedish version of the explanations comes once the teaching style has settled (see 8) |
@@ -502,15 +502,14 @@ tests/german.test.js   runs in npm test, without internet, against checked.json
 
 The owner asked for wood, nature, brewery and something bohemian. This app is an exception to the shared look in `CLAUDE.md`. [Samples](look.png), made from [look.html](look.html).
 
-- **Dark mode is the Brauhaus**: oak walls, lamp light, beer mats, enamel signs, a chalkboard for words.
-- **Light mode is the beer garden**: paper, hops, barley, folk flowers, pictures that look cut in wood.
-- **Same layout in both**, so nobody has to learn the app twice.
-- **Things mean something.** A finished lesson is a full glass on the tray, or a ripe hop. Review is a beer mat with pencil strokes, which is how waiters in Köln keep count. The verb is a barrel and the other words are crates. In subordinate clauses the barrel goes last.
+- **One design.** Flat drawings that look cut in wood, with rough edges. Hops, barley, folk flowers, the Dom. No gradients, shadows or shine.
+- **Light mode** is printed on paper. **Dark mode** is the same print on a dark wooden board, with the grain drawn as flat lines and the sun swapped for a moon. Only the colours and the background differ, and both are made from the same drawings.
+- **Things mean something.** A finished lesson is a ripe hop. The times to pick are bottle caps. The verb is a barrel and the other words are boards. In subordinate clauses the barrel goes last.
 - **Genders** have a shape as well as a colour: *der* circle, *die* triangle, *das* square.
 - **The helper** is a Heinzelmännchen, from Köln's legend of the little men who did people's work at night. He comments on answers. He never asks where you've been.
-- **Movement** is small: a glass fills, a barrel rolls into place. None for people who have turned motion off on their phone.
+- **Movement** is small: a hop ripens, a barrel rolls into place. None for people who have turned motion off on their phone.
 - **Fonts**: Grenze Gotisch for titles and buttons, Vollkorn for everything you read. Both are free (OFL) and get saved in the app. Grenze Gotisch is never used for German you have to spell, because its letters are hard to tell apart.
-- **How it's made**: the drawings are SVG and ours. The wood and paper are saved once as small pictures, so the phone doesn't have to work them out each time.
+- **How it's made**: the drawings are SVG and ours. The paper and wood are saved once as small pictures, so the phone doesn't have to work them out each time.
 - Buttons, fields and sizes still start from `docs/shared/`. Nothing in there changes.
 - Accent colour for the store page: amber `#F2B02E`.
 
