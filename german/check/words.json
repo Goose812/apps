@@ -1,0 +1,1382 @@
+{
+ "when": "2027-01-02",
+ "words": {
+  "hallo": {
+   "de": "hallo",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "tschuess": {
+   "de": "tschüss",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "danke": {
+   "de": "danke",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "bitte": {
+   "de": "bitte",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "das": {
+   "de": "das",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "ist": {
+   "de": "ist",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": false
+   }
+  },
+  "und": {
+   "de": "und",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "gut": {
+   "de": "gut",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "drei": {
+   "de": "drei",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "zehn": {
+   "de": "zehn",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "apfel": {
+   "de": "der Apfel",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Äpfel"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Äpfel"
+    ]
+   }
+  },
+  "pfeffer": {
+   "de": "der Pfeffer",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Pfeffer"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Pfeffer"
+    ]
+   }
+  },
+  "wasser": {
+   "de": "das Wasser",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Wasser",
+     "Wässer"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Wasser"
+    ]
+   }
+  },
+  "milch": {
+   "de": "die Milch",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Milche",
+     "Milchen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Milche"
+    ]
+   }
+  },
+  "buch": {
+   "de": "das Buch",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Bücher"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Bücher"
+    ]
+   }
+  },
+  "haus": {
+   "de": "das Haus",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Häuser"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Häuser"
+    ]
+   }
+  },
+  "ich": {
+   "de": "ich",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "du": {
+   "de": "du",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "trinken": {
+   "de": "trinken",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "trinke",
+     "trinkst",
+     "trinkt"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "trink",
+     "trinke",
+     "trinkst"
+    ]
+   }
+  },
+  "essen": {
+   "de": "essen",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "esse",
+     "isst"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "esse"
+    ]
+   }
+  },
+  "heute": {
+   "de": "heute",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "morgen": {
+   "de": "morgen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "jetzt": {
+   "de": "jetzt",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "was": {
+   "de": "was",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "kaffee": {
+   "de": "der Kaffee",
+   "wiktionary": {
+    "article": [
+     "der",
+     "das"
+    ],
+    "plural": [
+     "Kaffees"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Kaffees"
+    ]
+   }
+  },
+  "tee": {
+   "de": "der Tee",
+   "wiktionary": {
+    "article": [
+     "der",
+     "das"
+    ],
+    "plural": [
+     "Tees"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Tees"
+    ]
+   }
+  },
+  "brot": {
+   "de": "das Brot",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Brote"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Brote"
+    ]
+   }
+  },
+  "bier": {
+   "de": "das Bier",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Biere"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Biere"
+    ]
+   }
+  },
+  "sein": {
+   "de": "sein",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "bin",
+     "bist",
+     "ist"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "ist",
+     "bin",
+     "bist"
+    ]
+   }
+  },
+  "heissen": {
+   "de": "heißen",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "heiße",
+     "heißt"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "heiße",
+     "heiß",
+     "heißt"
+    ]
+   }
+  },
+  "kommen": {
+   "de": "kommen",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "komme",
+     "kommst",
+     "kommt"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "komm",
+     "komme",
+     "kommst"
+    ]
+   }
+  },
+  "wohnen": {
+   "de": "wohnen",
+   "wiktionary": {
+    "found": true,
+    "forms": [
+     "wohne",
+     "wohnst",
+     "wohnt"
+    ]
+   },
+   "wikidata": {
+    "found": true,
+    "forms": [
+     "wohnst",
+     "wohne",
+     "wohn"
+    ]
+   }
+  },
+  "er": {
+   "de": "er",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "sie": {
+   "de": "sie",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "wie": {
+   "de": "wie",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "wo": {
+   "de": "wo",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "woher": {
+   "de": "woher",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "aus": {
+   "de": "aus",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "in": {
+   "de": "in",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "schweden": {
+   "de": "Schweden",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "deutschland": {
+   "de": "Deutschland",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "nicht": {
+   "de": "nicht",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "auch": {
+   "de": "auch",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "ja": {
+   "de": "ja",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "nein": {
+   "de": "nein",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "hier": {
+   "de": "hier",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "muede": {
+   "de": "müde",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "mann": {
+   "de": "der Mann",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Männer",
+     "Mannen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Männer"
+    ]
+   }
+  },
+  "frau": {
+   "de": "die Frau",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Frauen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Frauen"
+    ]
+   }
+  },
+  "kind": {
+   "de": "das Kind",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Kinder"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Kinder"
+    ]
+   }
+  },
+  "hund": {
+   "de": "der Hund",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Hunde"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Hunde"
+    ]
+   }
+  },
+  "katze": {
+   "de": "die Katze",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Katzen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Katzen"
+    ]
+   }
+  },
+  "auto": {
+   "de": "das Auto",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Autos"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Autos"
+    ]
+   }
+  },
+  "sonne": {
+   "de": "die Sonne",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Sonnen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Sonnen"
+    ]
+   }
+  },
+  "brief": {
+   "de": "der Brief",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Briefe"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Briefe"
+    ]
+   }
+  },
+  "tisch": {
+   "de": "der Tisch",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Tische"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Tische"
+    ]
+   }
+  },
+  "bett": {
+   "de": "das Bett",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Betten"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Betten"
+    ]
+   }
+  },
+  "ein": {
+   "de": "ein",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "gross": {
+   "de": "groß",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "klein": {
+   "de": "klein",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "alt": {
+   "de": "alt",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-schiff": {
+   "de": "das Schiff",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Schiffe"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Schiffe"
+    ]
+   }
+  },
+  "c-pfund": {
+   "de": "das Pfund",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Pfunde"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Pfunde"
+    ]
+   }
+  },
+  "c-affe": {
+   "de": "der Affe",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Affen",
+     "—"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Affen"
+    ]
+   }
+  },
+  "c-pfanne": {
+   "de": "die Pfanne",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pfannen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pfannen"
+    ]
+   }
+  },
+  "c-pflanze": {
+   "de": "die Pflanze",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pflanzen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pflanzen"
+    ]
+   }
+  },
+  "c-pfeife": {
+   "de": "die Pfeife",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pfeifen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Pfeifen"
+    ]
+   }
+  },
+  "c-tief": {
+   "de": "tief",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-helfen": {
+   "de": "helfen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-offen": {
+   "de": "offen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-zunge": {
+   "de": "die Zunge",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Zungen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Zungen"
+    ]
+   }
+  },
+  "c-zahn": {
+   "de": "der Zahn",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Zähne"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Zähne"
+    ]
+   }
+  },
+  "c-zwei": {
+   "de": "zwei",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-fuss": {
+   "de": "der Fuß",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Füße"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Füße",
+     "Füsse"
+    ]
+   }
+  },
+  "c-salz": {
+   "de": "das Salz",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Salze"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Salze"
+    ]
+   }
+  },
+  "c-herz": {
+   "de": "das Herz",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Herzen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Herzen"
+    ]
+   }
+  },
+  "c-besser": {
+   "de": "besser",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-nuss": {
+   "de": "die Nuss",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Nüsse"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Nüsse"
+    ]
+   }
+  },
+  "c-heiss": {
+   "de": "heiß",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-weiss": {
+   "de": "weiß",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-machen": {
+   "de": "machen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-woche": {
+   "de": "die Woche",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Wochen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Wochen"
+    ]
+   }
+  },
+  "c-kochen": {
+   "de": "kochen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-suchen": {
+   "de": "suchen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-tag": {
+   "de": "der Tag",
+   "wiktionary": {
+    "article": [
+     "der",
+     "das"
+    ],
+    "plural": [
+     "Tage",
+     "Tags"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der",
+     "das"
+    ],
+    "plural": [
+     "Tage",
+     "Tags"
+    ]
+   }
+  },
+  "c-tuer": {
+   "de": "die Tür",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Türen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Türen"
+    ]
+   }
+  },
+  "c-tochter": {
+   "de": "die Tochter",
+   "wiktionary": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Töchter"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "die"
+    ],
+    "plural": [
+     "Töchter"
+    ]
+   }
+  },
+  "c-garten": {
+   "de": "der Garten",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Gärten"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Gärten"
+    ]
+   }
+  },
+  "c-dick": {
+   "de": "dick",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-duenn": {
+   "de": "dünn",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-denken": {
+   "de": "denken",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-ding": {
+   "de": "das Ding",
+   "wiktionary": {
+    "article": [
+     "das",
+     "der"
+    ],
+    "plural": [
+     "Dinge",
+     "Dinger"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "Dinge"
+    ]
+   }
+  },
+  "c-bruder": {
+   "de": "der Bruder",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Brüder"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Brüder"
+    ]
+   }
+  },
+  "c-silber": {
+   "de": "das Silber",
+   "wiktionary": {
+    "article": [
+     "das"
+    ],
+    "plural": [
+     "—"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "das"
+    ],
+    "plural": []
+   }
+  },
+  "c-sieben": {
+   "de": "sieben",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-leben": {
+   "de": "leben",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  },
+  "c-schnee": {
+   "de": "der Schnee",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "—"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": []
+   }
+  },
+  "c-schwan": {
+   "de": "der Schwan",
+   "wiktionary": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Schwäne",
+     "Schwanen"
+    ]
+   },
+   "wikidata": {
+    "article": [
+     "der"
+    ],
+    "plural": [
+     "Schwäne"
+    ]
+   }
+  },
+  "c-schwimmen": {
+   "de": "schwimmen",
+   "wiktionary": {
+    "found": true
+   },
+   "wikidata": {
+    "found": true
+   }
+  }
+ }
+}

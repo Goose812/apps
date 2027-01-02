@@ -1,0 +1,149 @@
+{
+"id": "a1-01", "lang": "en", "title": "Hallo", "read": null,
+"names": ["Lina", "Jupp", "Köln", "Düsseldorf", "Schweden", "Deutschland"],
+"can": {
+  "greet": ["Say hello, goodbye, please and thank you", 1],
+  "shift": ["Guess German words from Swedish and English", 1],
+  "order": ["Say what you eat and drink, and when", 2],
+  "self": ["Say who you are, where you're from and where you live", 3],
+  "ask": ["Ask someone else the same", 3],
+  "nouns": ["Name things with der, die or das, and describe them", 4]
+},
+"lessons": [
+{
+"id": "1", "title": "You already know some German", "min": 14,
+"steps": [
+{"t":"look","lines":[["Das ist Wasser.","Det är vatten.","That is water."],["Das ist Milch.","Det är mjölk.","That is milk."],["Das ist gut.","Det är bra.","That is good."]],"ask":"Read these. Tap one if you're stuck.","say":"That was your first page of German. Put *det är*, *that is* and a bit of guessing together and you get most of it."},
+{"t":"word","id":"das"},{"t":"word","id":"ist"},{"t":"word","id":"gut"},
+{"id":"1.1","t":"pick","hear":"Das ist gut.","q":"What did you hear?","opts":[["Det är bra"],["Det är vatten","*Wasser* is water."],["Det är mjölk","*Milch* is milk."]]},
+{"t":"rule","label":"both","title":"Some sounds moved","say":["About 1,400 years ago, people in the south of what is now Germany started to say some consonants differently. Swedish and English kept the old ones.","The changes are regular. Learn four of them and you can guess words you have never seen."],"table":[["","Swedish","English","German"],["p → pf, f","ä**pp**le","a**pp**le","A**pf**el"],["t → z, ss","**t**io","**t**en","**z**ehn"],["k → ch","mjöl**k**","mil**k**","Mil**ch**"],["d → t","**d**ricka","**d**rink","**t**rinken"]],"src":[["High German consonant shift (Wikipedia)","https://en.wikipedia.org/wiki/High_German_consonant_shift"]]},
+{"t":"word","id":"apfel"},
+{"id":"1.2","t":"crack","sv":"peppar","en":"pepper","ans":["Pfeffer"],"hint":"Pf _ ff _ _","say":"Same change as in *Apfel*, twice."},
+{"t":"word","id":"pfeffer"},{"t":"word","id":"wasser"},{"t":"word","id":"milch"},{"t":"word","id":"buch"},
+{"id":"1.3","t":"pick","can":"shift","q":"Which one is *tio*, *ten*?","opts":[["zehn","t became z."],["drei","*drei* is *tre*. That one started with th in the old days, and th became d."],["gut"]]},
+{"t":"word","id":"zehn"},{"t":"word","id":"drei"},{"t":"word","id":"haus"},{"t":"word","id":"und"},
+{"id":"1.4","t":"build","can":"shift","keep":true,"from":"sv","src":"Det är vatten och mjölk.","ans":["Das ist Wasser und Milch.","Das ist Milch und Wasser."],"extra":["Buch"]},
+{"t":"rule","label":"new","title":"Saying it","say":["Most letters sound the way you expect from Swedish. These don't."],"table":[["Letter","Sounds like","In"],["z","ts","**z**ehn"],["w","Swedish v","**W**asser"],["ei","*aj*, as in *haj*","dr**ei**"],["au","*ow* in English *cow*","H**au**s"],["s before a vowel","English z in *zoo*","**s**ie (she)"],["ch after i, e, l","close to Swedish *tj*","Mil**ch**"],["ch after a, o, u","rougher, further back in the throat","Bu**ch**"]],"src":[["Standard German phonology (Wikipedia)","https://en.wikipedia.org/wiki/Standard_German_phonology"]]},
+{"id":"1.5","t":"hear","ans":["Das ist gut."],"v":"ist"},
+{"t":"word","id":"hallo"},{"t":"word","id":"guten-morgen"},{"t":"word","id":"guten-tag"},{"t":"word","id":"guten-abend"},{"t":"word","id":"tschuess"},{"t":"word","id":"danke"},{"t":"word","id":"bitte"},
+{"id":"1.6","t":"pick","can":"greet","hear":"Guten Abend!","q":"When do people say this?","opts":[["In the evening"],["In the morning","That's *guten Morgen*."],["When they leave","That's *tschüss*."]]},
+{"id":"1.7","t":"pick","can":"greet","q":"Someone holds the door for you. You say:","opts":[["danke"],["bitte","That's what they say back."],["tschüss","A bit abrupt."]]},
+{"id":"1.8","t":"pick","can":"greet","hear":"Tschüss!","q":"What just happened?","opts":[["Someone is leaving"],["Someone said thanks","That's *danke*."],["Someone sneezed","Close. Germans say *Gesundheit* to that."]]},
+{"id":"1.9","t":"crack","sv":"skepp","en":"ship","ans":["Schiff"],"hint":"Sch _ ff","say":"sk became sch and p became ff. *Das Schiff*."},
+{"id":"1.10","t":"crack","sv":"","en":"make","ans":["machen"],"hint":"ma _ _ en","say":"k became ch. German verbs nearly always end in -en."},
+{"id":"1.11","t":"free","q":"It's nine in the morning and you walk into a bakery. What do you say when you come in, and when you leave?","model":["Guten Morgen!","Danke. Tschüss!"],"say":"*Hallo* works as well. Saying nothing at all is a Swedish speciality and will be noticed."}
+],
+"done": "You can say hello and goodbye, and guess words you've never seen.",
+"more": ["xxehL4Sxqcw"]
+},
+{
+"id": "2", "title": "The verb comes second", "min": 13,
+"steps": [
+{"t":"word","id":"ich"},{"t":"word","id":"trinken"},{"t":"word","id":"kaffee"},{"t":"word","id":"tee"},{"t":"word","id":"heute"},{"t":"word","id":"morgen"},
+{"t":"look","lines":[["Ich trinke Kaffee.","Jag dricker kaffe.","I drink coffee."],["Heute trinke ich Kaffee.","I dag dricker jag kaffe.","Today I'm drinking coffee."],["Morgen trinke ich Tee.","I morgon dricker jag te.","Tomorrow I'm drinking tea."]],"ask":"What happened to *ich* in the second and third?","say":"It moved to after the verb."},
+{"t":"rule","label":"sv","title":"The verb comes second","rows":[["Swedish",["Idag","*dricker","jag","kaffe"]],["German",["Heute","*trinke","ich","Kaffee"]],["English",["Today","I","*drink","coffee"],"wrong place"]],"say":["The barrel is the verb. It goes second, same as in Swedish.","If you start with *heute*, *ich* moves to after the verb. English keeps *I* in front. Don't copy that."],"gnome":"*Idag jag dricker kaffe* is what you say after eight Kölsch.","src":[["Word order (Grimm Grammar, University of Texas)","https://coerll.utexas.edu/gg/gr/con_06.html"]]},
+{"id":"2.1","t":"build","can":"order","keep":true,"from":"sv","src":"Idag dricker jag te.","ans":["Heute trinke ich Tee.","Ich trinke heute Tee."],"v":"trinke"},
+{"id":"2.2","t":"build","can":"order","from":"en","src":"Tomorrow I'm drinking water.","ans":["Morgen trinke ich Wasser.","Ich trinke morgen Wasser."],"v":"trinke","order":"*I morgon jag dricker* sounds like you've started already."},
+{"t":"rule","label":"sv","title":"Drink or drinking?","say":["*Ich trinke* is *jag dricker*. It covers both *I drink* and *I'm drinking*.","German has no *-ing* to worry about. Swedish doesn't either."],"src":[["Present tense (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/v_02.html"]]},
+{"t":"word","id":"essen"},{"t":"word","id":"brot"},{"t":"word","id":"jetzt"},
+{"id":"2.3","t":"pick","hear":"Jetzt esse ich Brot.","q":"What did you hear?","opts":[["Nu äter jag bröd"],["I kväll äter jag bröd","*Jetzt* is now."],["Nu dricker jag vatten","*Esse* is eat and *Brot* is bread."]]},
+{"id":"2.4","t":"build","keep":true,"from":"sv","src":"Idag äter jag bröd.","ans":["Heute esse ich Brot.","Ich esse heute Brot."],"v":"esse","extra":["trinke"]},
+{"t":"word","id":"bier"},{"t":"word","id":"heute-abend"},
+{"t":"rule","label":"sv","title":"Second doesn't mean second word","rows":[["Swedish",["I kväll","*dricker","jag","öl"]],["German",["Heute Abend","*trinke","ich","Bier"]]],"say":["*Heute Abend* answers one question, *when?*, so it counts as one thing. The verb comes after it."],"src":[["Word order (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/con_06.html"]]},
+{"id":"2.5","t":"pick","can":"order","q":"*Tonight I'm drinking beer.* Which one is right?","opts":[["Heute Abend trinke ich Bier."],["Heute Abend ich trinke Bier.","That's the English order."],["Heute trinke Abend ich Bier.","*Heute Abend* stays together."]]},
+{"id":"2.6","t":"fix","bad":"Jetzt ich trinke Kaffee.","en":"I'm drinking coffee now.","ans":["Jetzt trinke ich Kaffee.","Ich trinke jetzt Kaffee."],"v":"trinke"},
+{"t":"word","id":"was"},{"t":"word","id":"du"},
+{"id":"2.7","t":"build","can":"ask","keep":true,"from":"sv","src":"Vad dricker du?","ans":["Was trinkst du?"],"v":"trinkst","extra":["trinke"],"say":"English needs an extra *do* or *are*. German and Swedish don't.","why":[["trinke","*Ich trinke*, but *du trinkst*. More on that in the next lesson."]]},
+{"id":"2.8","t":"hear","ans":["Heute trinke ich Wasser."],"v":"trinke"},
+{"id":"2.9","t":"type","can":"order","from":"en","src":"I'm eating bread now. (Start with *Jetzt*.)","ans":["Jetzt esse ich Brot."],"v":"esse"},
+{"id":"2.10","t":"pick","hear":"Heute trinke ich Bier. Morgen trinke ich Wasser.","q":"What is this person's plan?","opts":[["Beer today, water tomorrow"],["Water today, beer tomorrow","The other way round."],["Beer today, beer tomorrow","Understandable, but no."]]},
+{"id":"2.11","t":"free","q":"A friend writes: *Was trinkst du heute?* Answer, and start with *Heute*. Then say it out loud.","model":["Heute trinke ich Kaffee.","Heute trinke ich Tee und Wasser."],"say":"Check that the verb comes second. What you drink is your own business."}
+],
+"done": "You can say what you eat and drink, and when.",
+"more": ["jR4XeQxwGHQ"]
+},
+{
+"id": "3", "title": "I am, you are", "min": 15,
+"steps": [
+{"t":"word","id":"sein"},{"t":"word","id":"muede"},{"t":"word","id":"er"},{"t":"word","id":"sie"},
+{"t":"rule","label":"en","title":"Am, are, is","table":[["Swedish","English","German"],["jag är","I **am**","ich **bin**"],["du är","you **are**","du **bist**"],["han, hon är","he, she **is**","er, sie **ist**"]],"say":["Swedish says *är* to everybody. English changes the word, and so does German."],"src":[["sein (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/vi_11.html"]]},
+{"id":"3.1","t":"pick","can":"self","show":"Ich ___ müde.","full":"Ich bin müde.","q":"*Jag är trött.*","opts":[["bin"],["bist","*Bist* goes with *du*."],["ist","*Ist* goes with *er* and *sie*. It looks like *is* for a reason."]]},
+{"id":"3.2","t":"build","can":"ask","keep":true,"from":"sv","src":"Är du trött?","ans":["Bist du müde?"],"v":"bist","extra":["bin"],"say":"A yes or no question starts with the verb, like in Swedish.","why":[["bin","*Bin* goes with *ich*."]]},
+{"t":"word","id":"nicht"},{"t":"word","id":"hier"},
+{"id":"3.3","t":"build","can":"self","keep":true,"from":"sv","src":"Jag är inte trött.","ans":["Ich bin nicht müde."],"v":"bin","extra":["ist"],"why":[["ist","*Ist* goes with *er* and *sie*."]],"say":"Word for word Swedish."},
+{"t":"word","id":"kommen"},{"t":"word","id":"wohnen"},{"t":"word","id":"heissen"},
+{"t":"rule","label":"new","title":"The verb changes its ending","table":[["","trinken","kommen","wohnen"],["ich","trink**e**","komm**e**","wohn**e**"],["du","trink**st**","komm**st**","wohn**st**"]],"say":["Take off *-en*. Add *-e* for *ich* and *-st* for *du*.","*Heißen* already has an s sound at the end, so *du heißt* only gets a t."],"gnome":"English used to do this. *Thou drinkest*, said Shakespeare's people, and usually someone had.","src":[["Present tense (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/v_02.html"],["heißen (Wiktionary)","https://de.wiktionary.org/wiki/hei%C3%9Fen"]]},
+{"id":"3.4","t":"pick","can":"self","show":"Du wohn___ hier.","full":"Du wohnst hier.","q":"*You live here.*","opts":[["-st"],["-e","*-e* goes with *ich*."],["-en","*Wohnen* is the form in the dictionary."]]},
+{"t":"word","id":"wie"},{"t":"word","id":"wo"},{"t":"word","id":"woher"},{"t":"word","id":"aus"},{"t":"word","id":"in"},{"t":"word","id":"schweden"},{"t":"word","id":"deutschland"},
+{"id":"3.5","t":"build","can":"ask","keep":true,"from":"sv","src":"Vad heter du?","ans":["Wie heißt du?"],"v":"heißt","extra":["was"],"why":[["was","Swedish asks *what*. German asks *how*: *Wie heißt du?*"]]},
+{"id":"3.6","t":"pick","hear":"Wo wohnst du?","q":"What do they want to know?","opts":[["Var du bor"],["Vem du bor med","*Wo* is *where*, however much it looks like *who*."],["Hur du mår","*How* is *wie*."]]},
+{"id":"3.7","t":"build","can":"ask","from":"en","src":"Where are you from?","ans":["Woher kommst du?"],"v":"kommst","extra":["wo","bist"],"why":[["wo","*Wo* is where you are. *Woher* is where you come from, like *var* and *varifrån*."]],"say":"Two words shorter than English."},
+{"id":"3.8","t":"type","can":"self","keep":true,"from":"sv","src":"Jag kommer från Sverige.","ans":["Ich komme aus Schweden.","Ich bin aus Schweden."],"v":"komme","why":[["von","It sounds like *från*, but countries and towns take *aus*."],["sverige","Nearly. Sweden is *Schweden*."]]},
+{"id":"3.9","t":"fix","bad":"Ich bist Lina.","en":"I am Lina.","ans":["Ich bin Lina."],"v":"bin","say":"*Bist* goes with *du*."},
+{"t":"word","id":"ja"},{"t":"word","id":"nein"},{"t":"word","id":"auch"},
+{"t":"talk","title":"At the bar","intro":"Lina is new in town. Jupp was born here, like his father and his barstool.","lines":[["Jupp","Guten Abend! Ich bin Jupp. Wie heißt du?","Good evening! I'm Jupp. What's your name?"],["Lina","Hallo! Ich heiße Lina.","Hello! My name is Lina."],["Jupp","Woher kommst du, Lina?","Where are you from, Lina?"],["Lina","Ich komme aus Düsseldorf.","I'm from Düsseldorf."],["Jupp","Tschüss, Lina.","Bye, Lina."],["Lina","Ich wohne jetzt in Köln!","I live in Cologne now!"],["Jupp","Gut. Was trinkst du?","Good. What are you drinking?"]]},
+{"id":"3.10","t":"pick","q":"Why does Jupp say *tschüss*?","opts":[["Lina is from Düsseldorf"],["He is going home","He isn't going anywhere."],["Lina is tired","Nobody said *müde*."]],"say":"Köln and Düsseldorf tease each other about most things, and above all about beer."},
+{"id":"3.11","t":"hear","ans":["Woher kommst du?"],"v":"kommst"},
+{"id":"3.12","t":"free","q":"Jupp turns to you. Say your name, where you're from and where you live.","model":["Hallo! Ich heiße Alex. Ich komme aus Schweden. Ich wohne in Umeå."],"say":"Use your own name and town. If you're from Düsseldorf, start with an apology."}
+],
+"done": "You can say who you are, and ask others.",
+"more": ["huwi-cjPPXU", "dC6ZGLzdaTs"]
+},
+{
+"id": "4", "title": "der, die, das", "min": 14,
+"steps": [
+{"t":"look","lines":[["Das Haus ist groß.","Huset är stort.","The house is big."],["Der Hund ist klein.","Hunden är liten.","The dog is small."],["Die Katze ist alt.","Katten är gammal.","The cat is old."]],"ask":"Where does the word for *the* go? How many are there?","say":"In front, as in English. And there are three."},
+{"t":"rule","label":"en","title":"*The* goes in front","table":[["Swedish","English","German"],["hus**et**","**the** house","**das** Haus"],["hund**en**","**the** dog","**der** Hund"],["katt**en**","**the** cat","**die** Katze"]],"say":["Swedish glues it on at the end. German puts it in front, as English does.","Nouns always get a capital letter."],"src":[["Articles (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/det_01.html"],["Nouns (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/no_01.html"]]},
+{"t":"word","id":"hund"},{"t":"word","id":"katze"},{"t":"word","id":"kind"},{"t":"word","id":"auto"},{"t":"word","id":"mann"},{"t":"word","id":"frau"},
+{"t":"rule","label":"sv","half":true,"title":"*En* or *ett* gives you a clue","table":[["In Swedish","In German","How often"],["**en** hund","**der** or **die**, hardly ever das","9 times in 10"],["**ett** hus","**das**","6 times in 10"]],"say":["Swedish has two kinds of nouns and German has three, so the clue only takes you part of the way.","Learn the little word together with the noun. *Hund* is half a word. *Der Hund* is a whole one."],"gnome":"We counted 165 related words to find this out. It was a long winter.","src":[["Noun gender (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/no_02.html"],["Our own count of 165 words","https://github.com/Goose812/apps/blob/main/german/PLAN.md#2-the-swedish-and-english-bridge"]]},
+{"id":"4.1","t":"box","can":"nouns","w":"hund","say":"*en hund*, so *das* was unlikely."},
+{"id":"4.2","t":"box","can":"nouns","w":"haus","say":"*ett hus*, *das Haus*. The clue works."},
+{"id":"4.3","t":"box","can":"nouns","w":"katze","say":"*en katt*, so *der* or *die*. Nouns ending in -e are often *die*."},
+{"t":"word","id":"brief"},{"t":"word","id":"tisch"},{"t":"word","id":"bett"},{"t":"word","id":"sonne"},
+{"id":"4.4","t":"box","can":"nouns","w":"brief","say":"*ett brev* points to *das*, and is wrong. One to remember."},
+{"id":"4.5","t":"box","can":"nouns","w":"buch","say":"*en bok* points away from *das*. Also wrong. Books are like that."},
+{"t":"word","id":"gross"},{"t":"word","id":"klein"},{"t":"word","id":"alt"},
+{"id":"4.6","t":"build","can":"nouns","keep":true,"from":"sv","src":"Huset är stort.","ans":["Das Haus ist groß."],"v":"ist","extra":["der"],"say":"*Stor, stort, stora* becomes just *groß*. After *ist* it never changes.","why":[["der","*Ett hus*, *das Haus*."]]},
+{"id":"4.7","t":"type","can":"nouns","keep":true,"from":"sv","src":"Barnet är litet.","ans":["Das Kind ist klein."],"v":"ist"},
+{"t":"word","id":"ein"},
+{"t":"rule","label":"sv","half":true,"title":"*Ein* and *eine*","table":[["the","a",""],["**der** Hund","**ein** Hund","en hund"],["**das** Kind","**ein** Kind","ett barn"],["**die** Katze","**eine** Katze","en katt"]],"say":["*Die* words take *eine*. The others take *ein*."],"src":[["Articles (Grimm Grammar)","https://coerll.utexas.edu/gg/gr/det_01.html"]]},
+{"id":"4.8","t":"pick","can":"nouns","show":"Das ist ___ Katze.","full":"Das ist eine Katze.","q":"*Det är en katt.*","opts":[["eine"],["ein","It's *die Katze*, so *eine*."],["die","That would be *the* cat."]]},
+{"id":"4.9","t":"build","can":"nouns","keep":true,"from":"en","src":"The letter is not here.","ans":["Der Brief ist nicht hier."],"v":"ist","extra":["das"],"why":[["das","*Ett brev* fooled you. It's *der Brief*."]]},
+{"id":"4.10","t":"hear","ans":["Die Katze ist alt."],"v":"ist"},
+{"id":"4.11","t":"pick","hear":"Der Hund ist müde. Die Katze ist auch müde. Das Kind ist nicht müde.","q":"Who is going to be a problem tonight?","opts":[["Barnet"],["Hunden","*Der Hund ist müde.*"],["Katten","*Auch müde* means tired as well."]]},
+{"id":"4.12","t":"free","q":"Look around the room. Describe two or three things you see.","model":["Der Tisch ist groß. Das Bett ist alt.","Das ist ein Buch. Das Buch ist gut."],"say":"Check the little words. If you don't know the gender of something, it is probably not *das* if Swedish says *en*."}
+],
+"done": "You can name things and say what they're like.",
+"more": ["IFsEX4ZY6bc"]
+}
+],
+"check": {
+"id": "check", "title": "The check", "min": 6,
+"steps": [
+{"id":"k.1","t":"pick","can":"greet","q":"You leave the Brauhaus. You say:","opts":[["tschüss"],["guten Abend"],["bitte"]]},
+{"id":"k.2","t":"pick","can":"greet","hear":"Drei Bier, bitte.","q":"What is going on?","opts":[["Someone is ordering"],["Someone is saying thanks"],["Someone is saying hello"]]},
+{"id":"k.3","t":"crack","can":"shift","sv":"öppen","en":"open","ans":["offen"],"say":"p became f."},
+{"id":"k.4","t":"pick","can":"shift","q":"Which one is *tunga*, *tongue*?","opts":[["Zunge"],["Dung"],["Junge"]],"say":"t became z. *Dung* is dung, and *Junge* is a boy."},
+{"id":"k.5","t":"build","can":"order","from":"en","src":"Tonight I'm drinking tea.","ans":["Heute Abend trinke ich Tee.","Ich trinke heute Abend Tee."],"v":"trinke","extra":["trinkst"]},
+{"id":"k.6","t":"type","can":"order","from":"sv","src":"Nu äter jag bröd.","ans":["Jetzt esse ich Brot.","Ich esse jetzt Brot."],"v":"esse"},
+{"id":"k.7","t":"type","can":"self","from":"sv","src":"Jag bor i Köln.","ans":["Ich wohne in Köln."],"v":"wohne"},
+{"id":"k.8","t":"pick","can":"self","show":"Ich ___ aus Schweden.","full":"Ich komme aus Schweden.","q":"*I'm from Sweden.*","opts":[["komme"],["kommst","*-st* goes with *du*."],["bist","*Bist* goes with *du*."]]},
+{"id":"k.9","t":"build","can":"ask","from":"sv","src":"Vad heter du?","ans":["Wie heißt du?"],"v":"heißt","extra":["was","heiße"],"why":[["was","German asks *how*, not *what*."]]},
+{"id":"k.10","t":"type","can":"ask","from":"sv","src":"Var bor du?","ans":["Wo wohnst du?"],"v":"wohnst"},
+{"id":"k.11","t":"box","can":"nouns","w":"brot"},
+{"id":"k.12","t":"box","can":"nouns","w":"sonne"},
+{"id":"k.13","t":"build","can":"nouns","from":"sv","src":"Hunden är inte stor.","ans":["Der Hund ist nicht groß."],"v":"ist","extra":["das"]}
+]
+},
+"story": {
+"id": "s1", "title": "Why Köln says Appel", "min": 5,
+"parts": [
+{"say":["Two thousand years ago Köln was a Roman town. The Romans left, Franks moved in, and German grew out of the way they and their neighbours talked.","Then the sounds started to move. *Appel* became *Apfel*, *dat* became *das*. It is strongest in the south, near the Alps. The further north you go, the less of it you find.","By the time it reached Köln it was tired."]},
+{"head":"What arrived and what didn't","table":[["Swedish","In Köln","German"],["äpple","Appel","Apfel"],["upp","op","auf"],["vad","wat","was"],["det","dat","das"],["hus","Huus","Haus"],["mus","Muus","Maus"]],"say":["The middle column is *Kölsch*, the dialect of Köln. Read it next to the Swedish one.","Huus and Muus are another story with the same ending: German turned the long u into *au*, and Köln didn't bother."]},
+{"say":["Some of it did arrive. *Make* is *maache* in Köln and *machen* in German, with the new ch in both.","Go a little further north and people say *maken*. Linguists draw a line between the two. It crosses the Rhine at Benrath, which today is a part of Düsseldorf. People in Köln don't find this surprising."]},
+{"head":"One word, two things","say":["*Kölsch* is the dialect, and also the beer. It comes in small glasses, 0.2 litres, and the waiter is called a *Köbes*. When your glass is empty he brings a new one without asking and puts a pencil mark on your beer mat.","To make him stop, put the mat on top of the glass. No grammar needed."]},
+{"q":{"id":"s1.1","t":"pick","q":"Someone in Köln says *Wat is dat?* What would it be in the German you're learning?","opts":[["Was ist das?"],["Wo ist das?","*Wo* is *where*."],["Wer ist das?","*Wer* is *who*."]],"say":"Kölsch is for recognising and enjoying. In this course you answer in standard German."}}
+],
+"src": [["High German consonant shift (Wikipedia)","https://en.wikipedia.org/wiki/High_German_consonant_shift"],["Benrather Linie (Wikipedia)","https://de.wikipedia.org/wiki/Benrather_Linie"],["Kölsch, the language (Wikipedia)","https://de.wikipedia.org/wiki/K%C3%B6lsch_(Sprache)"],["Kölsch, the beer (Wikipedia)","https://de.wikipedia.org/wiki/K%C3%B6lsch_(Bier)"]]
+}
+}
