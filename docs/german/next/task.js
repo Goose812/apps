@@ -15,6 +15,10 @@ const app = (q) => document.querySelector(q)
 export function play(R, A) {
   const { S, L } = A, named = (t) => t.replaceAll('<name>', S.name || '…')
   let now = null, over = false
+  // Looking back: which earlier screen is shown, and the one you were on. Only to read and listen, so nothing of it is saved
+  let behind = null, held = null, depth = 0
+  const spot = () => (behind === null ? { at: R.at, n: R.again ? R.again[R.turn] : null, turn: R.turn } : R.past[behind])
+  const look = (k) => { hush(); held ??= now; behind = k; const m = app('.mid'); if (now === held && m) depth = m.scrollTop; now = k === null ? held : R.past[k]; if (k === null) held = null; A.draw(); if (k === null) app('.mid')?.scrollTo(0, depth) }
   const silent = () => S.mute || !hasVoice(), auto = (ls) => { if (!S.mute) speak(ls, { S }) }
   // Without sound you read the same line that the others hear. quiet: what has to be told another way then. Without your voice, you write what you'd have said
   const fit = (s) => {
@@ -26,14 +30,14 @@ export function play(R, A) {
   }
   // Without sound there is nothing to write down, and nothing that says which line came first
   const calm = (t) => (t && silent() ? t.replace(/Listen again from/g, 'Look again from').replace(/Listen again/g, 'Read it again').replace(/Listen once more/g, 'Read it once more').replace(/Listen (to|for|from)/g, (_, w) => `Look ${w === 'to' ? 'at' : w}`).replace(/Listen/g, 'Look') : t)
-  const skip = (s) => s?.k === 'order' && silent(), raw = () => (R.again ? A.second(R.again[R.turn]) : A.steps[R.at]), mix = (list, not) => mixed(list, R.seed + (R.again ? 1000 + R.turn : R.at) * 97, not)
+  const skip = (s) => s?.k === 'order' && silent(), raw = () => { const x = spot(); return x.n !== null ? A.second(x.n) : A.steps[x.at] }, mix = (list, not) => { const x = spot(); return mixed(list, R.seed + (x.n !== null ? 1000 + x.turn : x.at) * 97, not) }
   // How many there are stays the same, also for somebody who turns the sound off halfway
   R.calm ??= silent()
   R.seed ??= Math.floor(Math.random() * 1e9)
   const step = () => fit(raw())
   const keep = () => A.keep(R)
   // Everything on the screen is saved, so that the same screen is there when the app is opened again. After an answer too: what happens then is part of the story
-  const place = () => `${R.again ? `again${R.turn}` : R.at}`, save = () => { if (now && !over) { R.now = { ...now, place: place() }; A.keep(R) } }
+  const place = () => `${R.again ? `again${R.turn}` : R.at}`, save = () => { if (now && !over && behind === null) { R.now = { ...now, place: place() }; A.keep(R) } }
   const begin = () => {
     if (R.now?.place === place() && !(now || skip(raw()))) { now = R.now; A.draw(); const s = step(); if (now.state === 'ask' && !now.found) { if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s)) } return }
     if (R.done || skip(raw())) return next(); now = { tries: R.tries ?? 0, others: 0, text: '', parts: ['', ''], built: [], pick: null, state: 'ask', res: null, wrong: [] }; keep(); A.draw(); const s = step(); if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s))
@@ -41,7 +45,8 @@ export function play(R, A) {
   // The three lines of a lie, in the order you see them
   const told3 = (s) => mix(s.says).map((x) => [s.who, x])
   const next = () => {
-    hush(); tape.drop(); R.done = false; R.tries = 0; R.now = null
+    hush(); tape.drop(); if (now && (now.res || READ.includes(raw()?.k)) && raw()?.k !== 'later') (R.past ??= []).push({ ...now, state: 'done', ...spot() })
+    R.done = false; R.tries = 0; R.now = null
     if (R.again) { R.turn++; if (R.turn >= R.again.length) { R.again = null; return end() } return begin() }
     R.at++
     // What went wrong comes back before the ending, which stands on the screen that says the lesson is done
@@ -52,7 +57,7 @@ export function play(R, A) {
   const end = () => { over = true; A.done(R) }
   const missed = () => { if (R.again) R.worse = R.turn; if (!R.again && !R.miss.includes(R.at)) R.miss.push(R.at) }
   /** It's answered, and counts once, also for somebody who closes the app before Next */
-  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again, now?.was ?? '', R.tries > 0 || now?.slips > 0); keep() }
+  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again, (R.again ? R.worse === R.turn : R.miss.includes(R.at)) ? now?.mine ?? '' : now?.was ?? '', { slipped: R.tries > 0 || now?.slips > 0, first: now?.first }); keep() }
 
   function check(showMe) {
     if (tape.on) return tape.stop().then(() => check(showMe))
@@ -76,12 +81,14 @@ export function play(R, A) {
     if (s.k === 'say') { now.state = showMe ? 'done' : 'self'; auto([['you', named(s.ok[0])]]); if (showMe) missed(); return give(showMe ? { as: 'wrong', say: silent() ? 'It goes like this. Now you say it:' : 'It goes like this. Say it after:', was: named(s.ok[0]) } : { as: 'self', say: 'Was yours the same?', was: named(s.ok[0]) }) }
     const t = s.k === 'gap' ? now.parts.join(', ') : s.k === 'build' ? built(s) : now.text
     if (!showMe && !plain(t)) return
+    if (!showMe) now.mine = t
     const meant = () => { missed(); now.state = 'copy'; now.text = ''; now.parts = ['', '']; now.built = []; now.hid = false; now.shown = true; auto([['you', named(s.ok[0])]]); return give({ as: 'wrong', say: 'It goes like this:', was: named(s.ok[0]) }) }
     const r = showMe ? { as: 'wrong', was: named(s.ok[0]) } : judge(now.found ? { ...s, do: s.fix } : s, t, { lesson: L, name: S.name || undefined, tries: now.tries })
     now.was = s.k === 'gap' ? gaps(s, now.parts) : t; now.shown = showMe
     if (s.k === 'write' && r.as === 'wrong' && !showMe && [].concat(s.ok).some((o) => like(o) === like(t))) { r.say = 'You heard it all. It\'s spelled like this:'; r.why = '' }
     if (s.k === 'gap') { r.was = gaps(s, s.ok[0].split(', ')); r.mine = r.as === 'wrong' && !showMe }
     if (['right', 'near'].includes(r.as) && s.me) named4(t)
+    if (r.as === 'but') now.first ??= t
     if (r.as === 'but' && ++now.others > 2) { if (!/^Right/.test(r.say)) return meant(); now.state = 'done'; return give({ as: 'right', say: 'Right too. This is the one that was meant:', was: named(s.ok[0]) }) }
     if (r.as === 'right' || r.as === 'near') { now.state = 'done'; if (r.as !== 'near' && s.k !== 'gap') r.was = [...[].concat(s.ok), ...(s.too ?? [])].map(named).find((x) => plain(x) === plain(t)) ?? t; auto([['you', r.was]]) }
     else if (r.as === 'but' || r.as === 'slip' || r.as === 'mark') { now.state = 'told'; if (r.as !== 'but') { now.tries++; now.slips = (now.slips ?? 0) + 1 } }
@@ -119,7 +126,7 @@ export function play(R, A) {
       if (!n && !S.seen.tap && !READ.includes(s.k) && (S.seen.hint ??= `${A.name} ${place()}`) === `${A.name} ${place()}`) out.push(p('Forgotten what it means? Tap the line.', 'soft'))
     })
     if (s.sound && !S.mute) out.push(p(`You also hear ${s.sound}.`, 'soft'))
-    if (hasVoice()) out.push(el('div', { className: 'tiles hear' }, !S.mute && sound('Again', () => speak(ls, { S })), !S.mute && btn('Slower', () => speak(ls, { S, slow: true })), s.k === 'listen' && hidden && btn('Show the text', () => { now.open = true; A.draw() }), (hidden || S.mute) && flip('mute', null, () => speak(ls, { S }), 'Can\'t listen now', 'Sound on again')))
+    if (hasVoice()) out.push(el('div', { className: 'tiles hear' }, !S.mute && sound('Again', () => speak(ls, { S })), !S.mute && btn('Slower', () => speak(ls, { S, slow: true })), s.k === 'listen' && hidden && btn('Show the text', () => { now.open = true; A.draw() }), (hidden || S.mute) && behind === null && flip('mute', null, () => speak(ls, { S }), 'Can\'t listen now', 'Sound on again')))
     else out.push(p('No German voice on this phone.', 'soft'))
     return out
   }
@@ -130,8 +137,10 @@ export function play(R, A) {
     return A.tasks && READ.includes(A.steps[R.at]?.k) ? { n: -1, cut: 0, of: all } : { n: cut, all, cut, of: all }
   }
 
-  function view() {
-    save()
+  /** An earlier screen as you left it. The bar only leads back, or further back */
+  const before = () => { const b = behind; const [, m] = screen(); return [A.top(count(), b > 0 ? () => look(b - 1) : null), m, el('div', { className: 'bar' }, p('You\'re looking back.', 'soft'), el('div', { className: 'two' }, b > 0 ? btn('Further back', () => look(b - 1), 'quiet') : el('span'), btn('Back to now', () => look(null), 'main')))] }
+  const view = () => { if (behind !== null) return before(); save(); return screen() }, ago = () => (R.past?.length ? () => look(R.past.length - 1) : null)
+  function screen() {
     const s = step(), mid = [], bar = [], st = now.state, r = now.res
     mid.push(picture(s))
     if (S.mute && hasVoice() && !R.at && !R.again && !lines(s).length) mid.push(flip('mute', null, null, '', 'Sound on again'))
@@ -145,7 +154,7 @@ export function play(R, A) {
       if (s.means && Object.keys(s.means).length) mid.push(el('div', { className: 'means' }, Object.entries(s.means).map(([de, en]) => el('div', {}, el('b', { lang: 'de', textContent: de }), el('span', {}, text(en)), hasVoice() && !S.mute && el('button', { type: 'button', className: 'ear', ariaLabel: `Hear ${de}`, onclick: () => speak([['you', de]], { S }) }, draw(SIGNS.ear))))))
       if (s.links) mid.push(el('details', {}, el('summary', { textContent: 'Where this comes from' }), s.links.map(([t, url]) => el('p', {}, el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: t })))))
       if (s.choices) for (const [label, more] of s.choices) bar.push(btn(label, () => { R.more = more; next() }, bar.length ? '' : 'main')); else bar.push(NEXT())
-      return [A.top(count()), el('div', { className: 'mid' }, mid), el('div', { className: 'bar' }, bar)]
+      return [A.top(count(), ago()), el('div', { className: 'mid' }, mid), el('div', { className: 'bar' }, bar)]
     }
     const gloss = Object.entries(s.tr ?? {}).filter(([, v]) => v).map(([k, v]) => `*${k.replace(/^[\d ]+/, '')}* ${v}`).join(' · ')
     // While you copy, only what you copy is there, so that it all fits above the keyboard
@@ -200,7 +209,7 @@ export function play(R, A) {
     if (st === 'self') bar.push(el('div', { className: 'two' }, btn('Not quite', () => { missed(); settle(); if (s.k !== 'say') return tell(s); now.state = 'done'; now.res = { as: 'wrong', say: silent() ? 'Once more, slowly:' : 'Once more, slowly. Say it along with the voice:', was: r.was }; if (!S.mute) speak([['you', named(s.ok[0])]], { S, slow: true }); A.draw() }), btn('I had it', () => { now.state = 'done'; settle(); now.res = { as: 'right', say: 'Right.' }; A.draw() }, 'main')))
     if (st === 'done') bar.push(NEXT())
     if (st === 'copy') { const c = btn('', () => { const mine = copied(s); if (mine && !same(s, mine, r.was) && !now.copied) { now.copied = mine; now.hid = false; return A.draw() } tell(s) }); c.id = 'on'; bar.push(c); setTimeout(wrote) }
-    return [A.top(count()), el('div', { className: `mid${s.k === 'build' || s.k === 'order' || st === 'copy' ? ' tight' : ''}${s.k === 'lie' && now.found ? ' found' : ''}` }, mid.filter(Boolean)), el('div', { className: 'bar' }, bar)]
+    return [A.top(count(), ago()), el('div', { className: `mid${s.k === 'build' || s.k === 'order' || st === 'copy' ? ' tight' : ''}${s.k === 'lie' && now.found ? ' found' : ''}` }, mid.filter(Boolean)), el('div', { className: 'bar' }, bar)]
   }
-  return { begin, view, get over() { return over }, get state() { return now?.state }, get typed() { return now?.text }, left: () => Math.max(1, R.again ? R.again.length - R.turn : A.steps.length - R.at), key: () => `${R.again ? `again${R.turn}` : R.at}`, tasks: () => (R.again ? R.again.length - R.turn : A.steps.slice(R.at + (R.done ? 1 : 0)).filter((s) => !READ.includes(s.k) && !skip(s)).length) }
+  return { begin, view, back: () => { if (behind === null) return false; look(null); return true }, get over() { return over }, get state() { return now?.state }, get typed() { return now?.text }, left: () => Math.max(1, R.again ? R.again.length - R.turn : A.steps.length - R.at), key: () => `${behind !== null ? `back${behind}` : R.again ? `again${R.turn}` : R.at}`, tasks: () => (R.again ? R.again.length - R.turn : A.steps.slice(R.at + (R.done ? 1 : 0)).filter((s) => !READ.includes(s.k) && !skip(s)).length) }
 }

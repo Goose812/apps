@@ -206,7 +206,7 @@ Every screen you work through looks the same around the edges: the cross at the 
 **For** Rarely.  
 **Shows** Light or dark. How fast they talk. A clock in the doorbells, when 4.4 has made it. Your name on the doorbell. Saving what you've done. Answers the app couldn't judge, to copy. Which version, who made the sound and the letters. On an iPhone in the browser, how to put it on the home screen.  
 **Why it isn't part of another** You set it once.  
-**Also** *Light · Dark · Like the phone* → stays here · *Slow · Normal* → stays here · Your name → stays here · *Save a copy of what I've done* → stays here · *Go back to a saved copy* → stays here (Shows what is in it, and says *This replaces what is on the phone now.* Then *Replace it* or *Keep what's here*) · *For somebody who speaks German* → For somebody who speaks German · *The arrow back* → Start  
+**Also** *Light · Dark · Like the phone* → stays here · *Slow · Normal* → stays here · Your name → stays here · *Save a copy of what I've done* → stays here · *Open a saved copy* → stays here (Shows what is in it, and says *This replaces what is on the phone now.* Then *Replace it* or *Keep what's here*) · *For somebody who speaks German* → For somebody who speaks German · *The arrow back* → Start  
 **Comes from** Start, For somebody who speaks German · 1 tap from Start
 
 ### For somebody who speaks German  

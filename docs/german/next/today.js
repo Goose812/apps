@@ -61,7 +61,7 @@ export function offer(S, C, now) {
 
   // Left in the middle, earlier today
   if (S.left?.day === day) return main({ ...S.left.what, line: 'You were in the middle of this.', resume: true })
-  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'Put it on your home screen', min: 1, line: 'First German goes on your home screen. Then the story begins.', begin: true } : S.rest ? { ...p, line: 'You were in the middle of this, with Renate at her door.' } : { ...p, begin: true }) }
+  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'Put it on your home screen', min: 1, line: 'First German goes on your home screen. Then the story begins.', begin: true } : S.rest ? { ...p, line: (S.far ?? 0) >= 2 ? 'You were in the middle of this, with Renate at her door.' : 'You were in the middle of this, down by the doorbells.' } : { ...p, begin: true }) }
   const TOMORROW = `${EVERY(S.unit)} The test comes tomorrow.${nextUnit() ? ' You can begin the next unit now.' : ''}`
   // Enough for today. What stands beside Stop here is always the course itself
   const enough = (line) => main({ ...((untested !== undefined && S.test[untested]?.part ? test(untested) : go()) ?? game() ?? { do: 'game', ...extras('game').at(-1) }), enough: true, line })
@@ -81,6 +81,7 @@ export function offer(S, C, now) {
   if (P) { const y = [now.due > 5 || t.wrong > 2 ? second : () => null, light, write, old, game].map((f) => f()).find((o) => o && fits(o)); if (y) return main(y) }
   else if (course && !t.light) { const y = light(); if (y) return main({ ...y, line: tired ? 'A lot came back today. This has no new words.' : 'You\'ve had a lot of new words today. This has none.', also: course }) }
   if (tired && P && left > 10) return { ...enough(`A lot came back today, so no more new words. ${Math.round(left)} minutes are left for a video.`), videos: true }
+  if (P && left > 5 && C.videos?.some((v) => v.after <= Object.keys(S.lessons).length && v.min <= left + 1 && !S.seen?.[v.url])) return { ...enough(`The rest of your plan is done. ${Math.round(left)} minutes are left for a video.`), videos: true }
   return enough(tonight && !L ? TOMORROW : !go() ? 'You\'ve done every lesson there is.' : tired ? 'A lot came back today. That\'s enough, and the rest can wait until tomorrow.' : P && left > 5 ? `That's all for today. ${S.part ? 'The rest of the lesson' : 'The next lesson'} has new words, and can wait until tomorrow.` : 'That\'s enough new words for one day.')
 }
 

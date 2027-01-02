@@ -2798,6 +2798,7 @@ export default {
   },
   {
    "de": "Ich bin …",
+   "card": "Ich bin",
    "from": 3,
    "en": "I am …, I'm …",
    "sv": "jag är …",
@@ -2809,18 +2810,28 @@ export default {
    ]
   },
   {
+   "de": "Bist du …?",
+   "card": "Bist du",
+   "from": 102,
+   "en": "are you …?",
+   "sv": "är du …?",
+   "forms": "ich bin · du bist",
+   "note": "To a friend, or to a child. Swedish turns it around in the same way.",
+   "line": [
+    "Mila, under the table",
+    "Bist du neu?"
+   ]
+  },
+  {
    "de": "Du bist …",
-   "also": {
-    "bist du": "are you"
-   },
    "from": 102,
    "en": "you are …",
    "sv": "du är …",
    "forms": "ich bin · du bist",
-   "note": "To a friend, or to a child. In a question they change places: *Bist du neu?*",
+   "note": "In a question they change places: *Bist du neu?*",
    "line": [
-    "Mila, under the table",
-    "Bist du neu?"
+    "The rule",
+    "Ich bin. Du bist."
    ]
   },
   {

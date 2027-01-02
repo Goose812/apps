@@ -11,7 +11,7 @@ const plainly = (x) => x !== null && typeof x === 'object' && !Array.isArray(x),
 const MAYBE = { first: number, last: number, rest: () => true, skipped: () => true, left: () => true, back: () => true, plan: (p) => plainly(p) && number(p.day) && number(p.min) && number(p.from), today: (t) => plainly(t) && Array.isArray(t.did) && number(t.day), stopped: number, running: (r) => plainly(r) && plainly(r.what) }
 const card = (c) => plainly(c) && number(c.due) && number(c.last)
 /** Something being worked through: where you are, and what went wrong so far */
-const half = (m) => plainly(m) && plainly(m.R) && (number(m.R.at) ? Array.isArray(m.R.miss) : m.R.at === undefined)
+const half = (m) => plainly(m) && plainly(m.R) && (number(m.R.at) ? Array.isArray(m.R.miss) : m.R.at === undefined) && (m.R.past === undefined || (Array.isArray(m.R.past) && m.R.past.every((x) => plainly(x) && number(x.at))))
 const only = (o, ok) => Object.fromEntries(Object.entries(o).filter(([, v]) => ok(v)))
 
 /** Everything that fits is kept, and the rest begins anew. So one broken thing never costs the others */
@@ -34,14 +34,16 @@ export const isCopy = (x) => plainly(x) && plainly(x.lessons) && plainly(x.cards
 /** The place in a lesson is kept when the lesson has changed since, but not what stood on the screen */
 export function fresh(M, stamp, length) {
   if (M.stamp === stamp) return M
-  const { R } = M; if (M.stamp !== undefined || R.at >= length) { delete R.now; R.at = Math.min(R.at ?? 0, length - 1); R.miss = R.miss?.filter((n) => n < length) ?? []; if (R.again) { R.again = R.again.filter((n) => n < length); R.turn = Math.min(R.turn, R.again.length - 1); if (!R.again.length) R.again = null } delete M.list }
+  const { R } = M; if (M.stamp !== undefined || R.at >= length) { delete R.now; delete R.past; R.at = Math.min(R.at ?? 0, length - 1); R.miss = R.miss?.filter((n) => n < length) ?? []; if (R.again) { R.again = R.again.filter((n) => n < length); R.turn = Math.min(R.turn, R.again.length - 1); if (!R.again.length) R.again = null } delete M.list }
   M.stamp = stamp; return M
 }
-/** What an answer says about the words it was about. Tapping and putting in order show them to you, so those say nothing. Right in another way than with the word that was asked for: then that word still waits */
-export const SHOWN = ['do', 'catch', 'order']
-export function graded(cards, step, { wrong, slipped, was }, at) {
+/** What an answer says about the words it was about. Tapping, putting in order and writing down what you hear show them to you, so those say nothing. was: what you wrote yourself, first: how it began, when help came after that.
+ * Right in another way than with the word that was asked for: then that word still waits. Wrong, but this word was there: then it was only hard */
+export const SHOWN = ['do', 'catch', 'order', 'write', 'listen']
+export function graded(cards, step, { wrong, slipped, was, first }, at) {
   if (SHOWN.includes(step.k)) return cards
   const out = { ...cards }
-  for (const w of step.w ?? []) if (out[w] && (wrong || !was || ` ${plain(was)} `.includes(` ${plain(w)} `))) out[w] = answerCard(out[w], wrong ? 'wrong' : slipped ? 'hard' : 'right', at)
+  const there = (t, w) => ` ${plain(t)} `.includes(` ${plain(w)} `)
+  for (const w of step.w ?? []) if (out[w] && (wrong || !was || there(was, w))) out[w] = answerCard(out[w], wrong ? (was && there(was, w) ? 'hard' : 'wrong') : slipped || (first && !there(first, w)) ? 'hard' : 'right', at)
   return out
 }

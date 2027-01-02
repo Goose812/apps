@@ -139,3 +139,5 @@ details summary { min-height: 3rem; display: flex; align-items: center; text-dec
 .pic text { font-family: Vollkorn, Georgia, serif; font-weight: 700 } .clonk:empty { display: none } .clonk { display: block; padding: .5rem 0 }
 .mid > .pic.tall { min-height: 8.6rem } .row2 small { flex: none }
 .street.big .dark { width: 25%; max-width: 8rem } .street.big .dark svg { width: 100%; max-width: none; display: block }
+/* Which screen you're on is also the way to the ones before */
+.ago { display: inline-flex; align-items: center; gap: .3rem; min-height: 3rem; padding: .3rem .1rem .3rem .6rem; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em } .ago::before, .ago::after { display: none } .ago svg { width: .95rem; height: .95rem } .ago path { fill: currentColor }

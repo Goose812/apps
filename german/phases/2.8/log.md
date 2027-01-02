@@ -94,3 +94,24 @@ Four reviewers. Look and words: **approve**. Teaching and ease of use: **changes
 **Wishes**
 - In now: from the day lesson 1 is done, the box with LOTTE on it stands by the gate on the start page. The garden has begun to change
 - Words and rules from inside a lesson: mostly met by 3.1, where a tap on a German line shows what it means
+
+## Round 3
+
+Teaching and ease of use again. Both: **changes**. Everything below is done.
+
+**What counts as remembered** (teaching)
+56. Writing down what you hear gave credit too, and without a voice the line stands there to copy. A missed word could pass its first review that way → it grades nothing, and can come as the listening task instead
+57. Help with the word order counted as knowing it → a word that wasn't in your first try counts as hard
+58. One missing word made the right ones in the same sentence count as forgotten → what was right in a wrong answer counts as hard
+59. *neu* was credited when the question on the screen had it → a word that stands in the line you answer isn't counted
+60. The page *What do you remember?* listed the eight words just before the review asked for them → you write, then comes the review, and after it both are shown
+
+A test now makes sure that every new word has a sentence that asks for it from memory.
+
+**Finding your way** (ease)
+61. The plan kept 13 minutes for a video and then ended without one → it says how many minutes are left, with a button to the videos. Only one button is yellow
+62. *Bist du* couldn't be looked up → it has a row of its own, and the search knows both orders
+63. On an iPhone older than iOS 26 the icon would only be a bookmark → it opens as an app. To be tried on a real one
+64. *Ask me this more often* did nothing for half of the words → it works for those the app asks about, and isn't there for the others
+65. *Mark as done* couldn't be undone → tap again, and the minutes come back
+66. Small ones: a full plan says so; an empty one has no empty list; *Open a saved copy* has one name; the line about where you were fits how far you got

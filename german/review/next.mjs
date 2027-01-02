@@ -1,5 +1,5 @@
 // Walks through the trial once on a small phone: every screen's words in walk.txt, pictures, and what doesn't fit.
-// node german/review/next.mjs <folder outside the repo> [wrong] [twice] [130] [close]   close: closes the app on every screen of a lesson, and opens it again. wrong: a mistake first in every task. twice: and then another one. 130: larger text. voice: as if the phone could speak German
+// node german/review/next.mjs <folder outside the repo> [wrong] [twice] [130] [close]   close: closes the app on every screen of a lesson, and opens it again. wrong: a mistake first in every task. twice: and then another one. 130: larger text. voice: as if the phone could speak German. look: looks back at every earlier screen, from every screen
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { open } from '../../tests/browser.mjs'
 import { ears } from './ears.mjs'
@@ -7,11 +7,27 @@ import L from '../phases/1.8/lesson1.mjs'
 const [out, ...how] = process.argv.slice(2), wrong = how.includes('wrong'), big = how.includes('130'); mkdirSync(out, { recursive: true })
 const b = await open(), log = [], bad = []; let n = 0
 { const click = b.click; b.click = async (...a) => { if (a[0].startsWith('.bar')) await b.sleep(320); return click(...a) } } // a new button waits a moment before it can be tapped
+let looked = 0
 const see = async (title, pic) => {
   const r = await b.js(`(()=>{const a=document.querySelector('#app'),m=a.querySelector('.mid'),bar=a.querySelector('.bar'),q=bar?.getBoundingClientRect();return{t:a.innerText.replace(/\\n{2,}/g,'\\n'),wide:document.documentElement.scrollWidth-innerWidth,mid:m?m.scrollWidth-m.clientWidth:0,hid:m?m.scrollHeight-m.clientHeight:0,bar:q?innerHeight-q.bottom:-1,small:[...a.querySelectorAll('button')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().height<40).length}})()`)
   log.push(`\n== ${title}${r.hid > 0 ? ` (${r.hid} px to scroll)` : ''}\n${r.t.trim().split('\n').map((x) => `  | ${x}`).join('\n')}`)
   if (r.wide > 0 || r.mid > 0) bad.push(`${title}: too wide`); if (r.bar < -1) bad.push(`${title}: the buttons are outside the screen`); if (r.small) bad.push(`${title}: ${r.small} buttons under 40 px`)
   // Closed in the middle and opened again: the same screen, with what was written, chosen and built
+  // Every screen so far can be looked at again, and then this one is back as it was
+  if (how.includes('look') && await b.js(`!!document.querySelector('.ago')`)) {
+    const is = () => b.js(`document.querySelector('#app').innerText.replace(/More below/g,'').replace(/\\s+/g,' ')`), was = await is(), type = await b.js(`document.querySelector('textarea, input')?.value ?? ''`); let k = 0
+    await b.click('.ago')
+    for (; k < 3; k++) {
+      await b.sleep(40); const now = await is(), o = await b.js(`[...document.querySelectorAll('.mid > *')].filter((e) => e.getClientRects().length).length + ':' + (document.documentElement.scrollWidth > innerWidth + 1) + ':' + document.querySelectorAll('.mid textarea, .mid input').length`)
+      if (k % 4 === 0 && log.length % 9 === 0) writeFileSync(`${out}/back-${log.length}-${k + 1}.jpg`, Buffer.from((await b.cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 })).data, 'base64'))
+      if (!/You.re looking back/.test(now)) bad.push(`${title}: ${k + 1} back doesn't say that you look back`)
+      if (/^0:|true|:[1-9]/.test(o)) bad.push(`${title}: ${k + 1} back is empty, too wide or has a field (${o})`)
+      if (!await b.js(`[...document.querySelectorAll('.bar button')].some((e) => e.textContent === 'Further back')`)) break
+      await b.click('.bar button', 'Further back')
+    }
+    looked = Math.max(looked, k + 1); await b.click('.bar button', 'Back to now'); await b.sleep(40)
+    const then = await is(), typed = await b.js(`document.querySelector('textarea, input')?.value ?? ''`); if (then !== was || typed !== type) bad.push(`${title}: after looking back the screen is another: ${was} => ${then}`)
+  }
   if (how.includes('close') && !/^(Start|The box|Where|Part . done)/.test(title)) {
     const here = () => b.js(`(()=>{const m=document.querySelector('.mid');return [document.querySelector('header')?.innerText,...[...document.querySelectorAll('.mid > :not(.pic), .mid button, .bar button')].filter(e=>e.offsetParent).map(e=>e.innerText+(e.disabled?' (off)':'')+(e.getAttribute('aria-pressed')==='true'?' (on)':'')),...[...document.querySelectorAll('.mid textarea, .mid input')].map(e=>'='+e.value)].join(' / ').replace(/\\s+/g,' ')})()`)
     const was = await here(); await b.cdp('Page.navigate', { url: 'about:blank' }); await b.goto(`german/next/?again=${log.length}`); for (let t = 0; t < 40 && !await b.js(`!!document.querySelector('.bar .main')`).catch(() => false); t++) await b.sleep(100); if (big) await b.js(`document.documentElement.style.fontSize='130%'`)
@@ -56,4 +72,4 @@ try {
   }
   await b.click('button.box2'); await see('The box tapped', false); await press('Stop here'); await see('Start, when it is done', true)
 } catch (e) { bad.push(`stopped: ${e.message}`); await see('Where it stopped', true).catch(() => {}) } finally { await b.close?.() }
-writeFileSync(`${out}/walk.txt`, log.join('\n')); console.log([...new Set(bad), ...b.errors].join('\n') || 'nothing in the way'); console.log(`${log.length} screens, ${n} pictures`); process.exit(0)
+writeFileSync(`${out}/walk.txt`, log.join('\n')); console.log([...new Set(bad), ...b.errors].join('\n') || 'nothing in the way'); console.log(`${log.length} screens, ${n} pictures${how.includes('look') ? `, looked back at ${looked} at most` : ''}`); process.exit(0)
