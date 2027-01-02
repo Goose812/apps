@@ -20,7 +20,7 @@ The people who talk have names, and they want something. Nobody comes in only to
 
 ## Review
 
-Three to five minutes, and seven on the worst days, before the lesson. You answer as part of a scene: someone says something, and you answer. One sentence counts for every word in it that you got right. Words that went wrong come back in another sentence. At most 25 things, and at most 15 after a long break. On a busy day, review alone is enough, and the app says so. After a full review, the app suggests stopping after part 2.
+Three to five minutes, and seven on the worst days, before the lesson. You answer as part of a scene: someone says something, and you answer. One sentence counts for every word in it that you got right. Words that went wrong come back in another sentence. At most 25 things, and at most 15 after a long break. Somebody who has had three short days in a row gets at most five, so that there is time for a part too. When review and a part are done, the app says that it's enough for today.
 
 ## A lesson without new words
 
@@ -32,14 +32,14 @@ Two in each unit. The same words in a new situation, and somebody misunderstands
 |---|---|
 | 0–5 | Review |
 | 5–18 | Lesson |
-| 18–22 | Game, with the words you just learned |
-| 22–26 | Something to listen to from the story, without tasks except one question |
+| 18–22 | Something to listen to from the story, without tasks except one question |
+| 22–26 | Game, with the words you just learned |
 | 26–39 | Next lesson |
 | 39–43 | The unit's piece of Köln |
 | 43–56 | A lesson without new words. If none is open: another round of the game, and one more thing to listen to |
 | 56–60 | Three sentences about your day, written. They go on the shelf |
 
-After two lessons with new words the app suggests something without. You can go on all the same. After each thing you choose *Go on*, which says what's next and how long it takes, or *Stop here*. Nothing comes twice in a row.
+The order between the lessons is whatever you haven't met yet: something to hear, the game or Köln. When the unit ends in the middle of the hour, the next one begins, and the test waits until tomorrow. After two lessons with new words the app suggests something without. You can go on all the same. After each thing you choose *Go on*, which says what's next and how long it takes, or *Stop here*. Nothing comes twice in a row.
 
 ## After an answer
 

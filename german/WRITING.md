@@ -59,23 +59,26 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 | **Review** | What is due today | Flashcards, SRS |
 | **Test** | After each unit | Exam, checkpoint |
 | **Practice** | 5 minutes on one thing, after a test or from *Rules* | Lesson, drill |
+| **Three sentences** | Something of your own, about your day. It goes on the shelf | Diary, journal |
 | **Listen** | A short new scene, only to hear: what happens when you aren't in the room. One question | Podcast, episode |
 | **Köln** | The piece about the town in each unit | Culture, trivia |
 | **The doorbells**, later **the press** | The games. Each goes by its own name | Game, challenge |
 | **The shelf** | What you've found and can open again: notes, letters, Mila's book | Inventory, collection |
 | **One thing from the shelf** | It fills the screen, and has no title | Item |
 | **Words and rules** | Everything you've met, to look up. Two tabs on one page, *Words* and *Rules* | Vocabulary, dictionary, grammar |
-| **One word**, **One rule** | The page about one of them. Its title is the word itself | Entry, card |
+| **One rule** | The page about one of them. Its title is the rule itself. A word has no page: it opens in the list | Entry, card |
 | **All lessons** | The units as months, to look back and do something again | Overview, course, map |
 | **Videos and podcasts** | The ones that fit your time | Watch and listen, resources |
 | **Unit** | Eight or so lessons, one month in the story | Chapter, course |
-| **I have … minutes** | Plans your time: 5, 15, 30 or 60 | Session, planner |
+| **I have … minutes** | Plans your time: 5, 10, 15, 30 or 60 | Session, planner |
 | **Settings** | Sound, light, saving what you've done | Options, preferences |
 | **For somebody who speaks German** | All German so far, to read and mark | Proofreading, feedback |
 | **Put it on your home screen** | The advice on an iPhone before the first lesson | Install, PWA |
 | **The end of a part, a lesson or anything else** | No title of its own. It takes the place of the last task | Summary, results |
 
-**Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Sound on again · Can't talk now · Do it again · From the start · Begin* (only the very first time) *· I don't know* (only in the test)*.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
+**Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Sound on again · Can't talk now · Do it again · From the start · Begin* (only the very first time) *· I don't know* (only in the test)*.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*. It names a review, a test, a piece to listen to and a practice by what they are: *Go on: Test, part 1 of 3, 3 min*.
+
+**Buttons:** Only on one page: *Begin in the browser · The next lesson instead · Only what I missed · Show all · Mark as done · Done · Ring · Show the text · Where this comes from · Put it on the shelf · Ask me this more often · Asked more often · Save a copy of what I've done · Go back to a saved copy · Replace it · Keep what's here · Send the marked lines · Words · Rules · 5 · 10 · 15 · 30 · 60 · Light · Dark · Like the phone · Slow · Normal*.
 
 **An answer is** *Right*, and nothing else for the same thing. When it's right but something else was asked: *Right. This time* and then exactly what is missing. Never "the long way".
 

@@ -129,7 +129,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
     if (phrase && off.length > 1) return `*${phrase[0]}* ${phrase[1]}`
     // Only when most of it was right can the words be compared one by one
     if (off.filter(([k]) => k !== 'more').length > best.met && A.length > 1) return ''
-    const list = off.filter(([, a]) => A[a] !== plain(HOLE)), pair = ([k]) => !['gone', 'more'].includes(k), BE = /^(b[a-zäöü]{1,4}|ist?|am|are|är|sind|seid|heter|is)$/, ruled = list.find(([k, a, b]) => pair([k]) && { bin: 1, bist: 1 }[A[a]] && BE.test(T[b]) && has(got, { bin: 'ich', bist: 'du' }[A[a]]))
+    const list = off.filter(([, a]) => A[a] !== plain(HOLE)), pair = ([k]) => !['gone', 'more'].includes(k), BE = { test: (w) => /^(b[a-zäöü]{1,4}|ist?|am|are|är|sind|seid|heter|is)$/.test(w) && (/^bist?n?$/.test(w) || !known.has(w)) }, ruled = list.find(([k, a, b]) => pair([k]) && { bin: 1, bist: 1 }[A[a]] && BE.test(T[b]) && has(got, { bin: 'ich', bist: 'du' }[A[a]]))
     const one = ([k, a, b]) => {
       if (k === 'gone') return `You left out *${cased(A[a])}*.`
       if (k === 'more') return !real.has(loose(T[b])) || BE.test(T[b]) || raw.some((o) => has(plain(o), T[b])) ? '' : `*${my(T[b])}* was one word too many.`
