@@ -7,7 +7,7 @@ After everything you finish. On Start it is the same, without *Stop here*. One p
 
 | When | The button | The line above it | Beside it |
 |---|---|---|---|
-| Nothing done yet, on an iPhone in the browser | **Begin: first, put German on your home screen, 1 min** | *from the story* |  |
+| Nothing done yet, on an iPhone in the browser | **Begin: Put it on your home screen, 1 min** | *from the story* |  |
 | Nothing done yet | **Begin: The third floor, part 1 of 3, 5 min** | *from the story* |  |
 | You left in the middle, earlier today | **Go on: Not tired, part 2 of 3, 2 min** | You were in the middle of this. |  |
 | Two weeks or more since the last time | **Go on: Review, 15 things, 5 min** | First the last scene once more. |  |
@@ -22,7 +22,7 @@ After everything you finish. On Start it is the same, without *Stop here*. One p
 | The same, and you've done something without new words after them | *Stop here*, and beside it **Go on: English costs, part 1 of 3, 5 min** | That's enough new words for one day. |  |
 | You did the unit's last lesson today | *Stop here*, and beside it **Go on: Lesson 1 of unit 2, part 1 of 3, 5 min** | You've done every lesson in unit 1. The test comes tomorrow. You can begin the next unit now. |  |
 | The day after that | **Go on: Test, part 1 of 3, 3 min** | You've done every lesson in unit 1. The test shows what you can say now. |  |
-| The test is done, and three things went wrong | **Go on: Practice, where you're from, 5 min** | 3 things from the test are worth five minutes each. One a day. | *The next lesson instead*: Lesson 1 of unit 2, part 1 of 3 |
+| The test is done, and three things went wrong | **Practice: where you're from, 5 min** | 3 things from the test are worth five minutes each. One a day. | *The next lesson instead*: Lesson 1 of unit 2, part 1 of 3 |
 | The test is done | **Go on: Lesson 1 of unit 2, part 1 of 3, 5 min** | *from the story* |  |
 | The time you asked for is used | *Stop here*, and beside it **Go on: Not tired, part 1 of 3, 5 min** | That was your 30 minutes. |  |
 

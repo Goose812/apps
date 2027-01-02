@@ -56,12 +56,12 @@ export function offer(S, C, now) {
   // Three parts of six questions, as a lesson has. They needn't be done on the same day
   const EVERY = (n) => `You've done every lesson in unit ${n + 1}.`
   const test = (n) => { const k = S.test[n]?.part ?? 0; return { do: 'test', unit: n, part: k, name: `Test, part ${k + 1} of 3`, min: 3, line: k ? 'What you\'ve answered is kept.' : `${EVERY(n)} The test shows what you can say now.` } }
-  const practice = () => { const m = S.test[missed].missed; return { do: 'practice', unit: missed, id: m[0], name: `Practice, ${C.units[missed].abilities.find((a) => a.id === m[0])?.name ?? m[0]}`, min: 5, line: m.length > 1 ? `${m.length} things from the test are worth five minutes each. One a day.` : 'One thing from the test is worth five minutes.' } }
+  const practice = () => { const m = S.test[missed].missed; return { do: 'practice', unit: missed, id: m[0], name: `Practice: ${C.units[missed].abilities.find((a) => a.id === m[0])?.name ?? m[0]}`, min: 5, line: m.length > 1 ? `${m.length} things from the test are worth five minutes each. One a day.` : 'One thing from the test is worth five minutes.' } }
   const may = (o) => o && (!o.fresh || (o.part ? t.begun === key(o.unit, o.lesson) || t.news < most : t.news <= most - 2)), fits = (o) => o && o.min <= left + 3
 
   // Left in the middle, earlier today
   if (S.left?.day === day) return main({ ...S.left.what, line: 'You were in the middle of this.', resume: true })
-  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'put German on your home screen', min: 1, line: p.line, begin: true } : { ...p, begin: true }) }
+  if (S.first === null) { const p = lesson(0, 0, 0); return main(now.iphone && !S.no ? { do: 'install', name: 'Put it on your home screen', min: 1, line: p.line, begin: true } : { ...p, begin: true }) }
   const TOMORROW = `${EVERY(S.unit)} The test comes tomorrow.${nextUnit() ? ' You can begin the next unit now.' : ''}`
   // Enough for today. What stands beside Stop here is always the course itself
   const enough = (line) => main({ ...((untested !== undefined && S.test[untested]?.part ? test(untested) : go()) ?? game() ?? { do: 'game', ...extras('game').at(-1) }), enough: true, line })
@@ -86,7 +86,8 @@ export function offer(S, C, now) {
 
 /** The other button, by what it leads to */
 export const instead = (o) => ({ test: 'The test instead', practice: 'Practice instead' })[o.do] ?? (o.part ? 'The rest of the lesson instead' : 'The next lesson instead')
-export const button = (o) => `${o.begin ? 'Begin' : 'Go on'}: ${o.do === 'install' ? 'first, ' : ''}${o.name}, ${o.min} min`
+/** What has a colon in its name already says what you do */
+export const button = (o) => `${o.begin ? 'Begin: ' : /^(?:Listen|Köln|Practice): /.test(o.name) ? '' : 'Go on: '}${o.name}, ${o.min} min`
 
 /** Something was finished. what: an offer, or something you opened yourself ({ do, id, min }). Only an offer moves the main button, but a test or a practice counts either way. more: { missed } after a test, { passed } after practice, { wrong: how many } after review */
 export function done(S, C, now, what, more = {}) {

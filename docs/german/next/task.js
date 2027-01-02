@@ -5,6 +5,8 @@ import { el, text, p, btn, speak, hush, lines, hasVoice, draw, sound, pic, tape 
 import { SIGNS } from './pictures.js'
 
 const WRITE = ['reply', 'turn', 'write', 'gap'], READ = ['scene', 'words', 'rule', 'end', 'piece', 'later']
+/** How it sounds, roughly, to somebody who spells in Swedish */
+export const like = (t) => plain(t).replace(/ß/g, 's').replace(/sch|sj/g, 'x').replace(/ck/g, 'k').replace(/eu|äu|oi|oy|oj|öj/g, '0').replace(/ei|ai|ej|aj|ey|ay/g, '1').replace(/ie|ih|y/g, 'i').replace(/w/g, 'v').replace(/c/g, 'k').replace(/ä/g, 'e').replace(/å/g, 'o').replace(/d\b/g, 't').replace(/h\b/g, '').replace(/(.)\1+/g, '$1')
 const dot = (t) => (/[.?!…]$/.test(t) ? t : `${t}.`), gaps = (s, parts) => { let n = 0; return s.show.replace(/___/g, () => parts[n++] ?? '…') }
 /** The same order each time for the same number, so that nothing jumps when the screen is drawn again */
 function mixed(list, seed, not = () => false) { let a = seed >>> 0; const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }; let out = list; for (let k = 0; k < 20; k++) { out = [...list]; for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]] } if (!not(out)) break } return out }
@@ -39,18 +41,17 @@ export function play(R, A) {
   const told3 = (s) => mix(s.says).map((x) => [s.who, x])
   const next = () => {
     hush(); tape.drop(); R.done = false; R.tries = 0; R.now = null
-    if (R.again) { R.turn++; if (R.turn >= R.again.length) { R.again = null; return R.at < A.steps.length ? begin() : end() } return begin() }
+    if (R.again) { R.turn++; if (R.turn >= R.again.length) { R.again = null; return end() } return begin() }
     R.at++
-    // What went wrong comes back before the last scene, so that the story ends with its ending
-    if (A.steps[R.at]?.k === 'end' && R.miss.length && !A.once) { R.again = R.miss; R.wrong = R.miss.length; R.miss = []; R.turn = 0; return begin() }
-    if (R.at < A.steps.length) return begin()
+    // What went wrong comes back before the ending, which stands on the screen that says the lesson is done
+    if (R.at < A.steps.length && A.steps[R.at].k !== 'end') return begin()
     if (R.miss.length && !A.once) { R.again = R.miss; R.wrong = R.miss.length; R.miss = []; R.turn = 0; return begin() }
     end()
   }
   const end = () => { over = true; A.done(R) }
   const missed = () => { if (R.again) R.worse = R.turn; if (!R.again && !R.miss.includes(R.at)) R.miss.push(R.at) }
   /** It's answered, and counts once, also for somebody who closes the app before Next */
-  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again); keep() }
+  const settle = () => { if (R.done) return; R.done = true; A.answered?.(R.again ? R.again[R.turn] : R.at, R.again ? R.worse === R.turn : R.miss.includes(R.at), !!R.again, now?.was ?? ''); keep() }
 
   function check(showMe) {
     if (tape.on) return tape.stop().then(() => check(showMe))
@@ -77,6 +78,7 @@ export function play(R, A) {
     const meant = () => { missed(); now.state = 'copy'; now.text = ''; now.parts = ['', '']; now.built = []; now.hid = false; now.shown = true; auto([['you', named(s.ok[0])]]); return give({ as: 'wrong', say: 'It goes like this:', was: named(s.ok[0]) }) }
     const r = showMe ? { as: 'wrong', was: named(s.ok[0]) } : judge(now.found ? { ...s, do: s.fix } : s, t, { lesson: L, name: S.name || undefined, tries: now.tries })
     now.was = s.k === 'gap' ? gaps(s, now.parts) : t; now.shown = showMe
+    if (s.k === 'write' && r.as === 'wrong' && !showMe && [].concat(s.ok).some((o) => like(o) === like(t))) { r.say = 'You heard it all. It\'s spelled like this:'; r.why = '' }
     if (s.k === 'gap') { r.was = gaps(s, s.ok[0].split(', ')); r.mine = r.as === 'wrong' && !showMe }
     if (['right', 'near'].includes(r.as) && s.me) named4(t)
     if (r.as === 'but' && ++now.others > 2) { if (!/^Right/.test(r.say)) return meant(); now.state = 'done'; return give({ as: 'right', say: 'Right too. This is the one that was meant:', was: named(s.ok[0]) }) }
@@ -96,9 +98,10 @@ export function play(R, A) {
   const wrote = () => { const b = document.getElementById('on'), on = now.state === 'copy' && copied(step()); if (b) { b.textContent = on ? 'Next' : 'Skip'; b.className = on ? 'main' : 'quiet' } }
   /** Whoever got it wrong must still see what happened in the story */
   const tell = (s) => { if (!s.story || R.again) return next(); now.state = 'done'; now.res = { as: 'story', say: '' }; A.draw() }
-  const react = (s) => { if (!s.react) return ''; if (!Array.isArray(s.react)) return s.react; const t = plain(now.was ?? now.pick ?? ''); return (s.react.find((r) => t.includes(plain(r.if))) ?? s.react.at(-1)).then }
+  const react = (s) => { if (!s.react) return ''; if (!Array.isArray(s.react)) return s.react; return said(s).then }
 
-  const picture = (s) => { const name = now?.state === 'done' && s.after ? s.after : s.at, words = (now?.state === 'done' && s.then) || s.shows || L.pics[name], x = pic(s.shows ? '' : name, words, s.strip ?? L.strip?.[s.at], S.name); if (x && s.k === 'order') x.classList.add('low'); return x }
+  const said = (s) => { const t = plain(now.was ?? now.pick ?? ''); return s.react.find((r) => t.includes(plain(r.if))) ?? s.react.at(-1) }
+  const picture = (s) => { const name = (now?.state === 'done' && ((Array.isArray(s.react) && said(s).after) || s.after)) || s.at, words = (now?.state === 'done' && s.then) || s.shows || L.pics[name], x = pic(name, words, s.strip ?? L.strip?.[s.at], S.name); if (x && s.k === 'order') x.classList.add('low'); return x }
   const flip = (what, on, off, label, other) => (S[what] ? btn(other, () => { S[what] = false; keep(); off?.(); A.draw() }, 'quiet') : btn(label, () => { S[what] = true; hush(); keep(); if (skip(raw())) { now.left = true; next(); now.left = true; return A.draw() } on?.(); A.draw() }, 'quiet'))
   function talk(s) {
     const ears = s.ear || s.heardFirst || s.fast || s.hide || s.k === 'write' || s.k === 'listen' || s.k === 'order'
@@ -112,7 +115,7 @@ export function play(R, A) {
   }
   /** n of all, and how many wait to be tried again. In review the last scene isn't one of them */
   const count = () => {
-    const on = (x) => !(x?.k === 'order' && R.calm) && !(A.tasks && READ.includes(x?.k)), all = A.steps.filter(on).length, cut = A.steps.slice(0, Math.min(R.at, A.steps.length - 1)).filter(on).length
+    const on = (x) => x?.k !== 'end' && !(x?.k === 'order' && R.calm) && !(A.tasks && READ.includes(x?.k)), all = A.steps.filter(on).length, cut = A.steps.slice(0, Math.min(R.at, A.steps.length - 1)).filter(on).length
     if (R.again) return { n: R.turn, all: R.again.filter((n) => on(A.second(n))).length, cut, of: all, again: true }
     return A.tasks && READ.includes(A.steps[R.at]?.k) ? { n: -1, cut: 0, of: all } : { n: cut, all, cut, of: all }
   }
@@ -123,12 +126,13 @@ export function play(R, A) {
     mid.push(picture(s))
     if (S.mute && hasVoice() && !R.at && !R.again && !lines(s).length) mid.push(flip('mute', null, null, '', 'Sound on again'))
     if (now.left) mid.push(p('One listening task is left out. *Sound on again* brings the sound back.', 'soft'))
-    const NEXT = () => btn('Next', next, 'main')
+    // A card below the edge comes up before Next goes on
+    const NEXT = () => btn('Next', () => { const m = app('.mid'); if (['words', 'rule'].includes(s.k) && !now.down && m.scrollHeight - m.scrollTop - m.clientHeight > 28) { now.down = true; return m.scrollTo({ top: m.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) } next() }, 'main')
     if (READ.includes(s.k)) {
       if (s.k === 'rule') mid.push(el('h1', { textContent: 'Bin, bist' }), p(L.rule.text), p(L.rule.more, 'soft'))
       if (s.title) mid.push(el('h1', {}, text(s.title)))
       if (s.en) mid.push(p(s.en)); if (s.how) mid.push(p(s.how))
-      if (s.fast && hasVoice() && !S.mute) mid.push(sound('Again', () => speak(lines(s), { S }))); else mid.push(...talk(s)); if (s.meaning) mid.push(p(s.meaning, 'soft'))
+      if (s.fast && hasVoice() && !S.mute) mid.push(sound('Again', () => speak(lines(s), { S }))); else mid.push(...talk(s)); if (s.saying) mid.push(el('p', { className: 'saying', lang: 'de', textContent: s.saying[0] }), p(s.saying[1], 'soft'), hasVoice() && !S.mute && sound('Hear it', () => speak([['you', s.saying[0]]], { S })))
       if (s.means && Object.keys(s.means).length) mid.push(el('div', { className: 'means' }, Object.entries(s.means).map(([de, en]) => el('div', {}, el('b', { lang: 'de', textContent: de }), el('span', {}, text(en)), hasVoice() && !S.mute && el('button', { type: 'button', className: 'ear', ariaLabel: `Hear ${de}`, onclick: () => speak([['you', de]], { S }) }, draw(SIGNS.ear))))))
       if (s.links) mid.push(el('details', {}, el('summary', { textContent: 'Where this comes from' }), s.links.map(([t, url]) => el('p', {}, el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', textContent: t })))))
       if (s.choices) for (const [label, more] of s.choices) bar.push(btn(label, () => { R.more = more; next() }, bar.length ? '' : 'main')); else bar.push(NEXT())
@@ -142,20 +146,21 @@ export function play(R, A) {
     if (st !== 'told' && st !== 'copy') mid.push(p(now.found ? s.fix : s.do, 'do'))
     if (gloss && !(s.k === 'do' && st === 'told')) mid.push(p(gloss, 'soft'))
     const how = !r ? '' : r.as === 'wrong' && now.shown ? 'again' : r.as === 'right' || r.as === 'near' ? 'right' : r.as === 'wrong' ? (s.k === 'say' ? 'again' : 'wrong') : r.as === 'story' ? 'story' : 'again', mine = how === 'wrong' && st === 'copy' && !now.hid && now.was && s.k !== 'say' && !now.shown ? now.was : ''
-    const say = r && el('div', { className: `say ${how}`, role: 'status' }, how !== 'story' && draw(SIGNS[how]), r.kind && p(r.kind), r.say && (s.k === 'order' && r.as === 'wrong' ? el('p', { className: 'was' }, draw(SIGNS.tick), r.say) : p(r.say)), mine && el('p', { className: 'yours', lang: 'de', textContent: mine }), r.was && st !== 'told' && s.k !== 'order' && !(st === 'done' && s.k === 'gap') && el('p', { className: 'was', lang: 'de', hidden: !!now.hid }, r.as === 'wrong' && draw(SIGNS.tick), dot(r.was)), r.why && p(r.why), st === 'done' && (r.as !== 'wrong' || s.story) && react(s) && p(react(s)))
+    const say = r && el('div', { className: `say ${how}`, role: 'status' }, how !== 'story' && draw(SIGNS[how]), r.kind && p(r.kind), r.say && (s.k === 'order' && r.as === 'wrong' ? el('p', { className: 'was' }, draw(SIGNS.tick), r.say) : p(r.say)), mine && el('p', { className: 'yours', lang: 'de', textContent: mine }), r.was && st !== 'told' && s.k !== 'order' && !(st === 'done' && s.k === 'gap') && el('p', { className: 'was', lang: 'de', hidden: !!now.hid }, r.as === 'wrong' && draw(SIGNS.tick), dot(r.was)), r.why && p(r.why), st === 'done' && (r.as !== 'wrong' || s.story) && react(s) && react(s).split('\n').map((x) => p(x)))
     const writes = ['reply', 'turn', 'write'].includes(s.k) || (s.k === 'lie' && now.found)
     if (writes && now.was && st === 'told') mid.push(el('p', { className: 'wrote', lang: 'de', textContent: now.was }))
     if (st === 'told' || st === 'copy') mid.push(say)
     const live = st === 'ask', picks = s.k === 'do' && !s.pick ? s.show.split(' · ') : s.k === 'lie' ? (now.found ? [s.says[s.lie]] : mix(s.says)) : ['do', 'catch', 'listen'].includes(s.k) ? mix(s.pick ?? s.show.split(' · ')) : null
     const good = s.k === 'lie' ? s.says[s.lie] : [].concat(s.ok)[0], told = (x) => (st === 'done' || now.found ? (x === good || (s.free && x === now.pick) ? (s.k === 'lie' ? 'caught' : 'right') : now.wrong.includes(x) ? 'wrong' : 'off') : now.wrong.includes(x) ? (s.k === 'lie' ? 'true' : 'wrong') : '')
-    if (picks && st !== 'copy') mid.push(el('div', { className: 'choices' }, picks.map((x) => { const c = told(x); return el('button', { type: 'button', className: c, ...(s.k === 'lie' && { lang: 'de' }), disabled: !live || !!c, ariaPressed: String(now.pick === x && c !== 'caught'), onclick: () => { now.pick = x; A.draw() } }, el('span', { className: 'ring' }, (SIGNS[c] || c === 'caught' || c === 'true') && c !== 'off' && draw(SIGNS[c === 'caught' ? 'again' : c === 'true' ? 'tick' : c])), el('span', { textContent: x }), c === 'true' && el('small', { lang: 'en', textContent: 'true' })) })))
+    // When the picture changes with the answer, the others make room for it
+    if (picks && st !== 'copy') mid.push(el('div', { className: 'choices' }, (st === 'done' && s.after && r?.as !== 'no' ? picks.filter((x) => told(x) && told(x) !== 'off') : picks).map((x) => { const c = told(x); return el('button', { type: 'button', className: c, ...(s.k === 'lie' && { lang: 'de' }), disabled: !live || !!c, ariaPressed: String(now.pick === x && c !== 'caught'), onclick: () => { now.pick = x; A.draw() } }, el('span', { className: 'ring' }, (SIGNS[c] || c === 'caught' || c === 'true') && c !== 'off' && draw(SIGNS[c === 'caught' ? 'again' : c === 'true' ? 'tick' : c])), el('span', { textContent: x }), c === 'true' && el('small', { lang: 'en', textContent: 'true' })) })))
     if (s.k === 'lie' && !now.found && hasVoice() && !S.mute) mid.push(el('div', { className: 'tiles hear' }, sound('Again', () => speak(told3(s), { S })), btn('Slower', () => speak(told3(s), { S, slow: true }))))
-    if (s.k === 'order') { const all = s.ok[0].split(' · '), list = mix(all, (x) => x.join() === all.join()); mid.push(el('div', { className: `lines built${st === 'done' ? ' right' : ''}` }, now.built.map((x, n) => el('button', { type: 'button', lang: 'de', textContent: `${n + 1}. ${x}`, disabled: !live, onclick: () => { now.built.splice(n, 1); A.draw() } }))), el('div', { className: 'lines' }, list.filter((x) => !now.built.includes(x)).map((x) => el('button', { type: 'button', lang: 'de', textContent: x, disabled: !live, onclick: () => { now.built.push(x); A.draw() } })))) }
+    if (s.k === 'order') { const good = s.ok[0].split(' · '), all = s.decoy ? [...good, s.decoy] : good, list = mix(all, (x) => x.join().startsWith(good.join())); mid.push(el('div', { className: `lines built${st === 'done' ? ' right' : ''}` }, now.built.map((x, n) => el('button', { type: 'button', lang: 'de', textContent: `${n + 1}. ${x}`, disabled: !live, onclick: () => { now.built.splice(n, 1); A.draw() } }))), el('div', { className: 'lines' }, list.filter((x) => !now.built.includes(x)).map((x) => el('button', { type: 'button', lang: 'de', textContent: x, disabled: !live, onclick: () => { now.built.push(x); A.draw() } })))) }
     // A tile you take away leaves its place open, and the next one goes there
     const hide = () => { if (st === 'copy' && !now.hid) { now.hid = true; for (const x of document.querySelectorAll('.say .was, .say .yours')) x.hidden = true; app('#again')?.removeAttribute('hidden') } wrote() }, can = live || st === 'copy'
     const tiles = () => { const good = plain(s.ok[0]).split(' '), order = mix(s.tiles.map((_, n) => n), (x) => { const w = x.map((n) => plain(s.tiles[n])); let i = 0; for (const y of w) if (y === good[i]) i++; return i >= good.length }); return [el('div', { className: 'tiles words built' }, now.built.length ? '' : el('span', { className: 'hole', ariaHidden: 'true' }), now.built.map((n, at) => (n === null ? el('span', { className: 'hole', ariaLabel: 'An empty place' }) : el('button', { type: 'button', lang: 'de', textContent: s.tiles[n], disabled: !can, onclick: () => { now.built[at] = null; while (now.built.length && now.built.at(-1) === null) now.built.pop(); A.draw() } })))), st !== 'done' && el('div', { className: 'tiles words' }, order.map((n) => el('button', { type: 'button', lang: 'de', textContent: s.tiles[n], className: now.built.includes(n) ? 'used' : '', disabled: !can || now.built.includes(n), onclick: () => { const at = now.built.indexOf(null); if (at < 0) now.built.push(n); else now.built[at] = n; hide(); A.draw() } })))] }
     // The ones you can take lie under your thumb, and each leaves its place empty
-    if (s.k === 'build') { const [row, rest] = tiles(); if (st !== 'copy') mid.push(row); if (rest && can) bar.push(rest) }
+    if (s.k === 'build') { const [row, rest] = tiles(); if (st !== 'copy' && st !== 'done') mid.push(row); if (rest && can) bar.push(rest) }
     const filled = () => (s.k === 'gap' ? now.parts.every((x) => x.trim()) : s.k === 'build' ? now.built.length && !now.built.includes(null) : s.k === 'order' ? now.built.length === s.ok[0].split(' · ').length : picks && !now.found ? now.pick : s.k === 'say' ? true : now.text.trim())
     const field = (v, set, c) => A.field(v, (x) => { set(x); save(); const b = document.getElementById('check'); if (b) b.disabled = !filled() }, c)
     if (s.k === 'gap' && st !== 'copy') mid.push(gapLine(s, live))

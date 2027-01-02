@@ -5,13 +5,13 @@ import { kitchen, wall, frame, steps, grinder, ARM, FIST, LADLE, cup } from './p
 const W = 390, H = 260, done = (list) => list.map(([f, q]) => [f, q, 'done']), pic = (...l) => crop(l.flat(), 0, 0, W, H);
 const doorway = (x0 = 94, x1 = 296) => [...s('wall2', `M${x0} 0L${x1} 0L${x1} 260L${x0} 260z`), ...at(x0 - 94, 0, 1, frame().slice(0, 1)), ...at(x1 - 296, 0, 1, frame().slice(1, 2)), ...ks('ink', [`M${x0 - 8} 10L${x0 - 8} 250`, `M${x1 + 8} 10L${x1 + 8} 250`], THIN, { blunt: .6 })];
 const box = (x, y, z = 1, r = 0) => at(x, y, z, [...s('straw', 'M-34 -24L34 -24L33 0L-33 0z'), ...s('cream', 'M-38 -34L38 -34L38 -22L-38 -22z')], r);
-const case_ = (x, y, z = 1, r = 0) => at(x, y, z, [...k('ink', 'M-13 -72Q-12 -86 0 -86Q12 -86 13 -72', THICK, { blunt: .8 }), ...s('leaf', 'M-43 -72L43 -72L43 0L-43 0z'), ...ks('ink', ['M-27 -71L-27 -1', 'M27 -71L27 -1'], THIN, { blunt: .8 }), ...s('straw', 'M-7 -70L7 -70L7 -62L-7 -62z')], r);
+export const case_ = (x, y, z = 1, r = 0) => at(x, y, z, [...k('ink', 'M-13 -72Q-12 -86 0 -86Q12 -86 13 -72', THICK, { blunt: .8 }), ...s('leaf', 'M-43 -72L43 -72L43 0L-43 0z'), ...ks('ink', ['M-27 -71L-27 -1', 'M27 -71L27 -1'], THIN, { blunt: .8 }), ...s('straw', 'M-7 -70L7 -70L7 -62L-7 -62z')], r);
 /** Somebody who goes on below the picture */
-const bust = (list, a = 20, b = 172) => [...s('ink', `M${a} 237L${b} 237L${b + 4} 300L${a - 4} 300z`), ...list];
+export const bust = (list, a = 20, b = 172) => [...s('ink', `M${a} 237L${b} 237L${b + 4} 300L${a - 4} 300z`), ...list];
 /** The parcel, tied with string */
 const parcel = (x, y, z = 1, r = 0) => at(x, y, z, [...s('straw', 'M-32 -26L32 -26L32 26L-32 26z'), ...ks('ink', ['M-31 0L31 0', 'M0 -25L0 25'], THIN, { blunt: .9 }), ...ks('ink', ['M0 0L-9 -8L-3 -10z', 'M0 0L9 -8L3 -10z'], THIN, { blunt: .8 })], r);
 /** Fingers round an edge, seen from the front */
-const grip = (x, y, z = 1, r = 0) => at(x, y, z, [...s('cream', 'M-11 9L-12 -6Q-10 -13 0 -13Q11 -13 12 -5L10 9z'), ...ks('ink', ['M-5 -11L-4 0', 'M1 -12L1 0', 'M7 -11L6 0'], THIN, { blunt: .5 })], r);
+export const grip = (x, y, z = 1, r = 0) => at(x, y, z, [...s('cream', 'M-11 9L-12 -6Q-10 -13 0 -13Q11 -13 12 -5L10 9z'), ...ks('ink', ['M-5 -11L-4 0', 'M1 -12L1 0', 'M7 -11L6 0'], THIN, { blunt: .5 })], r);
 const tile = (x, y, w, h) => [...s('cream', `M${x} ${y}L${x + w} ${y}L${x + w} ${y + h}L${x} ${y + h}z`)];
 // Where the app sets the names on the bells: [x, y, size, text]
 export const WORDS = {

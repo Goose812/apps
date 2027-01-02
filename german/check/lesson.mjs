@@ -46,6 +46,8 @@ export function count(L) {
   for (const s of S) {
     for (const w of s.w ?? []) if (s.k !== 'words' && !has(german(s), w)) no(3, `${at(s)}: "${w}" is marked but not there`)
     for (const w of s.m ?? []) for (const a of s.ok ?? ['']) if (!has(a, w)) no(3, `${at(s)}: "${w}" is marked as remembered, but the answer "${a}" does without it`)
+    // The review counts what the second sentence asks for, and it isn't always what the first one did
+    if (s.again) { if (!s.again.w?.length) no(3, `${at(s)}: the second sentence doesn't say which words it asks for`); for (const w of s.again.w ?? []) for (const a of s.again.ok) if (!PICK.includes(s.k) && !has(s.k === 'gap' ? [s.again.show, a].join(' ') : a, w) && !(s.k === 'gap' && flat(a).includes(flat(w.split(' ').find((x) => /^bi/i.test(x)) ?? w)))) no(3, `${at(s)}: "${w}" isn't in the second answer "${a}"`) }
     for (const w of [...(s.w ?? []), ...(s.m ?? [])]) if (![...L.new, ...(L.know ?? []), ...(L.old ?? [])].includes(w)) no(3, `${at(s)}: "${w}" is in no list`)
   }
   for (const w of L.new) {

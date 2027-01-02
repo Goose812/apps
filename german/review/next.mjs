@@ -14,7 +14,7 @@ const see = async (title, pic) => {
   // Closed in the middle and opened again: the same screen, with what was written, chosen and built
   if (how.includes('close') && !/^(Start|The box|Where|Part . done)/.test(title)) {
     const here = () => b.js(`(()=>{const m=document.querySelector('.mid');return [document.querySelector('header')?.innerText,...[...document.querySelectorAll('.mid > :not(.pic), .mid button, .bar button')].filter(e=>e.offsetParent).map(e=>e.innerText+(e.disabled?' (off)':'')+(e.getAttribute('aria-pressed')==='true'?' (on)':'')),...[...document.querySelectorAll('.mid textarea, .mid input')].map(e=>'='+e.value)].join(' / ').replace(/\\s+/g,' ')})()`)
-    const was = await here(); await b.goto('about:blank').catch(() => {}); await b.goto(`german/next/?again=${log.length}`); await b.sleep(250); if (big) await b.js(`document.documentElement.style.fontSize='130%'`)
+    const was = await here(); await b.cdp('Page.navigate', { url: 'about:blank' }); await b.goto(`german/next/?again=${log.length}`); for (let t = 0; t < 40 && !await b.js(`!!document.querySelector('.bar .main')`).catch(() => false); t++) await b.sleep(100); if (big) await b.js(`document.documentElement.style.fontSize='130%'`)
     await b.click('.bar .main'); await b.sleep(380); const is = await here(); if (is !== was) { bad.push(`${title}: another screen after closing`); log.push(`   was: ${was}\n   is:  ${is}`) }
   }
   if (pic) writeFileSync(`${out}/${String(++n).padStart(2, '0')}.jpg`, Buffer.from((await b.cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 })).data, 'base64'))
@@ -34,7 +34,7 @@ async function answer(s, right) {
   await put(right ? ok : 'Gurke'); return press('Check')
 }
 const again = async (pi) => { for (let j = 0; j < 12 && await b.js(`/Again: /.test(document.querySelector('header')?.innerText)`); j++) { await see(`Part ${pi + 1}, once more`, j === 0); await press('Show me'); await see(`Part ${pi + 1}, once more, shown`, false); await on() } }
-const silent = (s) => (s.deaf && !voices ? { ...s, ok: s.deaf.ok ? [s.deaf.ok] : s.ok } : s); let voices = 0
+let voices = 0
 try {
   await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: ears(!how.includes('voice')) })
   await b.size(360, 640, 1); await b.goto('german/next/'); await b.js('localStorage.clear()'); await b.goto('german/next/'); if (big) await b.js(`document.documentElement.style.fontSize='130%'`)
@@ -42,8 +42,9 @@ try {
   await see('Start', true); await press('Begin')
   for (const [pi, part] of L.parts.entries()) {
     for (const [i, raw] of part.entries()) {
-      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = silent(raw); if (raw.k === 'order' && !voices) continue; if (raw.k === 'end') await again(pi); await see(at, true)
-      if (['scene', 'words', 'rule', 'end'].includes(s.k)) { await press('Next'); continue }
+      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = raw; if (raw.k === 'order' && !voices) continue; if (raw.k === 'end') continue; await see(at, true)
+      // Next goes down first when there is more to read
+      if (['scene', 'words', 'rule'].includes(s.k)) { const was = await b.js(`document.querySelector('.mid').innerText`); for (let t = 0; t < 4 && await b.js(`document.querySelector('.mid')?.innerText`) === was; t++) { await press('Next'); await b.sleep(450) } continue }
       if (['reply', 'turn', 'write'].includes(s.k)) { await b.click('.mid textarea'); await see(`${at}, writing`, pi === 0) }
       if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
       await answer(s, true); await see(`${at}, answered`, i % 4 === 0)

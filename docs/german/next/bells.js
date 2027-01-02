@@ -98,7 +98,7 @@ const START = /^(?:hallo|guten tag|guten abend|hi|hey|entschuldigung|entschuldig
 // What goes wrong when you ask, with where. The first that fits
 const SLIPS = [
   [/^(?:are you|where are|where do|do you|är du|var|varifrån|kommer du|från)\b/, 'They only speak German here. The first word is *bist*, *kommst* or *wo*.'],
-  [/(?<!\p{L})(?:här|där)(?!\p{L})/u, 'One word is still Swedish. Here is *hier*, and *Wo kommst du …* ends with *her*.'], [/^(?:woher|wo) (?:kommst|bist)(?: her)?$/, 'Who are you asking? One word is missing after *kommst*.'], [/^wo her (?:kommst|bist) du(?: her)?$/, 'Nearly. *Wo kommst du her?* or *Woher kommst du?* Take one of them.'],
+  [/(?<!\p{L})(?:här|där)(?!\p{L})/u, 'One word is still Swedish. Here is *hier*, and *Wo kommst du …* ends with *her*.'], [/^(?:woher|wo) (?:kommst|bist)(?: her)?$/, 'Who are you asking? One word is missing after *kommst*.'], [/^wo her (?:kommst|bist) du(?: her)?$/, 'Those are two questions in one. *Wo kommst du her?* or *Woher kommst du?* Take one.'],
   [/^(?:bist|kommst) (?:dü|dû)(?!\p{L})/u, 'Look at the second word. It\'s *du*, without dots.'], [/^(?:bist|kommst) (?:do|tu|duu|dy|de)(?!\p{L})/u, 'Look at the second word. It\'s spelt as in Swedish: *du*.'], [new RegExp(`^bist (?:neu|${TIRED}) du$`), 'The words are right. *Du* goes straight after *bist*.'],
   [/\b(?:seid|hast|hat|sei) du\b.* (?:neu|müde|muede|mude)\b|^(?:seid|hast|hat) du (?:neu|müde|muede|mude)\b/, '*Du* is right. Look at the word before it. You are: *du …*'],
   [/(?<!\p{L})(?:inte|också|ikke|not)(?!\p{L})/u, 'One word in there isn\'t German. “Not” is *nicht*, and “too” is *auch*.'],
@@ -106,9 +106,9 @@ const SLIPS = [
   [/(?<!\p{L})(?:bin|ist|sind|är|are) du\b|\bdu (?:bin|ist|är)(?!\p{L})/u, '*Du* is right. Look at the word beside it.'],
   [/\b(?:komme|kommt|kommen|kom|komm|kommer) du\b/, '*Du* is right. Look at the end of the word before it.'],
   [/\bkommst (?:dich|dir|ich|sie|ihr)\b|\bbist (?:dich|dir|ich|sie|ihr)\b/, 'Who are you talking to? Look at the word after the first one.'],
-  [/^wo (?:kommst|bist) du (?:aus|von|ifrån|från|from)$/, 'The question ends with another word. *Aus* goes in the answer.'], [/^wo kommst du$/, 'One small word is missing at the end.'], [/^(?:woher|wohin) (?:kommst|bist) du (?:her|aus|von|ifrån|från|from)$|^wohin kommst du$/, 'Nearly. *Wo kommst du her?* or *Woher kommst du?* Take one of them.'],
+  [/^wo (?:kommst|bist) du (?:aus|von|ifrån|från|from)$/, 'The question ends with another word. *Aus* goes in the answer.'], [/^wo kommst du$/, 'One small word is missing at the end.'], [/^(?:woher|wohin) (?:kommst|bist) du (?:her|aus|von|ifrån|från|from)$|^wohin kommst du$/, 'Those are two questions in one. *Wo kommst du her?* or *Woher kommst du?* Take one.'],
   [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:von|in|from|från|ifrån) (?!hier$|hier oben$)(?:\\p{L}+ ?){1,2}$`, 'u'), 'Look at the word before the town. What did you say about Sweden?'], [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:${T})$`), 'A small word is missing before the town.'], [/\baus (?:in|von|från|ifrån)\b/, 'One small word before the town is enough: *aus*.'], [/\baus (?:neu|müde|muede|mude)\b/, '*Aus* goes before a place. Before *neu* and *müde* there\'s nothing.'],
-  [/^(?:kommst du her|woher du kommst|wo du herkommst|wo du kommst(?: her)?|du kommst (?:woher|wo her))$/, 'Nearly. Start with *wo*, then *kommst du*, and *her* at the end.'],
+  [/^(?:kommst du her|woher du kommst|wo du herkommst|wo du kommst(?: her)?|du kommst (?:woher|wo her))$/, 'Start with *wo*, then *kommst du*, and *her* at the end.'],
   [new RegExp(`^bist du ${LITTLE}(?:nue|noi|noy|nei|new|ny|neue?|neuer|nytt)${LATE}$`), 'Look at the last word. It has three letters, with *eu* at the end.'], [new RegExp(`^bist du ${LITTLE}(?:trött|tired|müd|müder|möde|myde)${LATE}$`), 'Look at the last word. It ends with an *e*, and has dots on the *u*.'],
   [new RegExp(`^(?:neu|${TIRED}) (?:bist )?du$|^(?:neu|${TIRED}) du bist$`), 'Start with *bist* when you ask.'], [new RegExp(`^du (?:neu|${TIRED})$`), 'A word is missing. It goes first when you ask.'],
 ]

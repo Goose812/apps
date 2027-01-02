@@ -87,7 +87,7 @@ export function check(L) {
   }))
   // A picture that the lesson itself shows first in a later part would give that part away
   const first = {}; L.parts.forEach((p, i) => p.forEach((s) => { for (const a of [s.at, s.after]) if (a) first[a] ??= i }))
-  L.parts.forEach((p, i) => p.forEach((s, j) => { for (const a of [s.at, s.after, s.again?.at]) if (a && !L.pics?.[a]) no(`${i + 1}.${j + 1}`, `no picture called ${a}`); if (first[s.again?.at] > i) no(`${i + 1}.${j + 1}`, `the second try shows ${s.again.at}, which belongs to part ${first[s.again.at] + 1}`) }))
+  L.parts.forEach((p, i) => p.forEach((s, j) => { for (const a of [s.at, s.after, s.again?.at]) if (a && !s.shows && !L.pics?.[a]) no(`${i + 1}.${j + 1}`, `no picture called ${a}`); if (first[s.again?.at] > i) no(`${i + 1}.${j + 1}`, `the second try shows ${s.again.at}, which belongs to part ${first[s.again.at] + 1}`) }))
   for (const a of Object.keys(L.pics ?? {})) if (!L.strip?.[a]) no('pics', `${a}: nothing says what stays above the keyboard`)
   return out
 }

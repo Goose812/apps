@@ -4,9 +4,10 @@ export default {
  "title": "The third floor",
  "tonight": "Komm rein!",
  "when": "When a friend is at the door.",
- "before": "You stand in the street with a suitcase, and nobody knows who you are.",
+ "before": "You stand in the street with a suitcase, because of a garden. Nobody here knows who you are.",
  "now": "Your name is on the doorbell, and a girl from under the table knows it.",
  "open": "Something in Lotte's box goes clonk.",
+ "last": "Your name is on the doorbell. Mila wrote it down, the girl from under the table. In your great-aunt Lotte's box something goes clonk, and Renate won't have it opened.",
  "new": [
   "Guten Tag",
   "Ich bin",
@@ -142,6 +143,7 @@ export default {
   "cloth": "The table, close. Two small boots under the cloth. In a narrow gap in it two eyes. A plate with three biscuits stands on the edge.",
   "cloth2": "The same, with the gap wider. A lot of hair, two eyes that look towards Renate, and a hand among the biscuits. The cloth hides the rest of the face.",
   "cloth3": "The same. The plate has two biscuits, and there are crumbs on the boots.",
+  "wuff": "The same, and now a biscuit lies on the floor in front of the boots.",
   "hands": "Two hands. One points at its own chest, and over it stands *ich bin*. One points out of the picture at you, and over it stands *du bist*.",
   "cactus": "The cactus on the windowsill, close, in its paper, with a bow.",
   "mila": "A small girl stands beside the table, her chin at the height of its edge. All her hair is tied up on top, so that it sprays out like the leaves of a carrot. A gap in her teeth, crumbs on her jumper, the cloth over one shoulder. She has a pencil, and writes on her hand.",
@@ -173,6 +175,7 @@ export default {
   "cloth": "the two eyes",
   "cloth2": "the eyes and the hair",
   "cloth3": "the eyes and the plate",
+  "wuff": "the biscuit",
   "hands": "both hands",
   "cactus": "the cactus",
   "mila": "Mila",
@@ -385,13 +388,13 @@ export default {
     "ok": [
      "Schäfer, 3. Stock"
     ],
-    "react": "A buzz. Three flights of stairs, and no lift. Your suitcase stays down there.",
+    "react": "A buzz. *3. Stock* is three flights up, and there is no lift. Your suitcase stays down there.",
     "wrong": {
-     "Becker": "*Nein!* says the wall.",
+     "Becker": "*Nein!* says the wall. Nobody called Renate lives there.",
      "Kaya, 1. Stock": "Somebody is hammering, and doesn't hear you.",
      "Nowak, 2. Stock": "*… Guten Tag?* says the wall, after a while. And then nothing more."
     },
-    "hint": "Her name is Renate Schäfer. The third floor."
+    "hint": "Look for the third floor."
    },
    {
     "k": "catch",
@@ -439,7 +442,13 @@ export default {
      "hint": "Who is he looking for? And what does she say?"
     },
     "hint": "What does she say right after his name? It goes up at the end.",
+    "stay": true,
     "again": {
+     "w": [
+      "Guten Tag",
+      "Ich bin",
+      "Danke"
+     ],
      "at": "paulparcel",
      "later": {
       "pick": [
@@ -471,14 +480,11 @@ export default {
     "who": "Paul > Renate",
     "form": "neutral",
     "de": "Paul: Guten Tag. Ich bin Paul. – Renate: Wie bitte? – Paul: Ich bin Paul! – Renate: Ah. Danke.",
-    "how": "The same four lines, now with text. And now you see why. She has the coffee grinder on.",
-    "quiet": {
-     "how": "The same four lines. And now you see why she can't hear him. She has the coffee grinder on."
-    },
+    "how": "The same four lines. And now you see why: she has the coffee grinder on.",
     "means": {
-     "Guten Tag": "Hello. Swedish *god dag*, but people still say it",
+     "Wie bitte?": "Sorry? What did you say?",
      "Ich bin": "I am, or I'm",
-     "Wie bitte?": "Sorry? What did you say?"
+     "Guten Tag": "Hello. Swedish *god dag*, but people still say it"
     }
    },
    {
@@ -487,7 +493,7 @@ export default {
     "m": [
      "Guten Tag"
     ],
-    "sit": "Now it's you. She stands in the door and looks at you.",
+    "sit": "Your turn. She stands in the door and looks at you.",
     "do": "Greet her.",
     "ok": [
      "Guten Tag",
@@ -573,6 +579,9 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Guten Tag"
+     ],
      "at": "paul",
      "to": "Paul",
      "same": {
@@ -678,9 +687,18 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Ich bin"
+     ],
      "at": "paul",
      "react": "He nods, and writes it on his parcel. It may be the wrong one.",
-     "sit": "Paul comes down, and wants to know who is up there now.",
+     "slips": [
+      {
+       "if": "renate|ich bin renate",
+       "say": "That's her name. And yours?"
+      }
+     ],
+     "sit": "Paul comes down, and wants to know who you are.",
      "to": "Paul",
      "same": {},
      "replies": true,
@@ -772,8 +790,8 @@ export default {
     ],
     "who": "Renate > Paul",
     "de": "Wie bitte? … Komm rein!",
-    "sit": "Before you can move, Paul is back. He says something over your head.",
-    "do": "Write what Renate says to him.",
+    "sit": "Paul is back before you can move. He mumbles, and you only hear Renate.",
+    "do": "Write both things she says to him.",
     "ok": [
      "Wie bitte? Komm rein!"
     ],
@@ -832,6 +850,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Danke",
+      "Komm rein!"
+     ],
      "ear": true,
      "at": "paulglove",
      "who": "Renate > Paul",
@@ -855,19 +877,23 @@ export default {
     "quiet": {
      "sit": "She still holds the door for you."
     },
-    "do": "Thank her.",
+    "do": "Thank her. Or say no, thanks.",
     "ok": [
      "Danke",
      "Danke, Renate"
     ],
     "too": [
-     "Danke, danke"
-    ],
-    "but": [
-     {
-      "if": "nein danke|nein danke renate|danke nein|danke nein danke|danke renate nein",
-      "say": "That says you don't want to come in. This time only thank her."
-     }
+     "Danke, danke",
+     "Danke schön",
+     "Dankeschön",
+     "Vielen Dank",
+     "Danke sehr",
+     "Danke schön, Renate",
+     "Vielen Dank, Renate",
+     "Nein, danke",
+     "Nein, danke, Renate",
+     "Danke, nein",
+     "Nein! Danke!"
     ],
     "slips": [
      {
@@ -892,6 +918,9 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Danke"
+     ],
      "at": "paul",
      "to": "Paul",
      "same": {
@@ -900,18 +929,35 @@ export default {
      "replies": true,
      "words": {
       "she": "he",
-      "her": "him",
-      "to come in": "the umbrella"
+      "her": "him"
      },
-     "react": "He is on his way down before you have finished.",
+     "react": [
+      {
+       "if": "nein",
+       "then": "He hangs it on the door handle, and is on his way down."
+      },
+      {
+       "if": "dank",
+       "then": "He is on his way down before you have finished."
+      }
+     ],
      "sit": "Paul runs up with the umbrella you forgot.",
-     "do": "Thank him.",
+     "do": "Thank him. Or say no, thanks.",
      "ok": [
       "Danke",
       "Danke, Paul"
      ]
     },
-    "react": "She nods, once. Behind her, under a table, something giggles."
+    "react": [
+     {
+      "if": "nein",
+      "then": "She holds the door just as wide. It wasn't a question. Behind her, under a table, something giggles."
+     },
+     {
+      "if": "dank",
+      "then": "She nods, once. Behind her, under a table, something giggles."
+     }
+    ]
    }
   ],
   [
@@ -934,7 +980,8 @@ export default {
     "m": [
      "Wie bitte?"
     ],
-    "sit": "She's too fast. You didn't catch a word.",
+    "sit": "She looks at you, and waits for an answer.",
+    "alone": "Renate asks you something, far too fast.",
     "do": "Say you didn't catch it.",
     "ok": [
      "Wie bitte?",
@@ -990,6 +1037,9 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Wie bitte?"
+     ],
      "at": "kitchen",
      "to": "Renate",
      "same": {},
@@ -1017,9 +1067,9 @@ export default {
     "de": "Hallo! Bist du neu?",
     "how": "A voice from under the table.",
     "means": {
-     "Hallo": "Hello, hi. Fits nearly everywhere",
+     "neu": "new. Swedish *ny*. It sounds like *noy*: German writes that sound *eu*",
      "Bist du": "Are you",
-     "neu": "new. Swedish *ny*. It sounds like *noy*: German writes that sound *eu*"
+     "Hallo": "Hello, hi. Fits nearly everywhere"
     }
    },
    {
@@ -1031,9 +1081,9 @@ export default {
      "neu"
     ],
     "who": "Paul, and the table",
-    "de": "Paul: Ich bin Paul. – Table: Bist du neu?",
+    "de": "Paul: Ich bin Paul. – The table: Bist du neu?",
     "tr": {
-     "Table": ""
+     "The table": ""
     },
     "do": "Listen, and fill in both.",
     "sit": "Two people you have heard today.",
@@ -1094,6 +1144,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Bist du",
+      "Ich bin"
+     ],
      "who": "The table > you, you > the table",
      "react": "The table thinks about it.",
      "sit": "Now the table thinks you're Paul. You say no.",
@@ -1202,6 +1256,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Ich bin",
+      "neu"
+     ],
      "at": "paul",
      "to": "Paul",
      "react": "*Hallo, Neu! Ich bin Paul.*",
@@ -1333,6 +1391,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Bist du",
+      "neu"
+     ],
      "at": "cactus",
      "react": "It doesn't say. It's a cactus.",
      "sit": "The cactus is still in its paper.",
@@ -1398,8 +1460,8 @@ export default {
     "who": "The table > you",
     "de": "Und du? Bist du Mila?",
     "do": "Answer with *ja* or *nein* first.",
-    "sit": "There is a name in the table's question. You may be a dog too.",
-    "alone": "The table has another question. You may be a dog too.",
+    "sit": "Now the table guesses who you are. You may say you're a dog too.",
+    "alone": "The table guesses who you are. You may say you're a dog too.",
     "deaf": {
      "said": "Bist du neu?",
      "ok": "Ja, ich bin neu"
@@ -1465,6 +1527,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Ich bin",
+      "neu"
+     ],
      "at": "paul",
      "to": "Paul",
      "ear": true,
@@ -1573,6 +1639,7 @@ export default {
     "react": [
      {
       "if": "Hund",
+      "after": "wuff",
       "then": "*Wuff!* A biscuit slides out from under the cloth."
      },
      {
@@ -1689,6 +1756,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Ich bin",
+      "Und du?"
+     ],
      "at": "paul",
      "to": "Paul",
      "same": {},
@@ -1777,7 +1848,11 @@ export default {
      "Danke! Und bist du Kemal?",
      "Danke. Bist du Kemal? Ich bin <name>.",
      "Danke! Und du? Bist du Kemal?",
-     "Danke. Ich bin <name>. Und du? Bist du Kemal?"
+     "Danke. Ich bin <name>. Und du? Bist du Kemal?",
+     "Danke schön! Bist du Kemal?",
+     "Dankeschön! Bist du Kemal?",
+     "Vielen Dank! Bist du Kemal?",
+     "Danke sehr! Bist du Kemal?"
     ],
     "but": [
      {
@@ -1805,10 +1880,6 @@ export default {
       "say": "Right. This time use his name: is he Kemal?"
      },
      {
-      "if": "danke schön bist du kemal|vielen dank bist du kemal",
-      "say": "Right. This time only the short word, and the question."
-     },
-     {
       "if": "~sind sie kemal",
       "say": "Right, to somebody you don't know. Here everybody says *du*."
      },
@@ -1831,7 +1902,7 @@ export default {
       "say": "A word is missing. It goes first when you ask."
      },
      {
-      "if": "~dank bist",
+      "if": "dank bist du kemal",
       "say": "Look at the end of the first word."
      },
      {
@@ -1843,7 +1914,12 @@ export default {
       "say": "Now ask in German, the way the table asked you."
      }
     ],
+    "stay": true,
     "again": {
+     "w": [
+      "Danke",
+      "Bist du"
+     ],
      "at": "paul",
      "same": {
       "Kemal": "Paul"
@@ -1881,7 +1957,7 @@ export default {
     "tr": {
      "ein": ""
     },
-    "sit": "Mila has told him something about you.",
+    "sit": "Mila has told him something about you. You needn't put it right.",
     "to": "Kemal",
     "do": "Answer in a whole sentence, and ask back.",
     "deaf": {
@@ -1979,6 +2055,11 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Ich bin",
+      "neu",
+      "Und du?"
+     ],
      "ear": true,
      "at": "kemal",
      "who": "Kemal > you",
@@ -2096,7 +2177,16 @@ export default {
       "Ja, ich bin neu. Und du?"
      ]
     },
-    "react": "*Ich? Nein. Leider.* (Unfortunately.)"
+    "react": [
+     {
+      "if": "hund",
+      "then": "He looks at Mila, and then at the stairs he has to sweep. *Ich? Nein. Leider.* (Unfortunately.)"
+     },
+     {
+      "if": "neu",
+      "then": "*Ich? Nein. Leider.* (Unfortunately.)"
+     }
+    ]
    },
    {
     "k": "reply",
@@ -2194,6 +2284,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Bist du",
+      "neu"
+     ],
      "at": "playring2",
      "same": {
       "Kemal": "Paul"
@@ -2376,6 +2470,10 @@ export default {
      }
     ],
     "again": {
+     "w": [
+      "Wie bitte?",
+      "Komm rein!"
+     ],
      "at": "playring2",
      "to": "Mila Kemal Paul",
      "free": [
@@ -2428,27 +2526,27 @@ export default {
      },
      {
       "if": "nö",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "nee",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "raus",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "nicht",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "keinen",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "nein",
-      "then": "She comes in anyway, and falls over the suitcase. Clonk, says the box."
+      "then": "The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box."
      },
      {
       "if": "wie bitte",
@@ -2502,7 +2600,11 @@ export default {
       "say": "Listen to the very first word. It has three letters."
      }
     ],
+    "stay": true,
     "again": {
+     "w": [
+      "Guten Tag"
+     ],
      "ear": true,
      "at": "hall2",
      "who": "Renate > the telephone",
@@ -2518,7 +2620,7 @@ export default {
       "Guten Tag. Ein Hund? Nein!"
      ]
     },
-    "react": "She hangs up. There is a dog at the tram depot, and would she like it? Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk."
+    "react": "She hangs up. The tram depot has a dog, and wants to know if she would like it.\nMila has two fingers under the lid of the box. *Nein!* says Renate, and puts it on top of the cupboard. Clonk."
    },
    {
     "k": "reply",
@@ -2560,7 +2662,15 @@ export default {
      "Ah, Paul! Komm rein!",
      "Wie bitte? Komm rein, Paul!",
      "Ich bin Renate. Komm rein, Paul!",
-     "Guten Tag, Paul. Ich bin Renate. Komm rein!"
+     "Guten Tag, Paul. Ich bin Renate. Komm rein!",
+     "Du bist Kemal",
+     "Nein, du bist Kemal",
+     "Nein, Kemal",
+     "Nein, du bist Kemal. Komm rein!",
+     "Du bist Kemal. Komm rein!",
+     "Komm rein, Paul! Du bist Kemal.",
+     "Nein, du bist nicht Paul",
+     "Du bist nicht Paul"
     ],
     "but": [
      {
@@ -2572,7 +2682,7 @@ export default {
       "say": "Right. That's her too. This time with the name she says."
      },
      {
-      "if": "nein du bist kemal|du bist kemal|bist du kemal|nein kemal|nein bist du kemal|hallo kemal",
+      "if": "bist du kemal|nein bist du kemal|hallo kemal",
       "say": "Right. He knows it too. This time play along, with the name he says."
      }
     ],
@@ -2582,7 +2692,7 @@ export default {
       "say": "It sounds right. It has two *m*, and then *e* before *i*."
      },
      {
-      "if": "~komm rein kemal|~kemal komm rein|~kom rein kemal",
+      "if": "~komm rein kemal|kemal komm rein|hallo kemal komm rein|guten tag kemal komm rein|ja kemal komm rein|~kom rein kemal",
       "say": "*Komm rein* is right. But who does he say he is?"
      },
      {
@@ -2610,7 +2720,11 @@ export default {
       "say": "The name is right. Now ask him in."
      }
     ],
+    "stay": true,
     "again": {
+     "w": [
+      "Komm rein!"
+     ],
      "at": "milaknock",
      "to": "Renate",
      "free": [
@@ -2657,7 +2771,20 @@ export default {
       "Guten Tag, Renate. Komm rein!"
      ]
     },
-    "react": "He is pleased. He had practised on the stairs."
+    "react": [
+     {
+      "if": "kemal",
+      "then": "He looks behind him, for Kemal. Then he comes in all the same."
+     },
+     {
+      "if": "nicht paul",
+      "then": "He looks down at himself. Then he comes in all the same."
+     },
+     {
+      "if": "paul",
+      "then": "He is pleased. He had practised on the stairs."
+     }
+    ]
    },
    {
     "k": "say",
@@ -2699,9 +2826,10 @@ export default {
     ],
     "who": "Paul > Mila",
     "form": "neutral",
-    "sit": "The doorbell. This time Mila gets there first, and Paul mumbles.",
+    "sit": "The doorbell. Mila gets there first, and Paul mumbles. One line is never said.",
+    "decoy": "Nein, danke!",
     "de": "Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!",
-    "do": "Listen, and put all four in order.",
+    "do": "Put the four you hear in order.",
     "ok": [
      "Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!"
     ],
@@ -2712,10 +2840,19 @@ export default {
     "hint": "Who speaks first when a door opens? Listen from the start.",
     "lines": "Paul: Guten Tag. Ich bin Paul. – Mila: Bist du neu? – Paul: … – Mila: Wie bitte? – Paul: … – Mila: Komm rein!",
     "again": {
+     "w": [
+      "Guten Tag",
+      "Ich bin",
+      "Wie bitte?",
+      "Bist du",
+      "neu",
+      "Komm rein!"
+     ],
+     "decoy": "Und du?",
      "de": "Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!",
      "react": "Mila lets him in. He can't remember why he came.",
-     "sit": "Once more, and now Paul mumbles his name.",
-     "do": "Listen, and put all four in order.",
+     "sit": "Once more, and now Paul mumbles his name. One line is never said.",
+     "do": "Put the four you hear in order.",
      "who": "Paul > Mila",
      "ok": [
       "Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!"
@@ -2726,7 +2863,8 @@ export default {
    {
     "k": "end",
     "at": "bells",
-    "en": "Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila stands on a chair with her ear to the box. On the lid it says *Lotte*."
+    "en": "Down at the door, somebody has put your name under Renate's bell. Upstairs, Mila stands on a chair with her ear to the box. On the lid it says *Lotte*.",
+    "dog": "Mila has written *Hund?* under it."
    }
   ]
  ]

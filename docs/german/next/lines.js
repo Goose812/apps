@@ -11,7 +11,7 @@ export function lines(s) {
 }
 
 /** Whose voice. Everybody else is the course, which also says what you say */
-export const WHO = { Renate: 'renate', Mila: 'mila', 'The table': 'mila', Table: 'mila', Paul: 'paul', Kemal: 'kemal', 'Herr Pütz': 'puetz', 'Frau Nowak': 'nowak' }
+export const WHO = { Renate: 'renate', Mila: 'mila', 'The table': 'mila', Paul: 'paul', Kemal: 'kemal', 'Herr Pütz': 'puetz', 'Frau Nowak': 'nowak' }
 /** A line in pieces, with a pause between. Nobody can record your name, so the voice stops where it stands, and you fill it in */
 export const bits = (de, name) => (name ? de.split(name) : [de]).flatMap((x) => x.split('…')).map((x) => x.trim().replace(/^[.,!?]+\s*/, '').replace(/,$/, '').trim()).filter((x) => /\p{L}/u.test(x))
 /** The name of the file. *Wie bitte?* and *Wie bitte!* are two recordings */

@@ -23,6 +23,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const say = (k, t, w) => { if (t) { n++; bad.push(...check(k, t, w)) } }
   for (const f of process.argv.slice(2)) {
     if (f.endsWith('.txt')) { for (const l of readFileSync(f, 'utf8').split('\n')) { const c = l.split(' | '); if (c.length === 3 && !l.startsWith('#')) say(c[0], c[2], c[1]) } continue }
+    // The game's own lines stand between its code. Only the words we never use are looked for there
+    if (f.endsWith('.js')) { for (const [, a, b] of readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').matchAll(/'((?:[^'\\\n]|\\.)*)'|`([^`\n]*)`/g)) { const t = (a ?? b).replace(/\\'/g, "'").replace(/\$\{[^}]*\}+/g, 'x'); if (/[a-z]{2} [a-z]/.test(t) && /[.?]$/.test(t)) { n++; for (const [r, w] of HABIT) { const m = r.exec(t.replace(/\*[^*]+\*/g, 'x')); if (m) bad.push(`${f}: ${w}: "${m[0]}" in ${t}`) } } } continue }
     const L = (await import(pathToFileURL(resolve(f)))).default
     say('rule', L.rule?.text, `${L.id} rule`); say('more', L.rule?.more, `${L.id} rule`); for (const w of L.words ?? []) say('word', w, `${L.id} word`)
     L.parts.forEach((p, i) => p.forEach((s, j) => {

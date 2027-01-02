@@ -49,13 +49,14 @@ const EVENING = {
 }
 const at2 = (list) => [...frame('straw'), ...inside(list), ...sill]
 const ROOF = [...s('terra', 'M0 60L28 8L362 8L390 60z'), ...ks('ink', Array.from({ length: 11 }, (_, i) => `M${40 + i * 31} 14L${24 + i * 34} 54`), THIN), ...ks('ink', ['M20 26L370 26', 'M10 42L380 42'], THIN), ...s('cream', 'M292 0L322 0L322 30L292 30z'), ...k('ink', 'M292 9L322 9', THIN, { blunt: 1 })]
-const HOUSE = (n) => [...s('terra', 'M6 30L44 4L82 30z'), ...s(['straw', 'leaf', 'cream'][n % 3], 'M10 30L78 30L78 110L10 110z'), ...[38, 58, 78].flatMap((y) => [18, 50].flatMap((x) => s('ink', `M${x} ${y}L${x + 18} ${y}L${x + 18} ${y + 13}L${x} ${y + 13}z`))), ...s('wood', 'M36 96L52 96L52 110L36 110z')]
+// Somebody is home in every window. The newest house still has the parcel on its step
+const HOUSE = (n, parcel) => [...s('terra', 'M6 30L44 4L82 30z'), ...s(['straw', 'leaf', 'cream'][n % 3], 'M10 30L78 30L78 110L10 110z'), ...[38, 58, 78].flatMap((y) => [18, 50].flatMap((x) => [...s('ink', `M${x} ${y}L${x + 18} ${y}L${x + 18} ${y + 13}L${x} ${y + 13}z`), ...s(n % 3 ? 'straw' : 'cream', `M${x + 2.5} ${y + 2.5}L${x + 15.5} ${y + 2.5}L${x + 15.5} ${y + 10.5}L${x + 2.5} ${y + 10.5}z`)])), ...s('wood', 'M36 96L52 96L52 110L36 110z'), ...(parcel ? [...s('straw', 'M56 98L72 98L72 110L56 110z'), ...ks('ink', ['M56 104L72 104', 'M64 98L64 110'], 1.6, { blunt: 1 })] : [])]
 const box = (list, w, h) => svg(list, w, h), face = (f) => `<span class="face">${svg([...s('wall', 'M0 0L60 0L60 60L0 60z'), ...crop(at(30 - 100 * .36, 32 - 118 * .36, .36, f), 0, 0, 60, 60)], 60, 60)}</span>`
 const ART = {
   faces: Object.fromEntries(Object.entries(NEIGHBOURS).map(([n, f]) => [n, face(f())])),
   win: { ...Object.fromEntries(Object.entries(WIN).map(([n, l]) => [n, box(l, 120, 84)])), ...Object.fromEntries(Object.entries(NEIGHBOURS).map(([n, f]) => [n, box(at2(f()), 120, 84)])), OttoAsleep: box([...frame('straw'), ...asleep(otto()), ...sill, ...ks('ink', ['M84 14L94 14L84 24L95 24', 'M98 30L105 30L98 37L105 37'], THIN, { blunt: .7 })], 120, 84),
     ...Object.fromEntries(['man', 'woman'].flatMap((x) => Object.entries(EVENING).map(([n, [how, more]]) => [`${x}${n}`, box([...frame('straw'), ...crop(how(black(SHADOW[x])), 12, 8, 108, 72), ...crop(more, 12, 8, 108, 72), ...sill], 120, 84)]))) },
-  roof: box(ROOF, 390, 60), street: [0, 1, 2].map((n) => box(HOUSE(n), 88, 112)),
+  roof: box(ROOF, 390, 60), street: [0, 1, 2, 3, 4, 5].map((n) => box(HOUSE(n % 3, n > 2), 88, 112)),
 }
 writeFileSync(new URL('../../docs/german/next/bellsart.js', import.meta.url), `// Written by german/draw/bells.mjs. Change that.\nexport default ${JSON.stringify(ART)}\n`)
 console.log(Math.round(JSON.stringify(ART).length / 1024), 'kB')

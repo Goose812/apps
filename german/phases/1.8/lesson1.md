@@ -3,7 +3,7 @@
 Written by german/check/page.mjs from lesson1.mjs. Change that. The general mistakes at the end count in every task, after its own.
 
 - **For tonight** *Komm rein!* When a friend is at the door.
-- **Before** You stand in the street with a suitcase, and nobody knows who you are.
+- **Before** You stand in the street with a suitcase, because of a garden. Nobody here knows who you are.
 - **Now** Your name is on the doorbell, and a girl from under the table knows it.
 - **Left open** Something in Lotte's box goes clonk.
 - **New to use** Guten Tag · Ich bin · Wie bitte? · Komm rein! · Danke · Bist du · neu · Und du?
@@ -24,6 +24,7 @@ Written by german/check/page.mjs from lesson1.mjs. Change that. The general mist
 - **cloth:** The table, close. Two small boots under the cloth. In a narrow gap in it two eyes. A plate with three biscuits stands on the edge. *With the keyboard open: the two eyes.*
 - **cloth2:** The same, with the gap wider. A lot of hair, two eyes that look towards Renate, and a hand among the biscuits. The cloth hides the rest of the face. *With the keyboard open: the eyes and the hair.*
 - **cloth3:** The same. The plate has two biscuits, and there are crumbs on the boots. *With the keyboard open: the eyes and the plate.*
+- **wuff:** The same, and now a biscuit lies on the floor in front of the boots. *With the keyboard open: the biscuit.*
 - **hands:** Two hands. One points at its own chest, and over it stands *ich bin*. One points out of the picture at you, and over it stands *du bist*. *With the keyboard open: both hands.*
 - **cactus:** The cactus on the windowsill, close, in its paper, with a bow. *With the keyboard open: the cactus.*
 - **mila:** A small girl stands beside the table, her chin at the height of its edge. All her hair is tied up on top, so that it sprays out like the leaves of a carrot. A gap in her teeth, crumbs on her jumper, the cloth over one shoulder. She has a pencil, and writes on her hand. *With the keyboard open: Mila.*
@@ -63,11 +64,11 @@ Explained under it: *1 2 3 Stock* floor
 **→ Ring the right bell.**
 
 - Right: *Schäfer, 3. Stock*
-- Becker → *Nein!* says the wall.
+- Becker → *Nein!* says the wall. Nobody called Renate lives there.
 - Kaya, 1. Stock → Somebody is hammering, and doesn't hear you.
 - Nowak, 2. Stock → *… Guten Tag?* says the wall, after a while. And then nothing more.
-- After a wrong pick: Her name is Renate Schäfer. The third floor. (Not a miss.)
-- Then: A buzz. Three flights of stairs, and no lift. Your suitcase stays down there.
+- After a wrong pick: Look for the third floor. (Not a miss.)
+- Then: A buzz. *3. Stock* is three flights up, and there is no lift. Your suitcase stays down there.
 
 ### 1.3 Catch it · by ear
 
@@ -93,15 +94,15 @@ Choose: She can't hear him · She doesn't want the parcel · He's on the wrong f
 
 > Paul > Renate (neutral): *Paul: Guten Tag. Ich bin Paul. – Renate: Wie bitte? – Paul: Ich bin Paul! – Renate: Ah. Danke.*
 
-The same four lines, now with text. And now you see why. She has the coffee grinder on.
+The same four lines. And now you see why: she has the coffee grinder on.
 
-New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* I am, or I'm · *Wie bitte?* Sorry? What did you say?
+New: *Wie bitte?* Sorry? What did you say? · *Ich bin* I am, or I'm · *Guten Tag* Hello. Swedish *god dag*, but people still say it
 
 ### 1.5 Answer
 
 *Picture: door*
 
-**Now it's you. She stands in the door and looks at you.**
+**Your turn. She stands in the door and looks at you.**
 
 **→ Greet her.**
 
@@ -153,7 +154,7 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 - … ich bin renate … → That's her name. And yours?
 - bin <name> / guten tag bin <name> / hallo bin <name> → Who is it? One word is missing before *bin*.
 - Then: She points at her ear, and behind her.
-- Once more, if it was missed (picture: paul): Paul comes down, and wants to know who is up there now. Tell him. → *Ich bin <name>* / *Hallo, ich bin <name>* / *Guten Tag, ich bin <name>*
+- Once more, if it was missed (picture: paul): Paul comes down, and wants to know who you are. Tell him. → *Ich bin <name>* / *Hallo, ich bin <name>* / *Guten Tag, ich bin <name>*
 
 ### 1.7 Say it first · true about you
 
@@ -186,11 +187,11 @@ New: *Komm rein!* Come in! Swedish *kom in* · *Danke* Thanks. Swedish *tack*
 
 *Picture: paulback*
 
-**Before you can move, Paul is back. He says something over your head.**
+**Paul is back before you can move. He mumbles, and you only hear Renate.**
 
 > Renate > Paul: *Wie bitte? … Komm rein!* (sound only)
 
-**→ Write what Renate says to him.**
+**→ Write both things she says to him.**
 
 - Right: *Wie bitte? Komm rein!*
 - komm rein → That's her second line. She says something before it.
@@ -215,18 +216,17 @@ New: *Komm rein!* Come in! Swedish *kom in* · *Danke* Thanks. Swedish *tack*
 
 **Paul is gone again. She still holds the door for you.**
 
-**→ Thank her.**
+**→ Thank her. Or say no, thanks.**
 
 - Right: *Danke* / *Danke, Renate*
-- Right too, with German you haven't had: *Danke, danke*
-- nein danke / nein danke renate / danke nein / danke nein danke / danke renate nein → That says you don't want to come in. This time only thank her.
+- Right too, with German you haven't had: *Danke, danke* / *Danke schön* / *Dankeschön* / *Vielen Dank* / *Danke sehr* / *Danke schön, Renate* / *Vielen Dank, Renate* / *Nein, danke* / *Nein, danke, Renate* / *Danke, nein* / *Nein! Danke!*
 - tanke → Listen to the first letter. It is softer.
 - tak / takk / tack / tack så mycket → That's Swedish. In German it starts with *D*.
 - thanks / thank you → That's English. The German word is a relative, and starts with *D*.
 - dank → There's one more letter at the end.
 - bitte / bitte schön → That's what she could say back. What do you say first?
-- Then: She nods, once. Behind her, under a table, something giggles.
-- Once more, if it was missed (picture: paul): Paul runs up with the umbrella you forgot. Thank him. → *Danke* / *Danke, Paul*
+- Then: nein: She holds the door just as wide. It wasn't a question. Behind her, under a table, something giggles. · dank: She nods, once. Behind her, under a table, something giggles.
+- Once more, if it was missed (picture: paul): Paul runs up with the umbrella you forgot. Thank him. Or say no, thanks. → *Danke* / *Danke, Paul*
 
 ## Part 2
 
@@ -244,7 +244,7 @@ Explained under it: *Nächster Halt Küche* Next stop, kitchen · *bitte alle au
 
 *Picture: kitchen*
 
-**She's too fast. You didn't catch a word.**
+**She looks at you, and waits for an answer.**
 
 **→ Say you didn't catch it.**
 
@@ -271,7 +271,7 @@ Explained under it: *Nächster Halt Küche* Next stop, kitchen · *bitte alle au
 
 A voice from under the table.
 
-New: *Hallo* Hello, hi. Fits nearly everywhere · *Bist du* Are you · *neu* new. Swedish *ny*. It sounds like *noy*: German writes that sound *eu*
+New: *neu* new. Swedish *ny*. It sounds like *noy*: German writes that sound *eu* · *Bist du* Are you · *Hallo* Hello, hi. Fits nearly everywhere
 
 ### 2.4 Fill in
 
@@ -279,7 +279,7 @@ New: *Hallo* Hello, hi. Fits nearly everywhere · *Bist du* Are you · *neu* new
 
 **Two people you have heard today.**
 
-> Paul, and the table: *Paul: Ich bin Paul. – Table: Bist du neu?* (sound only)
+> Paul, and the table: *Paul: Ich bin Paul. – The table: Bist du neu?* (sound only)
 
 On the screen: Ich ___ Paul. – ___ du neu?
 
@@ -377,7 +377,7 @@ Explained under it: *ein* a
 
 *Picture: cloth2, and cloth3 when it's answered*
 
-**There is a name in the table's question. You may be a dog too.**
+**Now the table guesses who you are. You may say you're a dog too.**
 
 > The table > you: *Und du? Bist du Mila?* (sound only)
 
@@ -454,20 +454,19 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu
 **→ Thank him, and ask if he's Kemal.**
 
 - Right: *Danke! Bist du Kemal?* / *Danke, bist du Kemal?* / *Hallo! Danke! Bist du Kemal?*
-- Right too, with German you haven't had: *Danke! Bist du der Kemal?* / *Danke! Und bist du Kemal?* / *Danke. Bist du Kemal? Ich bin <name>.* / *Danke! Und du? Bist du Kemal?* / *Danke. Ich bin <name>. Und du? Bist du Kemal?*
+- Right too, with German you haven't had: *Danke! Bist du der Kemal?* / *Danke! Und bist du Kemal?* / *Danke. Bist du Kemal? Ich bin <name>.* / *Danke! Und du? Bist du Kemal?* / *Danke. Ich bin <name>. Und du? Bist du Kemal?* / *Danke schön! Bist du Kemal?* / *Dankeschön! Bist du Kemal?* / *Vielen Dank! Bist du Kemal?* / *Danke sehr! Bist du Kemal?*
 - … heißt du kemal … / … heisst du kemal … → Right. This time with *bist*.
 - danke → Right. This time ask if he's Kemal too.
 - bist du kemal → Right. This time thank him first.
 - bist du kemal danke → Right. This time thank him first, and then ask.
 - danke kemal / hallo kemal danke / guten tag kemal danke → Right. This time ask him.
 - … danke wer bist du … / … danke wie heißt du … → Right. This time use his name: is he Kemal?
-- danke schön bist du kemal / vielen dank bist du kemal → Right. This time only the short word, and the question.
 - … sind sie kemal … → Right, to somebody you don't know. Here everybody says *du*.
 - ich bin <name> und du / hallo ich bin <name> und du / danke ich bin <name> und du → Right. This time thank him, and ask if he's Kemal.
 - … du bist kemal … → That tells him. To ask, let *du* and *bist* change places.
 - … bist kemal … → Who are you asking? One word is missing before his name.
 - danke du kemal / du kemal → A word is missing. It goes first when you ask.
-- … dank bist … → Look at the end of the first word.
+- dank bist du kemal → Look at the end of the first word.
 - … tack … / … thanks … / … thank you … → The first word should be German. You said it to Renate at the door.
 - … är du kemal … / … are you kemal … → Now ask in German, the way the table asked you.
 - Then: *Ja. Ich bin Kemal. Glaube ich.* (I think.)
@@ -477,7 +476,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu
 
 *Picture: kemal*
 
-**Mila has told him something about you.**
+**Mila has told him something about you. You needn't put it right.**
 
 > Kemal > you: *Bist du ein Hund?* (sound only)
 
@@ -502,7 +501,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … ich bin du … → *Ich bin* is right. Look at the word after it.
 - … du bist … → Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?
 - und du → That comes last. First answer his question.
-- Then: *Ich? Nein. Leider.* (Unfortunately.)
+- Then: hund: He looks at Mila, and then at the stairs he has to sweep. *Ich? Nein. Leider.* (Unfortunately.) · neu: *Ich? Nein. Leider.* (Unfortunately.)
 - Once more, if it was missed (picture: kemal): He has got his breath back, and asks you again. You needn't tell the truth. Kemal > you: *Bist du neu?* Answer in a whole sentence, and ask back. → *Ja, ich bin neu. Und du?*
 
 ### 3.4 Answer · by ear · the rule
@@ -552,7 +551,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - bist du neu / bist du neu komm rein / hallo bist du neu → Right. You did ask that. But she mumbled. What do you say when you didn't catch it?
 - was komm rein / bitte komm rein / entschuldigung komm rein / entschuldigung / entschuldigung nein → Right. This time start with the two words Renate used.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
-- wie bitte kom / kom → One letter is missing: *Komm* has two *m*. And one more word comes after it.
+- wie bitte kom / kom → That word has two *m*. And one more word comes after it.
 - wie bitte komm / komm → *Komm* is right. One more word comes after it.
 - wie bitte rein → The last word is right. One is missing before it.
 - … komm in … / … kom in … / … come in … → *Komm* is how it starts. Think of Renate at the door. What was her last word?
@@ -561,7 +560,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … kommt rein … / … komme rein … / … kommen rein … → The word before *rein* is too long. What did Renate call to you at the door?
 - komm rein wie bitte → Both are right. She mumbled first, so which comes first?
 - … vi bitte … / … vie bitte … → Look at the first letter. It sounds like that, and is written another way.
-- Then: komm rein: Mila falls over the suitcase. Clonk, says the box. · nö: She comes in anyway, and falls over the suitcase. Clonk, says the box. · nee: She comes in anyway, and falls over the suitcase. Clonk, says the box. · raus: She comes in anyway, and falls over the suitcase. Clonk, says the box. · nicht: She comes in anyway, and falls over the suitcase. Clonk, says the box. · keinen: She comes in anyway, and falls over the suitcase. Clonk, says the box. · nein: She comes in anyway, and falls over the suitcase. Clonk, says the box. · wie bitte: She takes that as a yes, and falls over the suitcase. Clonk, says the box.
+- Then: komm rein: Mila falls over the suitcase. Clonk, says the box. · nö: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · nee: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · raus: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · nicht: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · keinen: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · nein: The doorbell waits. Then a hand comes round the door, with a biscuit in it. She falls over the suitcase all the same. Clonk, says the box. · wie bitte: She takes that as a yes, and falls over the suitcase. Clonk, says the box.
 - Once more, if it was missed (picture: playring2): She rings again, and mumbles into her collar. Say you didn't catch it. Let her in. → *Wie bitte? Komm rein!*
 
 ### 3.6 Write what you hear · by ear
@@ -581,7 +580,8 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … ein hunt … / … ein hundt … → It sounds like that. Think of the Swedish word, and how it ends.
 - ein hund wie bitte / ein hund wie bitte nein → Right so far. She says one more thing.
 - … en hund … / … in hund … → Listen to the very first word. It has three letters.
-- Then: She hangs up. There is a dog at the tram depot, and would she like it? Mila already has two fingers under the lid of the box. *Nein!* Renate puts it on top of the cupboard. Clonk.
+- Then: She hangs up. The tram depot has a dog, and wants to know if she would like it.
+Mila has two fingers under the lid of the box. *Nein!* says Renate, and puts it on top of the cupboard. Clonk.
 - Once more, if it was missed (picture: hall2): It rings again at once. Renate > the telephone: *Guten Tag. … Ein Hund? … Nein!* Write what she says. → *Guten Tag. Ein Hund? Nein!*
 
 ### 3.7 Answer · by ear
@@ -596,19 +596,19 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 - Right: *Komm rein, Paul!* / *Paul, komm rein!* / *Guten Tag, Paul. Komm rein!* / *Hallo Paul! Komm rein!*
 - If they had said *Guten Tag. Ich bin … Mila.*, right would be *Komm rein, Mila!*
-- Right too, with German you haven't had: *Bist du Paul? Komm rein!* / *Du bist Paul. Komm rein!* / *Ah, du bist Paul! Komm rein!* / *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!*
+- Right too, with German you haven't had: *Bist du Paul? Komm rein!* / *Du bist Paul. Komm rein!* / *Ah, du bist Paul! Komm rein!* / *Bitte komm rein, Paul!* / *Komm bitte rein, Paul!* / *Komm doch rein, Paul!* / *Ja, Paul, komm rein!* / *Ah, Paul! Komm rein!* / *Wie bitte? Komm rein, Paul!* / *Ich bin Renate. Komm rein, Paul!* / *Guten Tag, Paul. Ich bin Renate. Komm rein!* / *Du bist Kemal* / *Nein, du bist Kemal* / *Nein, Kemal* / *Nein, du bist Kemal. Komm rein!* / *Du bist Kemal. Komm rein!* / *Komm rein, Paul! Du bist Kemal.* / *Nein, du bist nicht Paul* / *Du bist nicht Paul*
 - komm rein / guten tag komm rein / ja komm rein / bitte komm rein → Right. This time with the name.
 - … frau schäfer … → Right. That's her too. This time with the name she says.
-- nein du bist kemal / du bist kemal / bist du kemal / nein kemal / nein bist du kemal / hallo kemal → Right. He knows it too. This time play along, with the name he says.
+- bist du kemal / nein bist du kemal / hallo kemal → Right. He knows it too. This time play along, with the name he says.
 - … kom rain … / … kom rajn … / … kåm rein … → It sounds right. It has two *m*, and then *e* before *i*.
-- … komm rein kemal … / … kemal komm rein … / … kom rein kemal … → *Komm rein* is right. But who does he say he is?
+- … komm rein kemal … / kemal komm rein / hallo kemal komm rein / guten tag kemal komm rein / ja kemal komm rein / … kom rein kemal … → *Komm rein* is right. But who does he say he is?
 - … mila … / komm rein renate / renate komm rein / guten tag renate komm rein / guten tag renate / hallo renate → Listen again. Which name comes after the pause?
 - … komm in … / … kom in … / … come in … → *Komm* is how it starts. Think of Renate at the door. What was her last word?
 - … komm rain … / … komm rhein … → It sounds right. The word after *komm* is written another way.
 - … komm ren … / … komm rei … / … komm rin … → Look at the word after *komm*. Think of Renate at the door.
 - guten tag paul / hallo paul → That greets him, and he's still standing in the door. Ask him in.
 - paul → The name is right. Now ask him in.
-- Then: He is pleased. He had practised on the stairs.
+- Then: kemal: He looks behind him, for Kemal. Then he comes in all the same. · nicht paul: He looks down at himself. Then he comes in all the same. · paul: He is pleased. He had practised on the stairs.
 - Once more, if it was missed (picture: milaknock): Mila knocks. Her voice is very deep. Mila > you: *Ich bin Renate.* Ask her in, by name. → *Komm rein, Renate!* / *Renate, komm rein!* / *Hallo Renate, komm rein!* / *Guten Tag, Renate. Komm rein!*
 
 ### 3.8 Say it first · the rule · true about you
@@ -627,17 +627,17 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 *Picture: miladoor*
 
-**The doorbell. This time Mila gets there first, and Paul mumbles.**
+**The doorbell. Mila gets there first, and Paul mumbles. One line is never said.**
 
 > Paul > Mila (neutral): *Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!* (sound only)
 
-**→ Listen, and put all four in order.**
+**→ Put the four you hear in order.**
 
 - Right: *Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!*
 - If they had said *it in another order*, right would be *Guten Tag. Ich bin Paul. · Komm rein! · Wie bitte? · Bist du neu?*
 - After a wrong pick: Who speaks first when a door opens? Listen from the start.
 - Then: He wants the parcel back. It was for the second floor. So he was on the wrong floor, too.
-- Once more, if it was missed: Once more, and now Paul mumbles his name. Paul > Mila: *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!* Listen, and put all four in order. → *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!*
+- Once more, if it was missed: Once more, and now Paul mumbles his name. One line is never said. Paul > Mila: *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!* Put the four you hear in order. → *Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!*
 
 ### 3.10 The end
 

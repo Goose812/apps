@@ -9,8 +9,8 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, the kitchen without you",
-     "line": "What happens when you aren't there.",
+     "name": "Listen: the kitchen without you",
+     "line": "Mila asks somebody something, and gets no answer.",
      "made": "kitchen"
     },
     {
@@ -19,7 +19,7 @@ export default {
      "min": 3,
      "after": 2,
      "from": 0,
-     "name": "Köln, is the Dom finished?",
+     "name": "Köln: is the Dom finished?",
      "line": "They began to build it in 1248.",
      "made": "koeln"
     },
@@ -36,8 +36,8 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, Paul at the next house",
-     "line": "What happens when you aren't there."
+     "name": "Listen: Paul at the next house",
+     "line": "Another street, another door, and the same Paul."
     },
     {
      "id": "0.game.4",
@@ -52,8 +52,8 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, Paul asks Frau Nowak",
-     "line": "What happens when you aren't there."
+     "name": "Listen: Paul asks Frau Nowak",
+     "line": "He asks where Renate is, and Frau Nowak takes her time."
     },
     {
      "id": "0.game.6",
@@ -299,7 +299,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -324,7 +324,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -340,7 +340,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -571,7 +571,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -596,7 +596,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -612,7 +612,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -843,7 +843,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -868,7 +868,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -884,7 +884,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -1137,7 +1137,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -1162,7 +1162,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -1178,7 +1178,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -1409,7 +1409,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -1434,7 +1434,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -1450,7 +1450,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -1681,7 +1681,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -1706,7 +1706,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -1722,7 +1722,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -1953,7 +1953,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -1978,7 +1978,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -1994,7 +1994,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -2225,7 +2225,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -2250,7 +2250,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -2266,7 +2266,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -2497,7 +2497,7 @@ export default {
      "do": "listen",
      "min": 1,
      "after": 1,
-     "name": "Listen, after lesson 1",
+     "name": "Listen: after lesson 1",
      "line": ""
     },
     {
@@ -2522,7 +2522,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 4,
-     "name": "Listen, after lesson 4",
+     "name": "Listen: after lesson 4",
      "line": ""
     },
     {
@@ -2538,7 +2538,7 @@ export default {
      "do": "listen",
      "min": 3,
      "after": 7,
-     "name": "Listen, after lesson 7",
+     "name": "Listen: after lesson 7",
      "line": ""
     },
     {
@@ -2765,6 +2765,7 @@ export default {
  "words": [
   {
    "de": "Guten Tag",
+   "from": 3,
    "en": "hello, good day",
    "sv": "god dag, hej",
    "note": "From late morning to early evening. Before that it's *Guten Morgen*.",
@@ -2775,6 +2776,7 @@ export default {
   },
   {
    "de": "Hallo",
+   "from": 102,
    "en": "hello, hi",
    "sv": "hej",
    "note": "Fine with nearly everybody. *Guten Tag* is more formal.",
@@ -2785,6 +2787,7 @@ export default {
   },
   {
    "de": "Ich bin …",
+   "from": 3,
    "en": "I am …, I'm …",
    "sv": "jag är …",
    "forms": "ich bin · du bist",
@@ -2796,6 +2799,7 @@ export default {
   },
   {
    "de": "Du bist …",
+   "from": 102,
    "en": "you are …",
    "sv": "du är …",
    "forms": "ich bin · du bist",
@@ -2807,6 +2811,7 @@ export default {
   },
   {
    "de": "Wie bitte?",
+   "from": 3,
    "en": "sorry? what was that?",
    "sv": "va? förlåt?",
    "note": "For when you didn't catch it. Your voice goes up at the end.",
@@ -2817,6 +2822,7 @@ export default {
   },
   {
    "de": "Komm rein!",
+   "from": 7,
    "en": "come in!",
    "sv": "kom in!",
    "note": "To one person you call *du*.",
@@ -2827,6 +2833,7 @@ export default {
   },
   {
    "de": "Danke",
+   "from": 7,
    "en": "thanks, thank you",
    "sv": "tack",
    "note": "If somebody offers you something, *danke* alone can mean no.",
@@ -2837,6 +2844,7 @@ export default {
   },
   {
    "de": "neu",
+   "from": 102,
    "en": "new",
    "sv": "ny",
    "line": [
@@ -2846,6 +2854,7 @@ export default {
   },
   {
    "de": "Und du?",
+   "from": 107,
    "en": "and you?",
    "sv": "och du?",
    "note": "The short way to ask back.",
@@ -2856,6 +2865,7 @@ export default {
   },
   {
    "de": "ja",
+   "from": 105,
    "en": "yes",
    "sv": "ja",
    "line": [
@@ -2865,6 +2875,7 @@ export default {
   },
   {
    "de": "nein",
+   "from": 105,
    "en": "no",
    "sv": "nej",
    "line": [
@@ -2874,6 +2885,7 @@ export default {
   },
   {
    "de": "ein Hund",
+   "from": 107,
    "en": "a dog",
    "sv": "en hund",
    "line": [
@@ -2888,6 +2900,7 @@ export default {
   "w": [
    "Komm rein!"
   ],
+  "at": "friend",
   "shows": "Your own door at home, open. A friend stands on the mat in the rain.",
   "strip": "a friend on the mat",
   "sit": "This evening a friend is at your door.",
@@ -2981,6 +2994,9 @@ export default {
   "w": [
    "Bist du"
   ],
+  "m": [
+   "Bist du"
+  ],
   "bye": "Mila says that she could be Kemal, if the beard was hers.",
   "caught": "That's the lie. Mila looks at the ceiling.",
   "sit": "Mila wants to keep the cap. She says three things.",
@@ -3050,6 +3066,10 @@ export default {
   ],
   "react": "*Schade.* (A pity.) She keeps the cap on.",
   "again": {
+   "w": [
+    "Ich bin",
+    "neu"
+   ],
    "to": "Mila",
    "who": "Mila",
    "alone": "Mila has three new ones for you.",
@@ -3111,8 +3131,7 @@ export default {
   "at": "playring2",
   "who": "Mila",
   "w": [
-   "Ich bin",
-   "Bist du"
+   "Ich bin"
   ],
   "bye": "Mila says that you could be Mila, if you practised.",
   "caught": "That's the lie. Mila has to sit down.",
@@ -3290,10 +3309,8 @@ export default {
   "k": "do",
   "ear": true,
   "who": "Renate > the telephone, then Paul",
-  "w": [
-   "Komm rein!",
-   "Danke"
-  ],
+  "w": [],
+  "at": "ajar",
   "shows": "The kitchen door, half open. You can't see who stands outside. You hear Renate in the hall.",
   "sit": "Renate is on the phone, and the doorbell rings at the same time.",
   "de": "Renate: Ein Hund? Nein, danke! – Renate: Hallo, Paul. Komm rein!",
@@ -3312,10 +3329,11 @@ export default {
  },
  "listen": {
   "kitchen": {
-   "at": "playring",
+   "at": "quiet",
+   "after": "quiet2",
    "strip": "Mila",
    "shows": "The kitchen, and you aren't in it. You see Mila's back. She is talking, and you can't see to whom.",
-   "then": "The same kitchen from the other side. Mila is on her knees in front of your suitcase, with her ear against the lid.",
+   "then": "The same kitchen from the other side. Mila has her hand on your suitcase, and listens to it.",
    "secret": "The suitcase",
    "de": "Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?",
    "q": "Who doesn't answer?",
@@ -3333,18 +3351,21 @@ export default {
   "title": "Is the Dom finished?",
   "pieces": [
    {
+    "at": "dom1",
     "shows": "The Dom half built. On the unfinished tower stands a wooden crane.",
     "en": "Köln began to build the Dom in 1248. Later the money ran out, and for about three hundred years nobody built on it."
    },
    {
-    "shows": "The Dom from below, two towers. Scaffolding on one of them.",
-    "en": "It was called finished in 1880, 632 years after they began. About a hundred people still work on it, and somewhere there is nearly always scaffolding.",
+    "at": "dom2",
+    "shows": "The Dom with its two towers. Scaffolding on one of them.",
+    "en": "They called it finished in 1880. By then it had taken 632 years. About a hundred people still work on it, and somewhere there is nearly always scaffolding.",
     "de": [
      "Ist der Dom fertig? – Nein!",
      "Is the Dom finished? No!"
     ]
    },
    {
+    "at": "dom3",
     "shows": "The square in front, people, and a door that looks small.",
     "en": "People in Köln say that the world ends when the Dom is done. So nobody is in a hurry.",
     "de": [
