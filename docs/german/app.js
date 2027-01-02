@@ -52,7 +52,7 @@ const src = (list) => list && h`<p class="src">${T.source} ${list.map(([n, u]) =
 const table = (rows) => h`<table><tr>${rows[0].map((c) => h`<th>${md(c)}</th>`)}</tr>${rows.slice(1).map((r) => h`<tr>${r.map((c) => h`<td>${md(c)}</td>`)}</tr>`)}</table>`;
 const sentence = ([lang, words, bad]) => h`<div class="sent ${bad ? 'bad' : ''}"><span>${lang}<em>${bad}</em></span><div class="boards roll">${words.map((w) => h`<span class="plank ${w[0] === '*' ? 'keg' : ''}">${w.replace('*', '')}</span>`)}</div></div>`;
 const gnome = (text) => text && h`<div class="help">${pic('gnome')}<p>${md(text)}</p></div>`;
-const line = (de, other, open) => h`<div class="line">${speaker(de)}<button class="t" data-a="open" aria-expanded="${Boolean(open)}"><span class="de" lang="de">${de}</span><small ${open ? '' : new Html('hidden')}>${other}</small></button></div>`;
+const line = (de, other, open) => h`<div class="line">${speaker(de)}<button class="t" data-a="open" aria-expanded="${String(Boolean(open))}"><span class="de" lang="de">${de}</span><small ${open ? '' : new Html('hidden')}>${other}</small></button></div>`;
 
 function card(w, full = false) {
   const a = core.article(w.de), cmp = w.cmp, name = [T.sv, T.en, T.de, T.koeln], order = cmp?.[3] ? [0, 1, 3, 2] : [0, 1, 2], voice = core.soundName(w.de);
@@ -161,10 +161,11 @@ function answered(ok, more = {}) {
   if (run.kind === 'check') (run.can[s.can] ??= []).push(ok);
   if (!retry && s.card) { S.cards[s.card] = core.answerCard(S.cards[s.card], ok ? (more.note || st.near ? 'hard' : 'right') : 'wrong', now()); save(); }
   if (!retry && run.kind === 'game' && !ok && !S.cards[s.id]) { S.cards[s.id] = core.newCard(now()); save(); }
-  if (!ok && !retry && run.kind !== 'check' && run.kind !== 'game') { run.again.push({ ...s, card: undefined, was: s }); run.steps.push(run.again.at(-1)); }
+  if (!ok && !retry && run.kind !== 'check' && run.kind !== 'game') { run.again.push({ ...s, card: undefined, was: s }); run.steps.push(run.again.at(-1)); if (run.kind === 'lesson') redo(); }
   const sound = s.ans?.[0] ?? s.full ?? (s.t === 'box' ? word(s.w).de : null); if (sound && !(s.t === 'hear' && ok)) play(sound);
   render(); $('.panel')?.scrollIntoView({ block: 'nearest' });
 }
+const redo = () => { (S.redo ??= {})[run.id] = run.again.map((x) => x.id); save(); };
 function next() {
   const s = step();
   if (run.kind === 'lesson' && !run.again.includes(s)) {
@@ -177,7 +178,7 @@ function next() {
 }
 function finish() {
   const k = run.kind, n = run.steps.length - run.again.length;
-  if (k === 'lesson' || k === 'check') { const id = k === 'check' ? 'check' : run.id; if (!isDone(id)) S.fresh = id; S.done[`${unit.id}/${id}`] = now(); delete S.at[run.id]; }
+  if (k === 'lesson' || k === 'check') { const id = k === 'check' ? 'check' : run.id; if (!isDone(id)) S.fresh = id; S.done[`${unit.id}/${id}`] = now(); delete S.at[run.id]; if (S.redo) delete S.redo[run.id]; }
   if (k === 'check') for (const [c, r] of Object.entries(run.can)) S.can[c] = r.every(Boolean);
   save(); keep();
   run.end = { n, wrong: [...run.wrong].filter((s) => !run.again.includes(s)) }; render(); scrollTo(0, 0);
@@ -197,7 +198,11 @@ function endScreen() {
 
 function lesson(id) {
   const l = unit.lessons.find((x) => x.id === id); if (!l) return lost();
-  if (!(run?.kind === 'lesson' && run.id === id)) begin('lesson', id, [...l.steps], S.at[id] ?? 0);
+  if (!(run?.kind === 'lesson' && run.id === id)) {
+    begin('lesson', id, [...l.steps], S.at[id] ?? 0);
+    for (const x of S.redo?.[id] ?? []) { const was = l.steps.find((y) => y.id === x); if (was) run.again.push({ ...was, was }); } // went wrong before the app was closed
+    run.steps.push(...run.again); if (run.again.length && S.at[id] >= l.steps.length) run.i = l.steps.length;
+  }
   return run.end ? endScreen() : stepScreen();
 }
 function check() { if (run?.kind !== 'check') begin('check', 'check', [...unit.check.steps]); return run.end ? endScreen() : stepScreen(); }
@@ -226,7 +231,7 @@ function story() {
 
 /* ── How long do you have? ── */
 const tip = (l, min) => h`<li><a class="item" href="${l.url}" target="_blank" rel="noopener" data-a="opened" data-v="${l.id}"><span><strong>${l.title}</strong><small>${l.by}. ${l.about}</small><small>${l.part && min ? fill(T.partly, { n: min, m: l.min }) : fill(T.minutes, { n: l.min })} · ${fill(T.inLang, { l: l.in })}${l.se && ` · ${T.onlySweden}`}${l.why && ` · ${T[`why_${l.why}`]}`}</small></span></a>
-  ${S.seen[l.id] && h`<div class="segment" role="group" aria-label="${T.wasIt}">${[['easy', T.easy], ['right', T.fits], ['hard', T.hard]].map(([v, n]) => h`<button data-a="rate" data-v="${v}" data-id="${l.id}" aria-pressed="${S.seen[l.id] === v}">${n}</button>`)}</div>`}</li>`;
+  ${S.seen[l.id] && h`<div class="segment" role="group" aria-label="${T.wasIt}">${[['easy', T.easy], ['right', T.fits], ['hard', T.hard]].map(([v, n]) => h`<button data-a="rate" data-v="${v}" data-id="${l.id}" aria-pressed="${String(S.seen[l.id] === v)}">${n}</button>`)}</div>`}</li>`;
 let want = 'any', skip = [];
 function time(m) {
   const min = [10, 20, 30, 60].includes(+m) ? +m : 30, n = at(), tabs = [['any', T.anything], ['watch', T.watchIt], ['listen', T.listenIt]];
@@ -240,8 +245,8 @@ function time(m) {
     time.shown = list.map((l) => l.id);
     body = list.length ? h`<ul class="list">${list.map((l) => tip(l, min))}</ul><button class="link" data-a="others">${T.others}</button><p class="note">${T.needNet} ${T.shelf}</p>` : h`<p>${T.nothing}</p>`;
   }
-  return h`${top('#/', T.howLong)}<main class="step"><div class="caps">${[10, 20, 30, 60].map((x) => h`<a class="cap" href="#/time/${x}" aria-pressed="${x === min}" aria-label="${x} min">${pic('cap')}${x}</a>`)}</div>
-    <div class="segment" role="group">${tabs.map(([v, name]) => h`<button data-a="want" data-v="${v}" aria-pressed="${want === v}">${name}</button>`)}</div>${body}</main>`;
+  return h`${top('#/', T.howLong)}<main class="step"><div class="caps">${[10, 20, 30, 60].map((x) => h`<a class="cap" href="#/time/${x}" aria-pressed="${String(x === min)}" aria-label="${x} min">${pic('cap')}${x}</a>`)}</div>
+    <div class="segment" role="group">${tabs.map(([v, name]) => h`<button data-a="want" data-v="${v}" aria-pressed="${String(want === v)}">${name}</button>`)}</div>${body}</main>`;
 }
 
 /* ── Words ── */
@@ -263,7 +268,7 @@ const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.t
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const readerUrl = () => new URL('read.html', location.href).href;
 function moreScreen() {
-  return h`${top('#/', T.more)}<main><h2>${T.theme}</h2><div class="segment" role="group">${['auto', 'light', 'dark'].map((x) => h`<button data-a="theme" data-v="${x}" aria-pressed="${S.opts.theme === x}">${T[x]}</button>`)}</div>
+  return h`${top('#/', T.more)}<main><h2>${T.theme}</h2><div class="segment" role="group">${['auto', 'light', 'dark'].map((x) => h`<button data-a="theme" data-v="${x}" aria-pressed="${String(S.opts.theme === x)}">${T[x]}</button>`)}</div>
     ${!installed() && h`<h2>${T.install}</h2><p>${T.installText}</p><p><a class="link" href="#/install">${T.install}</a></p>`}
     <h2>${T.backup}</h2><p>${T.backupText}</p><div class="row gap"><button class="btn outline" data-a="backup">${T.backup}</button><button class="btn outline" data-a="pickBackup">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden></div>
     <h2>${T.reader}</h2><p>${T.readerText}</p><div class="row gap"><button class="btn outline" data-a="shareReader">${T.share}</button><a class="link" href="read.html">${T.look}</a></div>
@@ -307,7 +312,7 @@ const actions = {
   key(v) { const i = $('#in'), p = i.selectionStart ?? i.value.length; i.setRangeText(v, p, i.selectionEnd ?? p, 'end'); i.focus(); },
   hint() { run.state.text = $('#in').value; run.state.hint = step().hint ?? hintFor(core.bare(step().ans[0])); render(); $('#in').focus(); },
   compare() { run.state.text = $('#in').value; run.state.answer = { ok: true }; run.asked++; render(); },
-  mine() { const s = step(); run.wrong.delete(s); const a = run.again.at(-1); if (a?.was === s) { run.again.pop(); run.steps.pop(); } if (run.kind === 'check') run.can[s.can].splice(-1, 1, true); run.state.answer = { ok: true, note: '' }; render(); },
+  mine() { const s = step(); run.wrong.delete(s); const a = run.again.at(-1); if (a?.was === s) { run.again.pop(); run.steps.pop(); if (run.kind === 'lesson') redo(); } if (run.kind === 'check') run.can[s.can].splice(-1, 1, true); run.state.answer = { ok: true, note: '' }; render(); },
   async report() { const s = step(), text = `German ${version}, ${unit.id}, ${s.card ?? s.id}: ${s.src ?? s.q ?? s.bad ?? s.en ?? ''} → ${s.ans?.[0] ?? s.opts?.[0][0] ?? ''}${run.state.text ? ` (I wrote: ${run.state.text})` : ''}`; await copy(text); toast(T.wrongCopied); },
   game: startGame,
   review() { run = null; render(); scrollTo(0, 0); },

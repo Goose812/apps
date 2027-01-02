@@ -10,6 +10,7 @@ const KEY = `german.read.${u.id}`; let A = {}; try { A = JSON.parse(localStorage
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch { /* lasts until the page closes */ } };
 
 const parts = [], seen = new Set(), add = (list, de, other, extra = '') => { if (!seen.has(de)) { seen.add(de); list.push({ de, other, extra }); } };
+const others = (s) => [...s.ans.slice(1), ...(s.also ?? []).map((a) => a[0])];
 for (const part of [...u.lessons, u.check]) {
   const list = [];
   for (const s of part.steps) {
@@ -18,7 +19,7 @@ for (const part of [...u.lessons, u.check]) {
     if (s.t === 'word') { const w = words.find((x) => x.id === s.id); add(list, w.de, `${w.en} / ${w.sv}`, [w.pl, w.forms].filter(Boolean).join(', ')); if (w.ex) add(list, w.ex[0], w.ex[2]); }
     if (s.hear) add(list, s.hear, s.q);
     if (s.full) add(list, s.full, s.q.replaceAll('*', ''));
-    if (['build', 'type', 'fix', 'hear'].includes(s.t)) add(list, s.ans[0], s.en ?? s.src ?? '', s.ans.slice(1).length ? `Auch richtig: ${s.ans.slice(1).join(' / ')}` : '');
+    if (['build', 'type', 'fix', 'hear'].includes(s.t)) add(list, s.ans[0], s.en ?? s.src ?? '', others(s).length ? `Auch richtig: ${others(s).join(' / ')}` : '');
     if (s.t === 'free') s.model.forEach((m) => add(list, m, s.q.replaceAll('*', '')));
   }
   parts.push([part.title, list]);

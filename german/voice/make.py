@@ -5,7 +5,7 @@ import numpy
 from piper import PiperVoice, SynthesisConfig
 from faster_whisper import WhisperModel
 
-items, out = json.load(open(sys.argv[1], encoding="utf8")), pathlib.Path(sys.argv[2])
+items, out = [i for i in json.load(open(sys.argv[1], encoding="utf8")) if not i.get("quiet")], pathlib.Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
 voice = PiperVoice.load("de_DE-thorsten-medium.onnx")
 # A little slower than normal speech, and steadier.

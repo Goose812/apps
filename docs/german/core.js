@@ -48,6 +48,7 @@ export function judge(task, text, forms = new Set()) {
     const single = !hit.includes(' ') && /^[A-ZÄÖÜ]/.test(hit) && /^[a-zäöü]/.test(text.trim());
     return { ok: true, note: small || single ? `Nouns and names get a capital: ${say((small || hit).replace(/[.?!]/g, ''))}.` : undefined };
   }
+  const other = (task.also ?? []).find(([a]) => loose(a) === loose(text)); if (other) return { ok: true, note: other[1] };
   const loosely = answers.find((a) => loose(a) === loose(text));
   if (loosely) return { ok: true, note: `That counts. With the right letters: ${say(loosely)}` };
 

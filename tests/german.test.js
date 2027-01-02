@@ -26,6 +26,7 @@ test('every German text has been through LanguageTool, and has a sound', () => {
     assert.ok(language[t], `"${t}" hasn't been checked: see .github/workflows/german.yml`); assert.deepEqual(language[t], [], t);
     assert.ok(existsSync(at(`sound/${core.soundName(t)}.mp3`)), `no sound: ${t}`);
   }
+  for (const u of units) for (const s of core.tasksOf(u)) for (const t of [...(s.ans ?? []), ...(s.also ?? []).map((a) => a[0])]) if (t.includes(' ')) assert.deepEqual(language[t], [], t);
   for (const [name, p] of Object.entries(json('sound/credits.json'))) { assert.ok(existsSync(at(`sound/p-${name}.mp3`)), name); assert.ok(p.by && p.licence && p.page.startsWith('https://commons.wikimedia.org/'), name); }
 });
 
@@ -58,6 +59,7 @@ test('every task can be answered, and every rule has a source', () => {
         assert.equal(core.judge(s, a).ok, true, s.id);
         if (s.v && a === s.ans[0]) assert.ok(core.plain(a).split(' ').includes(core.plain(s.v)), `${s.id}: ${s.v}`);
       }
+      for (const [a, note] of s.also ?? []) assert.equal(core.judge(s, a).note, note, s.id);
       if (s.t === 'build') {
         const t = core.tiles(s, capitals, Math.random); assert.equal(t.length, s.ans[0].split(' ').length + (s.extra?.length ?? 0), s.id);
         for (const [p] of s.why ?? []) assert.ok(t.map(core.loose).includes(core.loose(p)), `${s.id}: nobody can answer "${p}"`);
