@@ -141,3 +141,7 @@ details summary { min-height: 3rem; display: flex; align-items: center; text-dec
 .street.big .dark { width: 25%; max-width: 8rem } .street.big .dark svg { width: 100%; max-width: none; display: block }
 /* Which screen you're on is also the way to the ones before */
 .ago { display: inline-flex; align-items: center; gap: .3rem; min-height: 3rem; padding: .3rem .1rem .3rem .6rem; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em } .ago::before, .ago::after { display: none } .ago svg { width: .95rem; height: .95rem } .ago path { fill: currentColor }
+/* Looking back: where you are, and one forward */
+.bar .back { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.6rem } .bar .back p { margin: 0 } .bar .back button { width: auto; min-height: 2.6rem; padding-block: .2rem }
+.stick .see { outline: 2px solid currentColor; outline-offset: 2px; z-index: 2 }
+header b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }

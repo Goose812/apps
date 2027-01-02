@@ -5,7 +5,7 @@ import { NEW, clean, isCopy, fresh, graded, SHOWN } from '../docs/german/next/st
 import { wake, offer, done } from '../docs/german/next/today.js'
 import { newCard } from '../docs/german/core.js'
 import C from '../docs/german/next/course.js'
-import { plain } from '../docs/german/next/judge.js'
+import { plain, holes } from '../docs/german/next/judge.js'
 import L from '../docs/german/next/lesson1.js'
 const now = (day) => ({ day, due: 0, iphone: false })
 
@@ -38,10 +38,13 @@ test('German, saved: a lesson that has changed keeps your place, not the screen'
 })
 test('German, review: only what somebody wrote from memory counts', () => {
   const D = 864e5, cards = Object.fromEntries(['Bist du', 'neu', 'Und du?'].map((w) => [w, newCard(0)])), go = (k, w, o) => graded(cards, { k, w }, { wrong: false, slipped: false, was: '', ...o }, D), moved = (x) => Object.keys(x).filter((w) => x[w] !== cards[w])
-  for (const k of ['do', 'catch', 'order', 'write', 'listen']) for (const wrong of [true, false]) assert.deepEqual(moved(go(k, ['Bist du', 'neu'], { wrong })), [], `${k} changed a card`)
+  for (const k of ['do', 'catch', 'order', 'write', 'listen', 'gap']) for (const wrong of [true, false]) assert.deepEqual(moved(go(k, ['Bist du', 'neu'], { wrong })), [], `${k} changed a card`)
   assert.deepEqual(moved(go('reply', ['neu', 'Und du?'], { was: 'Nein, ich bin Robin. Und du?' })), ['Und du?'])
   assert.deepEqual(moved(go('say', ['Und du?'])), ['Und du?']); assert.deepEqual(moved(go('reply', ['neu'], { wrong: true, was: 'Gurke' })), ['neu'])
   const [a, b, c] = [{}, { slipped: true }, { wrong: true }].map((o) => go('reply', ['neu'], { was: 'Bist du neu?', ...o }).neu.due); assert.ok(a > b && b >= c, `right ${a}, after a slip ${b}, wrong ${c}`)
+  // Twice in one review: the worst counts, whichever came first
+  for (const order of [[true, false], [false, true]]) { const before = {}; let x = cards; for (const wrong of order) x = graded(x, { k: 'reply', w: ['neu'] }, { wrong, was: wrong ? '' : 'neu' }, D, before); assert.equal(x.neu.due, go('reply', ['neu'], { wrong: true, was: '' }).neu.due) }
+  { const before = {}; let x = cards; for (let i = 0; i < 2; i++) x = graded(x, { k: 'reply', w: ['neu'] }, { was: 'neu' }, D, before); assert.equal(x.neu.due, go('reply', ['neu'], { was: 'neu' }).neu.due) }
   // Help with a word counts for that word, and a word that was there is never called forgotten
   const due = (o) => { const x = go('reply', ['Bist du', 'neu'], o); return ['Bist du', 'neu'].map((w) => x[w].due) }
   const [b1, n1] = due({ was: 'Danke! Bist du neu?', first: 'Danke! Du bist neu?' }); assert.ok(b1 < n1, 'help with the order counts as hard for Bist du, and only for that')
@@ -50,4 +53,7 @@ test('German, review: only what somebody wrote from memory counts', () => {
 test('German, review: every new word has a sentence that asks for it from memory', () => {
   const has = (t, w) => ` ${plain(t ?? '')} `.includes(` ${plain(w)} `)
   for (const w of L.new) assert.ok(L.parts.flat().some(({ again: g, k }) => g?.w?.includes(w) && !SHOWN.includes(g.k ?? k) && !has(g.de, w)), `${w} is only ever shown`)
+})
+test('German: the hint after the same mistake twice never gives the whole sentence', () => {
+  for (const [was, mine, want] of [['Ich bin Robin.', 'Ich är Robin', '*Ich ___ Robin.*'], ['Danke!', 'Tack', 'starts with *D*'], ['Guten Tag.', 'god dag', 'starts with *Guten*'], ['Wie bitte? Komm rein!', 'Wi bitte kom rein', '*___ bitte? ___ rein!*'], ['Ich bin neu.', 'ich bin neu hier', null]]) { const h = holes(was, mine); if (want) { assert.ok(h.includes(want), `${was} / ${mine}: ${h}`); assert.ok(!h.includes(was)) } else assert.equal(h, '') }
 })

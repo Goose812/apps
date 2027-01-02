@@ -2,8 +2,9 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 2.8 (the whole of phase 2 on a phone, second round) and 2.5 (the voices: the samples are made in GitHub Actions, run 53295228121; then the page, voices.md and a second review). Approved or let through: phase 1 with 1.10, 2.1 to 2.4, 2.6, 2.7. After that phase 3. The list of wishes for each step is at the end of each log.md.
+- **Working on:** phase 3. 3.1 (the player) is in its second round, 3.2 (answers), 3.3 (review) and 3.4 (starting, no network) are made and in their first. 2.5 (the voices) is still open: the samples are made in GitHub Actions, run 53295228121; then the page, voices.md and a second review. Everything else up to 2.8 is approved or let through. After 3.4: 3.5 (sound and the last drawings), 3.6 (the whole lesson). Wishes that were granted stand in each step's log.md
 - **Where things are:** what comes next in the app is decided by next/today.js, tried by check/today.mjs. The look is next/look.css. The game is next/bells.js (rules, answers) and next/game.js (screens), tried by check/bells.mjs. Drawings are code in german/draw/: pictures.mjs for the lesson, bells.mjs for the game, voices.mjs writes the page with the voices. Lesson 1 is phases/1.8/lesson1.mjs, and the sentences outside it phases/2.2/more.mjs; check/build.mjs puts both into the app.
+- **After any change in docs/german/next/:** `node german/check/offline.mjs`, or phones keep the old one. review/places.mjs and review/offline.mjs try what goes wrong.
 - **After a change in lesson 1 or judge.js:** check/judge.mjs, lesson.mjs, text.mjs and page.mjs, each with the lesson file after it, and build.mjs.
 - **Pictures for the reviewers:** review/kinds.mjs (every task in every state), review/next.mjs (a walk through it all), review/game.mjs (the game). review/tap.mjs is for the reviewers themselves.
 - **The repo is public.** Before every push: `node german/check/private.mjs`. Reviewers' sample answers have had the owner's name in them, so sample names are Robin or Anna.

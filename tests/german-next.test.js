@@ -11,8 +11,11 @@ const quick = [
   ['its texts are short and plain', 'german/check/text.mjs', L],
   ['the map of the app holds', 'german/check/map.mjs', 'german/phases/2.1/map.mjs'],
   ['the colours can be read', 'german/check/colours.mjs'],
+  ['what is saved on the phone is the newest', 'german/check/offline.mjs', 'check'],
+  ['sixty days of review go as they should', 'german/check/weeks.mjs', 'all'],
 ], slow = [
   ['every answer gets the reply it should', 'german/check/judge.mjs', L],
+  ['the table of answers still holds', 'german/check/answers.mjs'],
   ['each day offers the right thing next', 'german/check/today.mjs'],
   ['the doorbells can be solved, and answer what they should', 'german/check/bells.mjs'],
   ['nothing private', 'german/check/private.mjs'],

@@ -1,14 +1,14 @@
 // What is saved on the phone, and how it gets back in one piece: an old version, a damaged copy, or a file from somewhere else
 import { EMPTY } from './today.js'
 import { plain } from './judge.js'
-import { answerCard } from '../core.js'
+import { answerCard, newCard } from '../core.js'
 
 export const KEY = 'german.next.v2', OLD = 'german.next.v1', DAY = 864e5
-export const NEW = () => ({ ...EMPTY(), name: '', mute: false, dumb: false, unsure: [], cards: {}, mid: {}, running: null, shift: 0, opts: { theme: 'auto', slow: false, clock: false }, shelf: [], said: {}, often: {}, seen: {}, marked: {}, misses: {}, twice: {}, far: -1, dog: false, told: false, stopped: null, memory: '', box: 'wait', look: {}, rev: 0 })
+export const NEW = () => ({ ...EMPTY(), name: '', mute: false, dumb: false, unsure: [], cards: {}, mid: {}, running: null, shift: 0, opts: { theme: 'auto', slow: false, clock: false }, shelf: [], said: {}, often: {}, seen: {}, marked: {}, misses: {}, twice: {}, asked: {}, hard: {}, far: -1, dog: false, told: false, stopped: null, memory: '', box: 'wait', look: {}, rev: 0 })
 
 const plainly = (x) => x !== null && typeof x === 'object' && !Array.isArray(x), number = (x) => Number.isFinite(x)
 /** What may stand where NEW has null */
-const MAYBE = { first: number, last: number, rest: () => true, skipped: () => true, left: () => true, back: () => true, plan: (p) => plainly(p) && number(p.day) && number(p.min) && number(p.from), today: (t) => plainly(t) && Array.isArray(t.did) && number(t.day), stopped: number, running: (r) => plainly(r) && plainly(r.what) }
+const MAYBE = { first: number, last: number, rest: () => true, skipped: () => true, left: (x) => plainly(x) && plainly(x.what) && typeof x.what.name === 'string' && number(x.what.min) && number(x.day), back: () => true, plan: (p) => plainly(p) && number(p.day) && number(p.min) && number(p.from), today: (t) => plainly(t) && Array.isArray(t.did) && number(t.day), stopped: number, running: (r) => plainly(r) && plainly(r.what) }
 const card = (c) => plainly(c) && number(c.due) && number(c.last)
 /** Something being worked through: where you are, and what went wrong so far */
 const half = (m) => plainly(m) && plainly(m.R) && (number(m.R.at) ? Array.isArray(m.R.miss) : m.R.at === undefined) && (m.R.past === undefined || (Array.isArray(m.R.past) && m.R.past.every((x) => plainly(x) && number(x.at))))
@@ -39,11 +39,17 @@ export function fresh(M, stamp, length) {
 }
 /** What an answer says about the words it was about. Tapping, putting in order and writing down what you hear show them to you, so those say nothing. was: what you wrote yourself, first: how it began, when help came after that.
  * Right in another way than with the word that was asked for: then that word still waits. Wrong, but this word was there: then it was only hard */
-export const SHOWN = ['do', 'catch', 'order', 'write', 'listen']
-export function graded(cards, step, { wrong, slipped, was, first }, at) {
+export const SHOWN = ['do', 'catch', 'order', 'write', 'listen', 'gap']
+/** before: what each word was before this review. A word that is asked for twice in one review counts once, by the worst of the two */
+export function graded(cards, step, { wrong, slipped, was, first }, at, before = {}) {
   if (SHOWN.includes(step.k)) return cards
   const out = { ...cards }
   const there = (t, w) => ` ${plain(t)} `.includes(` ${plain(w)} `)
-  for (const w of step.w ?? []) if (out[w] && (wrong || !was || there(was, w))) out[w] = answerCard(out[w], wrong ? (was && there(was, w) ? 'hard' : 'wrong') : slipped || (first && !there(first, w)) ? 'hard' : 'right', at)
+  for (const w of step.w ?? []) if (out[w] && (wrong || !was || there(was, w))) {
+    const how = wrong ? (was && there(was, w) ? 'hard' : 'wrong') : slipped || (first && !there(first, w)) ? 'hard' : 'right', b = (before[w] ??= { card: out[w], how: 'right' })
+    if (['wrong', 'hard', 'right'].indexOf(how) < ['wrong', 'hard', 'right'].indexOf(b.how)) b.how = how
+    // Whatever the schedule says, what went wrong is asked again the next day
+    out[w] = answerCard(b.card, b.how, at); if (b.how === 'wrong') out[w].due = newCard(at).due
+  }
   return out
 }

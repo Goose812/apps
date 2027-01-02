@@ -36,7 +36,7 @@ export function offer(S, C, now) {
   const review = () => {
     const shorts = S.lately.filter((m) => m <= 7).length, few = P ? P.min === 5 : shorts === 3
     const n = Math.min(now.due, back || (S.back !== null && day - S.back < AWAY) ? BACK : few ? (tired ? BACK : SHORT) : (P?.min === 10 && !tired) || (!P && shorts === 2) ? BACK : MOST)
-    return { do: 'review', n, name: `Review, ${n} ${n === 1 ? 'thing' : 'things'}`, min: minutes(n), line: back ? 'First what happened last.' : Object.keys(S.lessons).length ? 'First the sentence from your last lesson.' : 'First what you\'ve met so far.', ...(back && { recap: true }) }
+    return { do: 'review', n, name: `Review, ${n} ${n === 1 ? 'thing' : 'things'}`, min: minutes(n), line: back ? 'First what happened last.' : now.tonight !== false && Object.keys(S.lessons).length ? 'First the sentence from your last lesson.' : Object.keys(S.lessons).length ? 'What you\'ve met so far.' : 'First what you\'ve met so far.', ...(back && { recap: true }) }
   }
   // Later the same day: what is still waiting, or what went wrong in the first review, in other sentences
   const second = () => { if (!P || t.reviews !== 1 || last === 'review') return null; const n = Math.min(now.due, MOST); return n > 4 ? { do: 'review', n, name: `Review, ${n} more things`, min: minutes(n), line: 'These were still waiting.' } : t.wrong > 2 ? { do: 'review', again: true, n: t.wrong, name: 'Review, what went wrong before', min: minutes(t.wrong), line: 'The same words in other sentences.' } : null }
@@ -101,6 +101,8 @@ export function done(S, C, now, what, more = {}) {
   if (!what.main) return N
   if (what.do === 'review') { t.reviews++; t.wrong = what.again ? 0 : more.wrong ?? 0 }
   if (what.once) N.offered[what.id] = true; else if (what.again || ['listen', 'koeln', 'game', 'write'].includes(what.do)) t.light = true
+  // A part finished in an old tab, long after you went on somewhere else, moves nothing back
+  if (what.do === 'lesson' && !what.again && (key(what.unit, what.lesson) in S.lessons || (what.unit === S.unit && what.lesson === S.lesson && what.part < S.part))) return { ...N, left: S.left }
   if (what.do === 'lesson' && !what.again) {
     // Going on past something that was offered: it isn't offered again, and stays in All lessons
     if (!what.part) for (const u of [S.unit, what.unit]) for (const e of C.units[u].extras) if (u < what.unit || e.after <= what.lesson) N.offered[e.id] = true

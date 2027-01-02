@@ -22,6 +22,8 @@ const HEARD = window.noRecordings ? new Set() : ALL // for trying the app withou
 let voices = []
 const find = () => { voices = (window.speechSynthesis?.getVoices() ?? []).filter((v) => /^de/i.test(v.lang)) }
 find(); window.speechSynthesis?.addEventListener?.('voiceschanged', find)
+/** Chrome knows its voices only a moment after the start. Before that nobody should be told there are none */
+export const voicesCome = () => new Promise((ok) => { if (voices.length || HEARD.size || !window.speechSynthesis) return ok(); const end = () => { clearInterval(t); clearTimeout(z); ok() }, t = setInterval(() => { find(); if (voices.length) end() }, 50), z = setTimeout(end, 1000) })
 /** Is there sound at all? With lines: can just these be heard. german/sound/lines.mjs sees to it that everything in the lessons is recorded */
 export const hasVoice = (ls, name) => voices.length > 0 || (ls ? ls.every(([who, de]) => cut(who, de, name).every((x) => HEARD.has(file(who, x)))) : HEARD.size > 0)
 /** The phone itself can say anything you give it */

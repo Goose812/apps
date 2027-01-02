@@ -80,7 +80,7 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 
 **Buttons:** In the game: *To the first house · Ask here · Read it · Cross out · The house · Ring again · Next house · One more house*. Under a page that goes on: *More below*. On an earlier screen of a lesson: *Further back · Back to now*.
 
-**Buttons:** Only on one page: *Begin in the browser · The next lesson instead · The rest of the lesson instead · The test instead · Practice instead · Go back to lesson … · Only what I missed · Show all · Mark as done · I said it to somebody · Done · Ring · Show the text · Where this comes from · Put it on the shelf · Ask me this more often · Asked more often · Save a copy of what I've done · Open a saved copy · Replace it · Keep what's here · Send the marked lines · Words · Rules · 5 · 10 · 15 · 30 · 60 · Light · Dark · Like the phone · Slow · Normal*.
+**Buttons:** Only on one page: *Begin in the browser · The next lesson instead · The rest of the lesson instead · The test instead · Practice instead · Go back to lesson … · Only what I missed · Show all · Mark as done · I said it to somebody · Not yet · One forward · Done · Ring · Show the text · Where this comes from · Put it on the shelf · Ask me this more often · Asked more often · Save a copy of what I've done · Open a saved copy · Replace it · Keep what's here · Send the marked lines · Words · Rules · 5 · 10 · 15 · 30 · 60 · Light · Dark · Like the phone · Slow · Normal*.
 
 **An answer is** *Right*, and nothing else for the same thing. When it's right but something else was asked: *Right. This time* and then exactly what is missing. Never "the long way".
 

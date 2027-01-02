@@ -31,6 +31,8 @@ const FOREIGN = OTHER.slice(0, OTHER.indexOf('gut'))
 export const WORDS = (L) => new Set([OTHER, L && [L.new, L.know, L.old, L.names, L.rule?.forms]].flat(2).filter(Boolean).flatMap((w) => plain(w).split(' ')))
 // A badly written bin isn't a name either, where the verb is missing. In Ich bin Ben it is
 // Words from home that slip in around a right sentence, with the German one where the lesson has it
+/** The same, for words that stand where a German one should */
+const WORD = { jag: 'Swedish', är: 'Swedish', ny: 'Swedish', dig: 'Swedish', tack: 'Swedish', i: 'English', am: 'English', are: 'English', you: 'English', new: 'English', thanks: 'English' }
 const HOME = { nej: 'Swedish', nä: 'Swedish', no: 'English', hej: 'Swedish', hejsan: 'Swedish', hallå: 'Swedish', och: 'Swedish', and: 'English', inte: 'Swedish', not: 'English', jo: 'Swedish', yes: 'English', men: 'Swedish', but: 'English' }, OFF = /^(?:nen|nine|nain|näin|nien|neine|nin)$/
 const VERB = /^(b[ieu]*n+|b[ei]+[ms]?|bn|bins?|biin|hei.*|heter|heis.*)$/
 // The same sentence? <name> is any one to three words that the lesson doesn't know
@@ -122,7 +124,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   // Where one sentence says it all, more may stand around it, as long as nothing in it is wrong
   if (s.enough && !broken && fits(`~${name ? fill(s.enough, name) : s.enough}`, text, name, nobody) && ![...(s.slips ?? [])].some((x) => fits(x.if, text, name, nobody))) return { as: 'right', say: 'Right.', was: text.trim() }
   const COMMON = (L?.common ?? []).filter((c) => (!c.about || c.about === about(s)) && (!c.has || oks.some((o) => has(plain(o), c.has === '<name>' ? plain(said ?? HOLE) : c.has))) && (!c.only || oks.every((o) => plain(o).startsWith(c.only) && plain(o).split(' ').length < 4))), BUT = [...(s.but ?? []), ...COMMON.filter((c) => c.right)]
-  const but = !broken && BUT.find((b) => fits(b.if, text, name, nobody)); if (but) return { as: 'but', say: but.say }
+  const but = !broken && BUT.find((b) => fits(b.if, text, name, nobody) && !(name && b.if === '<name>' && got !== plain(name))); if (but) return { as: 'but', say: but.say }
   const less = typed ? shorter(got, s, L, oks, said) : []
   if (less.some(({ t }) => raw.some((o) => same(o, t, name, nobody)))) return { as: 'right', say: 'Right.', was: text.trim() }
   // The right answer that is nearest to this one. What the app says, and what it shows after a second mistake, both come from comparing these two
@@ -217,8 +219,8 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
     if (k === 'gone' && s.k !== 'write' && (typed || i < A.length - 1)) return no(j ? `One word is missing after *${my(T[j - 1])}*.` : 'One word is missing at the start.')
     if (k === 'more' && typed) return no(`The rest is right, but *${w}* is one word too many.`)
     // A word the lesson doesn't know, and nothing like the one that was meant. It may well be right
-    if (k === 'other' && typed && A.length > 1 && far(A[i], T[j])) return { as: 'but', say: `The rest is right. I don't know *${w}*, so this time with a word from the lesson.` }
-    if (k === 'other' && typed && A.length > 1) return no(`The rest is right. Look at *${w}* again.`)
+    if (k === 'other' && typed && A.length > 1 && far(A[i], T[j]) && !HOME[T[j]] && !WORD[T[j]]) return { as: 'but', say: `The rest is right. I don't know *${w}*, so this time with a word from the lesson.` }
+    if (k === 'other' && typed && A.length > 1) return no((HOME[T[j]] || WORD[T[j]]) && A[i] !== 'tag' ? `The rest is right. *${w}* is ${HOME[T[j]] ?? WORD[T[j]]}. You know the German word.` : `The rest is right. Look at *${w}* again.`)
   }
   if (typed && mixed) return no(A.length > 2 ? 'The words are right. Look at their order.' : 'Both words are right. Swap them.')
   if (!typed) {
@@ -240,4 +242,13 @@ export function order(s, said, tries = 0) {
   if (but) return { as: 'but', say: but.say }
   const i = want.findIndex((w, n) => w !== said[n])
   return tries ? { as: 'wrong', say: 'It went like this.', was: want.join(' ') } : { as: 'slip', say: i ? `Right up to *${want[i - 1]}* Listen again from there.` : s.hint }
+}
+/** The right sentence with a gap where yours was wrong: for whoever writes the same wrong answer twice. Nothing if that would give all of it, or none */
+export function holes(was, mine) {
+  const W = was.split(' '), M = plain(mine).split(' '), out = W.map((w) => { const i = M.indexOf(plain(w)); if (i < 0) return w.replace(/[\p{L}'’]+/u, '___'); M.splice(0, i + 1); return w }), n = out.filter((w) => w.includes('___')).length
+  if (W.length === 1) return `It starts with *${was[0]}*, and has ${plain(was).length} letters.`
+  if (n === W.length) return `It starts with *${W[0]}*.`
+  // With more gaps than words there is little to go on, so the first one is filled in
+  if (n > W.length / 2) { const i = out.findIndex((w) => w.includes('___')); out[i] = W[i]; return `Here it is, with ${n === 2 ? 'a gap' : 'gaps'}: *${out.join(' ')}*` }
+  return n ? `Here it is, with ${n === 1 ? 'a gap' : 'gaps'}: *${out.join(' ')}*` : ''
 }

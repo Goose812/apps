@@ -1,6 +1,6 @@
 // One task at a time: everything you work through has this screen. Kinds and answers: german/phases/1.4
 // play(R, A): R is what is saved while you're in the middle: { at, miss, again, turn }. A: { steps, L, name, S, keep, top, draw, done, answered }
-import { judge, order, plain } from './judge.js'
+import { judge, holes, order, plain } from './judge.js'
 import { meaning } from './meaning.js'
 import { el, text, p, btn, speak, hush, lines, hasVoice, draw, sound, pic, tape } from './ui.js'
 import { SIGNS } from './pictures.js'
@@ -16,6 +16,7 @@ export function play(R, A) {
   const { S, L } = A, named = (t) => t.replaceAll('<name>', S.name || '…')
   let now = null, over = false
   // Looking back: which earlier screen is shown, and the one you were on. Only to read and listen, so nothing of it is saved
+  // In the review not while a question is open: the screens before have the words in them
   let behind = null, held = null, depth = 0
   const spot = () => (behind === null ? { at: R.at, n: R.again ? R.again[R.turn] : null, turn: R.turn } : R.past[behind])
   const look = (k) => { hush(); held ??= now; behind = k; const m = app('.mid'); if (now === held && m) depth = m.scrollTop; now = k === null ? held : R.past[k]; if (k === null) held = null; A.draw(); if (k === null) app('.mid')?.scrollTo(0, depth) }
@@ -30,7 +31,7 @@ export function play(R, A) {
   }
   // Without sound there is nothing to write down, and nothing that says which line came first
   const calm = (t) => (t && silent() ? t.replace(/Listen again from/g, 'Look again from').replace(/Listen again/g, 'Read it again').replace(/Listen once more/g, 'Read it once more').replace(/Listen (to|for|from)/g, (_, w) => `Look ${w === 'to' ? 'at' : w}`).replace(/Listen/g, 'Look') : t)
-  const skip = (s) => s?.k === 'order' && silent(), raw = () => { const x = spot(); return x.n !== null ? A.second(x.n) : A.steps[x.at] }, mix = (list, not) => { const x = spot(); return mixed(list, R.seed + (x.n !== null ? 1000 + x.turn : x.at) * 97, not) }
+  const skip = (s) => s?.k === 'order' && (R.calm || silent()), raw = () => { const x = spot(); return x.n !== null ? A.second(x.n) : A.steps[x.at] }, mix = (list, not) => { const x = spot(); return mixed(list, R.seed + (x.n !== null ? 1000 + x.turn : x.at) * 97, not) }
   // How many there are stays the same, also for somebody who turns the sound off halfway
   R.calm ??= silent()
   R.seed ??= Math.floor(Math.random() * 1e9)
@@ -39,13 +40,13 @@ export function play(R, A) {
   // Everything on the screen is saved, so that the same screen is there when the app is opened again. After an answer too: what happens then is part of the story
   const place = () => `${R.again ? `again${R.turn}` : R.at}`, save = () => { if (now && !over && behind === null) { R.now = { ...now, place: place() }; A.keep(R) } }
   const begin = () => {
-    if (R.now?.place === place() && !(now || skip(raw()))) { now = R.now; A.draw(); const s = step(); if (now.state === 'ask' && !now.found) { if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s)) } return }
+    if (R.now?.place === place() && !now) { now = R.now; A.draw(); const s = step(); if (now.state === 'ask' && !now.found) { if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s)) } return }
     if (R.done || skip(raw())) return next(); now = { tries: R.tries ?? 0, others: 0, text: '', parts: ['', ''], built: [], pick: null, state: 'ask', res: null, wrong: [] }; keep(); A.draw(); const s = step(); if (s?.de) auto(lines(s)); if (s?.k === 'lie') auto(told3(s))
   }
   // The three lines of a lie, in the order you see them
   const told3 = (s) => mix(s.says).map((x) => [s.who, x])
   const next = () => {
-    hush(); tape.drop(); if (now && (now.res || READ.includes(raw()?.k)) && raw()?.k !== 'later') (R.past ??= []).push({ ...now, state: 'done', ...spot() })
+    hush(); tape.drop(); if (now && (now.res || READ.includes(raw()?.k)) && raw()?.k !== 'later') (R.past ??= []).push({ ...now, state: 'done', hid: false, ...(now.told && now.res?.as === 'story' && { res: { ...now.res, say: 'It goes like this:', was: now.told } }), ...spot() })
     R.done = false; R.tries = 0; R.now = null
     if (R.again) { R.turn++; if (R.turn >= R.again.length) { R.again = null; return end() } return begin() }
     R.at++
@@ -84,6 +85,9 @@ export function play(R, A) {
     if (!showMe) now.mine = t
     const meant = () => { missed(); now.state = 'copy'; now.text = ''; now.parts = ['', '']; now.built = []; now.hid = false; now.shown = true; auto([['you', named(s.ok[0])]]); return give({ as: 'wrong', say: 'It goes like this:', was: named(s.ok[0]) }) }
     const r = showMe ? { as: 'wrong', was: named(s.ok[0]) } : judge(now.found ? { ...s, do: s.fix } : s, t, { lesson: L, name: S.name || undefined, tries: now.tries })
+    // The same wrong answer twice says that the hint didn't help. Then another one comes, once
+    if (r.as === 'wrong' && !showMe && !now.gap && s.k !== 'gap' && plain(t) === now.before) { const h = holes(r.was, t); if (h) { now.gap = true; now.state = 'told'; now.was = t; now.slips = (now.slips ?? 0) + 1; return give({ as: 'slip', say: `That's the same one. ${h}` }) } }
+    now.before = plain(t)
     now.was = s.k === 'gap' ? gaps(s, now.parts) : t; now.shown = showMe
     if (s.k === 'write' && r.as === 'wrong' && !showMe && [].concat(s.ok).some((o) => like(o) === like(t))) { r.say = 'You heard it all. It\'s spelled like this:'; r.why = '' }
     if (s.k === 'gap') { r.was = gaps(s, s.ok[0].split(', ')); r.mine = r.as === 'wrong' && !showMe }
@@ -105,12 +109,12 @@ export function play(R, A) {
   /** Until something is written, going on is skipping */
   const wrote = () => { const b = document.getElementById('on'), on = now.state === 'copy' && copied(step()); if (b) { b.textContent = on ? 'Next' : 'Skip'; b.className = on ? 'main' : 'quiet' } }
   /** Whoever got it wrong must still see what happened in the story */
-  const tell = (s) => { if (!s.story || R.again) return next(); now.state = 'done'; now.res = { as: 'story', say: '' }; A.draw() }
+  const tell = (s) => { if (!s.story || R.again) return next(); now.told = now.res?.was; now.state = 'done'; now.res = { as: 'story', say: '' }; A.draw() }
   const react = (s) => { if (!s.react) return ''; if (!Array.isArray(s.react)) return s.react; return said(s).then }
 
   const said = (s) => { const t = plain(now.was ?? now.pick ?? ''); return s.react.find((r) => t.includes(plain(r.if))) ?? s.react.at(-1) }
   const picture = (s) => { const name = (now?.state === 'done' && ((Array.isArray(s.react) && said(s).after) || s.after)) || s.at, words = (now?.state === 'done' && s.then) || s.shows || L.pics[name], x = pic(name, words, s.strip ?? L.strip?.[s.at], S.name); if (x && s.k === 'order') x.classList.add('low'); return x }
-  const flip = (what, on, off, label, other) => (S[what] ? btn(other, () => { S[what] = false; keep(); off?.(); A.draw() }, 'quiet') : btn(label, () => { S[what] = true; hush(); keep(); if (skip(raw())) { now.left = true; next(); now.left = true; return A.draw() } on?.(); A.draw() }, 'quiet'))
+  const flip = (what, on, off, label, other) => (S[what] ? btn(other, () => { S[what] = false; keep(); off?.(); A.draw() }, 'quiet') : btn(label, () => { S[what] = true; hush(); keep(); if (skip(raw())) { now.state = 'gone'; return A.draw() } on?.(); A.draw() }, 'quiet'))
   function talk(s) {
     const ears = s.ear || s.heardFirst || s.fast || s.hide || s.k === 'write' || s.k === 'listen' || s.k === 'order'
     const hidden = ears && !S.mute && hasVoice() && !now.open && !['done', 'copy'].includes(now.state), ls = lines(s), out = []
@@ -138,14 +142,16 @@ export function play(R, A) {
   }
 
   /** An earlier screen as you left it. The bar only leads back, or further back */
-  const before = () => { const b = behind; const [, m] = screen(); return [A.top(count(), b > 0 ? () => look(b - 1) : null), m, el('div', { className: 'bar' }, p('You\'re looking back.', 'soft'), el('div', { className: 'two' }, b > 0 ? btn('Further back', () => look(b - 1), 'quiet') : el('span'), btn('Back to now', () => look(null), 'main')))] }
-  const view = () => { if (behind !== null) return before(); save(); return screen() }, ago = () => (R.past?.length ? () => look(R.past.length - 1) : null)
+  const before = () => { const b = behind; const [, m] = screen(); const on = (x) => x?.k !== 'end' && !(x?.k === 'order' && R.calm) && !(A.tasks && READ.includes(x?.k)), x = R.past[b], see = x.n === null || x.n === undefined ? A.steps.slice(0, x.at).filter(on).length : null, far = R.past.length - 1 - b
+    return [A.top({ ...count(), see }, b > 0 ? () => look(b - 1) : null), m, el('div', { className: 'bar' }, el('div', { className: 'back' }, p(see === null ? `You're looking back at *Again: ${x.turn + 1}*.`.replaceAll('*', '') : A.tasks && READ.includes(A.steps[x.at]?.k) ? 'You\'re looking back.' : `You're looking back at screen ${see + 1}.`, 'soft'), far > 0 && btn('One forward', () => look(b + 1), 'quiet')), el('div', { className: 'two' }, b > 0 ? btn('Further back', () => look(b - 1), 'quiet') : el('span'), btn('Back to now', () => look(null), 'main')))] }
+  const view = () => { if (behind !== null) return before(); save(); return screen() }, ago = () => (R.past?.length && !(A.tasks && now.state !== 'done' && !READ.includes(raw()?.k)) ? () => { S.seen.ago = true; look(R.past.length - 1) } : null)
   function screen() {
     const s = step(), mid = [], bar = [], st = now.state, r = now.res
     mid.push(picture(s))
     if (S.mute && hasVoice() && !R.at && !R.again && !lines(s).length) mid.push(flip('mute', null, null, '', 'Sound on again'))
-    if (now.left) mid.push(p('One listening task is left out. *Sound on again* brings the sound back.', 'soft'))
     const NEXT = () => btn('Next', next, 'main')
+    // Somebody who can't listen now. One tap too many shouldn't end the lesson
+    if (st === 'gone') return [A.top(count(), ago()), el('div', { className: 'mid' }, mid, p('This is a listening task, so it\'s left out.'), btn('Sound on again', () => { S.mute = false; now.state = 'ask'; keep(); auto(lines(s)); A.draw() }, 'quiet')), el('div', { className: 'bar' }, NEXT())]
     if (READ.includes(s.k)) {
       if (s.k === 'rule') mid.push(el('h1', { textContent: 'Ich bin. Du bist.' }), p(L.rule.text), p(L.rule.more, 'soft'))
       if (s.title) mid.push(el('h1', {}, text(s.title)))
@@ -168,6 +174,8 @@ export function play(R, A) {
     const writes = ['reply', 'turn', 'write'].includes(s.k) || (s.k === 'lie' && now.found)
     if (writes && now.was && st === 'told') mid.push(el('p', { className: 'wrote', lang: 'de', textContent: now.was }))
     if (st === 'told' || st === 'copy') mid.push(say)
+    // Said once, when somebody gets stuck for the first time
+    if (st === 'told' && !S.seen.ago && R.past?.length && !A.tasks && (S.seen.agohint ??= `${A.name} ${place()}`) === `${A.name} ${place()}`) { const c = count(); mid.push(p(`To see an earlier screen, tap *${c.again ? 'Again: ' : ''}${c.n + 1} of ${c.all}* at the top.`.replaceAll('*', ''), 'soft')) }
     const live = st === 'ask', picks = s.k === 'do' && !s.pick ? s.show.split(' · ') : s.k === 'lie' ? (now.found ? [s.says[s.lie]] : mix(s.says)) : ['do', 'catch', 'listen'].includes(s.k) ? mix(s.pick ?? s.show.split(' · ')) : null
     const good = s.k === 'lie' ? s.says[s.lie] : [].concat(s.ok)[0], told = (x) => (st === 'done' || now.found ? (x === good || (s.free && x === now.pick) ? (s.k === 'lie' ? 'caught' : 'right') : now.wrong.includes(x) ? 'wrong' : 'off') : now.wrong.includes(x) ? (s.k === 'lie' ? 'true' : 'wrong') : '')
     // When the picture changes with the answer, the others make room for it

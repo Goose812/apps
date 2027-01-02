@@ -115,3 +115,13 @@ A test now makes sure that every new word has a sentence that asks for it from m
 64. *Ask me this more often* did nothing for half of the words → it works for those the app asks about, and isn't there for the others
 65. *Mark as done* couldn't be undone → tap again, and the minutes come back
 66. Small ones: a full plan says so; an empty one has no empty list; *Open a saved copy* has one name; the line about where you were fits how far you got
+
+## Round 4, the last: only teaching, changes
+
+67. Mila's three lines stood right before the task that asks for the same words → they come after everything that asks
+68. In the review you could look back at a screen with the word in it while the question was open → there you can look back once you have answered
+69. A word asked for twice in one review was counted twice, and a right answer softened a wrong one → it counts once, by the worst of the two
+70. The gap task, where you choose between *bin* and *bist*, gave credit for whole phrases → it grades nothing
+71. The page with the eight words would have come after every later review → only on the day it belongs to
+
+**Decided after four rounds.** Look and words approve, and games, story and the learner did in round 1. Ease of use reads its last six (61 to 66) in the first round of 3.1. Teaching's last five are done, each with a test where a test can show it, and nobody has read them since. 3.3 is about nothing but the review, with the same reviewer and a made-up learner over 60 days, so they are read there. 2.8 is let through, and with it phase 2, except the voices (2.5).

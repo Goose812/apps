@@ -25,6 +25,7 @@ const see = async (title, pic) => {
       if (!await b.js(`[...document.querySelectorAll('.bar button')].some((e) => e.textContent === 'Further back')`)) break
       await b.click('.bar button', 'Further back')
     }
+    if (await b.js(`/It goes like this:/.test(document.querySelector('.mid').innerText)&&![...document.querySelectorAll('.say .was')].some(e=>!e.hidden&&e.textContent.trim())`)) bad.push(`${title}: looking back, and the right sentence isn't there`)
     looked = Math.max(looked, k + 1); await b.click('.bar button', 'Back to now'); await b.sleep(40)
     const then = await is(), typed = await b.js(`document.querySelector('textarea, input')?.value ?? ''`); if (then !== was || typed !== type) bad.push(`${title}: after looking back the screen is another: ${was} => ${then}`)
   }
@@ -61,7 +62,7 @@ try {
       const at = `${pi + 1}.${i + 1} ${raw.k}`, s = raw; if (raw.k === 'order' && !voices) continue; if (raw.k === 'end') continue; await see(at, true)
       if (['scene', 'words', 'rule'].includes(s.k)) { await press('Next'); continue }
       if (['reply', 'turn', 'write'].includes(s.k)) { await b.click('.mid textarea'); await see(`${at}, writing`, pi === 0) }
-      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await bar(); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
+      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await bar(); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) { await press('Try again'); await answer(s, false); await see(`${at}, the same mistake again`, i % 4 === 0); const last = await bar(); if (/Next|Skip/.test(last)) { await on(s); continue } if (last.includes('Try again')) await press('Try again') } } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
       await answer(s, true); await see(`${at}, answered`, i % 4 === 0)
       const state = await bar()
       if (state.includes('I had it')) await press('I had it'); else if (!state.includes('Next')) bad.push(`${at}: no way on: ${state}`)

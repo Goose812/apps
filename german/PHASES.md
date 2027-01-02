@@ -162,6 +162,8 @@ Something to tap, at an address of its own that nothing links to, with storage o
 **Done when:** a new learner, given five errands (go on with the lesson; stop halfway and continue; find a lesson you've done; find the word for thanks; you have 30 minutes and want to watch something), finds each at the first try. The games reviewer has played each kind of task and can name what you decide in it. Rules 31–36.
 **Reviewers:** ease of use, learner, games. **The owner taps through it on a phone.**
 
+*Let through 2027-01-02, and read again in 2.6 and 2.8.*
+
 ### 2.3 The people and one scene
 **Approved.** What was found and fixed: [log](phases/2.3/log.md)
 
@@ -186,10 +188,14 @@ Something to tap, at an address of its own that nothing links to, with storage o
 **Done when:** rules 9, 15, 16 and 34–36, each tried in all its states at 390×844 and 360×640, keyboard open.
 **Reviewers:** ease of use, games, teaching, German (what it accepts), look.
 
+*Let through 2027-01-02 after four rounds. The last answers are read in 3.2: [log](phases/2.6/log.md).*
+
 ### 2.7 One game
 **Makes:** the game chosen in 1.4, playable with the words of unit 1.
 **Done when:** rules 25–29. The games reviewer plays ten rounds in a browser. No single trick wins them all, and rounds 8–10 need German that 1–3 didn't.
 **Reviewers:** games, teaching, learner, German.
+
+*Approved 2027-01-02: [log](phases/2.7/log.md).*
 
 ### 2.8 The whole phase together
 **Makes:** lesson 1 from the first start to its end, with everything above put in, and the game.
@@ -197,6 +203,8 @@ Something to tap, at an address of its own that nothing links to, with storage o
 **Reviewers:** ease of use, look, games, words, learner, teaching, story. **The owner taps through it on a phone.**
 
 ---
+
+*Let through 2027-01-02 after four rounds. Look, words, games, story and the learner approve. Teaching reads the review again in 3.3: [log](phases/2.8/log.md).*
 
 ## Phase 3. One lesson
 

@@ -2503,6 +2503,10 @@ export default {
      ],
      "slips": [
       {
+       "if": "~vi bitte|~vie bitte",
+       "say": "Look at the first letter. It sounds like that, and is written another way."
+      },
+      {
        "if": "wie bitte kom|kom",
        "say": "That word has two *m*. And one more word comes after it."
       },
