@@ -47,10 +47,12 @@ The app goes through this list from the top and takes the first line that fits. 
 
 | | What you see | Buttons | Counts as |
 |---|---|---|---|
-| **Right** | Somebody in the picture reacts. The sentence with its sound. No praise beyond *Right* | Next | right |
+| **Right,** also with a greeting, *ja, na, bitte*, a name that fits or *Ich bin …* too many | Somebody in the picture reacts. The sentence with its sound. No praise beyond *Right* | Next | right |
 | **Right German that misses the task** | *Right. This time a whole sentence.* | Try again, at most twice. Then the sentence is shown | no miss |
 | **A known mistake, first time** | Where it is and why, without the answer: *You're talking about yourself, so* ich *is right. Look at the word after it.* | Try again · Show me | nothing yet. Right at the second try counts as right, and if it was about the lesson's rule it also goes to review |
-| **One letter wrong where it matters, first time,** and not on the list | *Look at the end of* wohns. Or, if it isn't at the end: *One letter in* ben *is wrong.* | Try again · Show me | the same |
+| **A phrase from the lesson in the wrong place, first time** | What it is for, and what to do once more: *Danke is for thanking. Once more: Greet her.* | Try again · Show me | nothing yet |
+| **Written, all of it in words from the lesson, and on no list** | *You know these words, but I can't make them fit here.* And what to do once more. A piece of the right answer gets *Right so far* | Try again, at most twice | no miss |
+| **One letter wrong where it matters, or one word, first time,** and not on the list | Which word, and if a letter is *missing, too many, wrong* or has changed places with the next | Try again · Show me | the same |
 | **Wrong tiles or order, first time** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
 | **First wrong pick** | A hint about what you heard or saw | Try again · Show me | a miss for review, also if the second try is right |
 | **Kinds 1 to 3, and picking the lie in 10: second mistake, or *Show me*** | The right one is marked, and the line is played with its text. Nothing to write. (In 10 the lie is marked, and you go on to put it right. *Show me* while you write is the last row) | Next | a miss for review |

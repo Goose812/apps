@@ -115,5 +115,6 @@ test('the saved copy of the app has every file and the right version', () => {
   const sw = read('sw.js'); assert.equal(sw.match(/VERSION = '(.+?)'/)[1], json('version.json').version, 'raise the version in sw.js too');
   const files = [...sw.match(/FILES = \[([\s\S]*?)\]/)[1].matchAll(/'(.+?)'/g)].map((m) => m[1]);
   for (const f of files) assert.ok(existsSync(at(f)), f);
-  for (const f of readdirSync(at(''), { recursive: true }).map((x) => x.replaceAll('\\', '/'))) if (/\.(js|css|html|json|webp|woff2)$/.test(f) && !['sw.js', 'version.json'].includes(f)) assert.ok(files.includes(f), `${f} is missing in sw.js`);
+  // next/ is a trial of the redone course, not a part of the app. It always comes from the network
+  for (const f of readdirSync(at(''), { recursive: true }).map((x) => x.replaceAll('\\', '/'))) if (!f.startsWith('next/') && /\.(js|css|html|json|webp|woff2)$/.test(f) && !['sw.js', 'version.json'].includes(f)) assert.ok(files.includes(f), `${f} is missing in sw.js`);
 });

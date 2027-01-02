@@ -8,7 +8,7 @@ No secrets here. What they hide is in story.md.
 
 **Lotte** died in January, at ninety. She has no voice and no face. She is in her handwriting: capital letters, short, a bit bossy.
 
-Everyone says *du* to you from the first day, except Herr Pütz.
+Everyone says *du* to you from the first day, except Herr Pütz and Frau Nowak. She says *Sie* to everybody over sixteen, and hasn't decided yet whether that should change.
 
 ## Renate Schäfer, 71
 Rents you a room on the third floor. Her garden is number 18, next to yours. Drove a tram for thirty years.
@@ -72,7 +72,7 @@ Kemal's daughter. Has decided to teach you German, since somebody has to.
 
 ## Who turns up now and then
 
-One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts (units 4, 7, 8, 9, 10; a name on a list in 5, messages in 6 and 7). Laughs before the joke is over. Put her name on the club's list before she moved away for work, and is coming home now. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. People in shops, offices and trams, each once.
+One per lesson at most. **Derya**, 33, Kemal's sister, repairs lifts (units 4, 7, 8, 9, 10; a name on a list in 5, messages in 6 and 7). Laughs before the joke is over. Put her name on the club's list before she moved away for work, and is coming home now. Outline: a cloud of curls wider than her face, with a screwdriver stuck through it. **Frau Nowak**, the third on the board, who wants to think about it. **Paul**, who brings parcels, usually to the wrong door (unit 1, and then now and again). Young, round face, no beard, a peaked cap pushed back, hair stuck to his forehead, a bag across his chest. People in shops, offices and trams, each once.
 
 **The gnome** is the only one with a pointed hat.
 

@@ -109,6 +109,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** words, learner, teaching, German.
 
 ### 1.7 Unit 1, lesson by lesson
+*Approved 2027-01-02: [the plan](phases/1.7/unit1.md) (spoilers for unit 1), with a script that counts.*
 **Makes:** for each of about 8 lessons: the one thing you can say tonight, before and now in the story, the new words, the rule, what comes back from earlier, the main tasks. Two lessons have no new words. And what the unit test asks.
 **Done when**
 - Every row of the plan is filled in, and rules 1, 4, 7, 11 and 18 pass.
@@ -118,6 +119,8 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** teaching, story, long evening, German.
 
 ### 1.8 Lesson 1, every line
+*Let through 2027-01-02 after four rounds: [the lesson](phases/1.8/lesson1.md). Learner, story, games and look approve. German, teaching and words wanted more right answers to count; all of it is put in and tried, and they read it again in 1.9. [Both sides](phases/1.8/log.md).*
+
 **Makes:** a script of the whole lesson: what is heard, seen and asked, right answers, likely mistakes and the reply to each, what the pictures show, described so that they can be drawn. And which words get a picture.
 **Done when**
 - Rules 1–3, 5–7, 9, 11–24, 30 and 46–48. Rule 22 without drawing and voice.

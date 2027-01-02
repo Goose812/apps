@@ -17,7 +17,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 
 - **Moments** 1, 2, 3, 5, 6, 7, 8, 10, 12
 - **Rules, one lesson each** *ich -e, du -st* (**new**) · *bin, bist, ist* · asking without "do" (like Swedish) · *nicht* after *bin* (like Swedish)
-- **Words** numbers 1 to 4, *Nummer siebzehn* for the key. 5 to 12 come in unit 2, the rest up to a hundred in 3, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. The sounds *ch*, *ei/ie*, *z*, each where it turns up
+- **Words** numbers 1 to 4, *Nummer siebzehn* for the key, *ja* and *nein*, a country or two, *oben, unten, 1. Stock*. (5 to 12 come in unit 2, the rest up to a hundred in 3.) The sounds *ch*, *ei/ie*, *z*, each where it turns up
 - **The scene that needs it** everyone in the kitchen asks *you*, and you ask back. *Wo wohnst du? – Ich wohne hier.*
 - **You'd say** *Du wohnst hier.* about yourself · *Ich bin gut* (for *Mir geht's gut*) · *Wo bist du?* for *who*
 - **Without it** you answer *Wohnst du hier?* with *Du wohnst hier*, and Mila looks under the table to see whom you mean.
@@ -29,7 +29,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Moments** 4, 9, 11, 13, 14, 15, 16, 17, 20
 - **Rules** *der, die, das* and *ein, eine* (**new**) · *er, sie, es* and *wir* and their endings (*-t* is like English *-s*), for things too: *der Kaffee, er ist heiß* · verbs that change their vowel: *du isst, er fährt* (**new**) · *mein, dein*
 - **Two new, because** the vowels are the other half of the same ending. At a dinner table you can't wait with *isst*.
-- **Words** *haben* and *sind* as words with their forms (with *Hunger, Geschwister, eine Schwester*, and *einen Bruder* learned whole, since *einen* comes in 3), numbers to 20, ages, *und, aber, oder* (free from Swedish). One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
+- **Words** *haben* and *sind* as words with their forms (with *Hunger, Geschwister, eine Schwester*, and *einen Bruder* learned whole, since *einen* comes in 3), numbers 5 to 12, ages, *und, aber, oder* (free from Swedish). One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
 - **The scene that needs it** breakfast, the first morning. Coffee, milk and bread on the table, and Renate warns you over her shoulder: *Vorsicht, **der** ist heiß! **Die** ist alt. **Das** ist gut.* You take one. Then Sunday dinner: *Wer ist das? Isst sie Gurken?*
 - **Without it** you drink the milk.
 - **You'd say** *du esst* · *Es ist heiß* about the coffee · *Ich habe ein Bruder*

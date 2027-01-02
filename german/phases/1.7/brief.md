@@ -14,11 +14,11 @@
 | 1 | Get in | Somebody has a box of Lotte's |
 | 2 | Say where you're from and where you live | Mila hides a line on the card |
 | 3 | Say how you are, and no | Kemal was Lotte's friend |
-| 4 | Stop them, and keep them in German | |
+| 4 | Stop them, and keep them in German | Renate has an English sentence she won't explain |
 | 5 | Ask somebody else all of it | Renate won't talk about Lotte |
-| 6 | Say how long | Somebody wants you to stay longer |
-| 7 | Find a door, and talk to somebody you don't know | Frau Nowak writes things down |
-| 8 | Talk to a neighbour | There's a garden, and he says no |
+| 6 | Say how long | What Mila's hand was covering |
+| 7 | Find a door, and talk to somebody you say *Sie* to | Frau Nowak writes things down |
+| 8 | Talk to a neighbour | What went clonk, what Renate said in English, and a man who says no |
 
 **Why this order.** 1 to 4 are what you need when somebody opens a door, in the order you need it. Stopping people comes as early as it can: lesson 1 has *Wie bitte?*, and 4 has the rest, since *Das habe ich nicht verstanden* needs *nicht* (3). Lesson 5 has nothing new because four lessons in a row have had. The numbers come as late as the calendar needs them. *Ist* comes in 7, since until then people only talk about themselves and each other. 8 has nothing new, because a key, a garden and a man behind a hedge are enough.
 
@@ -33,11 +33,11 @@
 **Decided here**
 - **The test locks nothing.** You have an ability when two of its three are right. What you don't have is named, with five minutes of practice. All three about one thing wrong is then always said
 - ***Montag* on the ticket:** it is only recognised in lesson 6, and you read it off the ticket
-- **The saucer** is new in the story: English costs ten cents, from lesson 4. It can pay for something later. Story, what?
+- **The saucer** is new in the story: English costs ten cents, from lesson 4. In unit 8 it pays for a brass sign with your name by the doorbell, instead of Mila's slip
+- **It stays at two weeks.** The ticket decides in lesson 6, since unit 2 is where you put off the journey for the first time. What you choose is how you say no
+- **Small questions get small answers in the same unit:** the covered line (2 → 6), Renate's English (4 → 8), the box (1 → 8). The rest stays open
+- **What is only to recognise is never asked for.** The script refuses it, unless the word stands in front of you or on a tile
+- ***Nicht*** is only practised after *bin* and *bist*. Where it goes with other verbs comes in unit 5
 - **Frau Nowak lives on the second floor.** Her name is on the doorbell in lesson 1
 
-**Questions**
-- Teaching: does each lesson stand on the one before? Try a better order yourself. Is the test fair, and does it show what somebody can do?
-- Story: does each lesson have its own before and now, and do you want to know what comes next? Is everybody themselves? Does anything give away what comes in later units?
-- The long evening: do lessons 1, 2, then 3, 4, 5, then 6, 7, 8 as three hours. Where do you get tired, where does it repeat, and where would you go on?
-- German: would people say these lines like this? Are the right answers right, and the ones not listed?
+**When lesson 7 is written out:** Frau Nowak's part gets a group of screens of its own, and the order is door, cupboard, toilet, cake, dinner

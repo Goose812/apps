@@ -61,14 +61,19 @@ If a joke needs explaining, cut it. Don't tell the same one twice in a unit. A j
 | **Practice** | 5 minutes on one thing, after a test or from *Rules* | Lesson, drill |
 | **Listen** | A piece of the story to hear again, with one question | Podcast, episode |
 | **Köln** | The piece about the town in each unit | Culture, trivia |
-| **Game** | The doorbells, later the press | Challenge |
+| **The doorbells**, later **the press** | The games. Each goes by its own name | Game, challenge |
 | **The shelf** | What you've found and can open again: notes, letters, Mila's book | Inventory, collection |
-| **Words** | Every word you've met, to look up | Vocabulary, dictionary |
-| **Rules** | Every rule you've met, to look up | Grammar |
+| **One thing from the shelf** | It fills the screen, and has no title | Item |
+| **Words and rules** | Everything you've met, to look up. Two tabs on one page, *Words* and *Rules* | Vocabulary, dictionary, grammar |
+| **One word**, **One rule** | The page about one of them. Its title is the word itself | Entry, card |
+| **All lessons** | The units as months, to look back and do something again | Overview, course, map |
 | **Videos and podcasts** | The ones that fit your time | Watch and listen, resources |
 | **Unit** | Eight or so lessons, one month in the story | Chapter, course |
 | **I have … minutes** | Plans your time: 5, 15, 30 or 60 | Session, planner |
 | **Settings** | Sound, light, saving what you've done | Options, preferences |
+| **For somebody who speaks German** | All German so far, to read and mark | Proofreading, feedback |
+| **Put it on your home screen** | The advice on an iPhone before the first lesson | Install, PWA |
+| **The end of a part, a lesson or anything else** | No title of its own. It takes the place of the last task | Summary, results |
 
 **Buttons:** *Check · Show me · Try again · Next · Go on · Practise …, 5 min · Stop here · I had it · Not quite · Hear it · Again · Again, slower · Listen again from here · Can't listen now · Can't talk now.* No others for the same thing. *Go on* always says what comes and how long it takes: *Go on: in the kitchen, 5 min*.
 

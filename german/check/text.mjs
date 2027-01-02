@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 const MOST = { opening: 40, what: 15, do: 8, rule: 40, more: 20, mistake: 25, note: 20, word: 35, app: 45, koeln: 120 }
 // Not on the list in WRITING.md
 const BOOKS = /\b(accusative|dative|nominative|genitive|conjugat\w*|declension|pronouns?|prepositions?|articles?|infinitives?|participles?|tense|plural|singular|clauses?|subject|object|auxiliary|modal|imperative|adjectives?|adverbs?|gender|cases?|separable|prefix\w*|past|stem)\b/i
-const HABIT = [[/\b(simply|really|honestly|of course|actually|basically|literally)\b/i, 'filler'], [/\b(oops|almost|sorry|don't worry|great job|amazing|awesome|well done|congratulations|let's|unlock|journey|master)\b/i, 'not our words'], [/\b(correct|the long way)\b/i, 'we say Right, and what is missing'], [/—/, 'dash'], [/\b(isn't|not) (just )?[^.,]{1,30}, (it's|but)\b/i, 'not X but Y'], [/\b(dashboard|vocabulary|flashcards?|module|session|streak|XP)\b/i, 'another name for it']]
+const HABIT = [[/\b(simply|really|honestly|of course|actually|basically|literally)\b/i, 'filler'], [/\b(oops|almost|sorry|don't worry|great job|amazing|awesome|well done|congratulations|let's|unlock|journey|master)\b/i, 'not our words'], [/\bnearly\b/i, 'say what is wrong instead'], [/^Right, and\b/, 'Right. This time, and nothing else'], [/\b(correct|the long way)\b/i, 'we say Right, and what is missing'], [/—/, 'dash'], [/\b(isn't|not) (just )?[^.,]{1,30}, (it's|but)\b/i, 'not X but Y'], [/\b(dashboard|vocabulary|flashcards?|module|session|streak|XP)\b/i, 'another name for it']]
 const count = (t) => t.split(/\s+/).filter((x) => /[\p{L}\d]/u.test(x)).length
 export function check(kind, text, where) {
   const out = [], bare = text.replaceAll('**', '').replace(/\*[^*]+\*/g, 'x').replace(/’/g, "'")
@@ -32,7 +32,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       // Rule 16: the first hint doesn't say the form that is missing
       for (const x of s.slips ?? []) for (const f of L.rule?.strict ?? []) { const has = (t) => new RegExp(`(^|[^\\p{L}])${f}([^\\p{L}]|$)`, 'iu').test(t); if (has(x.say) && s.ok.some(has) && !has(x.if)) { n++; bad.push(`${w}: the hint for "${x.if}" gives "${f}" away`) } }
       // ... nor any other German word in *stars* that is in the right answer and missing from theirs
-      for (const x of s.slips ?? []) { const ws = (v) => v.toLowerCase().match(/[\p{L}]+/gu) ?? [], ok = new Set(s.ok.flatMap(ws)), theirs = new Set(ws(x.if)); for (const f of [...x.say.matchAll(/\*([^*]+)\*/g)].flatMap((g) => ws(g[1]))) if (ok.has(f) && !theirs.has(f)) { n++; bad.push(`${w}: the hint for "${x.if}" names "${f}"`) } }
+      for (const x of s.slips ?? []) { const ws = (v) => String(v).toLowerCase().match(/[\p{L}]+/gu) ?? [], ok = new Set(s.ok.flatMap(ws)), theirs = new Set(ws(x.if)); for (const f of [...x.say.matchAll(/\*([^*]+)\*/g)].flatMap((g) => ws(g[1]))) if (ok.has(f) && !theirs.has(f)) { n++; bad.push(`${w}: the hint for "${x.if}" names "${f}"`) } }
       if (s.again) { say('what', s.again.sit, w); say('do', s.again.do, w) }
     }))
   }

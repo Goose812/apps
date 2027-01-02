@@ -41,3 +41,16 @@ Wishes. For each trap, what it looks like, **yes**. Small reactions (*Kein Probl
 | 28 | Story, German | Who asks for a lift in a house where he lives, *euch* to a stranger, and six lines without an occasion | A new neighbour with a moving box, *Sie*, and who and where for the rest |
 
 Wish. *Ich bin im Winter geboren. Das ist nicht kalt.* **Yes.**
+
+## Round 3. All three approve
+
+| | Who | What | Done |
+|---|---|---|---|
+| 29 | Teaching | *bei, zu* and *der Tag* had no card | To use, in 7, 7 and 5 |
+| 30 | Teaching | Row 24 left something out | The count of 50 allows words from the next unit. In the moment's own unit it is 61. The limit per moment is a third of its lines, no longer half |
+| 31 | Teaching, German | Eight words for *to me, to you …* in one situation | How to spread them stands in the brief, for whoever plans unit 9 |
+| 32 | German, story | Four lines, five trap notes, three marks, two lines in units.md | As proposed |
+
+After the third round, for 1.7: in unit 1 *Wo kommst du her?* is to use, and *Setz dich!* only to recognise. Seven words moved between its lessons.
+
+Wish. *This is me*: you pick the lines that are true for you (*Ich bin allergisch gegen Nüsse*), and only those get a card. **Yes**, for units 2 and 4.

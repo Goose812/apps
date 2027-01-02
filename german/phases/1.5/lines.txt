@@ -62,7 +62,7 @@
 9 | gewesen | Herr Pütz > Renate, when the sheet from the jar has been read: Sie sind das gewesen!
 9 | die Idee | Herr Pütz > you, about the names on the card: Die Idee war gut.
 9 | gegeben | Mila > you: Renate hat ihm Kaffee gegeben! Und er trinkt!
-9 | das Geschenk | Mila > everybody, with the jar: Das Glas war mein Geschenk! Seit Juni!
+9 | das Geschenk | Mila > everybody, with the jar: Das Glas ist mein Geschenk! Seit Juni!
 9 | die Mauer | You > Derya, down in the hole: Da ist eine Mauer. – Derya: Das ist Köln. Da ist immer was.
 9 | dafür | Kemal: Dreizehn sind dafür.
 9 | der Mann | Kemal > you and Derya: Ein Mann fragt: Und der Baum?
@@ -73,7 +73,7 @@
 10 | geholfen | You, in the speech: Ihr habt mir geholfen.
 10 | der Kühlschrank | You: Der Kuchen steht im Kühlschrank.
 10 | der Gast | Herr Pütz: Der Gast hat drei Minuten.
-7 | sprechen | The doctor > you: Sprechen Sie langsam. Ich verstehe Sie.
+7 | sprechen | You > the doctor: Können Sie bitte langsam sprechen? – The doctor: Ja, gern.
 7 | sehen | The doctor > you: Ich sehe nichts. Das ist gut.
 # Words that come back where it isn't obvious how: +unit | word | who > to whom: line
 +5 | Alles Gute zum Geburtstag! | Kemal > a guest at the next table, who has a candle in his cake: Alles Gute zum Geburtstag!
@@ -82,7 +82,7 @@
 +5 | das Handy | Kemal > you, in the garden after the sixth day: Hast du kein Handy? – You: Doch. Aber das funktioniert hier nicht.
 +6 | der Preis | Mila > you, at the cinema: Der Preis ist falsch. Ich bin ein Kind!
 +6 | der Kürbis | You > Herr Pütz: Wie geht es dem Kürbis?
-+7 | abstimmen | Renate > you, in the door on the cold evening: Im Oktober stimmen wir ab. Und es ist schon kalt.
++7 | abstimmen | Renate > you, in the door on the cold evening: Im Oktober stimmen wir ab. Und dann?
 +7 | die Tasse | You > Herr Pütz, in his chair: Eine Tasse Kaffee? – Herr Pütz: Nein. Nein, nein, nein.
 +7 | geboren | Renate > you, in the door with the cold heater: Ich bin im Winter geboren. Das ist nicht kalt.
 +8 | die Leiter | Herr Pütz > Derya: Ich bin von der Leiter gefallen. Nicht schlimm.
@@ -93,7 +93,7 @@
 +9 | der Aufzug | The new neighbour, a moving box in his arms > you: Und wo ist der Aufzug? – You: Wir haben keinen.
 +9 | Die Heizung geht nicht. | The new neighbour > you: Danke. Und meine Heizung geht nicht.
 +9 | reparieren | You > the neighbour: Derya kann sie reparieren.
-+9 | die Miete | The neighbour > you: Die Miete ist zu hoch. Aber die Tomaten sind gut.
++9 | die Miete | The neighbour > you, on the stairs two days later: Die Miete ist zu hoch. Aber die Tomaten sind gut.
 +9 | der Keller | Renate > you: Der Rest kommt in den Keller.
 +9 | der Pass | Mila > everybody, at the festival: Ohne Pass kein Kuchen!
 +10 | schwer | You, with the cake at the door: Der ist schwer.
