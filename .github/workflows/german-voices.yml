@@ -1,31 +1,51 @@
 name: German voices to choose from
-# The same ten lines in every voice German may use. Runs on other branches than main when the list changes, and publishes nothing:
+# Says the lines of the listening page in every voice you can choose, the way the app's own recordings are made, and measures how much they are alike.
+# Runs on other branches than main when the list changes, and publishes nothing:
 #   gh run download <id> -D somewhere
 on:
   push:
     branches-ignore: [main]
-    paths: ['german/phases/2.5/try.py', '.github/workflows/german-voices.yml']
+    paths: ['german/phases/2.5/page.json', 'german/phases/2.5/seeds/**', '.github/workflows/german-voices.yml']
 permissions:
   contents: read
 concurrency: { group: 'german-voices-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   say:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
-      # To make voices: piper, renate, puetz, kemal, mila, paul, nowak, course
-      matrix: { which: [renate, paul, course] }
+      # New voices from a description: python german/phases/2.5/try.py <person> out
+      matrix: { who: [renate-d, renate-e, renate-f, puetz-a, puetz-b, kemal-a, kemal-b, mila-a, mila-c, paul-a, paul-c, nowak-a, nowak-b, course-b, course-c, course-d] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox espeak-ng > /dev/null
       - run: |
           pip install -q faster-whisper
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q ${{ (matrix.which == 'piper' && 'piper-tts transformers') || (matrix.which == 'compare' && 'transformers') || 'qwen-tts' }}
-      - run: mkdir -p out && python german/phases/2.5/try.py ${{ matrix.which }} out 2>&1 | tee out/said.txt; exit ${PIPESTATUS[0]}
+          pip install -q qwen-tts
+      - run: mkdir -p out && python german/sound/say.py ${{ matrix.who }} out german/phases/2.5/page.json docs/german/next/voices german/phases/2.5/seeds 2>&1 | tee out/${{ matrix.who }}.txt; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: 'voices-${{ matrix.which }}', path: out, retention-days: 14 }
+        with: { name: 'voice-${{ matrix.who }}', path: out, retention-days: 14 }
+  compare:
+    needs: say
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v8
+        with: { path: clips, pattern: 'voice-*', merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          pip install -q faster-whisper
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers
+      - run: mkdir -p out && python german/phases/2.5/try.py compare out clips
+      - uses: actions/upload-artifact@v7
+        with: { name: 'voice-compare', path: out, retention-days: 14 }

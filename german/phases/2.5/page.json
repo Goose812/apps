@@ -1,0 +1,482 @@
+[
+ {
+  "file": "renate-e-0",
+  "who": "renate-e",
+  "de": "Nächster Halt: Küche. Bitte alle aussteigen!"
+ },
+ {
+  "file": "renate-e-1",
+  "who": "renate-e",
+  "de": "Ich sage nichts. Ich sage nur: Nimm eine Jacke mit."
+ },
+ {
+  "file": "renate-e-2",
+  "who": "renate-e",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "renate-e-3",
+  "who": "renate-e",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "renate-e-4",
+  "who": "renate-e",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "renate-e-5",
+  "who": "renate-e",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "renate-f-0",
+  "who": "renate-f",
+  "de": "Nächster Halt: Küche. Bitte alle aussteigen!"
+ },
+ {
+  "file": "renate-f-1",
+  "who": "renate-f",
+  "de": "Ich sage nichts. Ich sage nur: Nimm eine Jacke mit."
+ },
+ {
+  "file": "renate-f-2",
+  "who": "renate-f",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "renate-f-3",
+  "who": "renate-f",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "renate-f-4",
+  "who": "renate-f",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "renate-f-5",
+  "who": "renate-f",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "renate-d-0",
+  "who": "renate-d",
+  "de": "Nächster Halt: Küche. Bitte alle aussteigen!"
+ },
+ {
+  "file": "renate-d-1",
+  "who": "renate-d",
+  "de": "Ich sage nichts. Ich sage nur: Nimm eine Jacke mit."
+ },
+ {
+  "file": "renate-d-2",
+  "who": "renate-d",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "renate-d-3",
+  "who": "renate-d",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "renate-d-4",
+  "who": "renate-d",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "renate-d-5",
+  "who": "renate-d",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "puetz-b-0",
+  "who": "puetz-b",
+  "de": "Guten Tag. Nummer siebzehn? Nein. Nein, nein, nein."
+ },
+ {
+  "file": "puetz-b-1",
+  "who": "puetz-b",
+  "de": "Sehen Sie die Farbe? Das ist kein Orange. Das ist Gold."
+ },
+ {
+  "file": "puetz-b-2",
+  "who": "puetz-b",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "puetz-b-3",
+  "who": "puetz-b",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "puetz-b-4",
+  "who": "puetz-b",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "puetz-b-5",
+  "who": "puetz-b",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "puetz-a-0",
+  "who": "puetz-a",
+  "de": "Guten Tag. Nummer siebzehn? Nein. Nein, nein, nein."
+ },
+ {
+  "file": "puetz-a-1",
+  "who": "puetz-a",
+  "de": "Sehen Sie die Farbe? Das ist kein Orange. Das ist Gold."
+ },
+ {
+  "file": "puetz-a-2",
+  "who": "puetz-a",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "puetz-a-3",
+  "who": "puetz-a",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "puetz-a-4",
+  "who": "puetz-a",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "puetz-a-5",
+  "who": "puetz-a",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "kemal-b-0",
+  "who": "kemal-b",
+  "de": "Genau genommen darfst du das nicht. Aber ich habe meine Brille nicht auf."
+ },
+ {
+  "file": "kemal-b-1",
+  "who": "kemal-b",
+  "de": "Vielleicht. Also nein. Also vielleicht."
+ },
+ {
+  "file": "kemal-b-2",
+  "who": "kemal-b",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "kemal-b-3",
+  "who": "kemal-b",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "kemal-b-4",
+  "who": "kemal-b",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "kemal-b-5",
+  "who": "kemal-b",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "kemal-a-0",
+  "who": "kemal-a",
+  "de": "Genau genommen darfst du das nicht. Aber ich habe meine Brille nicht auf."
+ },
+ {
+  "file": "kemal-a-1",
+  "who": "kemal-a",
+  "de": "Vielleicht. Also nein. Also vielleicht."
+ },
+ {
+  "file": "kemal-a-2",
+  "who": "kemal-a",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "kemal-a-3",
+  "who": "kemal-a",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "kemal-a-4",
+  "who": "kemal-a",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "kemal-a-5",
+  "who": "kemal-a",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "mila-c-0",
+  "who": "mila-c",
+  "de": "Warum redest du so langsam? Bist du müde?"
+ },
+ {
+  "file": "mila-c-1",
+  "who": "mila-c",
+  "de": "Was ist in dem Glas? Machen wir es auf? Nur ein bisschen?"
+ },
+ {
+  "file": "mila-c-2",
+  "who": "mila-c",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "mila-c-3",
+  "who": "mila-c",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "mila-c-4",
+  "who": "mila-c",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "mila-c-5",
+  "who": "mila-c",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "mila-a-0",
+  "who": "mila-a",
+  "de": "Warum redest du so langsam? Bist du müde?"
+ },
+ {
+  "file": "mila-a-1",
+  "who": "mila-a",
+  "de": "Was ist in dem Glas? Machen wir es auf? Nur ein bisschen?"
+ },
+ {
+  "file": "mila-a-2",
+  "who": "mila-a",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "mila-a-3",
+  "who": "mila-a",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "mila-a-4",
+  "who": "mila-a",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "mila-a-5",
+  "who": "mila-a",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "paul-c-0",
+  "who": "paul-c",
+  "de": "Guten Tag. Ich bin Paul!"
+ },
+ {
+  "file": "paul-c-1",
+  "who": "paul-c",
+  "de": "Äh, ich habe ein Paket. Nein, warte, ich habe zwei."
+ },
+ {
+  "file": "paul-c-2",
+  "who": "paul-c",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "paul-c-3",
+  "who": "paul-c",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "paul-c-4",
+  "who": "paul-c",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "paul-c-5",
+  "who": "paul-c",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "paul-a-0",
+  "who": "paul-a",
+  "de": "Guten Tag. Ich bin Paul!"
+ },
+ {
+  "file": "paul-a-1",
+  "who": "paul-a",
+  "de": "Äh, ich habe ein Paket. Nein, warte, ich habe zwei."
+ },
+ {
+  "file": "paul-a-2",
+  "who": "paul-a",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "paul-a-3",
+  "who": "paul-a",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "paul-a-4",
+  "who": "paul-a",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "paul-a-5",
+  "who": "paul-a",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "nowak-a-0",
+  "who": "nowak-a",
+  "de": "Das stimmt leider nicht. Es waren zwölf."
+ },
+ {
+  "file": "nowak-a-1",
+  "who": "nowak-a",
+  "de": "Ich habe das aufgeschrieben. Mit dem Datum."
+ },
+ {
+  "file": "nowak-a-2",
+  "who": "nowak-a",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "nowak-a-3",
+  "who": "nowak-a",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "nowak-a-4",
+  "who": "nowak-a",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "nowak-a-5",
+  "who": "nowak-a",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "nowak-b-0",
+  "who": "nowak-b",
+  "de": "Das stimmt leider nicht. Es waren zwölf."
+ },
+ {
+  "file": "nowak-b-1",
+  "who": "nowak-b",
+  "de": "Ich habe das aufgeschrieben. Mit dem Datum."
+ },
+ {
+  "file": "nowak-b-2",
+  "who": "nowak-b",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "nowak-b-3",
+  "who": "nowak-b",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "nowak-b-4",
+  "who": "nowak-b",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "nowak-b-5",
+  "who": "nowak-b",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "course-c-0",
+  "who": "course-c",
+  "de": "Die Tür ist schon zu. Das Tor ist schön."
+ },
+ {
+  "file": "course-c-1",
+  "who": "course-c",
+  "de": "Ich möchte zwei Brötchen, bitte."
+ },
+ {
+  "file": "course-c-2",
+  "who": "course-c",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "course-c-3",
+  "who": "course-c",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "course-c-4",
+  "who": "course-c",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "course-c-5",
+  "who": "course-c",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "course-d-0",
+  "who": "course-d",
+  "de": "Die Tür ist schon zu. Das Tor ist schön."
+ },
+ {
+  "file": "course-d-1",
+  "who": "course-d",
+  "de": "Ich möchte zwei Brötchen, bitte."
+ },
+ {
+  "file": "course-d-2",
+  "who": "course-d",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "course-d-3",
+  "who": "course-d",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "course-d-4",
+  "who": "course-d",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "course-d-5",
+  "who": "course-d",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ },
+ {
+  "file": "course-b-0",
+  "who": "course-b",
+  "de": "Die Tür ist schon zu. Das Tor ist schön."
+ },
+ {
+  "file": "course-b-1",
+  "who": "course-b",
+  "de": "Ich möchte zwei Brötchen, bitte."
+ },
+ {
+  "file": "course-b-2",
+  "who": "course-b",
+  "de": "Guten Tag."
+ },
+ {
+  "file": "course-b-3",
+  "who": "course-b",
+  "de": "Wie bitte?"
+ },
+ {
+  "file": "course-b-4",
+  "who": "course-b",
+  "de": "Bist du neu?"
+ },
+ {
+  "file": "course-b-5",
+  "who": "course-b",
+  "de": "Die Tür ist schön. Ich möchte acht Brötchen. Warum kochst du heute nicht?"
+ }
+]
