@@ -39,7 +39,7 @@ export function count(L) {
   fact.noTask = Math.round((100 * (S.length - T.length)) / S.length)
   if (fact.noTask > 30) no(2, `${fact.noTask}% of the steps have no task`)
   // 3. Writing down what was just heard, and building with the word on a tile, count as one of the three times from memory each, no more
-  const german = (s) => [s.de, s.pick || s.k === 'order' ? '' : s.deaf?.ok, s.deaf?.said, s.again?.de, ...(s.pick ? [] : s.ok ?? []), s.show, s.tiles?.join(' ')].filter(Boolean).join(' . ')
+  const german = (s) => [s.de?.replace(/(^|– )[\p{L} ]+: /gu, '$1'), s.pick || s.k === 'order' ? '' : s.deaf?.ok, s.deaf?.said, s.again?.de, ...(s.pick ? [] : s.ok ?? []), s.show, s.tiles?.join(' ')].filter(Boolean).join(' . ')
   const shown = {}
   S.forEach((s, i) => { if (s.k === 'words') { if (s.w.length > 4) no(3, `${at(s)}: ${s.w.length} new at once`); for (const w of s.w) shown[w] ??= i } })
   for (const s of S) {
@@ -66,6 +66,8 @@ export function count(L) {
     for (const t of flat(german(s)).trim().split(' ')) if (t && !met.has(t)) no(21, `${at(s)}: "${t}" is never explained`)
     if (s.k === 'scene' && words(s.en) > 40) no(21, `${at(s)}: ${words(s.en)} words of English`)
   }
+  // Two people in one line, and nothing that says who is who
+  for (const s of S) for (const x of [s, s.again]) for (const t of [x?.de, x?.deaf?.said, x?.lines]) if (t?.includes(' – ') && t.split(' – ').some((y) => !/^[\p{L} ]+: /u.test(y))) no(21, `${at(s)}: nobody knows who says "${t}"`)
   // at most two untaught words in a scene
   const taught = new Set(known.trim().split(' ')), fast = S.filter((s) => s.fast)
   if (fast.length > 1) no(21, `${fast.length} scenes are let off for being fast`)

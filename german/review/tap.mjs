@@ -14,7 +14,7 @@ const after = has('after lesson 1'), over = has('start over') || after, mute = h
 const b = await open(), out = []
 const SCREEN = `(()=>{const o=[];const go=(n)=>{for(const c of n.childNodes){if(c.nodeType===3){if(c.textContent.trim())o.push(c.textContent.trim().replace(/\\s+/g,' '));continue}if(c.nodeType!==1||!c.getClientRects().length)continue;const t=(c.getAttribute('aria-label')||c.innerText||'').trim().replace(/\\s*\\n\\s*/g,' / ');if(c.tagName==='BUTTON'||c.tagName==='SUMMARY'||c.tagName==='A'){o.push('['+t+']'+(c.disabled?' (off)':'')+(c.ariaPressed==='true'?' (chosen)':'')+(c.ariaExpanded==='true'?' (open)':''));continue}if(c.matches('textarea,input')){o.push('<field: '+(c.value||c.placeholder||'empty')+'>');continue}if(/^(P|H1|H2|LI)$/.test(c.tagName)&&!c.querySelector('button,input')){o.push((c.tagName[0]==='H'?'# ':'')+c.innerText.trim());continue}if(c.className==='line'){o.push(c.innerText.replace(/\\s*\\n\\s*/,': '));continue}go(c)}};const a=document.querySelector('#app');go(a);const m=a.querySelector('.mid'),h=m?m.scrollHeight-m.clientHeight:0;if(h>4)o.push('('+h+' px more when you scroll)');return o.join('\\n')})()`
 try {
-  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__said=[];${mute ? '' : `const v=[{lang:'de-DE',name:'test',localService:true}];Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:(u)=>window.__said.push(u.text),cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t};`}` })
+  await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.__said=[];${`const v=${mute ? '[]' : "[{lang:'de-DE',name:'test',localService:true}]"};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:(u)=>window.__said.push(u.text),cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t};`}` })
   if (iphone) await b.cdp('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari' })
   await b.size(360, 640, 1); await b.goto('german/next/')
   await b.js(`(()=>{localStorage.clear();const w=${JSON.stringify(was)};if(w){localStorage.setItem('german.next.v2',w.store);if(w.at?.s!=='start'){history.replaceState({s:'start'},'');history.pushState(w.at,'')}}else history.replaceState(null,'')})()`); await b.goto('german/next/')
@@ -30,7 +30,7 @@ try {
       const hit = await b.js(`(()=>{const k=${JSON.stringify(t)}.toLowerCase(),name=(e)=>(e.getAttribute('aria-label')||e.innerText||'').trim().replace(/\\u00a0/g,' ').replace(/\\s*\\n\\s*/g,' / ').toLowerCase(),all=[...document.querySelectorAll('button,a,summary')].filter(e=>e.getClientRects().length),e=all.find(e=>name(e)===k)??all.find(e=>name(e).startsWith(k))??all.find(e=>name(e).includes(k));if(!e)return 'none';if(e.disabled)return 'off';document.querySelectorAll('[data-tap]').forEach(x=>x.removeAttribute('data-tap'));e.setAttribute('data-tap','1');return e.tagName})()`)
       if (hit === 'none' || hit === 'off') { out.push(`\n!! "${t}" ${hit === 'off' ? 'can\'t be tapped now' : 'isn\'t on this screen'}. Stopped here.`); break }
       if (hit === 'A') { out.push(`\n== ${t}\n(opens another page: ${await b.js(`document.querySelector('[data-tap]').href`)})`); continue }
-      await b.click('[data-tap]'); await b.sleep(150)
+      await b.click('[data-tap]'); await b.sleep(380)
     }
     await see(t)
   }

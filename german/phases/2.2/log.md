@@ -1,3 +1,47 @@
 # 2.2 In grey, log
 
 **Found while tapping through it, before the first round:** left in the very first part, the button still said *Begin*. A lesson begun again from *All lessons* had no way to go on where you stopped. In *In order* every line had Paul's name on it. *Listen* asked its one question again as *1 of 1 to try again*. All fixed.
+
+## Round 1: ease of use CHANGES, a new learner CHANGES, games CHANGES, words CHANGES
+
+| # | Who | How bad | What | What came of it |
+|---|---|---|---|---|
+| 1 | ease | blocker | With *Can't listen now* on, the phone still talked after every answer | Fixed. Nothing plays by itself then. *Again* still does when you tap it |
+| 2 | ease | blocker | Closed after Check and before Next, the answer was lost, or counted twice in review | Fixed. An answer is saved at once and counts once, and you come back to the next task |
+| 3 | ease | major | "5 min" shrank a little each time you left | Fixed: counted from the whole part |
+| 4 | ease, learner, words | major | "Tomorrow: …" stood above a button for now | Fixed: *Next time: The form, part 2 of 3.* Only after *Stop here*, and only when the button leads there |
+| 5 | ease | major | The test, opened from All lessons, ended after part 1 | Fixed |
+| 6 | ease | major | At the end of a part the buttons lay where Next had been, so fast tappers went too far | Fixed: the main button is last, and the first third of a second takes no taps |
+| 7 | ease, learner | major | Without sound: "Listen", "Hear it", and writing down what you can already read | Fixed: *Read*, *Show it*, and writing down is left out of the part and of the count. Each part begins with *Sound on again* |
+| 8 | ease, learner | major | *Renate: Danke!* was yours, and *Ich bin Mila* was Renate's | Fixed, and the lesson's check refuses two lines without names |
+| 9 | ease | major | At 130% text the picture pushed the title off the first screen | Fixed: the picture gives way |
+| 10 | ease | minor | A half-done lesson in another unit couldn't be opened. *Ask me this more often* did nothing. Inside a lesson the top didn't say which one | Fixed |
+| 11 | learner | blocker | *In order* had no Again the second time | Fixed |
+| 12 | learner | blocker | Find the lie: *Du bist Robin* was sent back without a reason | Fixed: "Right. This time say it yourself, with *ich*." |
+| 13 | learner, games | blocker | Fill in showed and said "bin, Bist" | Fixed: the whole sentence, and the gaps once more |
+| 14 | learner | minor | *Write what you'd say* hid what to say | Fixed: the task stays, without "aloud" |
+| 15 | learner | minor | Podcasts among the videos, and two rounds of the doorbells with the same name | Fixed |
+| 16 | learner | minor | *Wie bitte? Ja!* got "she comes in anyway" | Fixed |
+| 17 | learner | minor | Two grey rows both said Listen | Fixed: *Listen, after lesson 4* |
+| 18 | learner | minor | *Bist du?* got no useful answer | Fixed: "needs something after it. To ask back, say *And you?*" |
+| 19 | games | major | Tiles lay in the right order, and the right answer first | Fixed: mixed once per task, never solved from left to right |
+| 20 | games | major | Practice and second tries had no reactions | Fixed: every second sentence has one, and one of them is built with tiles |
+| 21 | games | major | Find the lie had no reason to lie | Fixed: Mila wants to keep Kemal's cap. The old one is the second version |
+| 22 | games | major | The picture gave away who doesn't answer | Fixed: you see her back, and afterwards what she talks to |
+| 23 | games | minor | A tile taken away closed the gap | Fixed: the place stays open |
+| 24 | games | major | Copying was copying | Fixed: the sentence goes away when you begin, and *Look again* brings it back. Build gives you the tiles again |
+| 25 | games | minor | Turn it round didn't show what to turn round | Fixed |
+| 26 | games | minor | Review had nothing to only listen to | Fixed: who may come in? From the second review |
+| 27 | words | major | The German lines about Köln had no translation | Fixed |
+| 28 | words | blocker | Some right answers had no full stop | Fixed |
+| 29–34 | words | minor | Where a word was met, what *Hallo* is for, pictures of the Dom the wrong way round, a hint that said too little, "1 lessons", "see that you come" | Fixed |
+| 35 | words | minor | Buttons that weren't in the list | Added to WRITING.md |
+
+**Wishes**
+- After practice, the next thing from the test: **yes**, done
+- All lessons opens where you left it: **yes**, done
+- Only videos, no podcasts: **yes**, done, two buttons above the list
+- One line you can say now after part 1 and 2, with *Hear it*: **yes**, done
+- Your turn to lie, and Mila guesses: **yes**, in 2.6 with the other kinds of task
+- Two versions of every practice: **yes**, in 4.x. The lie has two already
+- A fourth piece about Köln, the angel's wing of 1906: **yes**, in 4.x, when somebody has checked it in two sources

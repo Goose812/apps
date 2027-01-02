@@ -3,32 +3,36 @@ export default {
   // de, en, sv: what you can search for. note: when you say it, or a trap. line: where you met it. forms: what it turns into
   words: [
     { de: 'Guten Tag', en: 'hello, good day', sv: 'god dag, hej', note: 'To anybody, from morning to evening.', line: ['Paul, at the door', 'Guten Tag. Ich bin Paul.'] },
-    { de: 'Hallo', en: 'hello, hi', sv: 'hej', note: 'To friends, and to most people you\'ve met before.', line: ['You, to whoever rings', 'Hallo, Paul. Bist du neu?'] },
+    { de: 'Hallo', en: 'hello, hi', sv: 'hej', note: 'Fine with nearly everybody. *Guten Tag* is more formal.', line: ['Mila, under the table', 'Hallo! Bist du neu?'] },
     { de: 'Ich bin …', en: 'I am …, I\'m …', sv: 'jag är …', forms: 'ich bin · du bist', note: 'Also for your name.', line: ['Paul, at the door', 'Ich bin Paul!'] },
     { de: 'Du bist …', en: 'you are …', sv: 'du är …', forms: 'ich bin · du bist', note: 'To a friend, or to a child. In a question they change places: *Bist du neu?*', line: ['Mila, under the table', 'Bist du neu?'] },
     { de: 'Wie bitte?', en: 'sorry? what was that?', sv: 'va? förlåt?', note: 'For when you didn\'t catch it. Your voice goes up at the end.', line: ['Renate, and the coffee grinder', 'Wie bitte?'] },
     { de: 'Komm rein!', en: 'come in!', sv: 'kom in!', note: 'To one person you call *du*.', line: ['Renate, at the door', 'Komm rein!'] },
-    { de: 'Danke', en: 'thanks, thank you', sv: 'tack', note: 'If somebody offers you something, *danke* alone can mean no.', line: ['Renate, when Paul has gone hoarse', 'Ah. Danke.'] },
+    { de: 'Danke', en: 'thanks, thank you', sv: 'tack', note: 'If somebody offers you something, *danke* alone can mean no.', line: ['Renate, when Paul has shouted his name', 'Ah. Danke.'] },
     { de: 'neu', en: 'new', sv: 'ny', line: ['Mila, under the table', 'Bist du neu?'] },
-    { de: 'Und du?', en: 'and you?', sv: 'och du?', note: 'The short way to ask back.', line: ['You, to Kemal', 'Ja, ich bin neu. Und du?'] },
+    { de: 'Und du?', en: 'and you?', sv: 'och du?', note: 'The short way to ask back.', line: ['You, to Kemal', 'Nein, ich bin neu. Und du?'] },
     { de: 'ja', en: 'yes', sv: 'ja', line: ['You, to the table', 'Ja, ich bin neu.'] },
-    { de: 'nein', en: 'no', sv: 'nej', line: ['Renate, to Paul and a glove', 'Nein, danke!'] },
+    { de: 'nein', en: 'no', sv: 'nej', line: ['Renate, to Paul and his parcel', 'Nein, danke!'] },
     { de: 'ein Hund', en: 'a dog', sv: 'en hund', line: ['Mila, under the table', 'Ich bin ein Hund.'] },
   ],
   // The sentence for tonight, from memory. First in the next review
-  tonight: { k: 'reply', fast: false, w: ['Komm rein!'], at: 'dooropen', sit: 'This evening a friend is at your door.', do: 'Ask them in.', ok: ['Komm rein!', 'Hallo! Komm rein!', 'Ja, komm rein!'] },
+  tonight: { k: 'reply', fast: false, w: ['Komm rein!'], shows: 'Your own door at home, open. A friend stands on the mat in the rain.', strip: 'a friend on the mat', sit: 'This evening a friend is at your door.', do: 'Ask them in.', ok: ['Komm rein!', 'Hallo! Komm rein!', 'Ja, komm rein!'] },
   // The tenth kind, with words from lesson 1. lie: which line. fix: what you write once you've found it
-  lie: { k: 'lie', at: 'playring2', who: 'Mila', w: ['Ich bin', 'Bist du'], sit: 'Mila says three things. She wants to know if you\'re listening.', says: ['Ich bin Mila.', 'Du bist neu.', 'Du bist Kemal.'], lie: 2, do: 'Tap the one that isn\'t true.', hint: 'Who are you?', me: true, to: 'Mila',
-    fix: 'Write it so that it\'s true.', ok: ['Ich bin <name>', 'Nein, ich bin <name>'], too: ['Ich bin nicht Kemal', 'Nein, ich bin nicht Kemal', 'Ich bin nicht Kemal. Ich bin <name>.', 'Nein! Ich bin nicht Kemal. Ich bin <name>.', 'Du bist nicht Kemal', 'Ich heiße <name>', 'Nein, ich heiße <name>'], slips: [{ if: '~du bist kemal|~ich bin kemal', say: 'That\'s what Mila would like. Say who you are.' }], react: 'She nods, and makes a note of it on her hand.' },
+  lie: { k: 'lie', at: 'play', who: 'Mila', w: ['Bist du'], sit: 'Mila wants to keep the cap. She says three things.', says: ['Du bist neu.', 'Ich bin Kemal.', 'Du bist <name>.'], lie: 1, do: 'Tap the one that isn\'t true.', hint: 'That one is true. Look at who each line is about: *ich* is Mila, *du* is you.', to: 'Mila',
+    fix: 'Tell her what\'s true.', ok: ['Du bist Mila', 'Nein, du bist Mila'], too: ['Du bist nicht Kemal', 'Nein, du bist nicht Kemal', 'Nein! Du bist nicht Kemal. Du bist Mila.', 'Du bist nicht Kemal. Du bist Mila.', 'Nein, Mila', 'Du bist Mila, nicht Kemal', 'Hallo, Mila'], slips: [{ if: '~ich bin mila|~ich bin nicht', say: 'This is about her, and you\'re talking to her. So who goes first?' }], react: '*Schade.* (A pity.) She keeps the cap on.' },
+  lie2: { k: 'lie', at: 'playring2', who: 'Mila', w: ['Ich bin', 'Bist du'], sit: 'Mila says three more things. She wants to know if you\'re listening.', says: ['Ich bin Mila.', 'Du bist neu.', 'Du bist Kemal.'], lie: 2, do: 'Tap the one that isn\'t true.', hint: 'That one is true. Look at who each line is about: *ich* is Mila, *du* is you.', me: true, to: 'Mila',
+    fix: 'Tell her who you are.', ok: ['Ich bin <name>', 'Nein, ich bin <name>'], too: ['Ich bin nicht Kemal', 'Nein, ich bin nicht Kemal', 'Ich bin nicht Kemal. Ich bin <name>.', 'Nein! Ich bin nicht Kemal. Ich bin <name>.', 'Du bist nicht Kemal', 'Ich heiße <name>', 'Nein, ich heiße <name>'], but: [{ if: 'du bist <name>|nein du bist <name>', say: 'Right. This time say it yourself, with *ich*.' }], slips: [{ if: '~du bist kemal|~ich bin kemal', say: 'That\'s what Mila would like. Say who you are.' }], react: 'She nods, and makes a note of it on her hand.' },
+  // Who may come in: heard from the kitchen. In the second review
+  come: { k: 'do', ear: true, who: 'Renate > the telephone, then Paul', w: ['Komm rein!', 'Danke'], shows: 'The kitchen door, half open. You can\'t see who stands outside. You hear Renate in the hall.', sit: 'Renate is on the phone, and the doorbell rings at the same time.', de: 'Renate: Ein Hund? Nein, danke! – Renate: Hallo, Paul. Komm rein!', do: 'Tap who may come in.', pick: ['The dog', 'Kemal', 'Paul', 'Mila'], ok: ['Paul'], hint: 'Listen for *Komm rein!*, and for the name right before it.', react: 'He only wanted his pen.' },
   listen: {
-    kitchen: { at: 'playring', strip: 'Mila', shows: 'The kitchen, and you aren\'t in it. The suitcase stands on the floor. Mila is on her knees in front of it, with her ear against the lid.', de: 'Mila: Bist du neu? – Mila: … – Mila: Wie bitte?', q: 'Who doesn\'t answer?', pick: ['The suitcase', 'Renate', 'The cactus'], ok: 'The suitcase' },
+    kitchen: { at: 'playring', strip: 'Mila', shows: 'The kitchen, and you aren\'t in it. You see Mila\'s back. She is on her knees, and talks to something.', then: 'The same kitchen from the other side. Mila is on her knees in front of your suitcase, with her ear against the lid.', secret: 'The suitcase', de: 'Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?', q: 'Who doesn\'t answer?', pick: ['The suitcase', 'Renate', 'Kemal'], ok: 'The suitcase', react: 'She writes it down: the suitcase is shy.' },
   },
   // Köln, in short pieces. de: a line in German, with what it means
   koeln: {
     title: 'Is the Dom finished?',
     pieces: [
-      { shows: 'The Dom from below, two towers. Scaffolding on one of them.', en: 'Köln began to build the Dom in 1248. Later the money ran out, and for about three hundred years nobody built on it.' },
-      { shows: 'The Dom half built. On the unfinished tower stands a wooden crane.', en: 'It was called finished in 1880. That\'s 632 years. About a hundred people still work on it, and somewhere there is nearly always scaffolding.', de: ['Ist der Dom fertig? – Nein!', 'Is the Dom finished? No!'] },
+      { shows: 'The Dom half built. On the unfinished tower stands a wooden crane.', en: 'Köln began to build the Dom in 1248. Later the money ran out, and for about three hundred years nobody built on it.' },
+      { shows: 'The Dom from below, two towers. Scaffolding on one of them.', en: 'It was called finished in 1880, 632 years after they began. About a hundred people still work on it, and somewhere there is nearly always scaffolding.', de: ['Ist der Dom fertig? – Nein!', 'Is the Dom finished? No!'] },
       { shows: 'The square in front, people, and a door that looks small.', en: 'People in Köln say that the world ends when the Dom is done. So nobody is in a hurry.', de: ['Und wo ist die Tür? – Unten!', 'And where is the door? At the bottom!'] },
     ],
     from: [['The Dom\'s own workshop (PDF, in German)', 'https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf'], ['deutschland.de, in German', 'https://www.deutschland.de/de/topic/kultur/koelner-dom-geschichte-bedeutung-architektur']],

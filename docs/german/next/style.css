@@ -36,6 +36,10 @@ input.gap { width: 6rem; padding: .25rem .4rem }
 .bar { border-top: 1px solid var(--line); padding: .5rem 1rem; display: grid; gap: .5rem; background: var(--bg) }
 .keys { display: flex; gap: .4rem } .keys button { flex: 1; text-align: center; padding: .25rem; min-height: 2.5rem }
 .two { display: grid; grid-template-columns: 1fr 1.4fr; gap: .5rem } .two > :only-child { grid-column: 1 / -1 } .two button { text-align: center }
+.hole { display: inline-block; min-width: 3rem; min-height: 2.75rem; border: 1px dashed var(--line); border-radius: 3px }
+[hidden] { display: none !important }
+/* On a small phone with large text the picture gives way, and never the words */
+.mid.first { display: flex; flex-direction: column } .mid.first > * { flex: none } .mid.first > .pic { order: -1; flex: 1 1 8.5rem; min-height: 0; max-height: 20rem; overflow: hidden; padding-block: 0 }
 h1 { font-size: 1.5rem; line-height: 1.2 } h2 { font-size: 1.125rem }
 button.pic { width: 100% }
 label { display: block } label input { margin-top: .25rem } summary { min-height: 2.75rem; display: flex; align-items: center } pre { white-space: pre-wrap; user-select: all; margin: 0 }

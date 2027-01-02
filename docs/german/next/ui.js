@@ -14,7 +14,7 @@ const PITCH = { Renate: .8, Mila: 1.7, 'The table': 1.7, Kemal: .7, Paul: 1.1 }
 export function speak(ls, { S, slow } = {}) {
   if (!voices.length) return
   speechSynthesis.cancel()
-  for (const [who, de] of ls) { const u = new SpeechSynthesisUtterance(de.replaceAll('…', ',')); u.lang = 'de-DE'; u.voice = voices.find((v) => v.localService) ?? voices[0]; u.pitch = PITCH[who] ?? 1; u.rate = slow ? .6 : S?.opts?.slow ? .75 : .9; speechSynthesis.speak(u) }
+  for (const [who, de] of ls) { if (de === '…') continue; const u = new SpeechSynthesisUtterance(de.replaceAll('…', ',')); u.lang = 'de-DE'; u.voice = voices.find((v) => v.localService) ?? voices[0]; u.pitch = PITCH[who] ?? 1; u.rate = slow ? .6 : S?.opts?.slow ? .75 : .9; speechSynthesis.speak(u) }
 }
 export const hush = () => window.speechSynthesis?.cancel()
 /** 'Paul: Guten Tag. – Renate: Wie bitte?' as [who, what] */
@@ -23,6 +23,6 @@ export function lines(s) {
   const [who, other] = (s.who ?? '').split(' > ')
   // Whoever comes to the door speaks first, and the rest is the other one's
   if (s.k === 'order') return s.de.split(' · ').map((x, n) => [n ? other : who, x])
-  if (!/(^|– )[\p{L}]+: /u.test(s.de)) return s.de.split(' · ').map((x) => [who, x])
-  return s.de.split(' – ').map((x) => { const m = /^(\p{L}+): (.*)$/u.exec(x); return m ? [m[1], m[2]] : [who, x] })
+  if (!/(^|– )[\p{L} ]+: /u.test(s.de)) return s.de.split(' · ').map((x) => [who, x])
+  return s.de.split(' – ').map((x) => { const m = /^([\p{L} ]+): (.*)$/u.exec(x); return m ? [m[1], m[2]] : [who, x] })
 }

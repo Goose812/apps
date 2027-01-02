@@ -78,7 +78,7 @@ Choose: She can't hear him · She doesn't want the parcel · He's on the wrong f
 **→ Listen. What goes wrong?**
 
 - Right: *She can't hear him*
-- If they had said *Nein! Ich bin Mila. – Ah. Danke.*, right would be *He's on the wrong floor*
+- If they had said *Paul: Guten Tag. Mila? – Renate: Nein! – Paul: Ah. Danke.*, right would be *He's on the wrong floor*
 - After a wrong pick: What does she say right after his name? It goes up at the end.
 - Then: Paul squeezes past you on the stairs.
 - Once more, if it was missed (picture: paulback): Paul tries once more. Paul > Renate: *Paul: Guten Tag. Ich bin Paul. – Renate: Nein, danke!* Listen. What goes wrong? → *She doesn't want the parcel*
@@ -163,7 +163,7 @@ New: *Guten Tag* Hello. Swedish *god dag*, but people still say it · *Ich bin* 
 
 *Picture: dooropen*
 
-> Renate > you: *Komm rein! – Danke!*
+> Renate > you: *Renate: Komm rein! – You: Danke!*
 
 Two lines: hers, and yours.
 
@@ -486,9 +486,9 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 **→ Greet them by name. Ask if they're new.**
 
-- Right: *Guten Tag, Kemal. Bist du neu?* / *Guten Tag, Kemal. Ich bin Renate. Bist du neu?* / *Guten Tag. Bist du neu, Kemal?* / *Hallo, Kemal. Bist du neu?*
+- Right: *Guten Tag, Kemal. Bist du neu?* / *Guten Tag, Kemal. Ich bin Renate. Bist du neu?* / *Guten Tag. Bist du neu, Kemal?*
 - If they had said *Ich bin Mila.*, right would be *Guten Tag, Mila. Bist du neu?*
-- Right too, with German you haven't had: *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
+- Right too, with German you haven't had: *Hallo, Kemal. Bist du neu?* / *Guten Tag, Kemal! Bist du auch neu?* / *Guten Tag, Kemal! Bist du neu hier?* / *Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?* / *Kemal, guten Tag! Bist du neu?* / *Hallo, Kemal. Bist du auch neu?* / *Hallo, Kemal. Ich bin Renate. Bist du neu?*
 - guten tag bist du neu / hallo bist du neu / guten tag ich bin renate bist du neu → Right. This time with the name you heard.
 - guten tag kemal / hallo kemal / guten tag kemal ich bin renate → Right. This time ask if he's new too.
 - bist du neu / kemal bist du neu / bist du neu kemal → Right. This time greet him first.
@@ -529,7 +529,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 - … kommt rein … / … komme rein … / … kommen rein … → The word before *rein* is too long. What did Renate call to you at the door?
 - komm rein wie bitte → Both are right. She mumbled first, so which comes first?
 - … vi bitte … / … vie bitte … → Look at the first letter. It sounds like that, and is written another way.
-- Then: komm rein: Mila falls over the suitcase. Clonk, says the box. · nein: She comes in anyway, and falls over the suitcase. Clonk, says the box.
+- Then: komm rein: Mila falls over the suitcase. Clonk, says the box. · ja: She takes that as a yes, and falls over the suitcase. Clonk, says the box. · nein: She comes in anyway, and falls over the suitcase. Clonk, says the box.
 - Once more, if it was missed (picture: playring2): She rings again, and mumbles into her collar. Say you didn't catch it. Let her in. → *Wie bitte? Komm rein!*
 
 ### 3.6 Write what you hear · by ear

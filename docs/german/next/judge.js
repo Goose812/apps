@@ -88,7 +88,7 @@ const swap = (t, map) => (Object.keys(map).length ? t.replace(new RegExp(`(?<!\\
 export function second(s) {
   const a = s.again; if (!a) return s
   const both = { ...Object.fromEntries(Object.entries(a.same ?? {}).map(([x, y]) => [y, x])), ...a.same }, turn = (list) => (a.replies ? (list ?? []).map((b) => ({ ...b, if: swap(b.if, both), say: swap(b.say, a.words ?? {}) })) : [])
-  return { ...s, ...Object.fromEntries(CLEAR.map((k) => [k, undefined])), ...a, k: s.k === 'build' ? 'reply' : s.k, ok: a.ok ?? [], but: [...(a.but ?? []), ...turn(s.but)], slips: [...(a.slips ?? []), ...turn(s.slips)], too: [...(a.too ?? []), ...(a.same ? [...(s.ok ?? []), ...(s.too ?? [])].map((o) => swap(o, both)) : [])] }
+  return { ...s, ...Object.fromEntries(CLEAR.map((k) => [k, undefined])), ...a, k: s.k === 'build' && !a.tiles ? 'reply' : s.k, ok: a.ok ?? [], but: [...(a.but ?? []), ...turn(s.but)], slips: [...(a.slips ?? []), ...turn(s.slips)], too: [...(a.too ?? []), ...(a.same ? [...(s.ok ?? []), ...(s.too ?? [])].map((o) => swap(o, both)) : [])] }
 }
 
 export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
@@ -145,6 +145,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
     return ruled ? one(ruled) : ''
   }
   const no = (say, as = 'slip') => (tries ? { as: 'wrong', say: `Not that either. It goes like this${near.includes(HOLE) ? ', with your own name in it' : ''}:`, was: show(near), why: why() || (broken ? `You wrote *${cap(broken[0])}*. With *${broken[1]}* it's *${{ ich: 'bin', du: 'bist' }[broken[1]]}*.` : '') } : { as, say, was: show(near) })
+  if (/(^| )bist du$/.test(got) && oks.some((o) => has(plain(o), 'und du'))) return no('*Bist du* needs something after it. To ask back, say *And you?*')
   // A misspelled verb after ich, and then a name
   if (typed && about(s) === 'me') { const i = G.indexOf('ich'); if (i >= 0 && G[i + 2] && !own.has(G[i + 1]) && G[i + 1].length < 5 && !VERB.test(G[i + 1]) && /^\p{Ll}/u.test(seen[i + 1])) return no('*Ich* is right. Look at the word after it.') }
   // More than one sentence: the word beside the wrong one says which

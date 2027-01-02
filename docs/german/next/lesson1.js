@@ -31,6 +31,10 @@ export default {
   "Lotte"
  ],
  "words": [],
+ "says": [
+  "Guten Tag. Ich bin <name>.",
+  "Ja, ich bin neu. Und du?"
+ ],
  "does": {
   "Guten Tag": "is a greeting.",
   "Hallo": "is a greeting.",
@@ -355,7 +359,7 @@ export default {
      "She can't hear him"
     ],
     "deaf": {
-     "said": "Nein! Ich bin Mila. – Ah. Danke.",
+     "said": "Paul: Guten Tag. Mila? – Renate: Nein! – Paul: Ah. Danke.",
      "ok": "He's on the wrong floor"
     },
     "hint": "What does she say right after his name? It goes up at the end.",
@@ -364,6 +368,7 @@ export default {
      "who": "Paul > Renate",
      "hint": "What is the first word she says after his name?",
      "de": "Paul: Guten Tag. Ich bin Paul. – Renate: Nein, danke!",
+     "react": "Paul takes the parcel down again. All three floors.",
      "sit": "Paul tries once more.",
      "do": "Listen. What goes wrong?",
      "ok": [
@@ -477,6 +482,7 @@ export default {
       "Frau Schäfer": "Paul"
      },
      "replies": true,
+     "react": "*Guten Tag!* It takes him a while to get it out.",
      "sit": "Paul comes down the stairs again.",
      "do": "Greet him.",
      "ok": [
@@ -567,6 +573,7 @@ export default {
     ],
     "again": {
      "at": "paul",
+     "react": "He nods, and writes it on his parcel. It may be the wrong one.",
      "sit": "Paul comes down, and wants to know who is up there now.",
      "to": "Paul",
      "same": {},
@@ -614,7 +621,7 @@ export default {
      "Danke"
     ],
     "who": "Renate > you",
-    "de": "Komm rein! – Danke!",
+    "de": "Renate: Komm rein! – You: Danke!",
     "how": "Two lines: hers, and yours.",
     "means": {
      "Komm rein!": "Come in! Swedish *kom in*",
@@ -761,6 +768,7 @@ export default {
       "her": "him",
       "to come in": "the umbrella"
      },
+     "react": "He is on his way down before you have finished.",
      "sit": "Paul runs up with the umbrella you forgot.",
      "do": "Thank him.",
      "ok": [
@@ -850,6 +858,7 @@ export default {
      "to": "Renate",
      "same": {},
      "replies": true,
+     "react": "She says it once more. So does the coffee grinder.",
      "sit": "She says it once more, and turns on the coffee grinder.",
      "do": "Say you didn't catch it.",
      "ok": [
@@ -925,6 +934,7 @@ export default {
     ],
     "again": {
      "who": "The table > you, you > the table",
+     "react": "The table thinks about it.",
      "sit": "Now the table thinks you're Paul. You say no.",
      "do": "Fill in both.",
      "show": "___ du Paul? – Nein, ich ___ neu.",
@@ -1010,6 +1020,14 @@ export default {
     "again": {
      "at": "paul",
      "to": "Paul",
+     "react": "*Hallo, Neu! Ich bin Paul.*",
+     "tiles": [
+      "du",
+      "bin",
+      "neu",
+      "bist",
+      "ich"
+     ],
      "sit": "Paul looks in from the stairs.",
      "same": {},
      "do": "Tell him you're new.",
@@ -1035,6 +1053,7 @@ export default {
      "Bist du",
      "neu"
     ],
+    "from": "Ich bin neu.",
     "sit": "Whoever it is seems to know the kitchen well.",
     "do": "Ask if they're new.",
     "call": [
@@ -1118,6 +1137,7 @@ export default {
     ],
     "again": {
      "at": "cactus",
+     "react": "It doesn't say. It's a cactus.",
      "sit": "The cactus is still in its paper.",
      "same": {},
      "do": "Ask it if it's new.",
@@ -1232,6 +1252,7 @@ export default {
       "said": "Bist du Renate?",
       "ok": "Nein, ich bin neu"
      },
+     "react": "He goes back down.",
      "sit": "Paul looks in from the stairs. He's looking for the second floor.",
      "but": [
       {
@@ -1380,6 +1401,7 @@ export default {
        "say": "Right. This time ask with two words."
       }
      ],
+     "react": "*Ich bin Paul.* Still.",
      "sit": "Paul is back once more. He has forgotten who you are.",
      "do": "Say who you are, and ask back.",
      "ok": [
@@ -1499,6 +1521,7 @@ export default {
      "words": {
       "Kemal": "Paul"
      },
+     "react": "*Ja!* It nearly always is.",
      "sit": "Somebody in a parcel cap has your umbrella. It could be Paul.",
      "do": "Thank him, and ask if he's Paul.",
      "ok": [
@@ -1612,6 +1635,7 @@ export default {
       "ok": "Nein, ich bin neu. Und du?"
      },
      "to": "Kemal",
+     "react": "*Ich? Nein. Ich bin Kemal.*",
      "sit": "He has got his breath back, and asks you again.",
      "do": "Answer in a whole sentence, and ask back.",
      "but": [
@@ -1682,10 +1706,10 @@ export default {
     "ok": [
      "Guten Tag, Kemal. Bist du neu?",
      "Guten Tag, Kemal. Ich bin Renate. Bist du neu?",
-     "Guten Tag. Bist du neu, Kemal?",
-     "Hallo, Kemal. Bist du neu?"
+     "Guten Tag. Bist du neu, Kemal?"
     ],
     "too": [
+     "Hallo, Kemal. Bist du neu?",
      "Guten Tag, Kemal! Bist du auch neu?",
      "Guten Tag, Kemal! Bist du neu hier?",
      "Guten Tag, Kemal. Ich bin Renate. Bist du auch neu?",
@@ -1767,6 +1791,7 @@ export default {
       "said": "Ich bin Kemal.",
       "ok": "Guten Tag, Kemal. Bist du neu?"
      },
+     "react": "The doorbell giggles.",
      "sit": "She rings again, with an even deeper voice.",
      "do": "Greet him, and ask if he's new.",
      "ok": [
@@ -1930,6 +1955,7 @@ export default {
        "say": "Right. This time let her in."
       }
      ],
+     "react": "She comes in, and bows to the cactus.",
      "sit": "She rings again, and mumbles into her collar.",
      "do": "Say you didn't catch it. Let her in.",
      "ok": [
@@ -1940,6 +1966,10 @@ export default {
      {
       "if": "komm rein",
       "then": "Mila falls over the suitcase. Clonk, says the box."
+     },
+     {
+      "if": "ja",
+      "then": "She takes that as a yes, and falls over the suitcase. Clonk, says the box."
      },
      {
       "if": "nein",
@@ -2001,6 +2031,7 @@ export default {
      "tr": {
       "ein": ""
      },
+     "react": "She hangs up. It was the same dog.",
      "sit": "It rings again at once.",
      "do": "Write what she says.",
      "ok": [
@@ -2128,6 +2159,7 @@ export default {
       "said": "Ich bin Paul.",
       "ok": "Komm rein, Paul!"
      },
+     "react": "She comes in, and looks for the coffee.",
      "sit": "Mila knocks. Her voice is very deep.",
      "do": "Ask her in, by name.",
      "ok": [
@@ -2183,6 +2215,7 @@ export default {
     "lines": "Paul: Guten Tag. Ich bin Paul. – Mila: Bist du neu? – Paul: … – Mila: Wie bitte? – Paul: … – Mila: Komm rein!",
     "again": {
      "de": "Guten Tag. Ich bin Paul. · Wie bitte? · Bist du neu? · Komm rein!",
+     "react": "Mila lets him in. He can't remember why he came.",
      "sit": "Once more, and now Paul mumbles his name.",
      "do": "Listen, and put them in order.",
      "who": "Paul > Mila",
