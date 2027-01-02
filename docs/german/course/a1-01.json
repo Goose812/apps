@@ -84,7 +84,7 @@
 {"t":"talk","title":"At the bar","intro":"Lina is new in town. Jupp was born here, like his father and his barstool.","lines":[["Jupp","Guten Abend! Ich bin Jupp. Wie heißt du?","Good evening! I'm Jupp. What's your name?"],["Lina","Hallo! Ich heiße Lina.","Hello! My name is Lina."],["Jupp","Woher kommst du, Lina?","Where are you from, Lina?"],["Lina","Ich komme aus Düsseldorf.","I'm from Düsseldorf."],["Jupp","Tschüss, Lina.","Bye, Lina."],["Lina","Ich wohne jetzt in Köln!","I live in Cologne now!"],["Jupp","Gut. Was trinkst du?","Good. What are you drinking?"]]},
 {"id":"3.10","t":"pick","q":"Why does Jupp say *tschüss*?","opts":[["Lina is from Düsseldorf"],["He is going home","He isn't going anywhere."],["Lina is tired","Nobody said *müde*."]],"say":"Köln and Düsseldorf tease each other about most things, and above all about beer."},
 {"id":"3.11","t":"hear","ans":["Woher kommst du?"],"v":"kommst"},
-{"id":"3.12","t":"free","q":"Jupp turns to you. Say your name, where you're from and where you live.","model":["Hallo! Ich heiße Alex. Ich komme aus Schweden. Ich wohne in Umeå."],"say":"Use your own name and town. If you're from Düsseldorf, start with an apology."}
+{"id":"3.12","t":"free","q":"Jupp turns to you. Say your name, where you're from and where you live.","model":["Hallo! Ich heiße Alex. Ich komme aus Schweden und wohne in Köln."],"say":"Use your own name and town. If you're from Düsseldorf, start with an apology."}
 ],
 "done": "You can say who you are, and ask others.",
 "more": ["huwi-cjPPXU", "dC6ZGLzdaTs"]

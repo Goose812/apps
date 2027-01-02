@@ -1,7 +1,7 @@
 name: German sound and language check
 # Runs on other branches than main when the course changes. Publishes nothing: download the result with
 #   gh run download <id> -n german -D somewhere
-# and put the sound in docs/german/sound/ and language.json in german/check/.
+# and put the sound in docs/german/sound/ and language.json and heard.json in german/check/. Recordings of real people are fetched at home: german/voice/people.mjs.
 on:
   push:
     branches-ignore: [main]
@@ -13,7 +13,7 @@ concurrency: { group: 'german-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -36,8 +36,6 @@ jobs:
           pip install -q piper-tts faster-whisper
           python -m piper.download_voices de_DE-thorsten-medium
           python german/voice/make.py list.json out/sound && cp heard.json out/ && cat heard.json
-      - name: Real people
-        run: node german/voice/people.mjs out/sound
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: german, path: out, retention-days: 14 }
