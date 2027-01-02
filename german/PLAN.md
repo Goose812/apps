@@ -37,7 +37,7 @@ Nearly all the research is on learners of English, French or Spanish, not German
 - **Your grammar**: each topic is *new*, *shaky* or *steady*, from your latest answers. Tap a shaky one to practise it.
 - **Your words**: how many you still knew after three weeks or more. This number can't be raised by tapping fast.
 
-**After a break** nothing is lost and nothing scolds. Review never piles up over 20 a day; the most useful come first.
+**After a break** nothing is lost and nothing scolds. Review asks for at most 20 at a time; the most useful come first, and more is your choice.
 
 **An honest word on time.** Goethe-Institut's figures, as quoted in search results (their pages couldn't be opened): about 60–150 lesson hours to A1, 150–260 to A2, 260–490 to B1, all counted from zero. 15 minutes a day is about 90 hours a year. Swedish and English should shorten this, but nobody has measured by how much, so the app promises nothing. It also can't replace talking to people.
 
@@ -156,6 +156,11 @@ Levels follow the European scale (CEFR). Each unit has 4–6 lessons of 10–15 
 
 The order differs from ordinary courses. What Swedish gives for free comes early and goes fast. Cases come in small steps over a long time.
 
+**What it aims for:** talking with German friends and family first, living in Germany later. So:
+- **A1** is home, family, meals, plans and small talk. *du* comes first, since that is what you say to people you know. *Sie* comes in the same unit, for everyone else.
+- **A2** adds feelings, health, telling stories at the table, neighbours and work.
+- **B1** adds what a move needs: finding a flat, a rental contract, registering your address (*Anmeldung*), the bank, the doctor, a job interview. Facts about rules and offices change, so those texts teach the words and link to the official page.
+
 ### A1: get by
 
 | Unit | Grammar | Bridge | Words | Listen and read | Write and speak |
@@ -252,6 +257,17 @@ The Hanse story has to be careful: Köln was a leading member, but the words cam
 5. **Use it** (2 min). One small real thing: answer a message, understand an announcement, say something aloud.
 
 Stop whenever you like; it goes on from there. Review can be done alone on a busy day. The first screen has three things: *Continue*, *Review*, *Words*. Games, checks, videos and grammar are one tap further.
+
+### When you have an hour
+
+Some days there is time for much more, and then it has to lead somewhere new.
+
+- **Nothing is locked.** The next lesson is always open. No daily limit, no waiting, and review is never a toll gate before something new.
+- **What you have just got right doesn't come back the same day.** When review is done, it is done. The app never fills time with repeats.
+- **A long session changes pace.** After each lesson it suggests the next thing, and not the same kind twice in a row: a lesson, then a Köln story, a listening piece, a game with the new words, the next lesson. You can pick something else.
+- **It says what it costs.** New words today mean review tomorrow: "34 new words today. Tomorrow's review is about 8 minutes." After a lot of new words it suggests a story or listening, which is new without adding to the pile. Only a suggestion.
+
+One unit is about an hour, a bit more with its story and games. So each version must hold enough units that a few long evenings don't empty it.
 
 ### Tasks
 
@@ -374,7 +390,7 @@ The largest risk. Wrong German taught with confidence is worse than none. Lesson
 3. **Related words, by machine.** The shared-root check from part 2.
 4. **Rules, by source.** Each explanation has a link to a grammar that says the same: [grammis](https://grammis.ids-mannheim.de) or [DW](https://learngerman.dw.com/de/grammar). No source, no rule. Facts in the stories need two.
 5. **A second reading.** A separate Claude session that hasn't seen the intention does all tasks, looks for other right answers, unnatural German and wrong Swedish.
-6. **A German speaker.** Reads each unit, at best. Until then the unit says *not yet read by a German speaker*.
+6. **A German speaker.** Gets a link to a plain page with everything German in the unit: sentences, answers and the story, about 20 minutes' reading. For each line: *fine*, or *sounds odd* with a comment. At the end the page makes a text to send back. No grammar knowledge, app or login needed. Until it has been read, the unit says *not yet read by a German speaker*, but can be used.
 
 Steps 1–3 run as tests, and a unit that fails isn't published. Each lesson has *Something wrong?*, which copies the task's name so it can be passed on.
 
@@ -453,6 +469,7 @@ docs/german/           the app
   fsrs.js              when to ask again (packed, with its licence)
   store.js             progress on the phone (IndexedDB), backup and restore
   course/index.json    levels and units
+  read.html            the page for the German speaker, made from the same files
   course/a1-01.json    one file per unit: lessons, tasks, text, sources, who has read it
   words.json           all words: article, plural, forms, Swedish, English, related or not
   links.json           videos and podcasts
@@ -480,15 +497,13 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 
 | Version | What you get | To judge |
 |---|---|---|
-| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, one or two videos | **Is the teaching good?** Is the voice good enough? Does it work on both kinds of phone? |
-| **0.2 Get going** | Units 2–5, placement check, *Three boxes* and *Word train*, writing tasks | Is the pace right? |
-| **0.3 A1 done** | Units 6–10, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
+| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, one or two videos, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Is the voice good enough? Does it work on both kinds of phone? |
+| **0.2 Get going** | Units 2–5, about five hours with stories and games. Long sessions, *Three boxes* and *Word train*, writing tasks | Is the pace right, also for a whole hour? |
+| **0.3 A1 done** | Units 6–10, placement check for others who already know some, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
 | **0.4 The cases** | Units 11–15, *your grammar*, *Long words*, longer texts | Do the cases stick? |
 | **0.5 A2 done** | Units 16–20, level check, Swedish explanations for A1 | |
 | **0.6–0.8 B1** | Ten units in three rounds, more listening and reading | |
 | **1.0** | A1–B1 complete, all read by a German speaker | |
-
-If the placement is clearly above beginner, 0.1 keeps its shape but takes its four lessons from the right level instead.
 
 **Left for later:** B2, the phone checking your speech, sync between phones, a conversation partner (AI), special vocabulary for work or studies, an Android app in the store (the web app does the same).
 
@@ -498,11 +513,11 @@ If the placement is clearly above beginner, 0.1 keeps its shape but takes its fo
 
 ## 10. Decisions for the owner
 
-**Needed before 0.1**
-1. Your level today: none, a little from school, or more?
-2. What for: travel, work or studies, people, or for its own sake? It decides which words and situations come first.
-3. About how much time: 10–15 minutes most days is assumed.
-4. Is there a German speaker who could read a unit now and then, about 20 minutes each?
+**Answered 2027-01-02**
+- Level: close to none, so the course starts at unit 1.
+- For: German friends and family, and perhaps living in Germany later.
+- Time: 10–15 minutes a day, and sometimes an hour that has to bring something new.
+- A German speaker can help.
 
 **Decided here unless you say otherwise:** the name German, yellow, English explanations first, computer voice plus real recordings, links rather than videos inside the app, FSRS.
 
