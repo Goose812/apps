@@ -12,11 +12,11 @@ Your turn. She stands in the door and looks at you. **Greet her.**
 | Guten Tag, Renate | right | Right. |  |
 | Guten Tag, Frau Schäfer | right | Right. |  |
 | guten tag | right | Right. |  |
+| Tach | but | Right, people say that. This time the two words Paul used. |  |
 | Hallo ich bin Robin | but | Right. This time only the greeting. |  |
 | Hi | but | Right, among friends. This time the way Paul said it. |  |
 | Guten morgen | but | Right at another time of day. It's two in the afternoon. |  |
 | Tag | but | Right. This time both words. |  |
-| Schönen guten tag | but | Right. This time only the two words Paul used. |  |
 | God Tag | slip | *Tag* is right. The first word is longer in German. | wrong Not that either. It goes like this: Guten Tag. You wrote *God*. It's *Guten*. |
 | Gutten Tag | near | Right. It's written like this: Guten Tag. |  |
 | Guten Dag | slip | The first word is right. The second starts with a harder sound. | wrong Not that either. It goes like this: Guten Tag. You wrote *Dag*. It's *Tag*. |
@@ -43,15 +43,16 @@ Paul comes down the stairs again. **Greet him.**
 | Guten Tag, Paul | right | Right. |  |
 | guten tag | right | Right. |  |
 | Hallo paul | but | Right. This time the way he said it. |  |
+| Tach | but | Right, people say that. This time the two words Paul used. |  |
 | Hallo ich bin Robin | but | Right. This time only the greeting. |  |
 | Hi | but | Right, among friends. This time the way Paul said it. |  |
 | Guten morgen | but | Right at another time of day. It's two in the afternoon. |  |
-| Tag | but | Right. This time both words. |  |
 | God Tag | slip | *Tag* is right. The first word is longer in German. | wrong Not that either. It goes like this: Guten Tag. You wrote *God*. It's *Guten*. |
 | Gutten Tag | near | Right. It's written like this: Guten Tag. |  |
 | Guten Dag | slip | The first word is right. The second starts with a harder sound. | wrong Not that either. It goes like this: Guten Tag. You wrote *Dag*. It's *Tag*. |
 | Guten Tack | slip | The rest is right. Look at *Tack* again. | wrong Not that either. It goes like this: Guten Tag. You wrote *Tack*. It's *Tag*. |
 | Guten | slip | Right so far. One more word. | wrong Not that either. It goes like this: Guten Tag. You left out *Tag*. |
+| Tag | but | Right. This time both words. |  |
 | Tag Guten | slip | Both words are right. Swap them. | wrong Not that either. It goes like this: Guten Tag. You had the same words in another order. |
 | Guten Tag! | right | Right. |  |
 | Danke! | slip | *Danke* is for thanking. Once more: Greet him. | wrong Not that either. It goes like this: Guten Tag. |
@@ -238,7 +239,7 @@ She looks at you, and waits for an answer. **Say you didn't catch it.**
 | Bitte | but | Right. This time both words she said to Paul. |  |
 | Entschuldigung | but | Right. This time the two words she said to Paul. |  |
 | Vi bitte? | slip | That's how it sounds. The first letter is written another way. | wrong Not that either. It goes like this: Wie bitte? You wrote *Vi*. It's *Wie*. |
-| We bitte? | slip | The second word is right. Listen to the first one again. | wrong Not that either. It goes like this: Wie bitte? You wrote *We*. It's *Wie*. |
+| We bitte? | slip | The second word is right. One letter is missing in the first. | wrong Not that either. It goes like this: Wie bitte? You wrote *We*. It's *Wie*. |
 | Wie bitter | slip | The first word is right. Look at the second one. | wrong Not that either. It goes like this: Wie bitte? You wrote *bitter*. It's *bitte*. |
 | Wie bite | slip | The first word is right. Look at the second one. | wrong Not that either. It goes like this: Wie bitte? You wrote *bite*. It's *bitte*. |
 | Wie | but | Right, among friends. This time the way she said it to Paul. |  |
@@ -268,7 +269,7 @@ She says it once more, and turns on the coffee grinder. **Say you didn't catch i
 | Bitte | but | Right. This time both words she said to Paul. |  |
 | Entschuldigung | but | Right. This time the two words she said to Paul. |  |
 | Vi bitte? | slip | That's how it sounds. The first letter is written another way. | wrong Not that either. It goes like this: Wie bitte? You wrote *Vi*. It's *Wie*. |
-| We bitte? | slip | The second word is right. Listen to the first one again. | wrong Not that either. It goes like this: Wie bitte? You wrote *We*. It's *Wie*. |
+| We bitte? | slip | The second word is right. One letter is missing in the first. | wrong Not that either. It goes like this: Wie bitte? You wrote *We*. It's *Wie*. |
 | Wie bitter | slip | The first word is right. Look at the second one. | wrong Not that either. It goes like this: Wie bitte? You wrote *bitter*. It's *bitte*. |
 | Wie bite | slip | The first word is right. Look at the second one. | wrong Not that either. It goes like this: Wie bitte? You wrote *bite*. It's *bitte*. |
 | Wie | but | Right, among friends. This time the way she said it to Paul. |  |
@@ -527,11 +528,11 @@ You still don't know who it is. **Say who you are, and ask back.**
 | Nein! Ich bin Robin. Und du? | right | Right. |  |
 | Ich bin Robin. Ich bin neu. Und du? | right | Right. |  |
 | ich bin robin und du | right | Right. |  |
+| Ich bin Robin du | but | Right, for short. This time ask back with two words. |  |
 | Robin und du | but | Right. This time a whole sentence before you ask back. |  |
 | Ich bin ein hund und du | but | Right. This time with your name. |  |
 | Ich bin Robin | but | Right. This time ask back too. |  |
 | Und du | but | Right. This time say who you are first. |  |
-| Und du ich bin Robin | but | Right. This time say who you are first, and then ask. |  |
 | Jag bin Robin. Und du? | slip | The rest is right. *Jag* is Swedish. You know the German word. | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *Jag*. It's *Ich*. |
 | I bin Robin. Und du? | slip | The rest is right. *I* is English. You know the German word. | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *I*. It's *Ich*. |
 | Ich är Robin. Und du? | slip | *Ich* is right. What did Paul say between *ich* and his name? | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *är*. With *ich* it's *bin*. |
@@ -563,11 +564,11 @@ Paul is back once more. He has forgotten who you are. **Say who you are, and ask
 | Hallo! Ich bin Robin. Und du? | right | Right. |  |
 | Guten Tag. Ich bin Robin. Und du? | right | Right. |  |
 | ich bin robin und du | right | Right. |  |
+| Ich bin Robin du | but | Right, for short. This time ask back with two words. |  |
 | Robin und du | but | Right. This time a whole sentence before you ask back. |  |
 | Ich bin ein hund und du | but | Right. This time with your name. |  |
 | Ich bin Robin | but | Right. This time ask back too. |  |
 | Und du | but | Right. This time say who you are first. |  |
-| Und du ich bin Robin | but | Right. This time say who you are first, and then ask. |  |
 | Jag bin Robin. Und du? | slip | The rest is right. *Jag* is Swedish. You know the German word. | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *Jag*. It's *Ich*. |
 | I bin Robin. Und du? | slip | The rest is right. *I* is English. You know the German word. | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *I*. It's *Ich*. |
 | Ich är Robin. Und du? | slip | *Ich* is right. What did Paul say between *ich* and his name? | wrong Not that either. It goes like this: Ich bin Robin. Und du? You wrote *är*. With *ich* it's *bin*. |
@@ -599,7 +600,7 @@ He is out of breath from the stairs. **Thank him, and ask if he's Kemal.**
 | Danke, bist du Kemal? | right | Right. |  |
 | Hallo! Danke! Bist du Kemal? | right | Right. |  |
 | Danke! Bist du der Kemal? | right | Right. |  |
-| Danke! Und bist du Kemal? | right | Right. |  |
+| Danke! Bist du das, Kemal? | right | Right. |  |
 | danke bist du kemal | right | Right. |  |
 | Danke | but | Right. This time ask if he's Kemal too. |  |
 | Bist du kemal | but | Right. This time thank him first. |  |
@@ -781,7 +782,7 @@ She rings again, with an even deeper voice. Mila > you: *Ich bin Paul.* **Greet 
 | Bist du neu | but | Right. This time greet him first. |  |
 | Guten tag bist du neu | but | Right. This time with the name she says. |  |
 | Hallo ich bin renate | but | Right so far. Now greet them by name, and ask if they're new. |  |
-| Guten tag paul | but | Right. This time ask if Kemal is new. |  |
+| Guten tag paul | but | Right. This time ask if Paul is new. |  |
 | God Tag, Paul. Bist du neu? | slip | The rest is right. Look at *God* again. | wrong Not that either. It goes like this: Guten Tag, Paul. Bist du neu? You wrote *God*. It's *Guten*. |
 | Gutten Tag, Paul. Bist du neu? | near | Right. It's written like this: Guten Tag, Paul. Bist du neu? |  |
 | Guten Dag Paul. Bist du neu? | slip | Look at the greeting. What did Paul say at the door? | wrong Not that either. It goes like this: Guten Tag, Paul. Bist du neu? You wrote *Dag*. It's *Tag*. |
@@ -855,6 +856,7 @@ She rings again, and mumbles into her collar. **Say you didn't catch it. Let her
 | Wie bitte? Natürlich! | right | Right. |  |
 | Wie bitte? Gern! | right | Right. |  |
 | wie bitte komm rein | right | Right. |  |
+| Was komm rein | but | Right. This time start with the two words Renate used. |  |
 | Wie bitte nein | but | Right. This time let her in. |  |
 | Wie bitte nein du bist nicht kemal | but | Right. This time let her in. |  |
 | Vi bitte? Komm rein! | slip | Look at the first letter. It sounds like that, and is written another way. | wrong Not that either. It goes like this: Wie bitte? Komm rein! You wrote *Vi*. It's *Wie*. |
@@ -866,7 +868,7 @@ She rings again, and mumbles into her collar. **Say you didn't catch it. Let her
 | Wie bitte? Komm in | slip | *Komm* is how it starts. Think of Renate at the door. What was her last word? | wrong Not that either. It goes like this: Wie bitte? Komm rein! You wrote *in*. It's *rein*. |
 | Wie bitte? Komm rien | slip | Two letters in *rien* have changed places. | wrong Not that either. It goes like this: Wie bitte? Komm rein! You wrote *rien*. It's *rein*. |
 | Wie bitte? Komm | slip | *Komm* is right. One more word comes after it. | wrong Not that either. It goes like this: Wie bitte? Komm rein! You left out *rein*. |
-| bitte? Komm rein! | slip | One word is missing at the start. | wrong Not that either. It goes like this: Wie bitte? Komm rein! You left out *Wie*. |
+| bitte? Komm rein! | but | Right. This time start with the two words Renate used. |  |
 | Wie bitte? rein! Komm | slip | The words are right. Look at their order. | wrong Not that either. It goes like this: Wie bitte? Komm rein! You had the same words in another order. |
 | Guten Tag! | slip | *Guten Tag* is a greeting. Once more: Say you didn't catch it. Let her in. | wrong Not that either. It goes like this: Wie bitte? Komm rein! |
 | Danke! | slip | *Danke* is for thanking. Once more: Say you didn't catch it. Let her in. | wrong Not that either. It goes like this: Wie bitte? Komm rein! |
@@ -1103,9 +1105,9 @@ Mila says three things. She wants to know if you're paying attention. **Tell her
 |---|---|---|---|
 | Ich bin Robin | right | Right. |  |
 | Nein, ich bin Robin | right | Right. |  |
-| Ich bin nicht Mila | right | Right. |  |
-| Nein, ich bin nicht Mila | right | Right. |  |
-| Ich bin nicht Mila. Ich bin Robin. | right | Right. |  |
+| Du bist nicht ich | right | Right. |  |
+| Nein, du bist nicht ich | right | Right. |  |
+| Du bist nicht ich. Ich bin Robin. | right | Right. |  |
 | ich bin robin | right | Right. |  |
 | Nein | but | Right so far. Now say who you are. |  |
 | Du bist mila | but | Right, that's Mila. This time say who you are. |  |

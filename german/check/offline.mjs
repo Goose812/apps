@@ -7,13 +7,24 @@ const own = readdirSync(at).filter((f) => /\.(js|css|svg|webmanifest)$/.test(f) 
 const used = own.filter((f) => /\.(js|css|html)$/.test(f)).flatMap((f) => { const t = read(f).toString(); return [...all(/from '(\.[^']+)'/g, t), ...all(/url\(['"]?([\w./-]+)['"]?\)/g, t), ...all(/(?:src|href)[=:] ?['"]([\w./-]+\.(?:png|svg|css|js|webp|webmanifest))['"]/g, t)] })
 const fsrs = all(/from '\.\/([^']+)'/g, read('../core.js').toString()).map((f) => `../${f}`)
 const files = [...new Set(['./', ...own, ...used.map((f) => f.replace(/^\.\//, '')), ...fsrs])].sort()
-const hash = createHash('sha256'); for (const f of files) if (f !== './') hash.update(f).update(read(f).toString('latin1').replaceAll('\r\n', '\n'), 'latin1')
+export const sum = (b) => createHash('sha256').update(Buffer.from(b).toString('latin1').replaceAll('\r\n', '\n'), 'latin1').digest('hex').slice(0, 12)
+const sums = Object.fromEntries(files.map((f) => [f, sum(read(f === './' ? 'index.html' : f))])), hash = createHash('sha256').update(JSON.stringify(sums))
 const text = `// Written by german/check/offline.mjs. Change that.
 // The whole app is saved on the phone and starts from there. All files of a version are saved together or not at all, and the next start after that is the new one.
 // The sound has a store of its own, so a new version doesn't fetch it again
 const CACHE = 'gnext-${hash.digest('hex').slice(0, 10)}', SOUND = 'gnextsound-1'
-const FILES = ${JSON.stringify(files)}
-self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())))
+// Each file with its own mark. Right after an update a server can still hand out an old one, and a mix would never start
+const FILES = ${JSON.stringify(sums)}
+async function sum(res) { const b = new Uint8Array(await res.arrayBuffer()), t = b.filter((x, i) => x !== 13 || b[i + 1] !== 10); return [...new Uint8Array(await crypto.subtle.digest('SHA-256', t))].slice(0, 6).map((x) => x.toString(16).padStart(2, '0')).join('') }
+async function install() {
+  const had = await caches.has(CACHE)
+  const all = await Promise.all(Object.entries(FILES).map(async ([f, mark]) => { const res = await fetch(f, { cache: 'reload' }); if (!res.ok || await sum(res.clone()) !== mark) throw new Error(\`\${f} isn't from this version\`); return [f, res] }))
+  // Only now, when all of them fit. If the phone is too full for it, nothing half stays behind
+  try { const c = await caches.open(CACHE); await Promise.all(all.map(([f, res]) => c.put(f, res))) } catch (x) { if (!had) await caches.delete(CACHE); throw x }
+  await self.skipWaiting()
+}
+// If it fails, the version before this one stays, and the next start tries again
+self.addEventListener('install', (e) => e.waitUntil(install()))
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => /^gnext(sound)?-/.test(k) && k !== CACHE && k !== SOUND).map((k) => caches.delete(k)))).then(() => self.clients.claim())))
 const wait = (ms) => new Promise((done) => setTimeout(done, ms))
 /** Safari asks for sound in pieces and wants a 206 back */

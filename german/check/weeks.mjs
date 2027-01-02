@@ -25,7 +25,7 @@ for (const [who, skill, P = {}] of PEOPLE) {
       for (const x of w) if (!SHOWN.includes(s.k)) { times[x] = (times[x] ?? 0) + 1; if (shown.some((z) => has(z, x)) && !before[x]) no(d, `${r} asks for ${x}, which was on the screen before it`) ; if (has(s.de, x) || has(s.sit, x) || has(s.do, x)) no(d, `${r} shows ${x} itself`) }
       if (v && !SHOWN.includes(s.k)) { if (last[r] === v) no(d, `${r} in the same version as last time`); last[r] = v }
       const miss = w.filter((x) => P.stuck === x || rnd() > skill); miss.forEach((x) => { wrongOn[x] = d })
-      S.cards = graded(S.cards, s, { wrong: miss.length > 0, was: w.filter((x) => !miss.includes(x)).join(' ') }, t, before)
+      const knew = w.filter((x) => !miss.includes(x)).join(' '); S.cards = graded(S.cards, s, { wrong: miss.length > 0, was: knew, first: knew }, t, before)
       if (w.length || r !== 'tonight') row.push(SHOWN.includes(s.k) ? `(${s.k})` : `${(s.ok?.[0] ?? '').replace('<name>', 'Robin')}${miss.length ? ` ✗ ${miss.join(', ')}` : ''}`); else row.push('Komm rein!')
       shown.push(...(s.ok ?? []).slice(0, 1), s.de ?? '', JSON.stringify(s.lines ?? ''))
     }

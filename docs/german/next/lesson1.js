@@ -32,6 +32,72 @@ export default {
   "Lotte"
  ],
  "words": [],
+ "whole": [
+  {
+   "at": "dooropen",
+   "title": "At the door",
+   "lines": [
+    [
+     "Paul",
+     "Guten Tag. Ich bin Paul."
+    ],
+    [
+     "Renate",
+     "Wie bitte?"
+    ],
+    [
+     "Paul",
+     "Ich bin Paul!"
+    ],
+    [
+     "Renate",
+     "Ah. Danke."
+    ],
+    [
+     "you",
+     "Guten Tag. Ich bin <name>."
+    ],
+    [
+     "Renate",
+     "Komm rein!"
+    ],
+    [
+     "you",
+     "Danke!"
+    ]
+   ]
+  },
+  {
+   "at": "cloth2",
+   "title": "In the kitchen",
+   "lines": [
+    [
+     "Renate",
+     "Nächster Halt: Küche. Bitte alle aussteigen!"
+    ],
+    [
+     "you",
+     "Wie bitte?"
+    ],
+    [
+     "The table",
+     "Hallo! Bist du neu?"
+    ],
+    [
+     "you",
+     "Ja, ich bin neu."
+    ],
+    [
+     "The table",
+     "Ich bin ein Hund. Und du?"
+    ],
+    [
+     "you",
+     "Ich bin <name>. Und du?"
+    ]
+   ]
+  }
+ ],
  "says": [
   "Guten Tag. Ich bin <name>.",
   "Ja, ich bin neu. Und du?"
@@ -95,6 +161,9 @@ export default {
   "nou"
  ],
  "not": [
+  "guter",
+  "gutes",
+  "gutem",
   "dank",
   "dankt",
   "bitter",
@@ -232,7 +301,7 @@ export default {
   {
    "right": true,
    "has": "rein",
-   "if": "~komm herein|~komm hinein",
+   "if": "~komm herein",
    "say": "Right. It means the same. This time the shorter word."
   },
   {
@@ -334,6 +403,16 @@ export default {
    "about": "you",
    "if": "~ich bin kemal|~ich bin paul|~ich bin mila",
    "say": "That says it's you. You're asking somebody else. So which little word do you need?"
+  },
+  {
+   "has": "rein",
+   "if": "~komm hinein|~komm bitte hinein",
+   "say": "*Hinein* is away from whoever speaks. At your own door you say a shorter word, the one Renate used."
+  },
+  {
+   "has": "guten tag",
+   "if": "~guter tag|~gutes tag|~gutem tag|~gute tag|~gut tag",
+   "say": "*Tag* is right. Look at the end of the word before it."
   },
   {
    "has": "rein",
@@ -504,8 +583,16 @@ export default {
     ],
     "but": [
      {
+      "if": "tach|moin|moin moin|servus|grüß gott|grüß dich|grüezi",
+      "say": "Right, people say that. This time the two words Paul used."
+     },
+     {
       "if": "~guten dag ich bin <name>|~god dag ich bin <name>|~guten dag ich heiße <name>",
       "say": "The name comes next. This time only the greeting. And look at *dag* once more."
+     },
+     {
+      "if": "~guter tag ich bin <name>|~gutes tag ich bin <name>|~gute tag ich bin <name>|~gut tag ich bin <name>|~guter tag ich heiße <name>|~gute tag ich heiße <name>",
+      "say": "The name comes next. This time only the greeting. And look at the end of its first word."
      },
      {
       "if": "~guten tag ich bin <name>|~guten tag ich heiße <name>|hallo ich bin <name>|guten tag wie geht es ihnen|guten tag wie geht es dir|guten tag wie geht's|hallo wie geht's",
@@ -888,6 +975,8 @@ export default {
      "Dankeschön",
      "Vielen Dank",
      "Danke sehr",
+     "Herzlichen Dank",
+     "Besten Dank",
      "Danke schön, Renate",
      "Vielen Dank, Renate",
      "Nein, danke",
@@ -1002,7 +1091,7 @@ export default {
       "say": "Right. This time both words she said to Paul."
      },
      {
-      "if": "entschuldigung|noch mal bitte|nochmal bitte|noch einmal bitte|langsam bitte|ich verstehe nicht|ich verstehe das nicht|das habe ich nicht verstanden",
+      "if": "entschuldigung|verzeihung|wie war das|was hast du gesagt|was haben sie gesagt|noch mal bitte|nochmal bitte|noch einmal bitte|langsam bitte|ich verstehe nicht|ich verstehe das nicht|das habe ich nicht verstanden",
       "say": "Right. This time the two words she said to Paul."
      }
     ],
@@ -1032,8 +1121,12 @@ export default {
       "say": "The first word is right. Look at the second one."
      },
      {
-      "if": "wer bitte|wo bitte|we bitte",
-      "say": "The second word is right. Listen to the first one again."
+      "if": "we bitte",
+      "say": "The second word is right. One letter is missing in the first."
+     },
+     {
+      "if": "wer bitte|wo bitte",
+      "say": "The second word is right. What was the first one, when Renate said it to Paul?"
      }
     ],
     "again": {
@@ -1300,7 +1393,8 @@ export default {
     "alone": "Mila is under the table again. Today she says that she is the table.",
     "do": "Ask the table if it's new.",
     "call": [
-     "Hund"
+     "Hund",
+     "Tisch"
     ],
     "ok": [
      "Bist du neu?",
@@ -1571,7 +1665,7 @@ export default {
        "say": "Right. This time say who you are as well."
       },
       {
-       "if": "ja bin ich|ja das bin ich",
+       "if": "ja bin ich|ja das bin ich|nein bin ich nicht|nein das bin ich nicht|ja bin ich ich bin neu|ja hier bin ich neu|nein bin ich nicht ich bin ein hund",
        "say": "Right. This time the whole sentence, starting with *ich*."
       },
       {
@@ -1664,7 +1758,8 @@ export default {
      "Hallo Hund"
     ],
     "call": [
-     "Hund"
+     "Hund",
+     "Tisch"
     ],
     "sit": "You still don't know who it is.",
     "alone": "The table says that it has forgotten who you are.",
@@ -1684,6 +1779,10 @@ export default {
      "Ich bin die <name>. Und du?"
     ],
     "but": [
+     {
+      "if": "ich bin <name> du|hallo ich bin <name> du|guten tag ich bin <name> du",
+      "say": "Right, for short. This time ask back with two words."
+     },
      {
       "if": "<name> und du|hallo <name> und du",
       "say": "Right. This time a whole sentence before you ask back."
@@ -1845,6 +1944,7 @@ export default {
     ],
     "too": [
      "Danke! Bist du der Kemal?",
+     "Danke! Bist du das, Kemal?",
      "Danke! Und bist du Kemal?",
      "Danke. Bist du Kemal? Ich bin <name>.",
      "Danke! Und du? Bist du Kemal?",
@@ -2107,7 +2207,7 @@ export default {
        "say": "Right. This time with *ja* first, and ask back too."
       },
       {
-       "if": "ja bin ich|ja bin ich und du|ja das bin ich|ja das bin ich und du",
+       "if": "ja bin ich|ja bin ich und du|ja das bin ich|ja das bin ich und du|nein bin ich nicht|nein bin ich nicht und du|nein das bin ich nicht|nein das bin ich nicht und du|ja bin ich ich bin neu|ja bin ich ich bin neu und du|ja hier bin ich neu|ja hier bin ich neu und du",
        "say": "Right. This time the whole sentence, starting with *ich*."
       },
       {
@@ -2297,6 +2397,9 @@ export default {
       "Komm rein"
      ],
      "replies": true,
+     "words": {
+      "Kemal": "Paul"
+     },
      "ear": true,
      "who": "Mila > you",
      "de": "Ich bin Paul.",
@@ -2492,6 +2595,10 @@ export default {
       "Wie bitte? Ja!"
      ],
      "but": [
+      {
+       "if": "was komm rein|bitte komm rein|entschuldigung komm rein",
+       "say": "Right. This time start with the two words Renate used."
+      },
       {
        "if": "wie bitte nein|wie bitte nein danke",
        "say": "Right. This time let her in."
@@ -2740,6 +2847,12 @@ export default {
       "Kemal": "Mila"
      },
      "replies": true,
+     "but": [
+      {
+       "if": "~frau schäfer",
+       "say": "Right, that's her. This time with the name she says."
+      }
+     ],
      "words": {
       "He": "She",
       "he": "she",

@@ -14,11 +14,11 @@ const card = (c) => plainly(c) && number(c.due) && number(c.last)
 const half = (m) => plainly(m) && plainly(m.R) && (number(m.R.at) ? Array.isArray(m.R.miss) : m.R.at === undefined) && (m.R.past === undefined || (Array.isArray(m.R.past) && m.R.past.every((x) => plainly(x) && number(x.at))))
 const only = (o, ok) => Object.fromEntries(Object.entries(o).filter(([, v]) => ok(v)))
 
-/** Everything that fits is kept, and the rest begins anew. So one broken thing never costs the others */
+/** Everything that fits is kept, and the rest begins anew. So one broken thing never costs the others. What this version has never heard of is carried along: a newer one may have saved it */
 export function clean(x, C) {
   const S = NEW(); if (!plainly(x)) return S
   for (const [k, v] of Object.entries(x)) {
-    if (!(k in S)) { if (k === 'bells' && plainly(v) && ['seen', 'street'].every((y) => Array.isArray(v[y])) && plainly(v.won) && plainly(v.met)) S.bells = v; continue }
+    if (!(k in S)) { if (k === 'bells' && plainly(v) && ['seen', 'street'].every((y) => Array.isArray(v[y])) && plainly(v.won) && plainly(v.met)) S.bells = v; else if (k !== 'bells' && v !== undefined) S[k] = v; continue }
     const was = S[k]
     if (was === null) { if (v !== null && MAYBE[k]?.(v)) S[k] = v } else if (Array.isArray(was)) { if (Array.isArray(v)) S[k] = v } else if (typeof was === 'object') { if (plainly(v)) S[k] = { ...was, ...v } } else if (typeof v === typeof was && (typeof v !== 'number' || number(v))) S[k] = v
   }
@@ -37,7 +37,7 @@ export function fresh(M, stamp, length) {
   const { R } = M; if (M.stamp !== undefined || R.at >= length) { delete R.now; delete R.past; R.at = Math.min(R.at ?? 0, length - 1); R.miss = R.miss?.filter((n) => n < length) ?? []; if (R.again) { R.again = R.again.filter((n) => n < length); R.turn = Math.min(R.turn, R.again.length - 1); if (!R.again.length) R.again = null } delete M.list }
   M.stamp = stamp; return M
 }
-/** What an answer says about the words it was about. Tapping, putting in order and writing down what you hear show them to you, so those say nothing. was: what you wrote yourself, first: how it began, when help came after that.
+/** What an answer says about the words it was about. Tapping, putting in order and writing down what you hear show them to you, so those say nothing. was: what you wrote last, first: what you wrote before any help. A word that stood in both was never the trouble, whatever else was wrong in the sentence.
  * Right in another way than with the word that was asked for: then that word still waits. Wrong, but this word was there: then it was only hard */
 export const SHOWN = ['do', 'catch', 'order', 'write', 'listen', 'gap']
 /** before: what each word was before this review. A word that is asked for twice in one review counts once, by the worst of the two */
@@ -46,10 +46,12 @@ export function graded(cards, step, { wrong, slipped, was, first }, at, before =
   const out = { ...cards }
   const there = (t, w) => ` ${plain(t)} `.includes(` ${plain(w)} `)
   for (const w of step.w ?? []) if (out[w] && (wrong || !was || there(was, w))) {
-    const how = wrong ? (was && there(was, w) ? 'hard' : 'wrong') : slipped || (first && !there(first, w)) ? 'hard' : 'right', b = (before[w] ??= { card: out[w], how: 'right' })
+    const how = wrong ? (was && there(was, w) ? (first && there(first, w) ? 'right' : 'hard') : 'wrong') : (first ? there(first, w) : !slipped) ? 'right' : 'hard', b = (before[w] ??= { card: out[w], how: 'right' })
     if (['wrong', 'hard', 'right'].indexOf(how) < ['wrong', 'hard', 'right'].indexOf(b.how)) b.how = how
     // Whatever the schedule says, what went wrong is asked again the next day
     out[w] = answerCard(b.card, b.how, at); if (b.how === 'wrong') out[w].due = newCard(at).due
+    // And what only came after help never waits much longer than it just did
+    if (b.how === 'hard') out[w].due = Math.max(newCard(at).due, Math.min(out[w].due, at + Math.max(5, 1.3 * (at - b.card.last) / DAY) * DAY))
   }
   return out
 }

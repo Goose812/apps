@@ -20,9 +20,9 @@ try {
   const mute = false
   await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: ears(mute) })
   await b.size(+W, +H, 1); await b.goto('german/next/')
-  await b.js(`localStorage.setItem('german.next.v2',JSON.stringify({...JSON.parse(localStorage.getItem('german.next.v2')??'{}'),opts:{theme:'${theme}'},mute:${how.includes('silent')}}))`)
+  await b.js(`localStorage.setItem('german.next.v2',JSON.stringify({...JSON.parse(localStorage.getItem('german.next.v2')??'{}'),opts:{theme:'${theme}'},mute:${how.includes('silent')},mid:{'game::::::::false':{R:{at:0,miss:[],again:null,turn:0},min:5}}}))`)
   await b.goto('german/next/'); await b.sleep(400); if (big) await b.js(`document.documentElement.style.fontSize='146%'`)
-  await b.js(`history.pushState({s:'run',what:{do:'game',id:'0.game.2',unit:0,min:4}},'');dispatchEvent(new PopStateEvent('popstate'))`); await b.sleep(200); await shot('levels')
+  await b.js(`history.replaceState({s:'start'},'');history.pushState({s:'run',what:{do:'game',name:'The doorbells',min:5}},'');location.reload()`); await b.sleep(700); await shot('levels')
   await tap('.list button', ['', 'They tell you', 'You ask', 'You only hear'][level]); await shot('words'); await tap('.bar button', 'To the first house')
   for (let round = 0; round < 3; round++) {
     let R = await state(); if (!R || R.phase === 'end') break

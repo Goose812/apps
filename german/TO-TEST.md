@@ -4,7 +4,7 @@ Nothing waits for these. Take one, or none. Say what you think in a few words, o
 
 | | What | How | What I'd like to know | Went on with |
 |---|---|---|---|---|
-| 12 | **The voices** | [Listen](https://gooseisloo.se/apps/german/next/voices.html), 5 minutes, with the sound on | Who would you not want to hear every day? Can you tell them apart with your eyes shut? If somebody German listens: who sounds odd? | A for everybody |
+| 12 | **The voices**. Renate and Paul have new ones | [Listen](https://gooseisloo.se/apps/german/next/voices.html), 5 minutes, with the sound on | Who would you not want to hear every day? Can you tell Paul from Kemal with your eyes shut? If somebody German listens: who sounds odd? | A for everybody |
 | 11 | **The doorbells**, the first game | [The trial](https://gooseisloo.se/apps/german/next/), then Settings, and *Play the doorbells* at the bottom. Three levels, ten minutes | Did you want one more house? Where did you only guess? | As it is, when the reviewers say yes |
 | 11 | **German on the home screen**, if somebody near you has an iPhone | [The app](https://gooseisloo.se/apps/german/next/), 2 minutes. The older the phone, the better | Did the three steps fit what you saw? Does it open without Safari's bar around it? | The steps follow Apple's guide, and nobody has tried them on a phone |
 | 10 | **Lesson 1 with its drawings** | The same address. In the recording step, tap *Hear both* if you have an iPhone at hand | Is there a drawing you don't understand? Did both recordings play? | As they are |

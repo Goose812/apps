@@ -142,6 +142,9 @@ details summary { min-height: 3rem; display: flex; align-items: center; text-dec
 /* Which screen you're on is also the way to the ones before */
 .ago { display: inline-flex; align-items: center; gap: .3rem; min-height: 3rem; padding: .3rem .1rem .3rem .6rem; white-space: nowrap; text-decoration: underline; text-underline-offset: .25em } .ago::before, .ago::after { display: none } .ago svg { width: .95rem; height: .95rem } .ago path { fill: currentColor }
 /* Looking back: where you are, and one forward */
-.bar .back { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.6rem } .bar .back p { margin: 0 } .bar .back button { width: auto; min-height: 2.6rem; padding-block: .2rem }
+.bar .back { display: flex; align-items: center; justify-content: space-between; gap: 0 .6rem; flex-wrap: wrap; min-height: 2.6rem } .bar .back p { margin: 0 } .bar .back button { width: auto; white-space: nowrap; min-height: 2.6rem; padding-block: .2rem }
 .stick .see { outline: 2px solid currentColor; outline-offset: 2px; z-index: 2 }
 header b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden }
+/* The whole evening: the line being said lights up */
+.whole .pic { aspect-ratio: 5 / 2; margin-bottom: .4rem } .whole button.line { width: 100%; min-height: 2.6rem; padding: .2rem .4rem; margin: 0; text-align: left; border: 0; background: none; font: inherit } .whole button.line::before, .whole button.line::after { display: none } .whole .line.on { background: var(--i-straw, #E7B75A); color: #1B1209 } .whole .line.on small { color: inherit }
+.late { padding: 1rem; opacity: 0; animation: late 0s 5s forwards } @keyframes late { to { opacity: 1 } }

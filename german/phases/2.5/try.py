@@ -93,8 +93,8 @@ def voiceprint(x): e = who(**whoin(x, sampling_rate=16000, return_tensors="pt"))
 result = {}
 # "compare": how alike are the voices on the listening page, and what does somebody hear who doesn't know the words
 if which == "compare":
-    every, look = {}, pathlib.Path("docs/german/next/voices")
-    for v in sorted({f.stem[:-2] for f in look.glob("*.mp3")}):
+    every, look = {}, pathlib.Path(sys.argv[3] if len(sys.argv) > 3 else "docs/german/next/voices")
+    for v in sorted({f.stem.rsplit("-", 1)[0] for f in look.glob("*.mp3")}):
         fs = sorted(look.glob(v + "-*.mp3")); ps = [p for f in fs for p in pitch(f)]; every[v] = voiceprint(numpy.concatenate([load(f) for f in fs]))
         result[v] = {"pitch": round(float(numpy.median(ps))), "sounds": [phones(load(f)) for f in fs], "heard": [" ".join(s.text for s in ears.transcribe(load(f), language="de", beam_size=5)[0]).strip() for f in fs]}
     for v in every: result[v]["like"] = {w: round(float(numpy.dot(every[v], every[w])), 2) for w in every if w != v}

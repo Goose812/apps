@@ -4,8 +4,8 @@ What happens around the lessons: the first start, putting the app on the home sc
 
 **How it works now**
 - **The first start.** One page, one button: *Begin: The third floor*. On an iPhone in Safari the advice to put the app on the home screen comes first (rule 39), since what you do in Safari doesn't move along. *Begin in the browser* is there for whoever would rather
-- **Android.** The phone offers the home screen itself. When it does, *Put it on your home screen* stands in Settings. It makes no difference where you begin, since the app and the browser share what's saved
-- **No network.** The first time the app is opened it saves itself on the phone, all of it or nothing. After that it starts from there, and Settings says so. Videos need the network, and their list says that when there is none
+- **Android.** When the phone offers the home screen, the app says so once after a part, and *Put it on your home screen* stands in Settings. It makes no difference where you begin, since the app and the browser share what's saved
+- **No network.** The first time the app is opened it saves itself on the phone, all of it or nothing, and only files that belong together. After that it starts from there, and Settings says so. Videos need the network, and their list says that when there is none
 - **A new version.** Fetched quietly while you use the old one, and used the next time you start. The place in a lesson is kept. If the lesson itself has changed, the screen begins again, and the place stays
 - **Not thrown away.** After the first part of a lesson, the browser is asked to keep what's saved even when the phone is full
 - **The first version of the course (0.1).** Its progress isn't carried over: it counted words in another way, and this course begins elsewhere. The first page says so, and touches nothing of the old one

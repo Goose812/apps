@@ -20,7 +20,7 @@ const see = async (title, pic) => {
     for (; k < 3; k++) {
       await b.sleep(40); const now = await is(), o = await b.js(`[...document.querySelectorAll('.mid > *')].filter((e) => e.getClientRects().length).length + ':' + (document.documentElement.scrollWidth > innerWidth + 1) + ':' + document.querySelectorAll('.mid textarea, .mid input').length`)
       if (k % 4 === 0 && log.length % 9 === 0) writeFileSync(`${out}/back-${log.length}-${k + 1}.jpg`, Buffer.from((await b.cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 })).data, 'base64'))
-      if (!/You.re looking back/.test(now)) bad.push(`${title}: ${k + 1} back doesn't say that you look back`)
+      if (!/Looking back/.test(now)) bad.push(`${title}: ${k + 1} back doesn't say that you look back`)
       if (/^0:|true|:[1-9]/.test(o)) bad.push(`${title}: ${k + 1} back is empty, too wide or has a field (${o})`)
       if (!await b.js(`[...document.querySelectorAll('.bar button')].some((e) => e.textContent === 'Further back')`)) break
       await b.click('.bar button', 'Further back')

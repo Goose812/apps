@@ -17,21 +17,22 @@ function read() { try { const x = JSON.parse(localStorage.getItem(KEY)); return 
 // Somebody who did lesson 1 in the first trial keeps it
 function old() { const o = JSON.parse(localStorage.getItem(OLD) ?? 'null'); if (!o) return NEW(); const at = o.day ? Math.floor((new Date(o.day).getTime() + 12 * 36e5) / DAY) : null; return clean(at === null ? { name: o.name ?? '' } : { name: o.name ?? '', memory: o.memory ?? '', first: at, last: at, lesson: 1, lessons: { '0.0': at }, cards: Object.fromEntries(L.new.map((w) => [w, newCard(at * DAY)])) }) }
 // A phone that is full or a browser that keeps nothing: the app goes on, and says so on the first page
-const save = () => { S.rev++; try { localStorage.setItem(KEY, JSON.stringify(S)); unsaved = false } catch { unsaved = true } }
+/** The number only goes up when it was saved: otherwise the older one on the phone looks like the work of another tab, and comes back */
+const save = () => { const rev = S.rev; S.rev++; try { localStorage.setItem(KEY, JSON.stringify(S)); unsaved = false } catch { S.rev = rev; unsaved = true } }
 /** Open in two places, on the home screen and in the browser: the one you come back to takes over what the other one did */
 function catchUp() { let x = null; try { x = JSON.parse(localStorage.getItem(KEY)) } catch { /* then ours counts */ } if (!x || x.rev === S.rev) return; hush(); tape.drop(); S = clean(x, C); run = null; while (at().s !== 'start') { history.replaceState({ s: 'start' }, '') } draw() }
 addEventListener('storage', (e) => { if (e.key === KEY && e.newValue) catchUp() }); document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp() })
 // Which lesson the saved screens belong to
 const STAMP = [...JSON.stringify(L.parts)].reduce((a, c) => (Math.imul(a, 31) + c.codePointAt(0)) | 0, 7).toString(36)
 const clock = () => Date.now() + S.shift * DAY
-const now = () => { const d = new Date(clock()); return { day: dayOf(d), ...((w) => ({ due: w.length, tonight: w[0] === 'tonight' }))(waiting()), iphone: /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone } }
+const now = () => { const d = new Date(clock()); return { day: dayOf(d), ...((w) => ({ due: w.length, tonight: w[0] === 'tonight' }))(waiting()), iphone: /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone, offline: navigator.onLine === false } }
 const iphone = () => now().iphone
 /** On Android the phone itself says when the app can go on the home screen */
 let ask = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; if (!run && at()?.s === 'settings') draw() }); addEventListener('appinstalled', () => { ask = null })
 const putHome = () => ask && btn('Put it on your home screen', async () => { const e = ask; ask = null; await e.prompt().catch?.(() => {}); draw() })
 /** Everything is saved on the phone, and the next start is from there */
-let kept = false
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { kept = true }).catch(() => {})
+let kept = ''
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { kept = 'yes' }, () => { kept = 'no' }).then(() => { if (!run && at().s === 'settings') draw() })
 /** Somebody who used the first version of the course */
 const before = () => { try { const o = JSON.parse(localStorage.getItem('german.v1')); return Object.keys(o?.cards ?? {}).length > 0 } catch { return false } }
 
@@ -89,10 +90,15 @@ function arrive() {
 /** Something was being worked through, and now it isn't */
 function drop() { tape.drop(); if (S.bells?.muted) S.mute = S.bells.muted = false; const r = S.running; if (!r) return; S.running = null; S = leave(wake(S, now()), now(), r.what, r.rest) }
 const id = (w) => [w.do, w.unit, w.lesson, w.part, w.id, w.again && 'once', w.redo && 'redo', w.only && 'only', w.do === 'review' && now().day].map((x) => x ?? '').join(':')
-/** Starts something, or goes on where it was left */
+/** Starts something, or goes on where it was left. Chrome knows its voices a moment after the page is there, and what has sound waits for them */
+let place = null, warned = null, known = false
 function open(what) {
+  if (known || hasVoice()) return begun(what)
+  const here = at(); voicesCome().then(() => { known = true; if (!run && at() === here) begun(what) })
+}
+function begun(what) {
   S.stopped = null
-  const k = id(what), M = S.mid[k] ??= { R: { at: 0, miss: [], again: null, turn: 0 }, min: what.min }, list = steps(what, M)
+  const k = place = id(what), M = S.mid[k] ??= { R: { at: 0, miss: [], again: null, turn: 0 }, min: what.min }, list = steps(what, M)
   if (!list.length) return back()
   if (what.do === 'write') { S.running = { what, rest: {} }; save(); return draw() }
   const wrong = (ws) => { for (const w of ws) if (S.cards[w]) S.cards[w] = answerCard(S.cards[w], 'wrong', clock()) }
@@ -112,13 +118,14 @@ function open(what) {
 }
 function finish(what, more) {
   const before = S.lesson
-  const { list = [], before: marks = {} } = S.mid[id(what)] ?? {}
-  S.running = null; delete S.mid[id(what)]
+  // Under the name it began with: a review that was open past the night has yesterday's
+  const k = place ?? id(what), { list = [], before: marks = {} } = S.mid[k] ?? {}
+  S.running = null; delete S.mid[k]; place = null
   if (what.do === 'lesson' && made(what.unit, what.lesson) && !what.only) for (const s of L.parts[what.part]) for (const w of s.w ?? []) if (L.new.includes(w)) S.cards[w] ??= newCard(clock())
   // Asks the browser not to throw anything away when the phone is full
   if (what.do === 'lesson') navigator.storage?.persist?.().catch(() => {})
   if (what.do === 'lesson' && what.part === 2) { S.mute = false; S.dumb = false }
-  if (what.do === 'review') { if (list.includes('lie')) S.seen.lie = true; S.seen.ears = (S.seen.ears ?? 0) + 1; const a = asked(S, list, marks, clock()); S.asked = a.asked; S.hard = a.hard; more = { ...more, back: a.back, hard: Object.keys(marks).filter((w) => marks[w].how === 'wrong'), mine: Object.keys(marks).filter((w) => marks[w].how === 'right') } }
+  if (what.do === 'review') { if (list.includes('lie')) S.seen.lie = true; S.seen.ears = (S.seen.ears ?? 0) + 1; const a = asked(S, list, marks, clock()); S.asked = a.asked; S.hard = a.hard; more = { ...more, back: a.back, hard: Object.keys(marks).filter((w) => marks[w].how === 'wrong'), mine: Object.keys(marks).filter((w) => marks[w].how === 'right'), asked: Object.keys(marks) } }
   if (what.redo && what.part === 2) S.seen.redo = (S.seen.redo ?? 0) + 1
   // Each time you practise, the next of the four sets of lies
   if (what.do === 'practice') S.seen.other = (S.seen.other ?? 0) + 1
@@ -145,6 +152,8 @@ function draw() {
   const typing = document.activeElement?.matches?.('textarea, input'), s = at(), pos = app.querySelector('.mid')?.scrollTop ?? 0, key = run ? `run ${run.key()}` : s.s, same = draw.last === key
   const was = document.activeElement, held = was?.matches?.('#app button') ? was.k ?? was.ariaLabel ?? was.textContent : null
   app.replaceChildren(...(run ? run.view() : (screens[s.s] ?? screens.start)(s)).flat().filter(Boolean))
+  // A full phone: say it once, where it happens
+  if (run && unsaved && (warned ??= key) === key) app.querySelector('.mid')?.prepend(p('The phone isn\'t saving this. What you do now is gone when you close the app.', 'do'))
   app.classList.toggle('typing', !!typing && !!run)
   // Whoever uses a keyboard or a screen reader stays on the button they pressed
   if (held) [...app.querySelectorAll('button:not(:disabled)')].find((b) => (b.k ?? b.ariaLabel ?? b.textContent) === held)?.focus({ preventScroll: true })
@@ -204,20 +213,27 @@ const screens = {
     if (S.box !== 'done' && '0.0' in S.lessons && S.lessons['0.0'] < now().day && S.unit === 0 && S.lesson === 1) return memory()
     const o = offer(S, C, now()), fresh = S.first === null, P = S.plan?.day === now().day ? S.plan : null, left = P ? P.min - (S.today.min - P.from) : 0
     const h = S.lesson < C.units[S.unit].lessons.length && S.stopped === now().day && !o.resume && (o.enough || o.do === 'lesson') ? here(S, C) : null
-    const first = mid('0.0' in S.lessons ? pic('gate2', 'The garden gate in March. A shoebox stands in front of it. On the lid it says Lotte.') : pic('gate', 'A garden gate in March. Nobody has opened it for a long time.'), el('h1', { textContent: fresh ? 'The third floor' : o.do === 'lesson' ? C.units[o.unit].lessons[o.lesson].title : item(o)?.name ?? nameOf(o) }), h ? [h.part > 0 && p(`Next time: part ${h.part + 1} of 3.`), p(h.line)] : p(o.line), fresh && before() && p('You\'ve used the first version of this course. This one begins from the beginning, and doesn\'t touch the old one.', 'soft'), unsaved && p('This browser doesn\'t let the app save anything. What you do now is gone when you close it.', 'do'), !fresh && left > 2 && p(`${Math.round(left)} of ${P.min} min left.`, 'soft'))
+    const first = mid('0.0' in S.lessons ? pic('gate2', 'The garden gate in March. A shoebox stands in front of it. On the lid it says Lotte.') : pic('gate', 'A garden gate in March. Nobody has opened it for a long time.'), el('h1', { textContent: fresh ? 'The third floor' : o.do === 'lesson' ? C.units[o.unit].lessons[o.lesson].title : item(o)?.name ?? nameOf(o) }), h ? [h.part > 0 && p(`Next time: part ${h.part + 1} of 3.`), p(h.line)] : p(o.line), fresh && before() && p('You\'ve used the first version of this course. What you did there stays there, and doesn\'t count here. This one begins at lesson 1.', 'soft'), unsaved && p('This browser doesn\'t let the app save anything. What you do now is gone when you close it.', 'do'), !fresh && left > 2 && p(`${Math.round(left)} of ${P.min} min left.`, 'soft'))
     first.classList.add('first')
     return [first,
       bar(main(o), fresh ? el('div', { className: 'links' }, far() >= 3 && btn('Words and rules', () => show({ s: 'lookup' }), 'quiet'), btn('Settings', () => show({ s: 'settings' }), 'quiet')) : [el('div', { className: 'row' }, sub('I have … minutes', 'A plan, or a video', () => show({ s: 'minutes' })), sub('All lessons', 'And the game, Köln, listening', () => show({ s: 'lessons' }))), el('div', { className: 'links' }, btn('Words and rules', () => show({ s: 'lookup' }), 'quiet'), (S.shelf.length > 0 || Object.keys(S.said).length > 0) && btn('The shelf', () => show({ s: 'shelf' }), 'quiet'), btn('Settings', () => show({ s: 'settings' }), 'quiet'))])]
   },
   install() {
     const got = S.first !== null || S.far > 0
-    return [head('Put it on your home screen'), mid(got && p('The one on your home screen begins empty. Save a copy here first. Then, in the new one, tap *Settings* and *Open a saved copy*.', 'do'), got && copyOut(), p('In Safari the phone may throw away what you\'ve done. On the home screen it stays.'), el('ol', { className: 'install' }, [[SIGNS.dots, 'Tap the three dots beside the address. No dots? Go on to 2.'], [SIGNS.share, 'Tap Share, the square with an arrow.'], [SIGNS.add, 'Tap Add to Home Screen. It\'s further down.'], [null, 'Close this page, and open German from your home screen.']].map(([sign, t]) => el('li', {}, sign ? paint(sign) : el('img', { src: '../icons/icon-192.png', alt: '' }), el('span', { textContent: t }))))), bar(got ? btn('Not now', back, 'quiet') : btn('Begin in the browser', () => { S.no = true; save(); swap({ s: 'run', what: offer(S, C, now()) }) }, 'quiet'))]
+    return [head('Put it on your home screen'), mid(got && p('The app on your home screen begins empty. Save a copy here first. Then open the new app, tap *Settings* and *Open a saved copy*.', 'do'), got && copyOut(), got && p('The copy is called german.json. You find it in Files, under Downloads.', 'soft'), p('In Safari the phone may throw away what you\'ve done. On the home screen it stays.'), el('ol', { className: 'install' }, [[SIGNS.dots, 'Tap the three dots beside the address. No dots? Go on to 2.'], [SIGNS.share, 'Tap Share, the square with an arrow.'], [SIGNS.add, 'Tap Add to Home Screen, further down. Then tap Add.'], [null, 'Close this page, and open German from your home screen.']].map(([sign, t]) => el('li', {}, sign ? paint(sign) : el('img', { src: '../icons/icon-192.png', alt: '' }), el('span', { textContent: t }))))), bar(got ? btn('Not now', back, 'quiet') : btn('Begin in the browser', () => { S.no = true; save(); swap({ s: 'run', what: offer(S, C, now()) }) }, 'quiet'))]
   },
   minutes() {
     const P = S.plan?.day === now().day ? S.plan : null, left = P ? Math.round(P.min - (S.today.min - P.from)) : 30, o = offer(S, C, now())
     return [head('I have … minutes'), mid(el('div', { className: 'lengths' }, LENGTHS.map((m) => el('button', { type: 'button', textContent: m, ariaPressed: String(P?.min === m), onclick: () => { S = plan(S, now(), m); save(); draw() } }))),
-      P && !ahead().length && p(`The rest is done.${fitting(left).length ? ` ${Math.max(0, left)} minutes are left for a video.` : ''}`), P && ahead().length > 0 && [el('h2', { textContent: 'Your plan' }), el('ul', {}, ahead().map((x) => el('li', {}, `${x.name}, ${x.min} min`))), p(spare(left) <= 2 ? `That fills your ${P.min} minutes. A video takes the place of something in it.` : `That's ${left - spare(left)} minutes. ${fitting(spare(left)).length ? `The other ${spare(left)} are for a video.` : `There's no video as short as the other ${spare(left)}.`}`)],
+      P && !ahead().length && p(`The rest is done.${fitting(left).length ? ` ${Math.max(0, left)} minutes are left for a video.` : ''}`), P && ahead().length > 0 && [el('h2', { textContent: 'Your plan' }), el('ul', {}, ahead().map((x) => el('li', {}, `${x.name}, ${x.min} min`))), p(spare(left) <= 2 ? `That fills your ${P.min} minutes. A video takes the place of something in it.` : `That's ${left - spare(left)} minutes. ${fitting(spare(left)).length ? `The other ${spare(left)} are for a video.` : now().offline ? '' : `There's no video as short as the other ${spare(left)}.`}`)],
       el('h2', { textContent: 'Videos and podcasts' }), navigator.onLine === false && p('There\'s no network right now, and these need it.'), videos(P && spare(left) > 2 && fitting(spare(left)).length ? spare(left) : left)), P && bar(p(`${Math.max(0, left)} of ${P.min} min left`, 'soft'), main(o))]
+  },
+  // The evening in one go: who says what lights up. A tap on a line says that one
+  whole() {
+    const all = L.whole.flatMap((w) => w.lines), mark = (n) => { const ls = [...document.querySelectorAll('.whole .line')]; ls.forEach((x, i) => x.classList.toggle('on', i === n)); ls[n]?.scrollIntoView({ block: 'nearest' }) }, say = (slow) => speak(all, { S, slow, each: mark, then: () => mark(-1) })
+    let n = 0
+    return [head('The whole evening'), el('div', { className: 'mid whole' }, L.whole.map((w) => [pic(w.at, L.pics[w.at]), el('h2', { textContent: w.title }), w.lines.map(([who, de]) => { const k = n++; return el('button', { type: 'button', className: 'line say1', onclick: () => speak([all[k]], { S, each: () => mark(k), then: () => mark(-1) }) }, el('small', { textContent: who === 'you' ? 'You' : who }), el('span', { lang: 'de', textContent: de.replaceAll('<name>', S.name || '…') })) })])),
+      hasVoice(all, S.name) ? bar(el('div', { className: 'two' }, btn('Slower', () => say(true), 'quiet'), btn('Hear it all', () => say(false), 'main'))) : bar(p('No German voice on this phone.', 'soft'))]
   },
   lessons(s) {
     // It opens where you left it
@@ -234,7 +250,7 @@ const screens = {
       U.lessons.forEach((X, l) => {
         const isDone = `${u}.${l}` in S.lessons, me = u === S.unit && l === S.lesson, label = `${l + 1}. ${X.title}`
         const start = () => { const o = (() => { const J = jump(S, u, l); return here(J, C) })(); return [p(o.line), btn(button(o), () => { S = jump(S, u, l); save(); begin(here(S, C)) }, 'main')] }
-        if (isDone) row(`l${l}`, label, 'Done', () => [X.tonight && [p(`*${X.tonight}* ${X.when}`), hear(X.tonight)], redo(u, l, X), X.made && S.misses['0.0']?.length > 0 && btn('Only what I missed', () => begin({ do: 'lesson', redo: true, only: true, unit: u, lesson: l, part: 0, min: 3 }))])
+        if (isDone) row(`l${l}`, label, 'Done', () => [X.tonight && [p(`*${X.tonight}* ${X.when}`), hear(X.tonight)], redo(u, l, X), X.made && L.whole && btn('Hear the whole evening', () => show({ s: 'whole' })), X.made && S.misses['0.0']?.length > 0 && btn('Only what I missed', () => begin({ do: 'lesson', redo: true, only: true, unit: u, lesson: l, part: 0, min: 3 }))])
         else if (me) { row(`l${l}`, label, 'You\'re here', start); [...box.querySelectorAll('.row2')].at(-1).classList.add('here') }
         else if (l <= reached || (ahead && !l)) row(`l${l}`, label, ahead ? '' : S.half[`${u}.${l}`] ? `Part ${S.half[`${u}.${l}`]} of 3 done` : 'Not done', start)
         else box.append(el('p', { className: 'coming' }, el('span', { textContent: label }), el('small', { textContent: l && !ahead ? `After lesson ${l}` : 'Later' })))
@@ -257,18 +273,21 @@ const screens = {
     const words = Object.values(S.lessons), was = what.do === 'review' && !what.again && words.length && Math.max(...words) < now().day ? Object.entries(S.lessons).sort((a, b) => b[1] - a[1])[0][0] : null, W = was && C.units[was.split('.')[0]].lessons[was.split('.')[1]]
     const body = [el('h1', { textContent: title }), own1(what) ?? paint(part ? [...HOPS, END][what.part] : END)]
     if (last && X.made) { const E = L.parts[2].at(-1); body.unshift(clonk()); body.push(p(E.en), S.dog && p(E.dog)) }
+    // The phone offered it, and the app kept quiet then
+    if (part && !last && ask && (S.seen.home ??= `${now().day}.${what.part}`) === `${now().day}.${what.part}`) { body.push(p('You\'ll find it faster from your home screen.'), putHome()) }
     if (last && X.tonight) body.push(el('h2', { textContent: 'For tonight' }), p(`*${X.tonight}* ${X.when}`), hear(X.tonight))
+    if (last && X.made && L.whole) body.push(btn('Hear the whole evening', () => show({ s: 'whole' })))
     if (last && X.made) body.push(el('h2', { textContent: 'You can say' }), el('div', { className: 'tiles' }, ['Guten Tag.', `Ich bin ${S.name || '…'}. Und du?`, 'Wie bitte?', 'Komm rein!', 'Danke.', 'Bist du neu?', 'Ja, ich bin neu.', 'Ich bin ein Hund.'].map((x) => btn(`*${x}*`, () => speak([['you', /^Ich bin .*du\?$/.test(x) ? `Ich bin ${S.name}. Und du?` : x]], { S })))), S.name && el('label', {}, 'On the doorbell ', el('input', { value: S.name, autocomplete: 'off', oninput: (e) => { S.name = e.target.value.trim() || S.name; save(); for (const b of document.querySelectorAll('.tiles button')) if (/^Ich bin .*Und du\?$/.test(b.textContent)) b.replaceChildren(el('i', { lang: 'de', textContent: `Ich bin ${S.name}. Und du?` })) } })))
     if (last && what.unit === 0 && what.lesson === 1 && !what.redo) body.push(p('On the shelf: the card Mila wrote about you.'))
     if (part && !last && made(what.unit, what.lesson)) { const say = L.says[what.part].replaceAll('<name>', S.name || '…'); body.push(el('div', { className: 'say two2' }, p(`You can say now: *${say}*`), hear(say))) }
-    if (what.do === 'review' && was === '0.0' && S.box === 'done' && (S.seen.eight ??= now().day) === now().day) body.push(eight(more.mine ?? []))
-    if (more?.back?.length) body.push(p(`${and(more.back)} went wrong last time. Today you knew ${more.back.length > 1 ? 'them' : 'it'}.`))
+    if (W?.tonight) body.push(el('div', { className: 'say' }, p(`*${W.tonight}* ${W.when}`), S.said[was] ? p('Said to somebody. There\'s a mark on the shelf.') : S.seen.notyet === `${was} ${now().day}` ? p(`Then tonight.${S.seen.cat > 1 ? '' : ' You can practise on a cat first.'}`) : [p('Did you say it to somebody?'), el('div', { className: 'links' }, btn('I said it to somebody', () => { S.said[was] = now().day; save(); draw() }), btn('Not yet', () => { S.seen.notyet = `${was} ${now().day}`; S.seen.cat = (S.seen.cat ?? 0) + 1; save(); draw() }))]))
+    if (what.do === 'review' && was === '0.0' && S.box === 'done' && (S.seen.eight ??= now().day) === now().day) body.push(eight(more.mine ?? [], more.asked ?? []))
+    if (more?.back?.length) body.push(p(`${and(more.back)} ${more.back.length > 1 ? 'were' : 'was'} hard before. Now you knew ${more.back.length > 1 ? 'them' : 'it'}.`))
     if (more?.hard?.length) body.push(p(`${and(more.hard)} ${more.hard.length > 1 ? 'come' : 'comes'} back tomorrow.`))
     if (what.do === 'write') body.push(p('It stands on the shelf.'))
     if (what.do === 'practice' && what.id === 'bin-bist') { const b = ref(LIES[((S.seen.other ?? 1) - 1) % 4]).bye; if (b) body.push(p(b)) }
     if (what.do === 'practice') { const m = (S.test[what.unit]?.missed ?? []).find((x) => x !== what.id), a = m && C.units[what.unit].abilities.find((x) => x.id === m); if (a) body.push(p('Also from the test:'), btn(`Practice: ${a.name}, 5 min`, () => begin({ do: 'practice', unit: what.unit, id: m, min: 5 }))) }
     if (what.do === 'test') for (const a of C.units[what.unit].abilities.slice(what.part * 2, what.part * 2 + 2)) body.push((more.missed ?? []).includes(a.id) ? btn(`Practice: ${a.name}, 5 min`, () => begin({ do: 'practice', unit: what.unit, id: a.id, min: 5 })) : p(`You can ${a.can}.`))
-    if (W?.tonight) body.push(el('div', { className: 'say' }, p(`*${W.tonight}* ${W.when}`), S.said[was] ? p('Said to somebody. There\'s a mark on the shelf.') : S.seen.notyet === was ? p('Then tonight. You can practise on a cat first.') : [p('Did you say it to somebody?'), el('div', { className: 'links' }, btn('I said it to somebody', () => { S.said[was] = now().day; save(); draw() }), btn('Not yet', () => { S.seen.notyet = was; save(); draw() }))]))
     // Something done again: the rest of it, and then back to where you came from
     if (((what.redo && !what.only) || (what.do === 'test' && !what.main)) && what.part < 2) { const q = { ...what, part: what.part + 1, min: what.redo ? X.parts[what.part + 1].min : 3 }; return [top(nameOf(what), ''), mid(body), bar(btn('Stop here', back), btn(`Go on: ${what.redo ? X.parts[q.part].name : 'Test'}, part ${q.part + 1} of 3, ${q.min} min`, () => swap({ s: 'run', what: q }), 'main'))] }
     if (!what.main && what.do !== 'practice') return [top(nameOf(what), ''), mid(body), bar(main(o, ''), btn('Stop here', back, 'main'))]
@@ -300,7 +319,7 @@ const screens = {
       el('h2', { textContent: 'What you\'ve done' }), el('div', { className: 'tiles' }, copyOut(), btn('Open a saved copy', () => file.click()), file),
       copy === 'no' ? p('That file isn\'t a copy from this app.') : copy && el('div', { className: 'say' }, p(`The copy has ${Object.keys(copy.lessons).length} ${Object.keys(copy.lessons).length === 1 ? 'lesson' : 'lessons'} in it. This replaces what is on the phone now.`), el('div', { className: 'two' }, btn('Keep what\'s here', () => { history.replaceState({ s: 'settings' }, ''); draw() }), btn('Replace it', () => { const { rev } = S; S = clean(copy, C); S.rev = rev; save(); history.replaceState({ s: 'settings' }, ''); arrive() }, 'main'))),
       S.unsure.length > 0 && el('details', {}, el('summary', { textContent: `Answers the app couldn't judge: ${S.unsure.length}` }), p('Copy them and send them to whoever makes the app.', 'soft'), el('pre', { textContent: S.unsure.join('\n') })),
-      btn('For somebody who speaks German', () => show({ s: 'read' })), iphone() ? btn('Put it on your home screen', () => show({ s: 'install' })) : putHome(), kept && p('The app is saved on this phone, and works without network. Videos need it.', 'soft'),
+      btn('For somebody who speaks German', () => show({ s: 'read' })), iphone() ? btn('Put it on your home screen', () => show({ s: 'install' })) : putHome(), p({ yes: 'The app is saved on this phone, and works without network. Videos need it.', no: 'This browser didn\'t save the app, so it needs the network.' }[kept] ?? 'Not saved on this phone yet. Stay on the network a moment.', 'soft'),
       el('div', { className: 'trial' }, el('h2', { textContent: 'Only in this trial' }), p(`It is day ${now().day - (S.first ?? now().day) + 1}. Here you can move the clock, to see what the app says later.`), el('div', { className: 'tiles' }, btn('Play the doorbells', () => begin({ do: 'game', id: '0.game.2', unit: 0, min: 4 })), btn('One day later', () => { S.shift++; drop(); arrive() }), btn('Two weeks later', () => { S.shift += 14; arrive() }), btn('Begin from nothing', () => { const { rev } = S; S = NEW(); S.rev = rev; save(); history.replaceState({ s: 'settings' }, ''); arrive() }))), p(`Trial ${VERSION}. The voice is your phone's own, and will be replaced.`, 'soft'))]
   },
   read() {
@@ -321,7 +340,7 @@ function redo(u, l, X) {
 /** What the plan has in it: the button, pressed until the time is used */
 function ahead() { let T = structuredClone(S), t = now(), out = []; for (let n = 0; n < 15; n++) { const o = offer(T, C, t); if (o.enough) break; const x = out.at(-1), nm = o.name.replace(/, part \d of 3$/, ''); if (x && o.do === 'lesson' && x.key === `${o.unit}.${o.lesson}` ) { x.min += o.min; x.name = C.units[o.unit].lessons[o.lesson].title } else out.push({ name: o.do === 'lesson' && o.part ? `The rest of ${C.units[o.unit].lessons[o.lesson].title}` : nm, min: o.min, key: o.do === 'lesson' ? `${o.unit}.${o.lesson}` : '' }); T = done(T, C, t, o, {}); if (o.do === 'review') t = { ...t, due: 0 } } return out }
 const spare = (left) => Math.max(0, left - ahead().reduce((a, x) => a + x.min, 0))
-const fitting = (left) => C.videos.filter((v) => v.after <= Object.keys(S.lessons).length && v.min <= left + 1 && !S.seen[v.url])
+const fitting = (left) => (now().offline ? [] : C.videos).filter((v) => v.after <= Object.keys(S.lessons).length && v.min <= left + 1 && !S.seen[v.url])
 function videos(left) {
   const n = Object.keys(S.lessons).length, all = at().all, only = at().only, pod = (v) => /podcast/.test(v.by), can = C.videos.filter((v) => (v.after <= n || all) && !(only && pod(v))), list = all ? [...can].sort((a, b) => (a.after > n) - (b.after > n) || pod(a) - pod(b) || a.min - b.min) : can.filter((v) => at().marked?.includes(v.url) || (v.min <= left + 1 && !S.seen[v.url])).sort((a, b) => (at().marked?.includes(b.url) ?? 0) - (at().marked?.includes(a.url) ?? 0) || pod(a) - pod(b) || b.min - a.min).slice(0, 3)
   return [(only || list.some(pod)) && el('div', { className: 'tabs' }, [['Videos and podcasts', false], ['Only videos', true]].map(([t, x]) => el('button', { type: 'button', textContent: t, ariaPressed: String(!!only === x), onclick: () => { history.replaceState({ ...at(), only: x }, ''); draw() } }))), list.length ? list.map((v) => el('div', { className: 'video' }, el('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', onclick: () => { S.told = true; save() } }, v.title), p(`${v.min} min, ${v.in}, ${v.by}`, 'soft'), p(v.after > n ? `After ${v.after} ${v.after === 1 ? 'lesson' : 'lessons'}. ${v.why}` : v.why), btn(S.seen[v.url] ? 'Done' : 'Mark as done', () => { history.replaceState({ ...at(), marked: [...(at().marked ?? []), v.url] }, ''); if (S.seen[v.url]) { delete S.seen[v.url]; if (S.today?.day === now().day) S.today.min = Math.max(0, S.today.min - v.min) } else { S.seen[v.url] = now().day; S = done(S, C, now(), { do: 'video', id: v.url, min: v.min }) } save(); draw() }))) : p('Nothing that short yet.'), !S.told && p('They open on YouTube or the podcast\'s own page. Those pages can see that you visit.', 'soft'), !all && btn('Show all', () => { history.replaceState({ ...at(), all: true }, ''); draw() })]
@@ -330,7 +349,8 @@ function videos(left) {
 const memory = () => [mid(el('h1', { textContent: 'What do you remember?' }), p('Write all the German you remember from lesson 1. Spelling doesn\'t count. This page is only in the trial.'), el('textarea', { className: 'long', rows: 6, value: S.memory ?? '', lang: 'de', autocomplete: 'off', spellcheck: false, ariaLabel: 'The German you remember', oninput: (e) => { S.memory = e.target.value; save() } }),
   p('You see it again after the review, beside what was new.', 'soft')), bar(btn('Keep it, and go on', () => { S.box = 'done'; save(); draw() }, 'main'))]
 const and = (ws) => ws.map((w) => `*${w}*`).join(', ').replace(/, ([^,]*)$/, ' and $1')
-const eight = (mine) => [el('h2', { textContent: 'What you remembered' }), S.memory ? p(`Before the review you wrote: *${S.memory.trim()}*`) : p('Before the review you wrote nothing.'), mine.length > 0 && p(`You wrote ${mine.length} of the 8 new ones today, without help:`), mine.length > 0 && el('div', { className: 'tiles' }, mine.map((x) => btn(`*${x}*`, () => speak([['you', x]], { S })))), mine.length < L.new.length && p('These not yet:'), mine.length < L.new.length && el('div', { className: 'tiles' }, L.new.filter((x) => !mine.includes(x)).map((x) => btn(`*${x}*`, () => speak([['you', x]], { S })))), p('Leave out those you knew before the lesson. If you wrote more than half of the rest, the lesson works.')]
+const eight = (mine, asked) => { const say = (l) => el('div', { className: 'tiles' }, l.map((x) => btn(`*${x}*`, () => speak([['you', x]], { S })))), [a, b, c] = [L.new.filter((x) => mine.includes(x)), L.new.filter((x) => asked.includes(x) && !mine.includes(x)), L.new.filter((x) => !asked.includes(x))]
+  return [el('h2', { textContent: 'What you remembered' }), S.memory ? p(`Before the review you wrote: *${S.memory.trim()}*`) : p('Before the review you wrote nothing.'), a.length > 0 && [p(`Today you wrote ${a.length} of the ${L.new.length} new words and phrases without help:`), say(a)], b.length > 0 && [p('Not yet without help:'), say(b)], c.length > 0 && [p('Not asked today:'), say(c)], p('Only in this trial: leave out what you knew before the lesson. If you wrote more than half of the rest, the lesson works.')] }
 
 // As high as what is left above the keyboard, also on an iPhone, where the page itself doesn't get lower
 const fit = () => { const v = window.visualViewport; if (!v) return; app.style.height = `${Math.round(v.height)}px`; app.classList.toggle('app-low', v.height < 480); if (v.offsetTop) scrollTo(0, 0); see() }
@@ -340,7 +360,8 @@ window.visualViewport?.addEventListener('resize', fit); window.visualViewport?.a
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw)
 // What was measured before the letters were there is measured again
 document.fonts?.ready.then(() => { if (run) draw() })
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !run) arrive() })
+// Left open over night, it starts anew like any other morning, with the newest version if there is one. Except when nothing could be saved
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (S.today && S.today.day !== now().day && !unsaved) return location.reload(); if (!run) arrive() })
 if (!history.state) history.replaceState({ s: 'start' }, '')
 if (stale()) history.replaceState({ s: 'start' }, '')
-if (at().s === 'run') { S.running = null; S = wake(S, now()); voicesCome().then(() => { if (!run && at().s === 'run') open(at().what) }) } else { arrive(); if (!hasVoice()) voicesCome().then(() => { if (hasVoice() && !run && at().s === 'start') arrive() }) }
+if (at().s === 'run') { S.running = null; S = wake(S, now()); open(at().what) } else { arrive(); if (!hasVoice()) voicesCome().then(() => { if (hasVoice() && !run && at().s === 'start') arrive() }) }

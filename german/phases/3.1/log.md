@@ -24,3 +24,21 @@
 Numbers 1 to 8, 11 and 12 came from playing it in ways the scripts didn't. `review/places.mjs` does 29 such things now, and `next.mjs look` refuses a right sentence that is missing.
 
 61 to 66 from 2.8: fixed, except 65, which is number 12 here, and 63, which needs a real iPhone.
+
+## Round 2: Ease APPROVE, Words and Engine CHANGES
+
+1 to 8 hold, says the engine reviewer. Ease saw 9 and 11 to 13 fixed on the screen, 10 and 14 in the code.
+
+| # | Who | How bad | What | Now |
+|---|---|---|---|---|
+| 15 | Words | major | After *Not yet*, the next day's page answered a question it hadn't asked, and the button to say that you had said it was gone | It asks again every day. The cat comes once |
+| 16 | Words | minor | "Went wrong last time" about words the app had called right | "Was hard before. Now you knew it." And see 3.3, number 2 |
+| 17 | Words | minor | "If you wrote more than half, the lesson works" read like a verdict on your evening | "Only in this trial:" before it |
+| 18 | Words | minor | "5 of the 8 new ones", with nothing for *ones* to point at | "New words and phrases" |
+| 19 | Words | taste | "You're looking back at Again: 1" | "Looking back at number 1 of those you tried again." |
+| 20 | Ease | minor | On a small phone the row with *One forward* broke in two | The line is shorter, and the button never breaks |
+| 21 | Engine | minor | *Go on* tapped before Chrome had its voices made a part without sound | Every start waits for them, at most a second and only the first time |
+| 22 | Engine | minor | A review left open for three days ended without saying what went wrong, and counted on the old day | It ends under the name it began with |
+| 23 | Engine | minor | A lesson left open for twenty days came back as if it was the same evening | Looked at on another day, the app starts anew. A lesson stays on its screen, and an old review makes room for today's |
+
+`review/places.mjs` does 37 things now.

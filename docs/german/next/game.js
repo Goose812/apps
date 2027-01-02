@@ -3,6 +3,7 @@
 import { el, p, btn, text, draw, sound, speak, hush, pic, canSay as hasVoice } from './ui.js'
 import { SIGNS } from './pictures.js'
 import ART from './bellsart.js'
+import { plain } from './judge.js'
 import { LEVELS, PLACE, PAINTED, house, sign, holds, says, means, against, wrongFloor, reply, note, mine, cards } from './bells.js'
 
 const STORY = [null, ['', 'One floor more here. So there is *im zweiten Stock* too, two flights up. And from now on nothing is painted on the wall.', 'And across the street. Kemal had a lot of polish.'], [''], ['', 'The next house. The same intercom.']]
@@ -40,7 +41,7 @@ export function bells(R, A) {
   const denied = (put) => { for (let f = h.floors - 1; f >= 0; f--) { const n = h.names.find((x) => put[x] === f), x = (R.asked[f] ?? []).find((a) => h.notes[n][a.k] !== h.notes[who(f)][a.k]); if (x) return { f, n, ...x } } return null }
   function ring() {
     if (h.names.every((n) => R.put[n] === h.home[n])) {
-      const gave = parcel(); B.street.push({ l: h.level, home: [...Array(h.floors).keys()].map(who), gave }); B.street = B.street.slice(-60); R.solved++; return go({ phase: 'won', sel: null, win: null, gave })
+      const gave = parcel(); B.street.push({ l: h.level, home: [...Array(h.floors).keys()].map(who), gave, said: [...Array(h.floors).keys()].map((f) => (h.line?.[who(f)] ? [h.line[who(f)].de] : (R.asked[f] ?? []).map((a) => a.short)).filter(Boolean)) }); B.street = B.street.slice(-60); R.solved++; return go({ phase: 'won', sel: null, win: null, gave })
     }
     R.rings++; const c = ears() && against(h, R.put)
     if (c && R.rings === 1) A.missed(cards(says(c, h.floors)))
@@ -58,7 +59,7 @@ export function bells(R, A) {
     if (r.as === 'slip') { R.slips++; said.show = R.slips > 1 && r.right; if (said.show) A.missed(cards(r.right)) } else { R.slips = 0; R.text = '' }
     if (r.as === 'mine') { R.answer = false; R.mine = mine(said.me) || R.mine } else if (r.as !== 'slip') R.answer = false
     if (r.as === 'fact' && !R.free) {
-      log.push({ k: r.k, short: r.short }); R.texts.push(said.me); R.cost++; R.owe = false
+      log.push({ k: r.k, short: r.short }); R.texts.push(said.me); (R.evening ??= []).push(said.me); R.cost++; R.owe = false
       // Nobody asks back what you've just told them
       if (R.cost >= h.back && !R.back && !r.told) { said.de += ' Und du?'; R.answer = said.de; R.back = true }
     }
@@ -90,7 +91,9 @@ export function bells(R, A) {
   const left = () => `${h.questions - R.cost} left`
   const top = () => A.top(h?.level === 2 && !over() ? `${h.questions - R.cost} ${h.questions - R.cost === 1 ? 'question' : 'questions'} left` : 'The doorbells', !R.solo && LEVELS[R.level].houses.length > 1 ? { n: R.n, all: LEVELS[R.level].houses.length, of: LEVELS[R.level].houses.length, cut: R.n + (over() ? 1 : 0) } : null)
   const mid = (...x) => el('div', { className: 'mid game' }, ...x), bar = (...x) => el('div', { className: 'bar' }, ...x), two = (a, b) => el('div', { className: 'two' }, a, b)
-  const street = (big) => { const l = B.street.filter((x) => x.home), from = Math.max(0, l.length - 12), x = l[look]; return l.length > 0 && [el('div', { className: `street${big ? ` big n${Math.min(12, Math.max(3, l.length))}` : ''}` }, l.slice(from).map((_, i) => el('button', { type: 'button', ariaPressed: String(look === from + i), ariaLabel: `House ${from + i + 1}`, onclick: () => { look = look === from + i ? -1 : from + i; A.draw() } }, svg(ART.street[(from + i) % 3 + (from + i === l.length - 1 && big ? 3 : 0)]))), big && Array.from({ length: Math.max(0, 3 - l.length) }, () => el('div', { className: 'dark' }, svg(ART.street[6])))), p(x ? `${x.home.toReversed().join(', ')}, from the top. ${gave(x.gave)}` : 'Tap a house to see who lives there.', x ? 'do' : 'soft')] }
+  /** A line from before. It can be heard again when there's a voice for it */
+  const heard = (n, de, who = 'you') => el('div', { className: 'told' }, !S.mute && hasVoice([[who, de]], S.name) ? el('button', { type: 'button', className: 'ear', ariaLabel: `Hear: ${de}`, onclick: () => speak([[who, de]], { S }) }, draw(SIGNS.ear)) : el('span'), el('div', {}, el('p', {}, el('b', { textContent: `${n}: ` }), el('span', { lang: 'de', textContent: de }))))
+  const street = (big) => { const l = B.street.filter((x) => x.home), from = Math.max(0, l.length - 12), x = l[look]; return l.length > 0 && [el('div', { className: `street${big ? ` big n${Math.min(12, Math.max(3, l.length))}` : ''}` }, l.slice(from).map((_, i) => el('button', { type: 'button', ariaPressed: String(look === from + i), ariaLabel: `House ${from + i + 1}`, onclick: () => { look = look === from + i ? -1 : from + i; A.draw() } }, svg(ART.street[(from + i) % 3 + (from + i === l.length - 1 && big ? 3 : 0)]))), big && Array.from({ length: Math.max(0, 3 - l.length) }, () => el('div', { className: 'dark' }, svg(ART.street[6])))), p(x ? `${x.home.toReversed().join(', ')}, from the top. ${gave(x.gave)}` : 'Tap a house to see who lives there.', x ? 'do' : 'soft'), big && x?.said && x.home.map((n, f) => (x.said[f] ?? []).map((de) => heard(n, de, n))).toReversed()] }
   const sounds = () => hasVoice() && btn(S.mute ? 'Sound on again' : 'Can\'t listen now', () => { S.mute = !S.mute; B.muted = S.mute; go({}) }, 'quiet')
 
   function levels() {
@@ -138,7 +141,9 @@ export function bells(R, A) {
   }
   function end() {
     const L = LEVELS[R.level], n = R.solo ? 1 : L.houses.length, all = R.solved === n, more = !R.solo && all && R.level < 3 && open(R.level + 1) ? R.level + 1 : 0
-    return [A.top('The doorbells'), mid(el('h1', { textContent: all ? (n > 1 ? 'Every house is done' : 'Everybody is home') : n > 1 ? `${R.solved} of ${n}` : 'Not this time' }), p(all ? 'The plates are back, and the post is off the steps.' : 'The houses you didn\'t get aren\'t in your street. There are others.'), el('h2', { textContent: 'Your street' }), street(true) || p('Nobody yet.', 'soft')),
+    // What you asked this evening, each once, to hear how it sounds
+    const mine = [...new Map((R.evening ?? []).map((t) => [plain(t), t])).values()].slice(0, 8)
+    return [A.top('The doorbells'), mid(el('h1', { textContent: all ? (n > 1 ? 'Every house is done' : 'Everybody is home') : n > 1 ? `${R.solved} of ${n}` : 'Not this time' }), p(all ? 'The plates are back, and the post is off the steps.' : 'The houses you didn\'t get aren\'t in your street. There are others.'), el('h2', { textContent: 'Your street' }), street(true) || p('Nobody yet.', 'soft'), mine.length > 0 && [el('h2', { textContent: 'What you asked' }), mine.map((t) => heard('You', t))]),
       bar(btn('Stop here', () => A.done(R), more || !all ? '' : 'main'), more ? btn(`Next: ${LEVELS[more].name}`, () => start(more), 'main') : btn('One more house', () => { R.solo = true; R.solved = 0; deal(L.houses.length - 1); go({}) }, all ? '' : 'main'))]
   }
   /** What to do now, in one line. Also read aloud by a screen reader */

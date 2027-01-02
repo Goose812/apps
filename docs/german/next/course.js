@@ -3182,6 +3182,12 @@ export default {
    "Nein, ich bin <name>"
   ],
   "too": [
+   "Du bist nicht ich",
+   "Nein, du bist nicht ich",
+   "Du bist nicht ich. Ich bin <name>.",
+   "Nein, du bist nicht ich. Ich bin <name>.",
+   "Nein, du bist nicht <name>. Ich bin <name>.",
+   "Du bist nicht <name>. Ich bin <name>.",
    "Ich bin nicht Mila",
    "Nein, ich bin nicht Mila",
    "Ich bin nicht Mila. Ich bin <name>.",
@@ -3226,7 +3232,7 @@ export default {
     "say": "From you, *du* means Mila. You're talking about yourself, so which word goes first?"
    },
    {
-    "if": "~du bist nicht",
+    "if": "~du bist nicht mila",
     "say": "That's about Mila. You're talking about yourself, so which word goes first?"
    },
    {

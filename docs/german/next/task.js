@@ -86,13 +86,13 @@ export function play(R, A) {
     const meant = () => { missed(); now.state = 'copy'; now.text = ''; now.parts = ['', '']; now.built = []; now.hid = false; now.shown = true; auto([['you', named(s.ok[0])]]); return give({ as: 'wrong', say: 'It goes like this:', was: named(s.ok[0]) }) }
     const r = showMe ? { as: 'wrong', was: named(s.ok[0]) } : judge(now.found ? { ...s, do: s.fix } : s, t, { lesson: L, name: S.name || undefined, tries: now.tries })
     // The same wrong answer twice says that the hint didn't help. Then another one comes, once
-    if (r.as === 'wrong' && !showMe && !now.gap && s.k !== 'gap' && plain(t) === now.before) { const h = holes(r.was, t); if (h) { now.gap = true; now.state = 'told'; now.was = t; now.slips = (now.slips ?? 0) + 1; return give({ as: 'slip', say: `That's the same one. ${h}` }) } }
+    if (r.as === 'wrong' && !showMe && !now.gap && s.k !== 'gap' && plain(t) === now.before) { const h = holes(r.was, t); if (h) { now.gap = true; now.state = 'told'; now.was = t; now.first ??= t; now.slips = (now.slips ?? 0) + 1; return give({ as: 'slip', say: `That's the same one. ${h}` }) } }
     now.before = plain(t)
     now.was = s.k === 'gap' ? gaps(s, now.parts) : t; now.shown = showMe
     if (s.k === 'write' && r.as === 'wrong' && !showMe && [].concat(s.ok).some((o) => like(o) === like(t))) { r.say = 'You heard it all. It\'s spelled like this:'; r.why = '' }
     if (s.k === 'gap') { r.was = gaps(s, s.ok[0].split(', ')); r.mine = r.as === 'wrong' && !showMe }
     if (['right', 'near'].includes(r.as) && s.me) named4(t)
-    if (r.as === 'but') now.first ??= t
+    now.first ??= t
     if (r.as === 'but' && ++now.others > 2) { if (!/^Right/.test(r.say)) return meant(); now.state = 'done'; return give({ as: 'right', say: 'Right too. This is the one that was meant:', was: named(s.ok[0]) }) }
     if (r.as === 'right' || r.as === 'near') { now.state = 'done'; if (r.as !== 'near' && s.k !== 'gap') r.was = [...[].concat(s.ok), ...(s.too ?? [])].map(named).find((x) => plain(x) === plain(t)) ?? t; auto([['you', r.was]]) }
     else if (r.as === 'but' || r.as === 'slip' || r.as === 'mark') { now.state = 'told'; if (r.as !== 'but') { now.tries++; now.slips = (now.slips ?? 0) + 1 } }
@@ -143,7 +143,7 @@ export function play(R, A) {
 
   /** An earlier screen as you left it. The bar only leads back, or further back */
   const before = () => { const b = behind; const [, m] = screen(); const on = (x) => x?.k !== 'end' && !(x?.k === 'order' && R.calm) && !(A.tasks && READ.includes(x?.k)), x = R.past[b], see = x.n === null || x.n === undefined ? A.steps.slice(0, x.at).filter(on).length : null, far = R.past.length - 1 - b
-    return [A.top({ ...count(), see }, b > 0 ? () => look(b - 1) : null), m, el('div', { className: 'bar' }, el('div', { className: 'back' }, p(see === null ? `You're looking back at *Again: ${x.turn + 1}*.`.replaceAll('*', '') : A.tasks && READ.includes(A.steps[x.at]?.k) ? 'You\'re looking back.' : `You're looking back at screen ${see + 1}.`, 'soft'), far > 0 && btn('One forward', () => look(b + 1), 'quiet')), el('div', { className: 'two' }, b > 0 ? btn('Further back', () => look(b - 1), 'quiet') : el('span'), btn('Back to now', () => look(null), 'main')))] }
+    return [A.top({ ...count(), see }, b > 0 ? () => look(b - 1) : null), m, el('div', { className: 'bar' }, el('div', { className: 'back' }, p(see === null ? `Looking back at number ${x.turn + 1} of those you tried again.` : A.tasks && READ.includes(A.steps[x.at]?.k) ? 'Looking back.' : `Looking back at screen ${see + 1}.`, 'soft'), far > 0 && btn('One forward', () => look(b + 1), 'quiet')), el('div', { className: 'two' }, b > 0 ? btn('Further back', () => look(b - 1), 'quiet') : el('span'), btn('Back to now', () => look(null), 'main')))] }
   const view = () => { if (behind !== null) return before(); save(); return screen() }, ago = () => (R.past?.length && !(A.tasks && now.state !== 'done' && !READ.includes(raw()?.k)) ? () => { S.seen.ago = true; look(R.past.length - 1) } : null)
   function screen() {
     const s = step(), mid = [], bar = [], st = now.state, r = now.res

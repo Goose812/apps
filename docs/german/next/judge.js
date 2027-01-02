@@ -38,8 +38,10 @@ const VERB = /^(b[ieu]*n+|b[ei]+[ms]?|bn|bins?|biin|hei.*|heter|heis.*)$/
 // The same sentence? <name> is any one to three words that the lesson doesn't know
 function same(want, got, name, own, inside, open = inside) {
   const w = plain(want.replaceAll('<name>', HOLE)), verb = / (bin|heiße|heisse|heiss|ist|bist|am|är|heter|is) /.test(` ${w} `)
-  const m = new RegExp(`${inside ? '(?:^| )' : '^'}${w.replaceAll(plain(HOLE), '([^ ]+(?: [^ ]+){0,2}?)')}${open ? '(?= |$)' : '$'}`, 'u').exec(got)
-  return !!m && m.slice(1).every((n) => n === plain(name ?? '') || !/\d/.test(n) && !n.split(' ').some((x, i) => own?.has(x) || (!verb && !i && VERB.test(x))))
+  const m = new RegExp(`${inside ? '(?:^| )' : '^'}${w.replaceAll(plain(HOLE), '([^ ]+(?: [^ ]+){0,2}?)')}${open ? '(?= |$)' : '$'}`, 'gu')
+  // Every place where it could stand, since the first one may hold a word that is no name
+  for (let x; (x = m.exec(got)); m.lastIndex = x.index + 1) if (x.slice(1).every((n) => n === plain(name ?? '') || !/\d/.test(n) && !n.split(' ').some((y, i) => own?.has(y) || (!verb && !i && VERB.test(y))))) return true
+  return false
 }
 export const fits = (rule, text, name, own) => rule.split('|').some((r) => {
   const [, how, what] = /^([~?^]*)(.*)$/s.exec(r)
@@ -59,7 +61,7 @@ function shorter(got, s, L, oks, name) {
       (t) => t.replace(new RegExp(`^(hallo|guten tag) (.+) ${n}$`), `$1 ${n} $2`), (t) => t.replace(new RegExp(`^${n} (hallo|guten tag)(?= |$)`), `$1 ${n}`)]),
     // Said twice, bitte nearly anywhere, hier and auch beside the word they go with, und between two sentences
     (t) => t.replace(/(?<![^ ])(ja|nein|danke|hallo|bitte) (?=\1(?: |$))/g, ''), (t) => t.replace(/^bitte /, ''), (t) => t.replace(/(?<! (?:ich|bin|bist|du|guten))(?<!wie) bitte$/, ''), (t) => t.replace(/(^| )(komm|rein|ja|nein|danke) bitte(?= )/, '$1$2'), (t) => t.replace(/ bitte (?=komm )/, ' '), (t) => t.replace(/(^| )(?:na |ja )?(?:gut|klar|okay|ok) (?=komm )/, '$1'), (t) => t.replace(/(^| )(ja|danke) (gern|gerne|klar)(?= |$)/, '$1$2'),
-    (t) => t.replace(/(^| )(auch|hier) (?=neu(?: |$))/, '$1'), (t) => t.replace(/ neu hier(?= |$)/, ' neu'), (t) => t.replace(/(^| )auch (?=ein )/, '$1'), (t) => t.replace(/(^| )(und|also) (?=(bist|ich|komm|wie) )/, '$1'),
+    (t) => t.replace(/(^| )du (?=bist du )/, '$1'), (t) => t.replace(/(^| )(auch|hier) (?=neu(?: |$))/, '$1'), (t) => t.replace(/ neu hier(?= |$)/, ' neu'), (t) => t.replace(/(^| )auch (?=ein )/, '$1'), (t) => t.replace(/(^| )(und|also) (?=(bist|ich|komm|wie) )/, '$1'),
     (t) => (name && !used(`ich bin ${plain(name)}`) ? ` ${t} `.replace(` ich bin ${plain(name)} `, ' ').trim() : t)]
   // What no right answer has is taken away at once, and the rest is tried in every combination
   const tidy = (t) => t.replace(/ +/g, ' ').trim(), always = [], maybe = []
@@ -109,6 +111,9 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const mine = (t) => fill(t, said ?? HOLE), show = (t) => { const x = t.replaceAll(HOLE, '…').replaceAll('….', '…'); return typed || /\s/.test(x) ? (/[.?!…]$/.test(x) ? x : `${x}.`) : x }
   const oks = (s.ok ?? []).map(mine), hit = raw.find((o) => same(o, got, name, nobody))
   if (hit) return { as: 'right', say: 'Right.', was: show(mine(hit)) }
+  // Der Kemal, die Mila: people do say that, and it changes nothing
+  const plainer = typed && [...(L?.names ?? []), said].filter(Boolean).reduce((t, n) => t.replace(new RegExp(`(?<=(?:^|[^\\p{L}])(?:bin|bist|nicht)\\s+)(?:der|die)\\s+(?=${n.replace(/[^\p{L}\d ]/gu, '.')}(?!\\p{L}))`, 'giu'), ''), text)
+  if (plainer && plainer !== text) { const r = judge(s, plainer, { lesson: L, name, tries }); return r.as === 'right' ? { ...r, was: text.trim() } : r }
   const slipped = (s.slips ?? []).some((x) => fits(x.if, text, name, nobody))
   // Right, but for a word from home
   const abroad = typed && !slipped && G.find((w) => (HOME[w] || OFF.test(w)) && w !== plain(name ?? ''))
@@ -121,8 +126,13 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   // First of all ich and du, sentence by sentence, in every task and however much is right around them. Nothing kind is said before this
   const LIKE = new Set('ist bis ben binn är am are is'.split(' ').filter((w) => ![L?.new, L?.know, L?.old].flat().some((x) => x && plain(x) === w)))
   const broken = (typed || s.k === 'build') && ((L?.rule?.forms ?? []).includes('bist') || (L?.old ?? []).includes('bist')) ? text.split(/[.!?,;:…]+/).map((x) => plain(x).split(' ')).flatMap((w) => w.flatMap((v, i) => { const near = [w[i - 1], w[i + 1]], who = { bin: ['du', 'ich'], bist: ['ich', 'du'] }[v]; return (who ? near.includes(who[0]) && !near.includes(who[1]) : LIKE.has(v) && (near.includes('ich') || near.includes('du'))) ? [[near[0] === 'ich' || near[0] === 'du' ? `${near[0]} ${v}` : `${v} ${near[1]}`, near.includes('ich') && !(LIKE.has(v) && near[0] === 'du') ? 'ich' : 'du']] : [] }))[0] : undefined
-  // Where one sentence says it all, more may stand around it, as long as nothing in it is wrong
-  if (s.enough && !broken && fits(`~${name ? fill(s.enough, name) : s.enough}`, text, name, nobody) && ![...(s.slips ?? [])].some((x) => fits(x.if, text, name, nobody))) return { as: 'right', say: 'Right.', was: text.trim() }
+  // Where one sentence says it all, more may stand around it, as long as it's German from the lesson that is true here. Anything else: only that sentence, please
+  if (s.enough && !broken && fits(`~${name ? fill(s.enough, name) : s.enough}`, text, name, nobody) && ![...(s.slips ?? [])].some((x) => fits(x.if, text, name, nobody))) {
+    const me = plain(name ?? said ?? HOLE), key = plain(name ? fill(s.enough, name) : s.enough).replace(plain(HOLE), me), gone = (t, x) => ` ${t} `.replaceAll(' ', '  ').replaceAll(` ${x.replaceAll(' ', '  ')} `, ' ').replace(/ +/g, ' ').trim()
+    const rest = [key, `ich bin ${me}`, 'ich bin neu', 'ich bin nicht mila', `du bist nicht ${me}`, 'du bist nicht kemal', 'du bist nicht neu', 'du bist nicht ich', 'du bist mila', 'nicht kemal', 'nicht du', 'hallo mila', 'hallo', 'und du', 'mila', 'und', 'klar', 'genau', 'stimmt', 'quatsch', 'bitte', ...SMALL].reduce(gone, got), home = rest.split(' ').find((w) => HOME[w] && w !== me)
+    if (home) return tries ? { as: 'wrong', say: 'Not that either. It goes like this:', was: show(oks[0]), why: `*${home}* is ${HOME[home]}.` } : { as: 'slip', say: `*${home}* is ${HOME[home]}. The rest is enough without it.`, was: show(oks[0]) }
+    return rest ? { as: 'but', say: `*${key.replace(me, name ?? said ?? '…').replace(/^./, (c) => c.toUpperCase()).replace(/ mila$/, ' Mila')}* is right. This time only that.` } : { as: 'right', say: 'Right.', was: text.trim() }
+  }
   const COMMON = (L?.common ?? []).filter((c) => (!c.about || c.about === about(s)) && (!c.has || oks.some((o) => has(plain(o), c.has === '<name>' ? plain(said ?? HOLE) : c.has))) && (!c.only || oks.every((o) => plain(o).startsWith(c.only) && plain(o).split(' ').length < 4))), BUT = [...(s.but ?? []), ...COMMON.filter((c) => c.right)]
   const but = !broken && BUT.find((b) => fits(b.if, text, name, nobody) && !(name && b.if === '<name>' && got !== plain(name))); if (but) return { as: 'but', say: but.say }
   const less = typed ? shorter(got, s, L, oks, said) : []
@@ -243,12 +253,13 @@ export function order(s, said, tries = 0) {
   const i = want.findIndex((w, n) => w !== said[n])
   return tries ? { as: 'wrong', say: 'It went like this.', was: want.join(' ') } : { as: 'slip', say: i ? `Right up to *${want[i - 1]}* Listen again from there.` : s.hint }
 }
-/** The right sentence with a gap where yours was wrong: for whoever writes the same wrong answer twice. Nothing if that would give all of it, or none */
+/** Another hint for whoever writes the same wrong answer twice: the right sentence with the first letter of what was wrong. It never writes out a word that wasn't there. Nothing if that would give all of it */
 export function holes(was, mine) {
-  const W = was.split(' '), M = plain(mine).split(' '), out = W.map((w) => { const i = M.indexOf(plain(w)); if (i < 0) return w.replace(/[\p{L}'’]+/u, '___'); M.splice(0, i + 1); return w }), n = out.filter((w) => w.includes('___')).length
+  const W = was.split(' '), M = plain(mine).split(' '), long = (w) => `${['', 'One letter', 'Two letters', 'Three letters', 'Four letters', 'Five letters', 'Six letters', 'Seven letters'][w.length] ?? `${w.length} letters`}.`
   if (W.length === 1) return `It starts with *${was[0]}*, and has ${plain(was).length} letters.`
-  if (n === W.length) return `It starts with *${W[0]}*.`
-  // With more gaps than words there is little to go on, so the first one is filled in
-  if (n > W.length / 2) { const i = out.findIndex((w) => w.includes('___')); out[i] = W[i]; return `Here it is, with ${n === 2 ? 'a gap' : 'gaps'}: *${out.join(' ')}*` }
-  return n ? `Here it is, with ${n === 1 ? 'a gap' : 'gaps'}: *${out.join(' ')}*` : ''
+  // The words are right, and only their order isn't. A gap would point at a word that was fine
+  if (plain(was).split(' ').sort().join() === [...M].sort().join()) return W.length < 3 ? '' : /^bist du /.test(plain(was)) ? 'A question starts with *bist*.' : / bist du /.test(` ${plain(was)} `) && !` ${plain(mine)} `.includes(' bist du ') ? 'The question starts with *bist*, and then *du*.' : / ich bin /.test(` ${plain(was)} `) && !` ${plain(mine)} `.includes(' ich bin ') ? 'Here *ich* goes first, and then *bin*.' : `It starts with *${W[0].replace(/[^\p{L}]+$/u, '')}*.`
+  const lost = [], out = W.map((w) => { const i = M.indexOf(plain(w)); if (i < 0) return w.replace(/[\p{L}'’]+/u, (x) => { lost.push(x); return x.length < 2 ? '_' : `${x[0]}${'_'.repeat(x.length - 1)}` }); M.splice(0, i + 1); return w })
+  if (lost.length === W.length) return `It starts with *${lost[0][0]}*. The first word has ${lost[0].length} letters.`
+  return lost.length ? `Here it is, with ${lost.length === 1 ? 'a gap' : 'gaps'}: *${out.join(' ')}*${lost.length === 1 ? ` ${long(lost[0])}` : ''}` : ''
 }

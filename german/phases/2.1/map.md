@@ -1,13 +1,13 @@
 # The map
 
-Written by german/check/map.mjs from map.mjs. Change that. 19 entries, of which 8 are the same screen with other tasks in it.
+Written by german/check/map.mjs from map.mjs. Change that. 20 entries, of which 8 are the same screen with other tasks in it.
 
 ## What the main button says
 After everything you finish. On Start it is the same, without *Stop here*. One piece of code decides it, the same one as in the app ([today.js](../../../docs/german/next/today.js)), and these lines come out of it. In [days.md](days.md) twenty-four made-up people press it for months, and every line it can say stands at the end.
 
 | When | The button | The line above it | Beside it |
 |---|---|---|---|
-| Nothing done yet, on an iPhone in the browser | **Put it on your home screen, 1 min** | First German goes on your home screen. Then the story begins. |  |
+| Nothing done yet, on an iPhone in the browser | **Put it on your home screen, 1 min** | Put the app on your home screen first. Then the story begins. |  |
 | Nothing done yet | **Begin: The third floor, part 1 of 3, 5 min** | *from the story* |  |
 | You left in the middle, earlier today | **Go on: Not tired, part 2 of 3, 2 min** | You were in the middle of this. |  |
 | Two weeks or more since the last time | **Go on: Review, 15 things, 5 min** | First what happened last. |  |
@@ -98,7 +98,7 @@ Every screen you work through looks the same around the edges: the cross at the 
 **For** To see where you are, and do something once more.  
 **Shows** *Three sentences* on top, when you've got that far. Then the ten units as months, this one open. In it its lessons, its piece of Köln, what there is to listen to, the game and the test, each with its sentence for tonight. Done, *You're here*, *Not done* and coming have a sign each. *Not done* is a lesson you went past. Coming ones show only their name. Under a test you've done stand its six lines: what you can do, and what is worth practising.  
 **Why it isn't part of another** You go here to look back. On Start it would push the picture away.  
-**Also** A unit → stays here (Opens and closes) · A lesson you've done → stays here (Opens in its place, with the sentence for tonight to hear, and two buttons) · The lesson you're at, or one that is *Not done* → stays here (Opens in its place, with the main button for its next part) · *Do it again* → Lesson (It never moves the main button, also when you leave in the middle) · *Only what I missed* → Lesson (The same) · The next unit → stays here (Opens in its place, also when this one isn't done. It says what you'd miss, and has the main button for its first part. That starts the lesson at once, and review comes after it) · *Go back to lesson …* → Start (Under this unit, when you've jumped ahead. The main button goes back with you) · *Köln* → Köln · *The doorbells* → The doorbells · *Three sentences* → Three sentences · *Listen* → Listen · *Test* → Test (Only one you haven't done. One you have done opens in its place, with *Do it again* last) · *Practice: …, 5 min* → Practice (*Practice: slowing them down, 5 min*) · *The arrow back* → Start  
+**Also** *Hear the whole evening* → The whole evening (In a lesson you've done) · A unit → stays here (Opens and closes) · A lesson you've done → stays here (Opens in its place, with the sentence for tonight to hear, and two buttons) · The lesson you're at, or one that is *Not done* → stays here (Opens in its place, with the main button for its next part) · *Do it again* → Lesson (It never moves the main button, also when you leave in the middle) · *Only what I missed* → Lesson (The same) · The next unit → stays here (Opens in its place, also when this one isn't done. It says what you'd miss, and has the main button for its first part. That starts the lesson at once, and review comes after it) · *Go back to lesson …* → Start (Under this unit, when you've jumped ahead. The main button goes back with you) · *Köln* → Köln · *The doorbells* → The doorbells · *Three sentences* → Three sentences · *Listen* → Listen · *Test* → Test (Only one you haven't done. One you have done opens in its place, with *Do it again* last) · *Practice: …, 5 min* → Practice (*Practice: slowing them down, 5 min*) · *The arrow back* → Start  
 **Comes from** Start · 1 tap from Start
 
 ### Lesson  
@@ -114,7 +114,7 @@ Every screen you work through looks the same around the edges: the cross at the 
 **Shows** On the last answer's screen: *Part 1 of 3 done.* After a lesson also the last picture, what you can say now to tap and hear, the sentence for tonight, and what came onto the shelf. When review and a part are done: *That's enough for today, if you like.* With a plan, how much of it is left. When there is time over but nothing new that fits, the line says how long, and *I have … minutes* stands below. Never more than three buttons, and only two when stopping is the better choice.  
 **Why it isn't part of another** It isn't a screen of its own. It takes the place of the last task, and has the same two buttons everywhere.  
 **Main button** *Go on: …, … min* → what comes next. When stopping is the better choice, *Stop here* is the main button, and this stands beside it  
-**Also** *Stop here* → Start · *The next lesson instead* → Lesson (Only when the button offers something you can do without, such as the game) · *The rest of the lesson instead* → Lesson (The same, in the middle of a lesson) · *The test instead* → Test (The same, when a test is next) · *Practice instead* → Practice (The same, when something from the test is next) · *I have … minutes* → I have … minutes (Only when a plan ends early) · *Hear it* → stays here (The sentence for tonight) · *I said it to somebody* → stays here (After the first review the day after. Leaves a small mark on the shelf. Nothing if you don't tap it)  
+**Also** *Hear the whole evening* → The whole evening (After a lesson, when it has one) · *Stop here* → Start · *The next lesson instead* → Lesson (Only when the button offers something you can do without, such as the game) · *The rest of the lesson instead* → Lesson (The same, in the middle of a lesson) · *The test instead* → Test (The same, when a test is next) · *Practice instead* → Practice (The same, when something from the test is next) · *I have … minutes* → I have … minutes (Only when a plan ends early) · *Hear it* → stays here (The sentence for tonight) · *I said it to somebody* → stays here (After the first review the day after. Leaves a small mark on the shelf. Nothing if you don't tap it)  
 **Comes from** Lesson, Review, Test, Practice, The doorbells, Listen, Köln, Three sentences · 2 taps from Start
 
 ### Review  
@@ -187,6 +187,14 @@ Every screen you work through looks the same around the edges: the cross at the 
 **Main button** *Practice: …, 5 min* → Practice  
 **Also** *The arrow back* → Words and rules  
 **Comes from** Words and rules · 2 taps from Start
+
+### The whole evening  
+**For** To hear a lesson you've done in one go.  
+**Shows** Its two scenes, line by line, with yours among them. The line being said lights up.  
+**Why it isn't part of another** Nothing to do but listen, and a tap on a line says that one.  
+**Main button** *Hear it all* → stays here  
+**Also** *Slower* → stays here · A line → stays here · *The arrow back* → where you came from  
+**Comes from** All lessons, The end of a part, a lesson or anything else · 2 taps from Start
 
 ### The shelf  
 **For** To look again at what you've found.  

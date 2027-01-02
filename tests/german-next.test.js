@@ -25,3 +25,17 @@ test('German, next: the app has the lesson as it is written', () => {
   const f = new URL('../docs/german/next/lesson1.js', import.meta.url), was = readFileSync(f, 'utf8').replaceAll('\r\n', '\n'), r = run('german/check/build.mjs')
   assert.equal(r.status, 0, r.stderr); assert.equal(readFileSync(f, 'utf8').replaceAll('\r\n', '\n'), was, 'run node german/check/build.mjs')
 })
+test('German, next: the second hint never writes out a word that wasn\'t there', async () => {
+  const { holes, plain } = await import('../docs/german/next/judge.js'), { default: lesson } = await import('../docs/german/next/lesson1.js')
+  for (const right of new Set(lesson.parts.flat().filter((s) => ['reply', 'turn', 'say', 'write', 'build'].includes(s.k)).flatMap((s) => [...(s.ok ?? []), ...(s.again?.ok ?? [])]))) if (!/<name>/.test(right)) for (const mine of ['Guten Tag', 'Ich bist neu', 'Danke du', 'Komm', 'neu bist du']) {
+    const shown = holes(right, mine).match(/\*[^*]+\*/g) ?? [], had = plain(mine).split(' ')
+    if (/^Here it is/.test(holes(right, mine))) for (const w of plain(shown[0].replace(/\p{L}?_+/gu, ' ')).split(' ')) assert.ok(!w || had.includes(w), `${right} · ${mine} · ${holes(right, mine)}`)
+  }
+})
+test('German, next: one slip says nothing about the other words in the sentence', async () => {
+  const { graded } = await import('../docs/german/next/state.js'), { newCard } = await import('../docs/german/core.js'), t = Date.UTC(2027, 0, 4, 11), D = 864e5, s = { k: 'reply', w: ['Ich bin', 'neu'] }, m = {}
+  const cards = graded({ 'Ich bin': newCard(t), neu: newCard(t) }, s, { first: 'Ich bist neu', was: 'Ich bin neu', slipped: true }, t + D, m)
+  assert.deepEqual([m['Ich bin'].how, m.neu.how], ['hard', 'right']); assert.ok(cards['Ich bin'].due - t - D <= 5 * D)
+  const old = { 'Ich bin': { ...cards['Ich bin'], last: t, due: t + 32 * D } }, later = graded(old, s, { first: 'neu', was: 'Ich bin neu', slipped: true }, t + 32 * D, {})
+  assert.ok(later['Ich bin'].due - t - 32 * D <= 42 * D)
+})

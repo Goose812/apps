@@ -35,13 +35,14 @@ let turn2 = 0, player = null
 // One element for everything: an iPhone lets it go on by itself once a tap has started it
 const play1 = (src, rate) => new Promise((ok, no) => { VOICE.onended = ok; VOICE.onpause = () => VOICE.ended || no(); VOICE.onerror = no; VOICE.src = src; VOICE.playbackRate = VOICE.defaultPlaybackRate = rate; VOICE.play().catch(no) })
 const say1 = (who, de, rate) => new Promise((ok) => { const u = new SpeechSynthesisUtterance(de); u.lang = 'de-DE'; u.voice = voices.find((v) => v.localService) ?? voices[0]; u.pitch = PITCH[who] ?? 1; u.rate = rate; u.onend = u.onerror = ok; speechSynthesis.speak(u) })
-/** lines: [[who, what]]. then: what happens when all of it has been said */
-export async function speak(ls, { S, slow, then } = {}) {
+/** lines: [[who, what]]. each: called with the number of every line as it begins. then: what happens when all of it has been said */
+export async function speak(ls, { S, slow, then, each } = {}) {
   hush(); const mine = turn2, rate = slow ? .68 : S?.opts?.slow ? .8 : .92, // they were recorded at the speed of a German kitchen
-     all = ls.flatMap(([who, de], n) => cut(who, de, S?.name).map((x, k) => ({ who, x, f: HEARD.has(file(who, x)) && `sound/${file(who, x)}.mp3`, gap: k ? 550 : n ? 350 : 0 }))).filter((x) => x.f || voices.length)
+     all = ls.flatMap(([who, de], n) => cut(who, de, S?.name).map((x, k) => ({ who, x, f: HEARD.has(file(who, x)) && `sound/${file(who, x)}.mp3`, gap: k ? 550 : n ? 350 : 0, n }))).filter((x) => x.f || voices.length)
   for (const { f } of all.slice(1)) if (f) fetch(f).catch(() => {})
-  for (const { who, x, f, gap } of all) {
+  for (const { who, x, f, gap, n } of all) {
     if (gap) await wait(gap / rate); if (mine !== turn2) return
+    each?.(n)
     try { await (f ? play1(f, rate) : say1(who, x, rate)) } catch { if (mine !== turn2) return }
     if (mine !== turn2) return
   }

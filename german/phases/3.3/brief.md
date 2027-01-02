@@ -3,7 +3,7 @@
 What comes back, when, and in which sentence: the next day, the next week, and after two weeks away.
 
 **How it works now**
-- Each of the eight new words has its own date. A right answer makes the wait longer, a slip makes it a little longer, and what went wrong comes back the next day
+- Each of the eight new words has its own date. A right answer makes the wait longer. What you only knew after a hint waits at most a third longer than before, or five days at the start. What went wrong comes back the next day
 - On a day when words wait, the app picks as few sentences as it can that ask for all of them. A sentence counts for every word in it that you had to know yourself
 - Every sentence has two versions, and they take turns. Of two sentences that do as much, the one you haven't had for longest comes
 - What went wrong last time comes first. Except when that sentence has a word in it that is still to be asked for: nothing may give another answer away. Now and then no order avoids it. Then the word that was given away gets no credit, and waits until tomorrow
