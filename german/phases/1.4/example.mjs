@@ -1,0 +1,51 @@
+// Lesson 1 of unit 1 as an example of the form. Step 1.8 writes every line of it.
+// de: German heard or read. en: what the learner reads in English. ok: right answers. See german/check/lesson.mjs for the rest.
+export default {
+  id: '1.1', title: 'The third floor', minutes: 13,
+  tonight: 'Hallo! Ich bin … Und du?',
+  before: 'You stand in the street with a suitcase, and nobody knows who you are.',
+  now: 'You sit in a kitchen. Someone is under the table, and you know her name.',
+  new: ['Guten Tag', 'Ich bin', 'Wie bitte?', 'Komm rein!', 'Danke', 'Bist du', 'neu', 'Und du?'],
+  know: ['Hallo', 'ja', 'nein', 'Hund'],
+  rule: {
+    id: 'bin-bist',
+    text: 'Ich bin neu. Du bist neu. English has am and are. German has bin and bist. Turn it round, and it is a question: Bist du neu?',
+    more: 'Swedish says är for both. German never does.',
+  },
+  parts: [
+    [
+      { k: 'scene', pic: 'Four doorbells, one row lit: Schäfer, 3. Stock. A suitcase at the edge.', en: 'Your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour Renate Schäfer has a room.' },
+      { k: 'do', do: 'Ring the right bell.', pic: 'The doorbells', ok: 'Schäfer', react: 'A buzz. Three flights of stairs go by.' },
+      { k: 'catch', ear: true, heardFirst: true, w: ['Guten Tag', 'Ich bin', 'Wie bitte?', 'Komm rein!'], de: 'Renate: Guten Tag. – Du: Guten Tag. Ich bin … – Renate: Wie bitte? – Du: Ich bin … – Renate: Ah! Komm rein!', ask: 'How does it end?', ok: 'She lets you in', no: ['She shuts the door', 'She sends you to another floor'] },
+      { k: 'words', w: ['Guten Tag', 'Ich bin', 'Wie bitte?', 'Komm rein!'], how: 'The same five lines, now with text. Tap one to see what it means and hear it alone.' },
+      { k: 'write', ear: true, m: ['Guten Tag'], de: 'Guten Tag.', do: 'The door opens. Listen, and say the same back. Write it.', ok: ['Guten Tag'], react: 'She looks at you.' },
+      { k: 'reply', whole: true, me: true, m: ['Guten Tag', 'Ich bin'], do: 'Greet her again and tell her who you are. Write it.', ok: ['Guten Tag. Ich bin <name>.', 'Ich bin <name>.'], react: 'She holds a hand behind her ear.' },
+      { k: 'catch', ear: true, w: ['Wie bitte?', 'Komm rein!', 'Guten Tag'], de: 'Wie bitte?', ask: 'What does she want?', ok: 'You to say it again', no: ['You to come in', 'You to leave'] },
+      { k: 'say', whole: true, me: true, m: ['Ich bin'], do: 'Say it again, aloud and slowly. Then hear how it sounds with a name that isn’t yours.' },
+      { k: 'build', ear: true, m: ['Komm rein!'], de: 'Komm rein!', do: 'What did she say? Build it.', tiles: ['rein', 'Komm', 'bitte', 'Wie'], ok: ['Komm rein'], react: 'The door opens all the way.' },
+    ],
+    [
+      { k: 'scene', ear: true, pic: 'The kitchen. A table with a long cloth. Two boots stick out under it.', de: 'Renate: Setz dich. – Du: Danke! – Unter dem Tisch: Hallo! Bist du neu?', en: 'Somebody is under the table.' },
+      { k: 'words', w: ['Danke', 'Bist du', 'neu'], how: 'Three lines from the scene, with what they mean.' },
+      { k: 'reply', m: ['Danke'], do: 'Renate gives you a chair. Say something nice.', ok: ['Danke', 'Danke schön', 'Vielen Dank'], react: 'She nods, once.' },
+      { k: 'gap', r: true, ear: true, w: ['neu'], m: ['Bist du'], de: 'Bist du neu?', do: 'What did the table ask? Write what is missing.', show: '____ ____ neu?', ok: ['Bist du'] },
+      { k: 'rule' },
+      { k: 'build', r: true, whole: true, me: true, m: ['neu', 'Ich bin'], do: 'Answer. Are you new here?', tiles: ['Ja', 'ich', 'bin', 'bist', 'neu', 'nein'], ok: ['Ja, ich bin neu'], react: 'Half a face comes out from under the cloth.' },
+      { k: 'turn', r: true, whole: true, m: ['Bist du', 'neu'], do: 'Ask the table the same thing. Write it.', from: 'Ich bin neu.', ok: ['Bist du neu?', 'Bist du auch neu?'], react: 'Nein. Ich bin acht.' },
+      { k: 'write', ear: true, w: ['Ich bin'], de: 'Ich bin ein Hund.', do: 'Now it says something else. Write what you hear.', ok: ['Ich bin ein Hund'], r: true, whole: true, react: 'Wuff. Says the one with the boots.' },
+      { k: 'lie', r: true, whole: true, m: ['Ich bin', 'neu'], pic: 'A girl with hair like a carrot top, out from under the table', do: 'One of these is a lie. Find it and make it true.', show: ['Ich bin acht.', 'Ich bin Mila.', 'Ich bin neu.'], who: 'Mila', ok: ['Ich bin nicht neu'], hint: 'Put nicht before neu.' },
+    ],
+    [
+      { k: 'scene', pic: 'The stairs, from above. A man with your suitcase, on the second floor.', en: 'Your suitcase is coming up the stairs, and somebody is under it.', de: 'Kemal: Hallo! Ich bin Kemal. Und du?' },
+      { k: 'words', w: ['Und du?'], how: 'One line.' },
+      { k: 'reply', whole: true, me: true, m: ['Ich bin', 'Und du?'], do: 'Tell him, and ask it back.', ok: ['Ich bin <name>. Und du?'], react: 'Kemal. He would shake hands, but there is a suitcase.' },
+      { k: 'reply', m: ['Komm rein!', 'Danke'], do: 'He waits in the kitchen door with your suitcase. Tell him to come in, and thank him.', ok: ['Komm rein! Danke!', 'Danke! Komm rein!'], react: 'He puts it down. Something inside it goes clonk.' },
+      { k: 'order', ear: true, w: ['Guten Tag', 'Wie bitte?', 'Komm rein!', 'Danke', 'Ich bin', 'Bist du', 'neu', 'Und du?'], de: 'The whole visit, in four pieces', do: 'Listen to all of it, and put it in order.' },
+      { k: 'reply', m: ['Wie bitte?'], de: 'Nächsterhaltküchebitteallleaussteigen!', do: 'Renate says something. You got none of it. Write what you say.', ok: ['Wie bitte?'], react: 'She says it again, exactly as fast.' },
+      { k: 'write', ear: true, m: ['Guten Tag', 'Wie bitte?', 'Komm rein!'], de: 'Guten Tag. – Wie bitte? – Komm rein!', do: 'The next person rings. Write the three lines you hear from the stairs.', ok: ['Guten Tag. Wie bitte? Komm rein!'] },
+      { k: 'say', m: ['Wie bitte?', 'Ich bin', 'Und du?', 'Danke'], whole: true, me: true, do: 'Somebody on the stairs asks who you are, much too fast. Say you didn’t get it. Then say who you are and ask back. Aloud, before you hear it.' },
+      { k: 'reply', m: ['Bist du', 'neu', 'Und du?'], whole: true, r: true, do: 'Now you sit under the table, and someone comes in. Ask if they’re new.', ok: ['Bist du neu?', 'Hallo! Bist du neu?'], react: 'The boots stop. Ja.' },
+      { k: 'end', en: 'You can now say who you are and ask who the other one is.' },
+    ],
+  ],
+}
