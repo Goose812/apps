@@ -25,14 +25,14 @@
 | 12 | Sitting down, finding your way (*du*) | Setz dich! · Die Tür da **links**. | Danke. · Ist hier noch frei?\* · Entschuldigung, wo ist die Toilette? |
 | 13 | Food on the table (*du*) | Guten Appetit! · Prost! · Schmeckt's? | Danke, gleichfalls.\* · Prost! · Das ist lecker! · Ja, sehr gut! |
 | 14 | More food (*du*) | Möchtest du **noch was**? · Nimm dir doch noch was! | Ja, bitte. · Nur ein bisschen. · Nein, danke, ich bin satt. · Was ist das? · Wie heißt das auf Deutsch?\* |
-| 15 | Six people talking at once (neutral) | Und dann war der Zug **weg**! · Typisch Bahn, oder? | Echt? · Ach so! · Genau. · Oh nein! |
+| 15 | Six people talking at once (neutral) | Und dann war der Zug **weg**! · Typisch Bahn, oder? | Worum geht's?\* · Echt? · Ach so! · Genau. · Oh nein! |
 | 16 | Going home (*du*) | Schön, dass du da warst! · Komm gut nach Hause! | Ich muss langsam los.\* · Danke für die Einladung.\* · Es war sehr schön.\* · Tschüss! · Bis bald! |
 
 ## Family and the table
 
 | | Moment | They | You |
 |---|---|---|---|
-| 17 | A weekend with the family (*du*) | Hier ist ein Handtuch. · Hast du gut **geschlafen**? | Kann ich kurz duschen? · Was machen wir heute? · Gute Nacht! · Guten Morgen! · Ja, sehr gut. · Wie ist das WLAN-Passwort? |
+| 17 | A weekend with the family (*du*) | Ja, klar! Hier ist ein Handtuch. · Wir gehen in die Stadt. · Hast du gut **geschlafen**? | Kann ich kurz duschen? · Was machen wir heute? · Gute Nacht! · Guten Morgen! · Ja, sehr gut. · Wie ist das WLAN-Passwort? |
 | 18 | Your own family (*du*) | Hast du **Geschwister**? · Wo wohnt deine Familie? | Ja, einen Bruder.\* · Nein. · Meine Familie wohnt in Schweden. · Und du? |
 | 19 | Swapping numbers (*du*) | Wie ist deine **Nummer**? · Wie schreibt man das? | Meine Nummer ist … · Noch mal, bitte. · Ich buchstabiere: … |
 | 20 | A child wants to know everything (*du*) | Wie alt bist du? · Hast du einen Hund? · Warum redest du so komisch? | Ich bin … · Und wie alt bist du? · Nein, leider nicht. · Ich lerne noch! |
@@ -47,7 +47,7 @@
 | 24 | The bakery (*Sie*) | Was darf's sein? · Sonst noch was? · **Ein Euro zwanzig**, bitte. · Bar oder mit Karte? | Guten Morgen! · Zwei Brötchen, bitte. · Was kostet das? · Das ist alles. · Mit Karte, bitte. |
 | 25 | The supermarket till (*Sie*) | Sammeln Sie Punkte? · Möchten Sie den **Bon**? | Nein, danke. · Eine Tüte, bitte. · Mit Karte, bitte. |
 | 26 | Café or Brauhaus (*Sie*) | Was möchten Sie trinken? · Zusammen oder **getrennt**? | Ich hätte gern einen Kaffee.\* · Können wir bitte die Karte haben? · Haben Sie auch Kuchen? · Wir möchten bitte zahlen. · Getrennt, bitte. · Stimmt so.\* |
-| 27 | Finding the way, and the tram (*Sie*) | Geradeaus und dann **links**. · Die 16 oder die 18. · Sie müssen am Neumarkt **umsteigen**. · Die **Fahrkarten**, bitte! | Entschuldigung, wo ist der Bahnhof? · Ist das weit? · Welche Linie fährt zum Dom?\* · Wo muss ich raus?\* · Vielen Dank! |
+| 27 | Finding the way, and the tram (*Sie*) | Geradeaus und dann **links**. · Die 16 oder die 18. · Sie müssen am Neumarkt **umsteigen**. · Die **Fahrkarten**, bitte! | Entschuldigung, wo ist der Bahnhof? · Ist das weit? · Welche Linie fährt zum Dom?\* · Wo muss ich raus?\* · Hier, bitte. · Vielen Dank! |
 
 ## Friends and plans
 
@@ -79,7 +79,7 @@
 | 41 | The neighbour on the stairs (*Sie*) | Guten Tag! Sind Sie **neu** hier? · Könnten Sie abends bitte etwas **leiser** sein? | Guten Tag! · Ja, ich wohne jetzt im dritten Stock.\* · Ich bin … · Oh, Entschuldigung! Ja, natürlich. |
 | 42 | The parcel (*Sie*) | Können Sie ein **Paket** für Ihre Nachbarn annehmen? | Ja, klar. · Ich glaube, Sie haben ein Paket für mich. |
 | 43 | Something is broken (*Sie*) | **Wann** sind Sie zu Hause? | Die Heizung geht nicht. · Können Sie morgen kommen? · Ab vier Uhr. |
-| 44 | An emergency: 112 (*Sie*) | Notruf. **Wo** sind Sie? · Was ist **passiert**? | Hilfe! · Ich brauche einen Krankenwagen.\* · Ich bin in der …straße. |
+| 44 | An emergency: 112 (*Sie*) | Notruf. **Wo** genau sind Sie? · Was ist **passiert**? | Hilfe! · Ich brauche einen Krankenwagen.\* · Ich bin in der …straße 12. |
 | 45 | The first day at work (*du*) | Hallo! Bist du **neu** hier? · Kommst du mit essen? | Ja, heute ist mein erster Tag.\* · Ja, gern. · Wie funktioniert das? |
 
 Tram lines, prices and the train are examples. They get looked up when a lesson uses them.

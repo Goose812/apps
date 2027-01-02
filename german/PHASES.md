@@ -29,6 +29,7 @@ What everything else rests on comes first, while it is cheap to change: words on
 Nothing here is code for the app. Drawings and sound come later.
 
 ### 1.1 What you need to be able to say
+*Approved 2027-01-02: [45 moments](phases/1.1/moments.md).*
 **Makes:** a list of 40 to 45 moments in real life, each with who is there and the four or five sentences that get you through it. Ranked by how soon and how often this learner meets them. Family and friends first, living in Germany last.
 **Done when**
 - Each moment is one a guest, friend or newcomer really ends up in, and the sentences are what people say there.
@@ -39,6 +40,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German (would people say it?), teaching (right order, possible for a beginner?), learner (would I use it?).
 
 ### 1.2 The story
+*Waiting for the owner's choice: [three stories](phases/1.2/directions.md).*
 **Makes:** three directions of half a page each. The owner picks. The owner is also the learner, so endings and secrets go in a file of their own and stay out of what the owner reads. Then the chosen one in full: the people and what they want, who the learner is, what happens in each of the ten units, the ending, and anything in it that can be read (a letter, notes, signs) in full.
 **Done when**
 - The ending is written. A table shows where everything it needs is planted.

@@ -26,3 +26,5 @@ Numbers in the last column are from round 1 and 2; the list has been renumbered 
 Round 2: G and T APPROVE. New learner: CHANGES, all small. Put in: *Was heißt …?*, *Ich muss langsam los*, *Wie geht es Ihnen?*, an emergency, the supermarket and the flat earlier, who-is-who and more food moved to the first visit, a weekend with the family, better lines in 13, 25, 26, 27 and 42. Nothing was turned down.
 
 For 1.3: the first visit is 16 moments and has to be split over at least two units. 0 to 12 are needed before the phone number. Test only the bold words in the hard ones.
+
+Round 3: **all three APPROVE.** Their last small points are in, without another look. To look up when the lesson is written: what the operator at 112 asks, tram lines, prices, the train announcement. Teach the emergency earlier than its number.
