@@ -316,7 +316,7 @@ export default {
   // The unit test, opened the day after lesson 8. Three tasks each, in sentences that no lesson has used. Two written, one heard.
   // ear: what is heard. outOf: how many answers to choose from, 0 if it's written
   test: [
-    { can: 'say hello and who you are', name: 'hello, and who you are', tasks: [
+    { can: 'say hello and who you are', name: 'saying hello', tasks: [
       { do: 'A woman on the stairs says hello. Greet her and say your name.', ok: 'Guten Tag. Ich heiße … / Guten Tag. Ich bin … / Hallo! Ich heiße …' },
       { do: 'She takes you for Frau Nowak. Put her right, and say your name.', ok: 'Ich bin nicht Frau Nowak. Ich heiße …' },
       { ear: 'Guten Tag. Ich bin nicht Renate. Ich heiße Nowak.', do: 'Who is she?', ok: 'Frau Nowak', outOf: 4 }] },

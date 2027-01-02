@@ -322,15 +322,15 @@ Tiles: Ja · ich · bin · bist · neu · du
 
 **Whoever it is seems to know the kitchen well.**
 
-**→ Ask if they're new.**
+**→ Ask the table if it's new.**
 
 - Right: *Bist du neu?* / *Und du? Bist du neu?*
 - Right too, with German you haven't had: *Bist du auch neu?* / *Und bist du neu?* / *Ich bin neu. Bist du auch neu?* / *Ich bin neu. Bist du neu?* / *Und du? Bist du auch neu?* / *Bist du neu hier?* / *Bist du hier neu?* / *Bist du auch neu hier?* / *Ich bin neu. Und du? Bist du neu?* / *Ich bin neu. Und du? Bist du auch neu?*
 - … hallo mila … / … neu mila … → Right, if that's Mila. You don't know yet. This time without a name.
-- wer bist du / und wer bist du / wie heißt du → Right. This time ask if they're new.
+- wer bist du / und wer bist du / wie heißt du → Right. This time ask if it's new.
 - und du / ich bin neu und du / ja ich bin neu und du → Right. This time the whole question.
-- bist du ein hund / bist du hund → *Ja!* and a giggle. This time ask if they're new.
-- bist du renate / bist du paul / bist du mila / bist du kemal → *Nein!* and a giggle. This time ask if they're new.
+- bist du ein hund / bist du hund → *Ja!* and a giggle. This time ask if it's new.
+- bist du renate / bist du paul / bist du mila / bist du kemal → *Nein!* and a giggle. This time ask if it's new.
 - … sind sie neu … / … sind sie auch neu … → Right, to somebody you don't know. This time the way the table asked you.
 - … bist du neue … / … bist du nue … / … bist du noi … / … bist du noj … / … bist du noy … / … bist du nei … / … bist du neuh … / … bist du nju … / … bist du nö … / … bist du nou … → The question is right. Look at how the table's last word is written.
 - … du bist neu … / … du bist auch neu … → That tells them. To ask, let *du* and *bist* change places.
@@ -484,7 +484,7 @@ Tiles: Ja · Nein · ich · bin · bist · ein · Hund · neu · Und · du
 
 > Mila > you: *Ich bin Kemal.* (sound only)
 
-**→ Greet them by name. Ask if they're new.**
+**→ Greet them by name. Ask the table if it's new.**
 
 - Right: *Guten Tag, Kemal. Bist du neu?* / *Guten Tag, Kemal. Ich bin Renate. Bist du neu?* / *Guten Tag. Bist du neu, Kemal?*
 - If they had said *Ich bin Mila.*, right would be *Guten Tag, Mila. Bist du neu?*
