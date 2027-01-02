@@ -1,0 +1,3072 @@
+// Written by german/check/build.mjs from german/phases/1.7/unit1.mjs and german/phases/2.2/more.mjs. Change that.
+export default {
+ "units": [
+  {
+   "title": "Komm rein!",
+   "extras": [
+    {
+     "id": "0.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen, the kitchen without you",
+     "line": "What happens when you aren't there.",
+     "made": "kitchen"
+    },
+    {
+     "id": "0.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": "Who lives where? They only tell you half of it."
+    },
+    {
+     "id": "0.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln, is the Dom finished?",
+     "line": "True, all of it.",
+     "made": "koeln"
+    },
+    {
+     "id": "0.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen, Paul at the next house",
+     "line": "What happens when you aren't there."
+    },
+    {
+     "id": "0.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": "Who lives where? They only tell you half of it."
+    },
+    {
+     "id": "0.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen, Paul asks Frau Nowak",
+     "line": "What happens when you aren't there."
+    },
+    {
+     "id": "0.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": "Who lives where? They only tell you half of it."
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "say hello and who you are",
+     "name": "hello, and who you are"
+    },
+    {
+     "id": "a1",
+     "can": "say where you're from and where you live",
+     "name": "where you're from"
+    },
+    {
+     "id": "a2",
+     "can": "say how you are, and ask back",
+     "name": "how you are"
+    },
+    {
+     "id": "a3",
+     "can": "say how long you're staying",
+     "name": "how long you're staying"
+    },
+    {
+     "id": "a4",
+     "can": "find a door, or a person",
+     "name": "finding a door"
+    },
+    {
+     "id": "a5",
+     "can": "slow them down, and keep them in German",
+     "name": "slowing them down"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "The third floor",
+     "easy": false,
+     "made": true,
+     "tonight": "Komm rein!",
+     "when": "When a friend is at the door.",
+     "parts": [
+      {
+       "name": "The third floor",
+       "min": 5,
+       "line": "You stand in the street with a suitcase, and nobody knows who you are."
+      },
+      {
+       "name": "in the kitchen",
+       "min": 4,
+       "line": "Somebody under the table wants to know who you are."
+      },
+      {
+       "name": "a man with your suitcase",
+       "min": 4,
+       "line": "There is a knock. It's your suitcase, and it isn't alone."
+      }
+     ]
+    },
+    {
+     "title": "The form",
+     "easy": false,
+     "made": false,
+     "tonight": "Ich komme aus Schweden.",
+     "when": "When somebody hears that you aren't from there.",
+     "parts": [
+      {
+       "name": "The form",
+       "min": 5,
+       "line": "Three people know your name and nothing else. Mila has guessed Australia."
+      },
+      {
+       "name": "The form",
+       "min": 4,
+       "line": "Three people know your name and nothing else. Mila has guessed Australia."
+      },
+      {
+       "name": "The form",
+       "min": 4,
+       "line": "Three people know your name and nothing else. Mila has guessed Australia."
+      }
+     ]
+    },
+    {
+     "title": "Not tired",
+     "easy": false,
+     "made": false,
+     "tonight": "Gut. Und dir?",
+     "when": "When somebody asks how you are.",
+     "parts": [
+      {
+       "name": "Not tired",
+       "min": 5,
+       "line": "Everybody is polite, and everybody says they're fine."
+      },
+      {
+       "name": "Not tired",
+       "min": 4,
+       "line": "Everybody is polite, and everybody says they're fine."
+      },
+      {
+       "name": "Not tired",
+       "min": 4,
+       "line": "Everybody is polite, and everybody says they're fine."
+      }
+     ]
+    },
+    {
+     "title": "English costs",
+     "easy": false,
+     "made": false,
+     "tonight": "Langsam, bitte. Ich lerne Deutsch.",
+     "when": "When they go too fast, or change to English.",
+     "parts": [
+      {
+       "name": "English costs",
+       "min": 5,
+       "line": "Paul is back, and he has his English ready."
+      },
+      {
+       "name": "English costs",
+       "min": 4,
+       "line": "Paul is back, and he has his English ready."
+      },
+      {
+       "name": "English costs",
+       "min": 4,
+       "line": "Paul is back, and he has his English ready."
+      }
+     ]
+    },
+    {
+     "title": "Radio Mila",
+     "easy": true,
+     "made": false,
+     "tonight": "Und wo wohnst du?",
+     "when": "When they've asked about you. Ask back.",
+     "parts": [
+      {
+       "name": "Radio Mila",
+       "min": 5,
+       "line": "It's raining, and Mila has a wooden spoon."
+      },
+      {
+       "name": "Radio Mila",
+       "min": 4,
+       "line": "It's raining, and Mila has a wooden spoon."
+      },
+      {
+       "name": "Radio Mila",
+       "min": 4,
+       "line": "It's raining, and Mila has a wooden spoon."
+      }
+     ]
+    },
+    {
+     "title": "Two weeks",
+     "easy": false,
+     "made": false,
+     "tonight": "Ich bleibe zwei Wochen.",
+     "when": "When they ask how long you're staying. Put your own number in.",
+     "parts": [
+      {
+       "name": "Two weeks",
+       "min": 5,
+       "line": "It says on your ticket when you go back, and you are the only one who has read it."
+      },
+      {
+       "name": "Two weeks",
+       "min": 4,
+       "line": "It says on your ticket when you go back, and you are the only one who has read it."
+      },
+      {
+       "name": "Two weeks",
+       "min": 4,
+       "line": "It says on your ticket when you go back, and you are the only one who has read it."
+      }
+     ]
+    },
+    {
+     "title": "The left door",
+     "easy": false,
+     "made": false,
+     "tonight": "Entschuldigung, wo ist die Toilette?",
+     "when": "In somebody's home, or a café.",
+     "parts": [
+      {
+       "name": "The left door",
+       "min": 5,
+       "line": "You need boots for Lotte's garden, and Mila takes you down to borrow Kemal's. You've been in the house for three hours. Nobody has told you where the toilet is, and now it's urgent."
+      },
+      {
+       "name": "The left door",
+       "min": 4,
+       "line": "You need boots for Lotte's garden, and Mila takes you down to borrow Kemal's. You've been in the house for three hours. Nobody has told you where the toilet is, and now it's urgent."
+      },
+      {
+       "name": "The left door",
+       "min": 4,
+       "line": "You need boots for Lotte's garden, and Mila takes you down to borrow Kemal's. You've been in the house for three hours. Nobody has told you where the toilet is, and now it's urgent."
+      }
+     ]
+    },
+    {
+     "title": "Number seventeen",
+     "easy": true,
+     "made": false,
+     "tonight": "Ich bin neu hier.",
+     "when": "To the neighbours, anywhere.",
+     "parts": [
+      {
+       "name": "Number seventeen",
+       "min": 5,
+       "line": "The box has gone clonk since two o'clock, and nobody has opened it."
+      },
+      {
+       "name": "Number seventeen",
+       "min": 4,
+       "line": "The box has gone clonk since two o'clock, and nobody has opened it."
+      },
+      {
+       "name": "Number seventeen",
+       "min": 4,
+       "line": "The box has gone clonk since two o'clock, and nobody has opened it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Setz dich!",
+   "extras": [
+    {
+     "id": "1.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "1.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "1.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "1.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "1.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "1.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "1.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 2",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 2",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 2",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 2",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 2",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nächster Halt",
+   "extras": [
+    {
+     "id": "2.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "2.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "2.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "2.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "2.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "2.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "2.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 3",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 3",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 3",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 3",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 3",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kommst du mit?",
+   "extras": [
+    {
+     "id": "3.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "3.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "3.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "3.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "3.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "3.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "3.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 9,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 4",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 4",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 9 of unit 4",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 9 of unit 4",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 9 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 9 of unit 4",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ich möchte bleiben",
+   "extras": [
+    {
+     "id": "4.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "4.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "4.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "4.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "4.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "4.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "4.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 5",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 5",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 5",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 5",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 5",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ich habe nichts gesagt",
+   "extras": [
+    {
+     "id": "5.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "5.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "5.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "5.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "5.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "5.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "5.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 6",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 6",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 6",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 6",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 6",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Was tut Ihnen weh?",
+   "extras": [
+    {
+     "id": "6.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "6.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "6.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "6.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "6.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "6.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "6.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 7",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 7",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 7",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 7",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 7",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ist die Wohnung noch frei?",
+   "extras": [
+    {
+     "id": "7.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "7.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "7.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "7.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "7.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "7.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "7.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 8",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 8",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 8",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 8",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 8",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Der Kürbis",
+   "extras": [
+    {
+     "id": "8.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "8.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "8.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "8.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "8.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "8.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "8.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 9",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 9",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 9",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 9",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 9",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Der Kaffee ist fertig",
+   "extras": [
+    {
+     "id": "9.listen.0",
+     "do": "listen",
+     "min": 1,
+     "after": 1,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "9.game.1",
+     "do": "game",
+     "min": 4,
+     "after": 2,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "9.koeln.2",
+     "do": "koeln",
+     "min": 3,
+     "after": 3,
+     "from": 0,
+     "name": "Köln",
+     "line": ""
+    },
+    {
+     "id": "9.listen.3",
+     "do": "listen",
+     "min": 3,
+     "after": 4,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "9.game.4",
+     "do": "game",
+     "min": 4,
+     "after": 5,
+     "name": "The doorbells",
+     "line": ""
+    },
+    {
+     "id": "9.listen.5",
+     "do": "listen",
+     "min": 3,
+     "after": 7,
+     "name": "Listen",
+     "line": ""
+    },
+    {
+     "id": "9.game.6",
+     "do": "game",
+     "min": 4,
+     "after": 8,
+     "name": "The doorbells",
+     "line": ""
+    }
+   ],
+   "abilities": [
+    {
+     "id": "a0",
+     "can": "thing 1",
+     "name": "thing 1"
+    },
+    {
+     "id": "a1",
+     "can": "thing 2",
+     "name": "thing 2"
+    },
+    {
+     "id": "a2",
+     "can": "thing 3",
+     "name": "thing 3"
+    },
+    {
+     "id": "a3",
+     "can": "thing 4",
+     "name": "thing 4"
+    },
+    {
+     "id": "a4",
+     "can": "thing 5",
+     "name": "thing 5"
+    },
+    {
+     "id": "a5",
+     "can": "thing 6",
+     "name": "thing 6"
+    }
+   ],
+   "lessons": [
+    {
+     "title": "Lesson 1 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 1 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 1 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 2 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 2 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 2 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 3 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 3 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 3 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 4 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 4 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 4 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 5 of unit 10",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 5 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 5 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 6 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 6 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 6 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 7 of unit 10",
+     "easy": false,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 7 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 7 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    },
+    {
+     "title": "Lesson 8 of unit 10",
+     "easy": true,
+     "made": false,
+     "parts": [
+      {
+       "name": "Lesson 8 of unit 10",
+       "min": 5,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      },
+      {
+       "name": "Lesson 8 of unit 10",
+       "min": 4,
+       "line": "What happened last stands here."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "de": "Guten Tag",
+   "en": "hello, good day",
+   "sv": "god dag, hej",
+   "note": "To anybody, from morning to evening.",
+   "line": [
+    "Paul, at the door",
+    "Guten Tag. Ich bin Paul."
+   ]
+  },
+  {
+   "de": "Hallo",
+   "en": "hello, hi",
+   "sv": "hej",
+   "note": "To friends, and to most people you've met before.",
+   "line": [
+    "You, to whoever rings",
+    "Hallo, Paul. Bist du neu?"
+   ]
+  },
+  {
+   "de": "Ich bin …",
+   "en": "I am …, I'm …",
+   "sv": "jag är …",
+   "forms": "ich bin · du bist",
+   "note": "Also for your name.",
+   "line": [
+    "Paul, at the door",
+    "Ich bin Paul!"
+   ]
+  },
+  {
+   "de": "Du bist …",
+   "en": "you are …",
+   "sv": "du är …",
+   "forms": "ich bin · du bist",
+   "note": "To a friend, or to a child. In a question they change places: *Bist du neu?*",
+   "line": [
+    "Mila, under the table",
+    "Bist du neu?"
+   ]
+  },
+  {
+   "de": "Wie bitte?",
+   "en": "sorry? what was that?",
+   "sv": "va? förlåt?",
+   "note": "For when you didn't catch it. Your voice goes up at the end.",
+   "line": [
+    "Renate, and the coffee grinder",
+    "Wie bitte?"
+   ]
+  },
+  {
+   "de": "Komm rein!",
+   "en": "come in!",
+   "sv": "kom in!",
+   "note": "To one person you call *du*.",
+   "line": [
+    "Renate, at the door",
+    "Komm rein!"
+   ]
+  },
+  {
+   "de": "Danke",
+   "en": "thanks, thank you",
+   "sv": "tack",
+   "note": "If somebody offers you something, *danke* alone can mean no.",
+   "line": [
+    "Renate, when Paul has gone hoarse",
+    "Ah. Danke."
+   ]
+  },
+  {
+   "de": "neu",
+   "en": "new",
+   "sv": "ny",
+   "line": [
+    "Mila, under the table",
+    "Bist du neu?"
+   ]
+  },
+  {
+   "de": "Und du?",
+   "en": "and you?",
+   "sv": "och du?",
+   "note": "The short way to ask back.",
+   "line": [
+    "You, to Kemal",
+    "Ja, ich bin neu. Und du?"
+   ]
+  },
+  {
+   "de": "ja",
+   "en": "yes",
+   "sv": "ja",
+   "line": [
+    "You, to the table",
+    "Ja, ich bin neu."
+   ]
+  },
+  {
+   "de": "nein",
+   "en": "no",
+   "sv": "nej",
+   "line": [
+    "Renate, to Paul and a glove",
+    "Nein, danke!"
+   ]
+  },
+  {
+   "de": "ein Hund",
+   "en": "a dog",
+   "sv": "en hund",
+   "line": [
+    "Mila, under the table",
+    "Ich bin ein Hund."
+   ]
+  }
+ ],
+ "tonight": {
+  "k": "reply",
+  "fast": false,
+  "w": [
+   "Komm rein!"
+  ],
+  "at": "dooropen",
+  "sit": "This evening a friend is at your door.",
+  "do": "Ask them in.",
+  "ok": [
+   "Komm rein!",
+   "Hallo! Komm rein!",
+   "Ja, komm rein!"
+  ]
+ },
+ "lie": {
+  "k": "lie",
+  "at": "playring2",
+  "who": "Mila",
+  "w": [
+   "Ich bin",
+   "Bist du"
+  ],
+  "sit": "Mila says three things. She wants to know if you're listening.",
+  "says": [
+   "Ich bin Mila.",
+   "Du bist neu.",
+   "Du bist Kemal."
+  ],
+  "lie": 2,
+  "do": "Tap the one that isn't true.",
+  "hint": "Who are you?",
+  "me": true,
+  "to": "Mila",
+  "fix": "Write it so that it's true.",
+  "ok": [
+   "Ich bin <name>",
+   "Nein, ich bin <name>"
+  ],
+  "too": [
+   "Ich bin nicht Kemal",
+   "Nein, ich bin nicht Kemal",
+   "Ich bin nicht Kemal. Ich bin <name>.",
+   "Nein! Ich bin nicht Kemal. Ich bin <name>.",
+   "Du bist nicht Kemal",
+   "Ich heiße <name>",
+   "Nein, ich heiße <name>"
+  ],
+  "slips": [
+   {
+    "if": "~du bist kemal|~ich bin kemal",
+    "say": "That's what Mila would like. Say who you are."
+   }
+  ],
+  "react": "She nods, and makes a note of it on her hand."
+ },
+ "listen": {
+  "kitchen": {
+   "at": "playring",
+   "strip": "Mila",
+   "shows": "The kitchen, and you aren't in it. The suitcase stands on the floor. Mila is on her knees in front of it, with her ear against the lid.",
+   "de": "Mila: Bist du neu? – Mila: … – Mila: Wie bitte?",
+   "q": "Who doesn't answer?",
+   "pick": [
+    "The suitcase",
+    "Renate",
+    "The cactus"
+   ],
+   "ok": "The suitcase"
+  }
+ },
+ "koeln": {
+  "title": "Is the Dom finished?",
+  "pieces": [
+   {
+    "shows": "The Dom from below, two towers. Scaffolding on one of them.",
+    "en": "Köln began to build the Dom in 1248. Later the money ran out, and for about three hundred years nobody built on it."
+   },
+   {
+    "shows": "The Dom half built. On the unfinished tower stands a wooden crane.",
+    "en": "It was called finished in 1880. That's 632 years. About a hundred people still work on it, and somewhere there is nearly always scaffolding.",
+    "de": [
+     "Ist der Dom fertig? – Nein!",
+     "Is the Dom finished? No!"
+    ]
+   },
+   {
+    "shows": "The square in front, people, and a door that looks small.",
+    "en": "People in Köln say that the world ends when the Dom is done. So nobody is in a hurry.",
+    "de": [
+     "Und wo ist die Tür? – Unten!",
+     "And where is the door? At the bottom!"
+    ]
+   }
+  ],
+  "from": [
+   [
+    "The Dom's own workshop (PDF, in German)",
+    "https://www.koelner-dom.de/fileadmin/media/PDF/newsroom/Geschichte_der_Koelner_Dombauhuette.pdf"
+   ],
+   [
+    "deutschland.de, in German",
+    "https://www.deutschland.de/de/topic/kultur/koelner-dom-geschichte-bedeutung-architektur"
+   ]
+  ]
+ },
+ "videos": [
+  {
+   "min": 2,
+   "after": 1,
+   "title": "Nicos Weg, episode 1: Hallo!",
+   "by": "Deutsch lernen mit der DW",
+   "in": "in German",
+   "why": "Nico says *Hallo* and who he is. You know both.",
+   "url": "https://youtu.be/dC6ZGLzdaTs"
+  },
+  {
+   "min": 8,
+   "after": 0,
+   "title": "How to pronounce the German \"R\"",
+   "by": "rewboss",
+   "in": "in English",
+   "why": "For *Renate* and *rein*.",
+   "url": "https://youtu.be/mRKvpqOEbvU"
+  },
+  {
+   "min": 9,
+   "after": 0,
+   "title": "Why Germans and Swedes Don't Understand Each Other",
+   "by": "Language Crossroads",
+   "in": "in English",
+   "why": "How two languages that were nearly the same drifted apart.",
+   "url": "https://youtu.be/yx3KPOjluPg"
+  },
+  {
+   "min": 11,
+   "after": 0,
+   "title": "How to pronounce German Umlauts in 10 minutes!",
+   "by": "Feli from Germany",
+   "in": "in English",
+   "why": "*ä*, *ö* and *ü*. With Swedish you have most of it already.",
+   "url": "https://youtu.be/BoFEG5h7d-o"
+  },
+  {
+   "min": 15,
+   "after": 2,
+   "title": "Introduce Yourself in Slow German",
+   "by": "Easy German",
+   "in": "in slow German",
+   "why": "Names, towns, and where people are from.",
+   "url": "https://youtu.be/huwi-cjPPXU"
+  },
+  {
+   "min": 18,
+   "after": 0,
+   "title": "Similarities Between German and Swedish",
+   "by": "Bahador Alast",
+   "in": "in English",
+   "why": "A German and a Swede guess each other's words.",
+   "url": "https://youtu.be/xxehL4Sxqcw"
+  },
+  {
+   "min": 21,
+   "after": 0,
+   "title": "1: Saying how you are feeling",
+   "by": "Coffee Break German, a podcast",
+   "in": "in English",
+   "why": "Greetings, slowly, with a teacher and somebody who learns.",
+   "url": "https://shows.acast.com/coffeebreakgerman/episodes/099c7732-6b5a-4616-9bd9-0cac8d696b12"
+  },
+  {
+   "min": 24,
+   "after": 2,
+   "title": "3: Saying where you are from",
+   "by": "Coffee Break German, a podcast",
+   "in": "in English",
+   "why": "*Ich komme aus*, with a few more countries.",
+   "url": "https://shows.acast.com/coffeebreakgerman/episodes/a8cf3cd0-bea0-4196-b799-38b4782a64e0"
+  }
+ ],
+ "write": {
+  "q": "Who have you met today? Write three short sentences, to anybody you like.",
+  "begin": [
+   "Hallo! Ich bin ",
+   "Bist du "
+  ]
+ }
+}

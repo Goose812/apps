@@ -1,5 +1,5 @@
 // Walks through the trial once on a small phone: every screen's words in walk.txt, pictures, and what doesn't fit.
-// node german/review/next.mjs <folder outside the repo> [wrong] [twice] [130]   wrong: a mistake first in every task. twice: and then another one. 130: larger text
+// node german/review/next.mjs <folder outside the repo> [wrong] [twice] [130]   wrong: a mistake first in every task. twice: and then another one. 130: larger text. voice: as if the phone could speak German
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { open } from '../../tests/browser.mjs'
 import L from '../phases/1.8/lesson1.mjs'
@@ -25,6 +25,7 @@ async function answer(s, right) {
 }
 const silent = (s) => (s.deaf && !voices ? { ...s, ok: s.deaf.ok ? [s.deaf.ok] : s.ok } : s); let voices = 0
 try {
+  if (how.includes('voice')) await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `const v=[{lang:'de-DE',name:'test',localService:true}];Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:()=>{},cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t}` })
   await b.size(360, 640, 1); await b.goto('german/next/'); await b.js('localStorage.clear()'); await b.goto('german/next/'); if (big) await b.js(`document.documentElement.style.fontSize='130%'`)
   voices = await b.js(`speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)).length`); log.push(`German voices here: ${voices}`)
   await see('Start', true); await press('Begin')

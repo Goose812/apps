@@ -1,4 +1,14 @@
-// Puts the lessons where the trial can read them: node german/check/build.mjs
+// Puts lesson 1 and the rest of the trial where it can read them: node german/check/build.mjs
 import { writeFileSync } from 'node:fs'
 import lesson1 from '../phases/1.8/lesson1.mjs'
-writeFileSync(new URL('../../docs/german/next/lesson1.js', import.meta.url), `// Written by german/check/build.mjs from german/phases/1.8/lesson1.mjs. Change that.\nexport default ${JSON.stringify(lesson1, null, 1)}\n`)
+import unit1 from '../phases/1.7/unit1.mjs'
+import more from '../phases/2.2/more.mjs'
+const out = (file, from, what) => writeFileSync(new URL(`../../docs/german/next/${file}`, import.meta.url), `// Written by german/check/build.mjs from ${from}. Change that.\nexport default ${JSON.stringify(what, null, 1)}\n`)
+out('lesson1.js', 'german/phases/1.8/lesson1.mjs', lesson1)
+// The course as today.js wants it. made: what has something in it. Everything else says that it comes later
+const extras = (u, n) => [['listen', 1, 'kitchen', 1], ['game', 2, 'The doorbells', 4], ['koeln', 3, 'Köln', 3], ['listen', 4, 'Listen', 3], ['game', 5, 'The doorbells', 4], ['listen', 7, 'Listen', 3], ['game', n, 'The doorbells', 4]].map(([k, after, name, min], i) => ({ id: `${u}.${k}.${i}`, do: k, min, after, ...(k === 'koeln' && { from: 0 }), ...(u ? { name: k === 'koeln' ? 'Köln' : name === 'kitchen' ? 'Listen' : name, line: '' } : {
+  name: [`Listen, the kitchen without you`, 'The doorbells', `Köln, ${more.koeln.title[0].toLowerCase()}${more.koeln.title.slice(1)}`, 'Listen, Paul at the next house', 'The doorbells', 'Listen, Paul asks Frau Nowak', 'The doorbells'][i], line: { listen: 'What happens when you aren\'t there.', game: 'Who lives where? They only tell you half of it.', koeln: 'True, all of it.' }[k], ...({ 0: { made: 'kitchen' }, 2: { made: 'koeln' } }[i]) }) }))
+const PART = [['The third floor', 'in the kitchen', 'a man with your suitcase'], [5, 4, 4]]
+const units = Array.from({ length: 10 }, (_, u) => { const n = u === 3 ? 9 : 8; return { title: ['Komm rein!', 'Setz dich!', 'Nächster Halt', 'Kommst du mit?', 'Ich möchte bleiben', 'Ich habe nichts gesagt', 'Was tut Ihnen weh?', 'Ist die Wohnung noch frei?', 'Der Kürbis', 'Der Kaffee ist fertig'][u], extras: extras(u, n), abilities: u ? Array.from({ length: 6 }, (_, i) => ({ id: `a${i}`, can: `thing ${i + 1}`, name: `thing ${i + 1}` })) : unit1.test.map((a, i) => ({ id: `a${i}`, can: a.can, name: a.name })),
+  lessons: Array.from({ length: n }, (_, l) => { const L = u ? null : unit1.lessons[l]; return { title: L?.title ?? `Lesson ${l + 1} of unit ${u + 1}`, easy: l === 4 || l === 7, made: !u && !l, ...(L && { tonight: L.tonight, when: L.when }), parts: [0, 1, 2].map((p) => ({ name: !u && !l ? PART[0][p] : L?.title ?? `Lesson ${l + 1} of unit ${u + 1}`, min: PART[1][p], line: !u && !l ? [L.before, 'Somebody under the table wants to know who you are.', 'There is a knock. It\'s your suitcase, and it isn\'t alone.'][p] : L?.before ?? 'What happened last stands here.' })) } }) } })
+out('course.js', 'german/phases/1.7/unit1.mjs and german/phases/2.2/more.mjs', { units, ...more })

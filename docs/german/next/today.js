@@ -80,7 +80,7 @@ export function offer(S, C, now) {
   // Nothing more from the course today. In the time you asked for there is more to do. Otherwise one thing without new words, and then enough
   if (P) { const y = [now.due > 5 || t.wrong > 2 ? second : () => null, light, write, old, game].map((f) => f()).find((o) => o && fits(o)); if (y) return main(y) }
   else if (course && !t.light) { const y = light(); if (y) return main({ ...y, line: tired ? 'A lot came back today. This has no new words.' : 'You\'ve had a lot of new words today. This has none.', also: course }) }
-  if (tired && P && left > 10 && S.unit) return { ...enough(`A lot came back today, so no more new words. ${Math.round(left)} minutes are left for a video.`), videos: true }
+  if (tired && P && left > 10) return { ...enough(`A lot came back today, so no more new words. ${Math.round(left)} minutes are left for a video.`), videos: true }
   return enough(tonight && !L ? TOMORROW : !go() ? 'You\'ve done every lesson there is.' : tired ? 'A lot came back today. That\'s enough, and the rest can wait until tomorrow.' : P && left > 5 ? `That's all for today. ${S.part ? 'The rest of the lesson' : 'The next lesson'} has new words, and can wait until tomorrow.` : 'That\'s enough new words for one day.')
 }
 
@@ -113,7 +113,7 @@ export const plan = (S, now, min) => ({ ...S, plan: { day: now.day, min, from: S
 /** The cross, in the middle of something. Only what the main button offered comes back there. rest: what is left of it, { n, min } */
 export const leave = (S, now, what, rest = {}) => {
   const spent = { ...S, today: { ...S.today, min: S.today.min + Math.max(0, what.min - (rest.min ?? what.min)) } }
-  return !what.main ? spent : { ...spent, left: { day: now.day, what: { ...what, ...rest, ...(rest.n && { name: `Review, ${rest.n} ${rest.n === 1 ? 'thing' : 'things'}` }) } }, ...(what.do === 'lesson' && !what.again && { rest: { key: key(what.unit, what.lesson), part: what.part, min: rest.min ?? what.min } }) }
+  return !what.main ? spent : { ...spent, left: { day: now.day, what: { ...what, begin: false, ...rest, ...(rest.n && { name: `Review, ${rest.n} ${rest.n === 1 ? 'thing' : 'things'}` }) } }, ...(what.do === 'lesson' && !what.again && { rest: { key: key(what.unit, what.lesson), part: what.part, min: rest.min ?? what.min } }) }
 }
 /** You opened another lesson in All lessons, and the main button follows. The place you left is kept, and one tap takes you back */
 export const jump = (S, unit, lesson) => {

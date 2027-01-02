@@ -88,10 +88,10 @@ Every screen you work through looks the same around the edges: the cross at the 
 
 ### I have … minutes  
 **For** You say how long, and get a plan that fits. Or a video.  
-**Shows** Five buttons: *5, 10, 15, 30, 60*. Under them two halves. *Your plan:* what comes, in order, with minutes. *Videos and podcasts:* at most three that fit the time and what you can, each with a line about why. Before there are any for you: *The first ones come after unit 1.* Without a connection: *Videos need the internet.*  
+**Shows** Five buttons: *5, 10, 15, 30, 60*. Under them two halves. *Your plan:* what comes, in order, with minutes. *Videos and podcasts:* at most three that fit the time and what you can, each with a line about why. The first ones fit from the first day, in English, about German. Without a connection: *Videos need the internet.*  
 **Why it isn't part of another** Start answers *what's next*. This answers *what fits*. Both on one screen would be more than six things to tap.  
 **Main button** *Go on: …, … min* → what comes next. From here on the button follows the plan, until the time is used or it's four in the morning. Above it: *42 of 60 min left*  
-**Also** *5 · 10 · 15 · 30 · 60* → stays here · A video or podcast → another app or page (Opens where it is. The first time it says that YouTube and the others see that you come) · *Show all* → stays here (Unfolds the whole list in its place, those for your level first. Not there while there is nothing for you) · *Mark as done* → stays here (Its minutes count in the plan. Turns into *Done*. Once more takes it back) · *The arrow back* → Start  
+**Also** *5 · 10 · 15 · 30 · 60* → stays here · A video or podcast → another app or page (Opens where it is. The first time it says that YouTube and the others see that you come) · *Show all* → stays here (Unfolds the whole list in its place, those for your level first) · *Mark as done* → stays here (Its minutes count in the plan. Turns into *Done*. Once more takes it back) · *The arrow back* → Start  
 **Comes from** Start, The end of a part, a lesson or anything else · 1 tap from Start
 
 ### All lessons  
