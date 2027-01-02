@@ -32,7 +32,7 @@ Put together from the reviews of version 0.1 ([the reports](phases/0/)). The num
 18. Each lesson has an opening, a scene and a change: "Before … Now …". If nothing changed, it fails.
 19. Take out the German the lesson teaches or practises, and the scene stops working.
 20. The learner has at least two lines in each scene in a lesson, and someone reacts.
-21. **S** At most two words in a scene that are neither taught earlier nor among this lesson's new ones, both translated on the spot. At most 40 words of English around it. Something to read that comes back later may hold more, if no task needs them yet.
+21. **S** At most two words in a scene that are neither taught earlier nor among this lesson's new ones, both translated on the spot. At most 40 words of English around it. Something to read that comes back later may hold more, if no task needs them yet. So may one line in a lesson that is meant to be too fast, if no task needs its words.
 22. At most four regulars, each with a drawing, a voice and something they want. With the names hidden, a new reader gets 8 lines in 10 right. Others may turn up, at most one per lesson, with a drawing and a voice that isn't a regular's.
 23. After a unit, a new learner can say who wants what, and what they think happens next.
 24. At least one joke per lesson that works with the picture and words you know. None about the learner, none near the war. A lesson about something grim is let off.

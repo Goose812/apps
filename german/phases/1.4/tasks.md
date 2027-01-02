@@ -19,7 +19,7 @@
 
 **Writing is short.** At most two short sentences in one task, and at most one line to write down by ear (two if they are a word or two each). Every word in it has been seen before. *ä ö ü ß* sit in a row above the keyboard.
 
-**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Check*. Nothing else. By kind:
+**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Show me* beside *Check*. In one thin row at the top: the lesson's name and *4 of 9*. If nobody has said anything, what happens stands in place of their line. After a first mistake the hint stands there. Nothing else. By kind:
 
 | | Also there | Gone until the keyboard closes |
 |---|---|---|
@@ -74,16 +74,16 @@ Written with words from units 1 to 3. *Blank* is the chance when the German is u
 1. *Ich komme aus Schweden.* + *bist, in* · 2. *Wo ist die Toilette?* + *wer, der* · 3. *Ich bin nicht müde.* + *kein, bist* · 4. *Das ist meine Schwester.* + *mein, sind* · 5. *Woher kommst du?* + *komme, wer, bist* · 6. *Ich spreche ein bisschen Deutsch.* + *sprichst, bin* · 7. *Wie lange bleibst du?* + *bleibe, wo, langsam* · 8. *Ich möchte einen Kaffee.* + *ein, möchtest* · 9. *Der Hund ist nicht hier.* + *die, bist* · 10. *Am Sonntag fahre ich nach Hause.* + *fährst, zu*. Right too: *Ich fahre am Sonntag nach Hause*. Every order that is good German is listed as right.
 
 **10 Find the lie.** One person says all three. Finding it is 1 in 3, and nothing is won before the line has been put right. What is right is longer than one sentence, and all of it is listed.
-1. Mila on the sofa, one foot in a bandage that is a scarf: *Ich bin Mila. · Ich bin acht. · Ich bin krank.* → *Du bist nicht krank.*
+1. Mila under a blanket, a scarf round her neck, the thermometer in her tea: *Ich bin Mila. · Ich bin acht. · Ich bin krank.* → *Du bist nicht krank.*
 2. Kemal on the stairs, red in the face: *Ich bin Kemal. · Ich bin nicht müde. · Ich wohne hier.* → *Du bist müde.*
 3. Renate with an empty pot: *Die Suppe ist gut. · Die Suppe ist noch da. · Ich bin satt.* → *Die Suppe ist weg*, also *nicht mehr da*, *alle*
-4. Mila with a pear behind her back: *Das war eine Birne. · Ich habe keine Birne. · Ich bin satt.* → *Du hast eine Birne.*
-5. Renate alone, two cups: *Ich habe Kaffee. · Ich habe Besuch. · Ich habe zwei Tassen.* → *Du hast keinen Besuch.*
+4. Mila with a pear behind her back: *Ich bin Mila. · Ich habe keine Birne. · Ich bin satt.* → *Du hast eine Birne.*
+5. Renate, a steaming pot, her hand on the lid: *Das ist Suppe. · Die Suppe ist kalt. · Ich bin satt.* → *Die Suppe ist nicht kalt*, also *heiß*. She wants the rest herself.
 6. Kemal in front of the scaffolding, to a tourist: *Der Dom ist groß. · Der Dom ist fertig. · Der Dom ist alt.* → *Der Dom ist nicht fertig.*
 7. Kemal, a beer mat on his glass: *Ich bin satt. · Ich möchte noch ein Bier. · Das Glas ist leer.* → *Du möchtest kein Bier mehr*, also *kein Bier*
 8. The man in the shoe shop, pink boots in his hand: *Die Schuhe sind groß. · Die Schuhe sind schwarz. · Die Schuhe sind neu.* → *Die Schuhe sind nicht schwarz*, also *rosa*, *pink*
-9. Herr Pütz, his hat over the pumpkin: *Ich habe einen Kürbis. · Er ist orange. · Er ist klein.* → *Er ist groß* or *nicht klein*. He had hoped you wouldn't look.
-10. Mila, your key in her hand: *Das ist ein Schlüssel. · Das ist mein Schlüssel. · Das ist Nummer siebzehn.* → *Das ist mein Schlüssel*, also *nicht dein Schlüssel*
+9. Herr Pütz in June, with a pumpkin the size of an egg: *Ich habe einen Kürbis. · Er ist orange. · Er ist groß.* → *Er ist klein*, also *nicht groß*
+10. Mila, your key in her hand: *Das ist ein Schlüssel. · Das ist mein Schlüssel. · Das ist Nummer siebzehn.* → *Das ist nicht dein Schlüssel.* If you write *Das ist mein Schlüssel*: "Correct when you say it, and it's also what Mila said. Start with *Das ist nicht* …"
 
 ## Examples of the ones you write
 

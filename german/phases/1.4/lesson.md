@@ -9,8 +9,8 @@ One goal, something you could say tonight. About 13 minutes, in three parts of 4
 | 2–5 | 1 | **The same lines with text.** Tap a line for what it means. **Then it's your turn,** in the same spot. It ends differently because of what you say |
 | 5–6 | 2 | **Something happens.** A new person, or something goes wrong. 2 to 4 more new words |
 | 6–9 | 2 | **You see the rule before it's told.** Two lines you've heard, side by side, with the one thing that differs left out. You fill it in. Then the rule, and right away tasks where you have to choose |
-| 9–12 | 3 | **Old and new mixed.** Somebody wants to know something about you. At least once in the lesson, what happens next depends on your answer |
-| 12–13 | 3 | **What you heard at the start, sound only.** Now you get all of it. The last picture is the first one with something changed by you, and one thing left open |
+| 9–12 | 3 | **Old and new mixed.** Somebody wants to know something about you. At least once there are two right answers that lead to different things, and yours can still be seen on the last picture |
+| 12–13 | 3 | **The people from the start again, sound only,** and this time it goes differently. The last picture is the first one with something changed by you, and one thing left open. Under it stands the sentence for tonight, with its sound and when to use it: *Komm rein!* When somebody rings |
 
 The people who talk have names, and they want something. Nobody comes in only to give you a task.
 
@@ -36,7 +36,7 @@ Two in each unit. The same words in a new situation, and somebody misunderstands
 | 22–26 | Something to listen to from the story, without tasks except one question |
 | 26–39 | Next lesson |
 | 39–43 | The unit's piece of Köln |
-| 43–56 | A lesson without new words, or the next one |
+| 43–56 | A lesson without new words. If none is open: another round of the game, and one more thing to listen to |
 | 56–60 | Three sentences about your day, written. They go on the shelf |
 
 At most two lessons with new words in an hour. After each thing you choose *Go on*, which says what's next and how long it takes, or *Stop here*. Nothing comes twice in a row.
@@ -49,21 +49,24 @@ The app goes through this list from the top and takes the first line that fits. 
 |---|---|---|---|
 | **Right** | Somebody in the picture reacts. The sentence with its sound. No praise beyond *Right* | Next | right |
 | **Right German that misses the task** | *Correct. This time the long way.* | Try again, at most twice. Then the sentence is shown | no miss |
-| **A known mistake, first time** | Where it is and why, without the answer: *Who is it about? You.* | Try again · Show me | nothing yet |
-| **Nearly right:** small letters, *ss* for *ß*, *ae* for *ä*, one wrong letter in a word of five or more that makes no other word | How it's written | Next | right |
-| **An umlaut missing** | The same, twice for each word. The third time it's a mistake | Next | right |
-| **Not known to the app** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
-| **Wrong again, or *Show me*** | The full sentence with sound, and what was wrong in yours. Then it's hidden, and you write it once. That isn't counted | Next | a miss: it comes back once at the end of the part with another sentence, and in tomorrow's review |
-| **A wrong pick** | A hint about what you heard or saw | Try again, once | a miss for review, also if the second try is right |
+| **A known mistake, first time** | Where it is and why, without the answer: *You're talking about yourself, so* ich *is right. Look at the word after it.* | Try again · Show me | nothing yet. Right at the second try counts as right, and if it was about the lesson's rule it also goes to review |
+| **One letter wrong where it matters,** and not on the list | *Look at the end of* wohns | Try again · Show me | the same |
+| **Wrong tiles or order** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
+| **First wrong pick** | A hint about what you heard or saw | Try again · Show me | a miss for review, also if the second try is right |
+| **Second wrong pick or order, or *Show me* in kinds 1 to 3** | The right one is marked, and the line is played with its text. Nothing to write | Next | a miss for review |
+| **Nearly right:** a capital missing or one too many (but *Sie* and *sie* are two words), *ss* for *ß*, *ae* for *ä*, one wrong letter in a word of five or more that makes no other word | How it's written | Next | right |
+| **An umlaut missing,** if that makes no other word (*schon* and *mochte* are other words) | The same, twice for each word. The third time it's a mistake | Next | right |
+| **Written, and not known to the app** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
+| **Wrong again, or *Show me*** | The full sentence with sound, and what was wrong in yours. Then it's hidden, and you write it once, or build it once if it had tiles. If that isn't the same, both stand under each other with the difference marked. *Next* works either way, also with nothing written. Not counted | Next | a miss: it comes back once at the end of the part with another sentence, and in tomorrow's review |
 | **Say it first** | The sound. Was yours the same? | I had it · Not quite | nothing · for review |
 
-**Never "nearly right":** what the task or the lesson's rule is about, and endings. *Du wohns, du sprechst, du fahrst* and *Haben sie* to a stranger are mistakes, even if only one letter is off. Each lesson file says which letters those are.
+**Never "nearly right":** what the task or the lesson's rule is about, and endings. *Du wohns, du sprechst, du fahrst* and *Haben sie* to a stranger are mistakes, even if only one letter is off. Each lesson file lists them under `strict`, and the script refuses a rule without it. A question mark counts only where it changes what is said: *Du bist neu?*
 
 **A miss in the second sentence** isn't asked for a third time. It waits for tomorrow.
 
-**Can't listen now** is on every task that needs the ear. It counts until you turn the sound back on or start the next part. What people say is shown as text. Tasks that would be nothing but copying are skipped. The lesson is done all the same. Next time the app says *Listen to 6 things first*, and none of them is a miss.
+**Can't listen now** is on every task that needs the ear. It stays on until you turn it off or the lesson ends. A small sign shows that it's on, and one tap turns it off. Each new part asks once: *Sound on again?* What people say is shown as text. Tasks that would be nothing but copying are skipped. The lesson is done all the same. Next time the app says *Listen to 6 things first*, and none of them is a miss.
 
-**Can't talk now** works the same way: *Say it first* turns into writing until you change it back.
+**Can't talk now** works the same way, with its own sign: *Say it first* turns into writing.
 
 **Again, slower** is beside every line with sound, in the same place.
 
@@ -72,10 +75,10 @@ The app goes through this list from the top and takes the first line that fits. 
 The app asks, and you answer with the truth: your name, where you live, whether you're tired.
 
 - **Names and words it doesn't know** go through, with a line under: "I don't know *Skellefteå*. I'll believe you."
-- **Words it knows** have to fit. Each question has a list. *Ich bin gut, ich bin kalt, ich bin dreißig Jahre* and *ich wohne in USA* are common mistakes, and each has its answer: *Mir geht's gut*, *Mir ist kalt*, *Ich bin dreißig*, *in den USA*.
-- **What they say back** depends on the answer. *Ich bin müde* gets *Setz dich!*, and *Ich bin nicht müde* gets *Gut. Dann trag das.* When the app can't tell, each of them has lines of their own that always fit. Renate: *So, so.* Mila: *Echt?* Kemal: *Ah ja? Schön. Glaube ich.* Herr Pütz: *Aha. Interessant.*
+- **Words it knows** have to fit. Each question has a list. *Ich bin gut, ich bin kalt, ich habe dreißig Jahre* and *ich wohne in USA* are common mistakes, and each has its answer: *Mir geht's gut*, *Mir ist kalt*, *Ich bin dreißig*, *in den USA*. *Ich bin dreißig Jahre* and *Ich bin dreißig Jahre alt* are right.
+- **What they say back** depends on the answer. *Ich bin müde* gets *Setz dich!*, and *Ich bin nicht müde* gets *Gut. Dann trag das.* When the app can't tell, each of them has lines of their own that always fit. Renate: *So, so.* Mila: *Echt?* Kemal: *Ah ja? Aha.* (*Schön* only for words the app knows are good news.) Herr Pütz: *Aha. Interessant.*
 - **Your name** is written, since no voice here can say it: on the doorbell, in Mila's book, on the club's list.
-- **Mila keeps a book** of what you've said about yourself, in her spelling. You can open it on the shelf. She uses it in unit 2, when she introduces you, and has corrected you by unit 6. It stays on the phone.
+- **Mila keeps a book** of what you've said about yourself, in her spelling. You can open it on the shelf. She uses it in unit 2, when she introduces you, and has corrected you by unit 6. It stays on the phone. She also keeps your silliest answer from each unit, and reads one out on her birthday in unit 4.
 
 ## What to do
 
@@ -87,7 +90,9 @@ Two lines, always in the same place. First **what happens**, at most 15 words. U
 
 - a word marked as practised that isn't in the German of the step, or that the right answer can do without
 - a German word that is never explained
+- a listening task that can be solved with the sound off. Each has to name an answer that looks right and isn't, because of what was said
+- a tapping or ordering task without a hint
 - a task about the rule that can be answered without the rule, or whose text gives the form away
-- writing down what you heard, counted as remembering more than once
+- writing down what you heard, or building with the word on a tile, counted as remembering more than once each
 
-Every written task also has the likely mistakes with what the app says to each, and a second sentence for later. In the example two of them are filled in. Step 1.8 does the rest, with at least five right answers and five mistakes each.
+Every written task also has the likely mistakes with what the app says to each, and a second sentence for later. In the example four of them are filled in. Step 1.8 does the rest, with at least five right answers and five mistakes each.

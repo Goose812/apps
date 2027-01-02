@@ -14,7 +14,7 @@ export const ROUNDS = [
     ['Simon: Ich bin müde. Otto ist ganz oben.', (h) => h.Otto === 3], ['Anna: Ich wohne nicht unten.', (h) => h.Anna !== 0], ['Emre: Ich wohne im ersten Stock.', (h) => h.Emre === 1]] },
 ]
 // Level 2: two facts about each, every question is answered with one of them. The most questions the best player can need
-const FACTS = { Otto: [0, 0], Anna: [0, 1], Emre: [1, 0], Simon: [1, 1] }
+const FACTS = { Ben: [0, 0], Jan: [0, 1], Ali: [1, 0], Tim: [1, 1] }
 const key = (left, asked) => JSON.stringify([left.map((p) => p.join('')).sort(), asked])
 const memo = {}
 export function worst(left = perms(Object.keys(FACTS)), asked = '') {

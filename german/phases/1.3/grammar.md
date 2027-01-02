@@ -56,7 +56,7 @@ Learned whole. The unit that explains it says so: "You've been saying this since
 
 ## Heard before it is taught
 
-Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (288 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
+Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (289 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
 
 | Unit | Lines |
 |---|---|

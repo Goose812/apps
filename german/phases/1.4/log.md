@@ -27,3 +27,23 @@
 
 Wishes. Yesterday's sentence at the start of each day, **yes**. A list of where each new word is practised, **yes**, the script prints it. Questions left over in the game, **yes**. The street that stays, **yes**. *Again, slower*, **yes**. *Can't talk now* that stays on, **yes**. Your side of the scene with a silence for you to speak in, **yes**, in lessons without new words (1.7). Digits for numbers, **yes**. The last picture is the first, changed, **yes**. Mila's book of what you've told them, **yes** (the shelf, 4.1).
 
+## Round 2. The learner and story approve, the other four want changes
+
+| | Who | What | Done |
+|---|---|---|---|
+| 21 | Teaching | Three tasks marked as listening could be solved with the sound off. Really it was 24% | Each listening task names an answer that looks right and isn't. The script refuses it otherwise. 8 of 22 now |
+| 22 | Teaching | Building with tiles counted as remembering | Once at most, like writing down |
+| 23 | Teaching, ease of use | The form had no place for the letters that matter, nor for hints after a wrong pick | `strict` and `hint`, and the script asks for both |
+| 24 | Teaching | Five untaught words in one line | Allowed once, when being too fast is the point. Otherwise the script counts two |
+| 25 | Ease of use | The table after an answer forgot tapping, ordering and building | Four rows more |
+| 26 | Ease of use | No *Show me* and no hint with the keyboard open. The sound came back by itself on the bus | Both have their place. *Can't listen* stays on, and each part asks |
+| 27 | German | *Ich bin dreißig Jahre* was called a mistake. It isn't | Right now. So is *Du bist neu?* as something people say |
+| 28 | German, learner | *God dag*: "both are longer". *Tag* isn't. "You" made people change *ich* to *du* | Both hints rewritten |
+| 29 | Games | In level 2 you knew the faces already, and ringing cost nothing | Closed shutters, strangers, new voices. What a wrong ring tells is written down |
+| 30 | Games, German | No answer to *Bist du Ben?* | *Das sage ich nicht*, for free |
+| 31 | Games | One recipe opens every house in level 2 | Not with other notes. In 2.7 |
+| 32 | Story | A joke about Renate's hearing. A second gnome. A clonk in your own luggage, which you ought to know about | A coffee grinder, a cactus, and Lotte's shoebox with the key in it |
+| 33 | Story | The choice in the lesson left no trace. The scene at the end was the one from the start | A dog beside your name. Paul meets Mila this time |
+| 34 | Story, on 1.3 | The map agrees now. But the sketch in unit 10 could be drawn without the grammar | Derya's list has no verbs |
+
+Wishes. The sentence for tonight on the last screen, with when to say it, **yes**. Somebody in the game who asks back, **yes**. Mila's collection of silly answers, **yes**.

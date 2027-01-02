@@ -1,10 +1,12 @@
 // Counts what can be counted in a lesson. node german/check/lesson.mjs <lesson file> [the next lessons, in order]
-// A lesson: { id, title, tonight, before, now, open, new: [], know: [], old: [], names: [], rule: {id, text, more, forms: []}, parts: [[step, ...], ...], draft }
+// A lesson: { id, title, tonight, when: a moment to say it, before, now, open, new: [], know: [], old: [], names: [], rule: {id, text, more, forms: [], strict: []: words and endings where one wrong letter is a mistake}, parts: [[step, ...], ...], draft }
 // A step: { k: kind, ... }
 //   who: 'Renate > you'. form: 'du' (default), 'Sie' or 'neutral'. de: German heard or read. tr: untaught words in it, with what they mean.
 //   sit: what happens, at most 15 words. do: what to do, at most 8 words, starting with one of DO.
 //   w: new words met here. m: new words the learner finds alone. Both are checked against the German in the step.
 //   ok: right answers. but: [{if, say}] right German that misses the task. slips: [{if, say}] likely mistakes. again: {sit, do, ok} the same words later, in another sentence.
+//   hint: what the app says after the first wrong pick or order. fast: a line that is meant to be too fast to follow; once a lesson, and no task may need its words.
+//   deaf: for an ear task that isn't picking, ordering or writing down: an answer that fits what you see but is wrong because of what was said.
 //   react: what somebody in the picture does, or [{if, then}] when it depends on the answer.
 //   ear: the answer can't be found without listening. whole: a whole sentence. me: true about yourself. r: needs the rule's choice. notice: where the learner sees the rule before it is told.
 import { pathToFileURL } from 'node:url'
@@ -12,7 +14,7 @@ import { resolve } from 'node:path'
 
 export const TASKS = { do: 12, catch: 35, order: 40, build: 25, gap: 20, write: 25, reply: 25, say: 20, turn: 25, lie: 30 }
 const SHOW = { scene: 20, words: 30, rule: 30, end: 15 }
-const PICK = ['do', 'catch'], TYPED = ['gap', 'write', 'reply', 'turn', 'lie'], ANSWERED = [...TYPED, 'build']
+const PICK = ['do', 'catch'], HINTED = [...PICK, 'order'], TYPED = ['gap', 'write', 'reply', 'turn', 'lie'], ANSWERED = [...TYPED, 'build']
 const DO = ['Listen', 'Write', 'Build', 'Answer', 'Ask', 'Find', 'Say', 'Tell', 'Thank', 'Greet', 'Tap', 'Ring', 'Put', 'Fill', 'Pick', 'Go', 'Show']
 const words = (t) => (t ?? '').split(/\s+/).filter((x) => /\p{L}|\d/u.test(x)).length
 const flat = (t) => ` ${(t ?? '').toLowerCase().replace(/<name>/g, 'namex').replace(/[^\p{L}\d]+/gu, ' ').trim()} `
@@ -35,7 +37,7 @@ export function count(L) {
   })
   fact.noTask = Math.round((100 * (S.length - T.length)) / S.length)
   if (fact.noTask > 30) no(2, `${fact.noTask}% of the steps have no task`)
-  // 3. Writing down what was just heard trains the ear: it counts as one of the three times from memory, no more
+  // 3. Writing down what was just heard, and building with the word on a tile, count as one of the three times from memory each, no more
   const german = (s) => [s.de, ...(s.pick ? [] : s.ok ?? []), s.show, s.tiles?.join(' ')].filter(Boolean).join(' . ')
   const shown = {}
   S.forEach((s, i) => { if (s.k === 'words') { if (s.w.length > 4) no(3, `${at(s)}: ${s.w.length} new at once`); for (const w of s.w) shown[w] ??= i } })
@@ -47,7 +49,7 @@ export function count(L) {
   for (const w of L.new) {
     if (shown[w] === undefined) { no(3, `"${w}" is never shown`); continue }
     const meet = S.filter((s) => s.w?.includes(w) || s.m?.includes(w) || (s.k !== 'words' && has(s.de, w)))
-    const mem = S.filter((s) => s.m?.includes(w)), dict = mem.filter((s) => s.k === 'write').length, real = mem.length - dict + Math.min(1, dict)
+    const mem = S.filter((s) => s.m?.includes(w)), given = ['write', 'build'].map((k) => mem.filter((s) => s.k === k).length), real = given.reduce((a, n) => a - Math.max(0, n - 1), mem.length)
     const ask = S.map((s, i) => (TASKS[s.k] && i > shown[w] && (s.w?.includes(w) || s.m?.includes(w)) ? i : -1)).filter((i) => i >= 0)
     table[w] = { met: meet.map(at).join(' '), remembered: mem.map(at).join(' ') }
     if (!(ask[0] - shown[w] <= 3)) no(3, `"${w}" is first asked for ${ask[0] - shown[w]} steps after it is shown`)
@@ -63,7 +65,15 @@ export function count(L) {
     for (const t of flat(german(s)).trim().split(' ')) if (t && !met.has(t)) no(21, `${at(s)}: "${t}" is never explained`)
     if (s.k === 'scene' && words(s.en) > 40) no(21, `${at(s)}: ${words(s.en)} words of English`)
   }
+  // at most two untaught words in a scene
+  const taught = new Set(known.trim().split(' ')), fast = S.filter((s) => s.fast)
+  if (fast.length > 1) no(21, `${fast.length} scenes are let off for being fast`)
+  for (const s of S) if (s.de && !s.fast) { const n = new Set(flat(s.de).trim().split(' ').filter((t) => t && !taught.has(t) && (s.tr?.[t] ?? s.tr?.[t[0].toUpperCase() + t.slice(1)]) !== '')); if (n.size > 2) no(21, `${at(s)}: ${n.size} untaught words: ${[...n].join(', ')}`) }
   // 5, 6
+  for (const s of T) if (s.ear && !s.pick && !['write', 'order'].includes(s.k)) {
+    if (!s.deaf) no(5, `${at(s)}: marked as listening, but no answer would be wrong without it`)
+    else if ((s.ok ?? []).some((a) => flat(a) === flat(s.deaf))) no(5, `${at(s)}: right without listening: ${s.deaf}`)
+  }
   fact.ear = pct(T.filter((s) => s.ear).length)
   if (fact.ear < 35) no(5, `${fact.ear}% of the tasks need the ear`)
   if (!S.some((s) => s.heardFirst)) no(5, 'no scene is heard before it is read')
@@ -88,6 +98,7 @@ export function count(L) {
       if (!(s.ok ?? []).every((a) => L.rule.forms.some((f) => has(a, f)))) no(9, `${at(s)}: can be answered without the rule`)
       if (L.rule.forms.some((f) => has([s.sit, s.do].join(' '), f))) no(9, `${at(s)}: gives the form away`)
     }
+    if (!L.rule.strict?.length) no(13, 'the rule doesn\'t say where one wrong letter is a mistake')
     fact.rule = `${r.length} tasks, ${kinds.size} kinds`
     if (r.length < 6) no(7, `${r.length} tasks need the rule`)
     if (kinds.size < 3) no(7, `${kinds.size} kinds of task need the rule`)
@@ -99,20 +110,23 @@ export function count(L) {
   T.forEach((s, i) => { if (i > 1 && T[i - 1].k === s.k && T[i - 2].k === s.k) no(30, `${at(s)}: ${s.k} three times in a row`) })
   fact.react = T.filter((s) => s.react).length
   for (const s of T) if (!s.react) no(20, `${at(s)}: nobody reacts`)
-  fact.forks = T.filter((s) => Array.isArray(s.react)).length
+  // A fork: two answers are both right, and lead to different things
+  fact.forks = T.filter((s) => Array.isArray(s.react) && s.react.filter((r) => (s.ok ?? []).some((a) => has(a, r.if))).length > 1).length
   if (!fact.forks) no(30, 'no answer changes what happens')
   // 32, 11, 18, 35
   L.parts.forEach((p, i) => { if (p.length > 10) no(32, `part ${i + 1} has ${p.length} screens`) })
   const sec = S.reduce((a, s) => a + (TASKS[s.k] ?? SHOW[s.k]), 0) + 75
   fact.minutes = Math.round(sec / 6) / 10
   if (fact.minutes > 14) no(32, `about ${fact.minutes} minutes with three repeats`)
-  for (const k of ['tonight', 'before', 'now', 'open']) if (!L[k]) no(k === 'tonight' ? 11 : 18, `"${k}" is missing`)
+  for (const k of ['tonight', 'when', 'before', 'now', 'open']) if (!L[k]) no(k === 'tonight' ? 11 : 18, `"${k}" is missing`)
   for (const s of T) {
     if (!s.do) no(35, `${at(s)}: nothing says what to do`)
     else if (words(s.do) > 8 || !DO.includes(s.do.split(/[ ,.]/)[0])) no(35, `${at(s)}: "${s.do}"`)
     if (words(s.sit) > 15) no(35, `${at(s)}: ${words(s.sit)} words before the task`)
   }
   // 15, 16
+  const mute = T.filter((s) => HINTED.includes(s.k) && !s.hint)
+  if (mute.length) no(16, `no hint after a wrong pick: ${mute.map(at).join(' ')}`)
   const open = T.filter((s) => ANSWERED.includes(s.k) && !(s.slips?.length && s.again))
   if (open.length) L.draft ? (fact.toWrite = `${open.length} tasks without slips and again`) : no(16, `no slips or no second sentence: ${open.map(at).join(' ')}`)
   return { steps: S.length, tasks: T.length, ...fact, table, faults: out }
