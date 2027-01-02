@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-app="german">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>German</title>
+  <meta name="description" content="German for people who know Swedish and English.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#EFE3CA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#35210F" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="German">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/grenze-gotisch-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/design.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"><main><h1>German</h1><p>Starting. If this stays, close the app and open it again.</p></main></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="ask"><p></p><div class="row"><button class="btn outline" value="no"></button><button class="btn" value="yes"></button></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
