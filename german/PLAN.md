@@ -7,7 +7,7 @@ Status, 2027-01-02: a plan only. Nothing is built, and nothing gets built before
 | | |
 |---|---|
 | Name | **German** (plain, like the other apps). Site in `docs/german/`, tools and this plan in `german/` |
-| Colour | Yellow, `data-app="german"`: light `#B99300`, dark `#FFD43B`. About as visible as Split's orange on white (2.9 to 1 against 2.8), and dark text on it reads well (6.8 to 1) |
+| Look | Livelier than the other apps, as the owner asked: drawn scenes from Köln, strong colours, a helper with a red cap. See [the look](#the-look) and [six sample screens](look.png) |
 | Kind | Web app, installed from the browser, works offline, no login. Built like Plants |
 | Language | English menus and explanations at first. Swedish is in every lesson as teaching material. A Swedish version of the explanations comes once the teaching style has settled (see 8) |
 
@@ -256,7 +256,7 @@ The Hanse story has to be careful: Köln was a leading member, but the words cam
 4. **Practise** (5 min). From recognising to writing your own, 10–12 tasks.
 5. **Use it** (2 min). One small real thing: answer a message, understand an announcement, say something aloud.
 
-Stop whenever you like; it goes on from there. Review can be done alone on a busy day. The first screen has three things: *Continue*, *Review*, *Words*. Games, checks, videos and grammar are one tap further.
+Stop whenever you like; it goes on from there. Review can be done alone on a busy day. The first screen has *Continue*, *Review*, *Köln stories* and *I have this many minutes*. Words, games, checks and grammar are one tap further.
 
 ### When you have an hour
 
@@ -300,6 +300,16 @@ Games use your own words, and what you miss goes into review.
 ### Checks
 
 A short check ends each unit, mixed and without hints. It tells you what sits and what to look at again, and opens those lessons. A longer one ends each level, with reading, listening and writing. They can be redone at any time. They are our own and not an official exam, and the app says so.
+
+### "I have 30 minutes"
+
+On the first screen you tap how long you have: 10, 20, 30 or 60. Then *Watch*, *Listen* or *Anything*. You get three suggestions that fit the time, alone or together, each with its reason: "goes with today's lesson", "a little harder", "just for fun".
+
+- **How it picks.** By rules in the app, without AI or internet: the unit you are on, grammar that is shaky, your level, the length, and what you have already seen. The links themselves need internet.
+- **Listen** is for walks and cooking, so those need no screen. **Anything** mixes in lessons, Köln stories and games, so it also plans a whole hour.
+- **Afterwards** it asks one thing: too easy, about right, or too hard. The next tips follow that. *Show me others* gives three more.
+- **It needs a good shelf.** Every link gets a level, topic, length and language, and somebody has looked through it. About 15 for 0.1 and 0.2, 60 when A1 is done. At the very start there isn't much in German that one can follow, so early tips are mostly explanations in English and very short stories. That is said openly.
+- **Writing it in your own words** ("something about food, half an hour") would need AI, see part 10. Tapping covers nearly the same.
 
 ### Words
 
@@ -485,7 +495,19 @@ tests/german.test.js   runs in npm test, without internet, against checked.json
 - **Starts from its saved copy**, like Plants: raise the version in `sw.js` and `version.json` together. Units and sound have their own store, so an update doesn't fetch everything again.
 - **Progress stays on the phone**, with backup to a file. On iPhone the installed app and Safari keep separate data, and Safari deletes data after 7 days of use without a visit, while installed apps are exempt. So the app suggests installing before you start.
 - **Nothing is sent anywhere.** The page's security rule allows only its own address.
-- **The look** comes from `docs/shared/`. Right and wrong use the shared green and red, always with a word or sign too. Genders are shown by place (three columns), not by colour.
+- **Nothing but a word or sign decides**: colour never says something alone.
+
+### The look
+
+The owner asked for something more fun than the calm, technical look of the other apps, so this app is an exception to that rule in `CLAUDE.md`. [Six sample screens](look.png), made from [look.html](look.html).
+
+- **Posters of Köln.** Flat drawings with thick dark lines: the Dom, the Rhine, the bridge, the tram. They change with the time of day and the unit. All drawn for this app, so there are no picture rights to think of.
+- **Colours**: sun yellow `#FFC91F`, Rhine blue `#2453D6`, brick red `#E8432E`, green `#1E9E6A`, ink `#17172B`. Yellow is still the one that says "press here". A dark version with night scenes.
+- **Pictures that teach.** A sentence is a tram and the verb is its engine, always second. At the end of a subordinate clause the engine moves to the back. *der* is a blue circle, *die* a red triangle, *das* a green square, everywhere. The unit is a tram line with stops.
+- **A Heinzelmännchen.** In Köln's legend, these little helpers did people's work at night. He explains mistakes and gives tips. He only turns up when he has something to say: no begging, no sad face, no "I miss you".
+- **Small movements**: the tram rolls off when the sentence is right, the card drops in its box. Off for anyone who has asked their phone for less motion.
+- **Kept from the others**: the fonts, the sizes of things to press, light and dark, how fields work. They still come from `docs/shared/`; the app's own `style.css` adds colours, lines and drawings. Nothing in `docs/shared/` changes, so the other apps look as before.
+- Fun must not cost calm: one drawing per screen, and the German sentence is always the clearest thing on it.
 
 **Swedish explanations.** Writing each lesson twice from the start would double the text to check while the style still changes. So: English first, Swedish when A1 is stable. Every explanation is already stored by language, so nothing has to be rebuilt.
 
@@ -497,7 +519,7 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 
 | Version | What you get | To judge |
 |---|---|---|
-| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, one or two videos, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Is the voice good enough? Does it work on both kinds of phone? |
+| **0.1 A first taste** | Unit 1 complete: four lessons and a check. 1 *You already know more than you think* (sound shifts, with Kölsch as the surprise), 2 *The verb comes second*, 3 *I am, you are*, 4 *der, die, das and what Swedish tells you*. About 60 words with review, *Crack the word*, sound, backup, the new look, *I have 30 minutes* with a small shelf, the page for the German speaker. About an hour in all: it is a taste | **Is the teaching good?** Is the look fun enough, or too much? Is the voice good enough? Does it work on both kinds of phone? |
 | **0.2 Get going** | Units 2–5, about five hours with stories and games. Long sessions, *Three boxes* and *Word train*, writing tasks | Is the pace right, also for a whole hour? |
 | **0.3 A1 done** | Units 6–10, placement check for others who already know some, record and compare, *Sharp ears*, *False friend*, reading texts, level check, monthly link check | Can you do what the list says? |
 | **0.4 The cases** | Units 11–15, *your grammar*, *Long words*, longer texts | Do the cases stick? |
@@ -516,10 +538,12 @@ Each version is useful by itself. Each ends with the owner trying it before the 
 **Answered 2027-01-02**
 - Level: close to none, so the course starts at unit 1.
 - For: German friends and family, and perhaps living in Germany later.
+- Look: more fun than the other apps.
+- Video and podcast tips by time and progress.
 - Time: 10–15 minutes a day, and sometimes an hour that has to bring something new.
 - A German speaker can help.
 
-**Decided here unless you say otherwise:** the name German, yellow, English explanations first, computer voice plus real recordings, links rather than videos inside the app, FSRS.
+**Decided here unless you say otherwise:** the name German, English explanations first, computer voice plus real recordings, links rather than videos inside the app, FSRS.
 
 **Possible later, never without a yes**
 
