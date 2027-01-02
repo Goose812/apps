@@ -1,11 +1,11 @@
 # The words
 
-Written by [words.mjs](words.mjs) from [words.txt](words.txt). **461** to use and **188** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
+Written by [words.mjs](words.mjs) from [words.txt](words.txt). **462** to use and **191** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
 
 | Unit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| To use | 48 | 48 | 48 | 56 | 48 | 48 | 48 | 47 | 45 | 25 |
-| To recognise | 29 | 32 | 32 | 32 | 17 | 14 | 17 | 9 | 4 | 2 |
+| To use | 48 | 48 | 48 | 56 | 48 | 48 | 48 | 48 | 45 | 25 |
+| To recognise | 29 | 32 | 32 | 32 | 17 | 17 | 17 | 9 | 4 | 2 |
 
 ## 1
 
@@ -514,7 +514,8 @@ Comes back: um · die Uhr · halb drei · Viertel vor und nach · Montag bis Fre
 | wollen | will, willst, will | vilja | want to | sv, **trap**: will, for the future |
 | aufstehen | stehe auf, stehst auf, steht auf | gå upp, stiga upp | get up | sv |
 | anfangen | fange an, fängst an, fängt an | börja | begin |  |
-| frühstücken (recognise) | frühstücke, frühstückst, frühstückt | äta frukost | have breakfast |  |
+| frühstücken | frühstücke, frühstückst, frühstückt | äta frukost | have breakfast |  |
+| schlafen | schlafe, schläfst, schläft | sova | sleep | en |
 | man |  | man | one, you | sv |
 | *heute ist mein erster Tag* |  | i dag är min första dag | today is my first day |  |
 | der Tag, die Tage |  | dag | day | both |
@@ -533,7 +534,6 @@ Comes back: der Monat · Januar bis Dezember · am zwanzigsten Juni · spät · 
 | vielleicht |  | kanske | perhaps |  |
 | der Herbst, - (recognise) |  | höst | autumn | both |
 | der Sommer, die Sommer |  | sommar | summer | both |
-| denken | denke, denkst, denkt | tänka | think | both |
 | wissen | weiß, weißt, weiß | veta | know | sv |
 | nichts |  | inget | nothing | en |
 | doch |  | jo | yes (after a not) | sv |
@@ -574,7 +574,7 @@ Comes back: Tut mir leid! · helfen · Das ist für dich. · Ich komme zehn Minu
 | die Kopfschmerzen |  | huvudvärk | headache |  |
 | der Arzt, die Ärzte (recognise) |  | läkare | doctor |  |
 | das Bett, die Betten |  | säng | bed | both |
-| das Fieber, - |  | feber | fever | both |
+| das Fieber, - (recognise) |  | feber | fever | both |
 
 ### the noticeboard
 
@@ -609,6 +609,9 @@ Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort 
 | verstehen | verstehe, verstehst, versteht | förstå | understand | sv |
 | böse |  | arg | angry |  |
 | das Wetter, - |  | väder | weather | both |
+| heiß |  | het | hot | both |
+| kalt |  | kall | cold | both |
+| warm |  | varm | warm | both |
 | die Sonne, die Sonnen |  | sol | sun | both |
 | *Und bei euch?* (recognise) |  | och hos er? | and where you are? |  |
 | wirklich |  | verkligen | really | sv |
@@ -617,7 +620,7 @@ Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort 
 
 ### the weekend
 
-Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis · gern · der Tag · aufstehen · anfangen
+Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis · gern · der Tag · aufstehen · anfangen · frühstücken · schlafen
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -634,7 +637,7 @@ Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · 
 | schön |  | fin, härlig | lovely | sv |
 | die Leute |  | folk | people |  |
 | schlecht |  | dålig | bad |  |
-| wieder |  | igen | again |  |
+| wieder (recognise) |  | igen | again |  |
 
 ### Kemal and the vote
 
@@ -655,7 +658,7 @@ Comes back: der Verein · können · man · sagen · der Herbst · vielleicht ·
 
 ### coffee, and wait
 
-Comes back: warum · denken · stehen · der Regen · regnen · zeigen · die Kopfschmerzen · krank · der Kopf · Gute Besserung! · Was hast du denn? · das Fieber
+Comes back: warum · stehen · der Regen · regnen · zeigen · die Kopfschmerzen · krank · der Kopf · Gute Besserung! · Was hast du denn?
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -677,7 +680,7 @@ Comes back: warum · denken · stehen · der Regen · regnen · zeigen · die Ko
 | kaputt |  | trasig | broken | sv |
 | damals |  | då, på den tiden | back then |  |
 | geboren |  | född | born | both |
-| das Zimmer, die Zimmer |  | rum | room |  |
+| das Zimmer, die Zimmer (recognise) |  | rum | room |  |
 | leben | lebe, lebst, lebt | leva | live | both |
 | der Winter, die Winter |  | vinter | winter | both |
 | das Dach, die Dächer (recognise) |  | tak | roof | sv |
@@ -687,7 +690,7 @@ Comes back: warum · denken · stehen · der Regen · regnen · zeigen · die Ko
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
-| niemand |  | ingen | nobody |  |
+| niemand (recognise) |  | ingen | nobody |  |
 | versprochen |  | lovat | promised |  |
 | gehört |  | hört | heard | both |
 | geschrieben |  | skrivit | written | sv |
@@ -739,7 +742,7 @@ Comes back: gestern · kaputt · der Fehler · ich war · ich hatte · böse · 
 
 ### the waiting room
 
-Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Person · gelesen · das Buch · geschrieben · wieder
+Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Person · gelesen · das Buch · geschrieben
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -759,10 +762,11 @@ Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Perso
 
 ### orders from a chair
 
-Comes back: gegossen · kochen · die Tasse · letzt · sein · das Wetter · die Sonne
+Comes back: gegossen · kochen · die Tasse · letzt · sein · das Wetter · die Sonne · heiß · warm
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
+| wieder |  | igen | again |  |
 | der Stuhl, die Stühle |  | stol | chair | sv |
 | *zu viel* |  | för mycket | too much |  |
 | genug |  | nog | enough | both |
@@ -777,7 +781,7 @@ Comes back: gegossen · kochen · die Tasse · letzt · sein · das Wetter · di
 
 ### something in the ground
 
-Comes back: ihr (her) · unser · gesehen · gehört · versprochen · das Zimmer
+Comes back: ihr (her) · unser · gesehen · gehört · versprochen
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -791,14 +795,13 @@ Comes back: ihr (her) · unser · gesehen · gehört · versprochen · das Zimme
 
 ### the evenings
 
-Comes back: gearbeitet · gegessen · getrunken · gekocht · schön · der Krieg · damals · geboren · das Foto · niemand · leben · der Winter
+Comes back: gearbeitet · gegessen · getrunken · gekocht · schön · der Krieg · damals · geboren · das Foto · leben · der Winter · kalt
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | gegangen |  | gått | gone | both |
 | geblieben |  | stannat | stayed | sv |
 | gefahren |  | åkt, kört | gone, driven | sv |
-| kalt |  | kall | cold | both |
 | die Heizung, die Heizungen |  | värme, element | heating |  |
 | das Ende, die Enden |  | slut | end | both |
 | bald |  | snart | soon |  |
@@ -807,7 +810,7 @@ Comes back: gearbeitet · gegessen · getrunken · gekocht · schön · der Krie
 
 ### the heater
 
-Comes back: kalt · die Heizung · der Termin · seit · Was ist passiert? · genau · gekommen · gegangen · gefahren
+Comes back: die Heizung · der Termin · seit · Was ist passiert? · genau · gekommen · gegangen · gefahren · wieder
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -819,7 +822,6 @@ Comes back: kalt · die Heizung · der Termin · seit · Was ist passiert? · ge
 | *im dritten Stock* |  | tre trappor upp | on the third floor | both |
 | abends |  | på kvällarna | in the evenings |  |
 | leise |  | tyst, lågt | quiet |  |
-| warm |  | varm | warm | both |
 | natürlich (recognise) |  | självklart | of course | sv |
 | der Zwerg, die Zwerge |  | dvärg, tomte | gnome | both |
 | das Beet, die Beete |  | rabatt, land | bed (in a garden) | en |
@@ -832,6 +834,7 @@ Comes back: das Loch · die Hand · zu viel · genug · mehr · weniger · liege
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
+| das Zimmer, die Zimmer |  | rum | room |  |
 | die Wohnung, die Wohnungen |  | lägenhet | flat |  |
 | frei |  | ledig, fri | free | both |
 | die Miete, die Mieten |  | hyra | rent |  |
@@ -883,6 +886,7 @@ Comes back: seit sieben Monaten · Das tut weh. · bald · der Rücken · gebroc
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
+| niemand |  | ingen | nobody |  |
 | beide |  | båda | both | sv |
 | der Zaun, die Zäune |  | staket | fence |  |
 | gewusst |  | vetat | known | sv |
@@ -909,7 +913,7 @@ Comes back: rechnen · der Quadratmeter · höchstens · größer als · das Ges
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
-| schlafen | schlafe, schläfst, schläft | sova | sleep | en |
+| denken | denke, denkst, denkt | tänka | think | both |
 | selbst |  | själv | oneself | sv |
 | der Brief, die Briefe |  | brev | letter | sv |
 | angerufen |  | ringt upp | phoned |  |
@@ -945,7 +949,7 @@ Comes back: der Tisch · beide · teilen · die Hälfte · zuerst · das Amt · 
 
 ### the jar
 
-Comes back: das Ding · unter · neben · zwischen · frei · das Tor · leise · abends · warm · der Zwerg · das Beet
+Comes back: das Ding · unter · neben · zwischen · frei · das Tor · leise · abends · der Zwerg · das Beet · niemand
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -958,7 +962,7 @@ Comes back: das Ding · unter · neben · zwischen · frei · das Tor · leise �
 
 ### giving and thanking
 
-Comes back: die Tomate · bekommen · die Küche · das Fenster · teuer · die Miete · das Bad · der Keller · die Wohnung · der Schlüssel · der Schrank · im dritten Stock · der Aufzug · Die Heizung geht nicht. · reparieren · der Stock
+Comes back: die Tomate · bekommen · die Küche · das Fenster · teuer · die Miete · das Bad · der Keller · die Wohnung · der Schlüssel · der Schrank · im dritten Stock · der Aufzug · Die Heizung geht nicht. · reparieren · der Stock · das Zimmer
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -996,7 +1000,7 @@ Comes back: bauen · der Zaun · dabei · ab
 
 ### two cups
 
-Comes back: offen · das Geheimnis · schlafen · gewesen · froh · ehrlich
+Comes back: offen · das Geheimnis · gewesen · froh · ehrlich
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -1019,7 +1023,7 @@ Comes back: stellen · die Mauer · die Idee · gegen · dafür · wem · uns
 
 ### the meeting
 
-Comes back: der Mann · die Stadt · der Brief · selbst · angerufen · der Erste · der Zweite · ruhig · gewinnen · gewonnen · Ihnen · ja sagen · euch · ihnen
+Comes back: der Mann · die Stadt · der Brief · selbst · angerufen · der Erste · der Zweite · ruhig · gewinnen · gewonnen · Ihnen · ja sagen · euch · ihnen · denken
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|

@@ -81,6 +81,7 @@
   "die Zeit, die Zeiten": "same",
   "mitbringen (bringe mit, bringst mit, bringt mit)": "same",
   "mitkommen (komme mit, kommst mit, kommt mit)": "same",
+  "einkaufen (kaufe ein, kaufst ein, kauft ein)": "same",
   "gehen (gehe, gehst, geht)": "same",
   "grillen (grille, grillst, grillt)": "same",
   "anrufen (rufe an, rufst an, ruft an)": "same",
@@ -131,6 +132,10 @@
   "müssen (muss, musst, muss)": "same",
   "dürfen (darf, darfst, darf)": "same",
   "wollen (will, willst, will)": "same",
+  "aufstehen (stehe auf, stehst auf, steht auf)": "same",
+  "anfangen (fange an, fängst an, fängt an)": "same",
+  "frühstücken (frühstücke, frühstückst, frühstückt)": "same",
+  "schlafen (schlafe, schläfst, schläft)": "same",
   "der Tag, die Tage": [
    "der Tag, die Tage: more than one article: der,das"
   ],
@@ -139,7 +144,6 @@
   "das Brauhaus, die Brauhäuser": "same",
   "der Herbst, -": "same",
   "der Sommer, die Sommer": "same",
-  "denken (denke, denkst, denkt)": "same",
   "wissen (weiß, weißt, weiß)": "same",
   "der Zettel, die Zettel": "same",
   "gießen (gieße, gießt, gießt)": "same",
@@ -162,6 +166,9 @@
   "geben (gebe, gibst, gibt)": "same",
   "der Fehler, die Fehler": "same",
   "verstehen (verstehe, verstehst, versteht)": "same",
+  "das Wetter, -": [
+   "das Wetter, -: more than one article: das,der"
+  ],
   "die Sonne, die Sonnen": "same",
   "das Kilo, die Kilos": [
    "das Kilo, die Kilos: more than one article: das,der"
@@ -272,10 +279,12 @@
   "das Ding, die Dinge": [
    "das Ding, die Dinge: more than one article: das,der"
   ],
-  "schlafen (schlafe, schläfst, schläft)": "same",
+  "denken (denke, denkst, denkt)": "same",
   "der Brief, die Briefe": "same",
   "die Stadt, die Städte": "same",
   "die Jacke, die Jacken": "same",
+  "die Hose, die Hosen": "same",
+  "das Hemd, die Hemden": "same",
   "das Fest, die Feste": "same",
   "gewinnen (gewinne, gewinnst, gewinnt)": "same",
   "der Erste": "same",
@@ -302,15 +311,6 @@
   "reden (rede, redest, redet)": "same",
   "der Gast, die Gäste": "same",
   "der Kühlschrank, die Kühlschränke": "same",
-  "das Frühjahr, -": "same",
-  "einkaufen (kaufe ein, kaufst ein, kauft ein)": "same",
-  "aufstehen (stehe auf, stehst auf, steht auf)": "same",
-  "anfangen (fange an, fängst an, fängt an)": "same",
-  "frühstücken (frühstücke, frühstückst, frühstückt)": "same",
-  "das Wetter, -": [
-   "das Wetter, -: more than one article: das,der"
-  ],
-  "die Hose, die Hosen": "same",
-  "das Hemd, die Hemden": "same"
+  "das Frühjahr, -": "same"
  }
 }

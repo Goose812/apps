@@ -8,7 +8,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 
 **How the past comes.** 6: *ich habe gesagt, es war*. 7: *ich bin gefallen*. In small talk that is all the past you need.
 
-**How nicht comes.** 1: after *bin, bist, ist*, as in Swedish. 5: *Ich gieße den Kürbis nicht*, after the thing, which is not as in Swedish. Before a place and before *gern* it is: *Ich wohne nicht in Köln.* Until then such sentences are only heard.
+**How nicht comes.** 1: after *bin, bist, ist*, as in Swedish. 2: last after a verb that stands alone, and before a place. Both as in Swedish: *Ich weiß nicht. Ich wohne nicht in Köln.* 5: after the thing, which is not as in Swedish: *Ich gieße den Kürbis nicht.* And before *gern*. Those two are only heard until then.
 
 ---
 
@@ -29,8 +29,8 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Moments** 4, 9, 11, 13, 14, 15, 16, 17, 20
 - **Rules** *der, die, das* and *ein, eine* (**new**) · *er, sie, es* and *wir* and their endings (*-t* is like English *-s*), for things too: *der Kaffee, er ist heiß* · verbs that change their vowel: *du isst, er fährt* (**new**) · *mein, dein*
 - **Two new, because** the vowels are the other half of the same ending. At a dinner table you can't wait with *isst*.
-- **Words** *haben* and *sind* as words with their forms (with *Hunger, Geschwister, eine Schwester*, and *einen Bruder* learned whole, since *einen* comes in 3), numbers 0 to 12, ages, *und, aber, oder* (free from Swedish). *Nicht* last, after a verb that stands alone: *Ich weiß nicht, Ich verstehe nicht*, as in Swedish. One remark: *Renates Kaffee*, with an *-s* and no apostrophe, as in Swedish. One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
-- **The letters get a lesson.** Ten of them have other names than in Swedish: *C, G, H, J, K, V, W, Y, Z* and *ß*. The trap is *W*: it sounds like the Swedish name for *V*. The scene: the WLAN password hangs on Renate's fridge, in handwriting only she can read. *Ich buchstabiere.* It has a *W*, a *J* and a zero in it. The unit had two spare lessons, and this takes one. The Goethe exam for A1 asks for it in its first part
+- **Words** *haben* and *sind* as words with their forms (with *Hunger, Geschwister, eine Schwester*, and *einen Bruder* learned whole, since *einen* comes in 3), numbers 0 to 12, ages, *und, aber, oder* (free from Swedish). *Nicht* last after a verb that stands alone, and before a place: *Ich weiß nicht. Ich trinke nicht. Ich wohne nicht hier.* One remark: *Renates Kaffee*, with an *-s* as in Swedish. After *s, ß, x* and *z* there's only an apostrophe: *Pütz' Kürbis*. That one you see, and no task asks for it. One remark: the adjective after *is* never changes (Swedish says *soppan är god, ölet är gott*)
+- **The letters get a lesson.** Ten of them have other names than in Swedish: *C, H, J, K, O, V, W, X, Y* and *Z*. *ß* is new. Three traps: *W* sounds like Swedish *V*, *O* like Swedish *Å*, and *U* nearly like Swedish *O*. *Ü* sounds like the Swedish name for *Y*, and Herr Pütz has one. The scene, on the first night: the WLAN password has hung above Renate's kettle for years, and half of it has run. She calls it out by heart, like stops. It has a *W*, an *O*, a *J* and two zeros in it. Then you're online, and the first thing that arrives is your ticket home, in two weeks. Renate sees it and says nothing. Spelling aloud is in the first part of the Goethe exam for A1
 - **The scene that needs it** breakfast, the first morning. Coffee, milk and bread on the table, and Renate warns you over her shoulder: *Vorsicht, **der** ist heiß! **Die** ist alt. **Das** ist gut.* You take one. Then Sunday dinner: *Wer ist das? Isst sie Gurken?*
 - **Without it** you drink the milk.
 - **You'd say** *du esst* · *Es ist heiß* about the coffee · *Ich habe ein Bruder*
@@ -63,12 +63,12 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **The fullest unit:** ten moments. Five of them are messages, and they share words. The unit has nine lessons instead of eight.
 
 ## 5. Ich möchte bleiben
-**Afterwards you can** say what you like, want, can, must and may. You can take part a little at a table, since most of what people say there is about what they want and what they have to do.
+**Afterwards you can** say what you like, want, can, must and may, and what an ordinary day looks like. You can take part a little at a table, since most of what people say there is about what they want and what they have to do.
 
 - **Moments** 32, 35, 45
 - **Rules** *kann, muss, darf, will, möchte*, and the other verb last (**new**, two lessons) · where *nicht* goes (**new**) · *muss nicht* and *darf nicht* (**new**) · *mich, dich, ihn, sie, es*, for things too, also after *für* and *ohne*
-- **Three new, because** the note is made of all three. The first has two lessons, the others one each, and with *ihn* that makes five. One of the six is spare. *Muss nicht* is *behöver inte*, and *darf nicht* is *får inte*. English *must not* leads you wrong.
-- **Words** *gern, lieber, am liebsten*, *ich mag* with a thing, *man*. An ordinary day: *aufstehen, anfangen*, and *frühstücken* to understand. They come on the day at the brewery, where both halves are needed at once: *Ich muss um vier aufstehen*. To take part: *Ich finde das gut. Das stimmt. Ich auch. Ich nicht.*
+- **Three new, because** the note is made of all three. The first has two lessons, the others one each, and with *ihn* that makes five. The sixth is the ordinary day. *Muss nicht* is *behöver inte*, and *darf nicht* is *får inte*. English *must not* leads you wrong.
+- **Words** *gern, lieber, am liebsten*, *ich mag* with a thing, *man*. An ordinary day gets the spare lesson: *aufstehen, anfangen, frühstücken, schlafen*, with the clock from 4. The evening before your day at the brewery, Kemal says: *Wir fangen um fünf an.* You: *Dann muss ich um vier aufstehen!* Kemal: *Genau. Viertel vor.* Then you compare your days. To take part: *Ich finde das gut. Das stimmt. Ich auch. Ich nicht.*
 - **The scene that needs it** the note: *Sie müssen den Kürbis nicht gießen.* One word, and it costs a week.
 - **In this order** *muss* and *darf nicht* come first, so that you can say *Nein, ich darf nicht*. Then the note. *Muss nicht* is explained only on the sixth day, when you find it yourself. Before that the app gives no hint. Anyone who suspects the right meaning hears that the handwriting is terrible and nobody can be asked. On the sixth day they are told that they were right. Lesson order: *kann, will, möchte* · *muss, darf nicht* · the place of *nicht* · the note · *ihn* · *muss nicht*.
 - **You'd say** *Ich gieße es* about the pumpkin · *Ich muss nicht* for *must not* · *Ich will gehen nach Hause*
@@ -82,7 +82,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 - **Rules** *ich habe … gemacht* (**new**, three lessons: *gemacht* · *gegossen, gelesen* · *verstanden, angerufen*, which have no *ge-* or have it inside) · *war, hatte* · *sein, ihr, unser* (his, her, our)
 - **Words** twelve common verbs in both forms. *Gestern* goes with *habe*: *Ich habe gestern gegossen*. Swedish and English both stumble there. *Im Kino, in der Stadt* and *Ich bin nach Köln gefahren* are learned whole, with one warning: going somewhere takes *bin*, and unit 7 says why.
 - **The scene that needs it** you say sorry, and everything you have to say is over and done: *Ich habe ihn nicht gegossen. Ich habe den Zettel falsch gelesen.* Then Renate tells hers.
-- **The weather** is the one thing Herr Pütz will still talk about. *Heiß heute. – Ja. Sehr heiß.* Two days later: *Gestern war es auch heiß.* It counts as progress. Derya asks on the phone from Hamburg: *Wie ist das Wetter bei euch?* This takes the unit's spare lesson, and it's good practice in *ist* and *war*
+- **The weather,** apart from the pumpkin's weight, is all Herr Pütz will talk about after you've said sorry. Day one, you: *Heiß heute.* He looks at the pumpkin: *Ja.* Two days later he begins: *Gestern war es auch heiß.* It counts as progress. Mila rings from her grandmother's: *Oma fragt: Wie ist das Wetter bei euch?* Words: *heiß, warm, kalt, Sonne, es regnet*. This takes the unit's spare lesson, and it's practice in *ist* and *war*. And the message to Derya that you write and never send is about the weather. In 8 she reads it aloud
 - **Without it** you tell Herr Pütz that you don't water his pumpkin. He knows.
 - **You'd say** *Ich habe geverstanden* · *Ich habe gefahren* · *sein* for *her*, since Swedish has *sin*
 - **Köln** people living in the gardens after the war. Renate's story, with two sources behind it.
@@ -91,12 +91,12 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 **Afterwards you can** call 112, tell a doctor what hurts and since when, and help somebody.
 
 - **Moments** 38, 44
-- **Rules** *ich bin gefallen, gekommen*, and *geblieben* too (**new**) · *mit, bei, von, zu, seit* and then *dem* or *der* (**new**, two lessons). *Ein, mein* and *kein* take the same endings: *mit einem Hund, mit meiner Schwester*. With *seit*, what is still going on stays in the present: *Ich warte seit einer Woche* · *ich soll*: somebody else has told me to. *Ich soll im Bett bleiben.* Swedish *ska* does the same, and the other verb goes last as in 5. *Soll ich …?* you've been saying since unit 1 · *Warte! Nimm!*, which you've been hearing since unit 1
+- **Rules** *ich bin gefallen, gekommen*, and *geblieben* too (**new**) · *mit, bei, von, zu, seit* and then *dem* or *der* (**new**, two lessons). *Ein, mein* and *kein* take the same endings: *mit einem Hund, mit meiner Schwester*. With *seit*, what is still going on stays in the present: *Ich warte seit einer Woche* · *ich soll*: somebody else has told me to. *Ich soll sitzen*, says Herr Pütz to everybody. Like Swedish *ska* when somebody else has said so, and not for your own plans: *jag ska åka i morgon* is *Ich fahre morgen*. *Soll ich …?* you've been saying since unit 2 · *Warte! Nimm!*, which you've been hearing since unit 1
 - **Two new, because** they come in the same breath: *Er ist von der Leiter gefallen.* The first is unit 6 with another helper verb. There are only two new moments here, so there's room.
 - **Words** the body, big numbers, *Hilfe!*, *Bleiben Sie liegen!* (the *Sie* from unit 3). *Seit zwei Tagen, seit sieben Monaten, seit sechs Jahren* are learned whole, with one remark about the *-n*. The emergency is the first lesson: *Er ist gefallen*, with *von der Leiter* learned whole. It comes back in the next one, which explains *dem* and *der*
 - **The scene that needs it** the operator asks what has happened, and where he fell from. In the waiting room: *Seit wann? – Seit einer Woche.*
 - **Without it** the operator hears that he *has* a ladder. So do many people.
-- **You'd say** *Ich habe gefallen* · *Ich habe seit einer Woche gewartet* · *mit die Leiter*
+- **You'd say** *Ich soll morgen nach Köln fahren*, for a plan of your own · *Ich habe gefallen* · *Ich habe seit einer Woche gewartet* · *mit die Leiter*
 - **Köln** Romans in the ground. You dig a hole and have to report it.
 
 ## 8. Ist die Wohnung noch frei?
@@ -116,7 +116,7 @@ About 8 lessons each. 2 of them have nothing new, so 6 can, and none gets more t
 
 - **Moments** 16, 23 and 33 again, now as the one who gives
 - **Rules** *mir, dir, ihm, ihr, uns, euch, ihnen* and *Ihnen* (**new**, three lessons), after *mit, bei, von, zu* as well: *Kommst du mit mir?* · *wer, wen, wem* (*who, whom*)
-- **Words** *gefallen, gehören, helfen, danken, schenken, glauben*, and what you think of something. Clothes, for the morning of the festival, when Renate lends you her old uniform jacket: *Sie passt mir. Das steht dir gut.*
+- **Words** *gefallen, gehören, helfen, danken, schenken, glauben*, and what you think of something. Clothes, on the morning of the festival. It's cold, and you packed for two weeks in March. In 4 Renate said *Nimm eine Jacke mit!*, and you didn't. Now she holds out her own, from the tram. You see the sleeve. *Sie passt mir. – Die passt allen. Typisch Bahn.* *Das steht dir gut* is for Mila, in a hat made of a pumpkin leaf.
 - **The scene that needs it** the card at the festival: *Wem gehört der Kürbis? – Mir nicht. Ihm auch nicht.* And the sheet in the jar is all *am, im, am*, from unit 8. It answers the list you've been keeping with Mila, and you read it yourself.
 - **Without it** there's no name on the card, and no prize.
 - **Köln** the gardens lie where the city's fortress used to be. You and Derya try how deep a gatepost would have to go, and hit an old brick wall. *Gehört das dir? – Mir nicht. – Uns auch nicht.* Kemal: *Das gehört zur Festung.* (*Gehört mir* is mine, *gehört zu* is part of.) Herr Pütz, over the fence: *Das müssen Sie auch melden!* You know.
@@ -145,6 +145,7 @@ One line each, where the word turns up.
 | *wo* (1) | English *who* | where |
 | *will* (5) | English *will* | wants to. Like Swedish *vill* |
 | *muss nicht* (5) | English *must not* | doesn't have to |
+| *ich soll* (7) | Swedish *jag ska* | somebody has told me to. For your own plans: *Ich fahre morgen* |
 | *sein* (6) | Swedish *sin* | his. For a woman it is *ihr*: *Renate trinkt ihren Kaffee* |
 | *bekommen* (8) | English *become* | to get |
 | *also* (10) | English *also* | so. Like Swedish *alltså* |

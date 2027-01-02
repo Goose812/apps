@@ -63,7 +63,7 @@ In unit 1 you hear the phrases for a guest (the gift, the shoes, the free seat).
 | 33 | A birthday (*du*) | Oh, danke! · Das ist ja lieb! | Alles Gute zum Geburtstag!\* · Das ist für dich.\* |
 | 34 | The weekend (*du*) | Was hast du am **Wochenende** gemacht? · Wie war's? | Ich habe gearbeitet. · Ich war zu Hause. · Wir waren in Köln. · Schön! · Und du? |
 | 35 | Someone isn't well (*du*) | Ich bin **krank**. · Ich habe Kopfschmerzen. | Was hast du denn? · Gute Besserung!\* · Brauchst du was? |
-| 46 | The weather, over a fence and on the phone (*du* and *Sie*) | Heiß heute. · Wie ist das **Wetter** bei euch? | Ja, sehr heiß. · Es regnet. · Wir haben Sonne. · Und bei euch?\* · Es war schön. |
+| 46 | The weather, over a fence and on the phone (*du* and *Sie*) | Heiß heute. · Wie ist das **Wetter** bei euch? | Ja, sehr heiß. · Es ist kalt. · Es regnet. · Wir haben Sonne. · Und bei euch?\* · Gestern war es schön. |
 
 ## More of the town
 
@@ -83,6 +83,6 @@ In unit 1 you hear the phrases for a guest (the gift, the shoes, the free seat).
 | 42 | The parcel (*Sie*) | Können Sie ein **Paket** für Ihre Nachbarn annehmen? | Ja, klar. · Ich glaube, Sie haben ein Paket für mich. |
 | 43 | Something is broken (*Sie*) | **Wann** sind Sie zu Hause? | Die Heizung geht nicht. · Können Sie morgen kommen? · Ab vier Uhr. |
 | 44 | An emergency: 112 (*Sie*) | Notruf. **Wo** genau sind Sie? · Was ist **passiert**? | Hilfe! · Ich brauche einen Krankenwagen.\* · Ich bin in der …straße 12. |
-| 45 | The first day at work (*du*) | Hallo! Bist du **neu** hier? · Kommst du mit essen? | Ja, heute ist mein erster Tag.\* · Ja, gern. · Wie funktioniert das? |
+| 45 | The first day at work (*du*) | Hallo! Bist du **neu** hier? · Kommst du mit essen? | Ja, heute ist mein erster Tag.\* · Ja, gern. · Wie funktioniert das? · Wann fangen wir an? · Ich muss um vier aufstehen. |
 
 Tram lines, prices and the train are examples. They get looked up when a lesson uses them.

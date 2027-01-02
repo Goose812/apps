@@ -7,9 +7,9 @@ const P = [
   [1, 'endings1', 'ich -e, du -st. After ß, s and z only -t: du heißt', 'new', 'Ich wohne hier. Wo wohnst du?', [], [2, 3, 4, 5]],
   [1, 'sein', 'bin, bist, ist', 'en', 'Ich bin neu. Bist du neu?', [], [2, 3, 6, 7]],
   [1, 'nicht1', 'nicht after bin, bist, ist', 'sv', 'Ich bin nicht müde.', ['sein'], [2, 3, 5]],
-  [2, 'nicht15', 'nicht last, after a verb that stands alone. Before a place: Ich wohne nicht hier', 'sv', 'Ich weiß nicht. Ich verstehe nicht.', ['nicht1', 'endings1'], [3, 4, 5]],
-  [2, 'letters', 'The names of the letters. W is called what Swedish calls V', 'sv', 'Ich buchstabiere: K, W, J.', [], [3, 4, 8]],
-  [2, 'names', 'The -s on a name: Renates Kaffee', 'sv', 'Das ist Renates Kaffee.', [], [3, 6]],
+  [2, 'nicht15', 'nicht last, after a verb that stands alone. Before a place', 'sv', 'Ich weiß nicht. Ich trinke nicht. Ich wohne nicht hier.', ['nicht1', 'endings1'], [3, 4, 5]],
+  [2, 'letters', 'The names of the letters. W sounds like Swedish V, O like Swedish Å', 'new-letters', 'Ich buchstabiere: K, W, O.', [], [3, 4, 8]],
+  [2, 'names', 'The -s on a name. After s, ß, x and z only an apostrophe', 'sv', 'Das ist Renates Kaffee. Das ist Pütz\' Kürbis.', [], [3, 6]],
   [2, 'gender', 'der, die, das and ein, eine', 'new', 'Das ist ein Hund. Der Hund ist alt.', [], [3, 4, 8, 9]],
   [2, 'endings2', 'er/sie/es -t, like English -s. Things too: der Kaffee is er, die Milch sie, das Brot es. wir/sie -en, and sind. du arbeitest, er arbeitet', 'en', 'Sie wohnt hier. Der Kaffee? Er ist heiß. Wir essen jetzt.', ['endings1', 'sein'], [3, 4, 5]],
   [2, 'vowel', 'Some verbs change their vowel after du and er/sie', 'new', 'Ich esse, du isst. Ich spreche, sie spricht. Ich fahre, er fährt.', ['endings2'], [3, 4, 5, 9]],
@@ -25,14 +25,14 @@ const P = [
   [4, 'ihr', 'ihr -t, when you talk to more than one. euer', 'new', 'Wo seid ihr? Habt ihr Hunger?', ['endings2'], [5, 6, 9, 10]],
   [4, 'es-gibt', 'es gibt', 'sv', 'Es gibt einen Kuchen.', ['den'], [5, 8]],
   [5, 'modal', 'kann, muss, darf, will, möchte, and the other verb last', 'new', 'Ich muss um sechs aufstehen. Kann ich helfen?', ['moechte', 'loose'], [6, 7, 8, 10]],
-  [5, 'nicht2', 'nicht comes after the thing and before a verb at the end. But before a place and before gern. With ein or no article it stays kein', 'new', 'Ich gieße den Kürbis nicht. Ich wohne nicht in Köln. Das esse ich nicht gern.', ['nicht1', 'den'], [6, 7, 10]],
+  [5, 'nicht2', 'nicht comes after the thing and before a verb at the end. Before gern, and still before a place. With ein or no article it stays kein', 'new', 'Ich gieße den Kürbis nicht. Ich wohne nicht in Köln. Das esse ich nicht gern.', ['nicht1', 'den'], [6, 7, 10]],
   [5, 'mustnt', 'muss nicht = behöver inte, darf nicht = får inte', 'new', 'Sie müssen den Kürbis nicht gießen.', ['modal', 'nicht2'], [7, 8, 10]],
   [5, 'ihn', 'mich, dich, and ihn, sie, es, for things too. After für and ohne as well', 'sv', 'Der Kürbis? Ich gieße ihn. Das ist für mich.', ['den'], [6, 7, 9, 10]],
   [6, 'perfect', 'Telling what happened: habe … gemacht', 'new', 'Ich habe ihn nicht gegossen. Ich habe angerufen.', ['haben', 'nicht2', 'ihn', 'loose'], [7, 8, 9, 10]],
   [6, 'war', 'war, hatte', 'both', 'Ich war müde. Es war heiß.', ['sein', 'haben'], [7, 9, 10]],
   [6, 'sein-ihr', 'sein, ihr, unser', 'en', 'Das ist sein Kürbis. Das ist ihr Baum.', ['mein'], [7, 9]],
   [7, 'bin-gefallen', 'bin gefallen: getting somewhere yourself, or changing, takes sein, and so does bleiben. Moving a thing takes haben', 'new', 'Er ist gefallen. Ich bin geblieben.', ['perfect'], [8, 9, 10]],
-  [7, 'soll', 'soll: somebody else has told you to', 'sv', 'Ich soll im Bett bleiben.', ['modal'], [8, 9]],
+  [7, 'soll', 'soll: somebody else has told you to. Never for your own plans', 'half', 'Ich soll viel gehen.', ['modal'], [8, 9]],
   [7, 'order', 'Komm! Nimm! Telling a friend what to do', 'sv', 'Warte! Nimm die Leiter!', ['vowel', 'loose'], [9, 10]],
   [7, 'mit-dem', 'mit, bei, von, zu, seit, and then dem or der, einem or einer. What is still going on stays in the present with seit', 'new', 'Er wartet seit einer Woche. Das gehört zur Leiter.', ['gender'], [8, 9, 10]],
   [8, 'im', 'Where something is: im, in der, am, auf dem. aus and nach take the same form', 'new', 'Der Zettel liegt auf dem Tisch. Das Bad ist im Keller.', ['mit-dem'], [9, 10]],
@@ -140,7 +140,7 @@ for (const part of here('units.md').split('\n## ').slice(1)) {
 }
 for (const [u, s] of heard) if (!Object.entries(WHOLE).some(([n, l]) => +n <= u && l.includes(s)) && !/\b(the|you|met|has|her kitchen)\b/i.test(s) && !/Renate's/.test(s) && !read.some((r) => r.includes(flat(s)) || flat(s).includes(r)) && check(u, s).length && !early.some((e) => e[1] === s)) early.push([u, s, check(u, s)])
 early.sort((a, b) => a[0] - b[0])
-const L = { sv: 'like Swedish', 'sv-hard': 'like Swedish, but English gets in the way', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
+const L = { sv: 'like Swedish', 'sv-hard': 'like Swedish, but English gets in the way', half: 'half like Swedish, with a trap', 'new-letters': 'new, small: ten names differ', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
 writeFileSync(new URL('grammar.md', import.meta.url), `# Grammar, in order
 
 Written by [grammar.mjs](grammar.mjs), which also checks the ${tested} lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \\* is a set phrase.

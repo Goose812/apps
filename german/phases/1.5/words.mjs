@@ -50,7 +50,7 @@ U.forEach((x, i) => {
 // What the grammar of each unit brings, and names
 const GRAMMAR = {
   1: 'ich du bin bist ist ja nein nicht hallo wie', 2: 'er sie es wir der die das ein eine sind meine deine hat habt hast im mein dein', 3: 'den einen keinen kein keine ihre ihr sie dem achtzehn welche welcher welches dieser diese dieses diesen euro',
-  4: 'euer eure seid habt kommt geht an auf ab aus am um mit meinen', 5: 'mich dich ihn kann kannst können muss musst müssen darf will hin wem', 6: 'habe hat haben war warst waren hatte sein seine seinen ihren unsere', 7: 'soll geh komm nimm warte bleib bin dem der einem einer meinem meiner beim vom zum zur seinen', 8: 'im am auf dem in der ihm',
+  4: 'euer eure seid habt kommt geht an auf ab aus am um mit meinen', 5: 'mich dich ihn kann kannst können muss musst müssen darf will hin wem fangen', 6: 'habe hat haben war warst waren hatte sein seine seinen ihren unsere', 7: 'soll geh komm nimm warte bleib bin dem der einem einer meinem meiner beim vom zum zur seinen', 8: 'im am auf dem in der ihm',
   7.5: 'jahren', 9: 'mir dir ihm ihr uns euch ihnen wen wem', 10: 'ins ans auf den in die zum',
 }
 const NUMBERS = 'eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf', MONTHS = 'januar februar märz april mai juni juli august september oktober november dezember montag dienstag mittwoch donnerstag freitag'

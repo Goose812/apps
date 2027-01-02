@@ -1,9 +1,10 @@
 # One line for each word that nobody says yet in 1.1 to 1.4. Who > to whom, where: line. Whoever writes the lesson may find a better one.
 # unit | word | who: line
 4 | die Mutter | Kemal > you, with a photo: Das ist meine Mutter.
-2 | null | Renate > you, spelling out the password: Acht, null, null, vier. – You: Null, null?
+2 | null | Renate > you, calling out the password: Vier, null, null, drei. – You: Null, null?
 3 | kaufen | You > the man in the shop: Ich kaufe nur den Besen.
-3 | der Käse | You > the baker: Und ein Brötchen mit Käse, bitte.
+3 | suchen | You > the man in the shop: Ich suche einen Besen.
+3 | der Käse | You > the baker: Und Käse, bitte.
 3 | rot | You > the man with the boots: Haben Sie die auch in Rot?
 4 | spät | You > Kemal, a message from the platform: Der Zug kommt zu spät. Vierzig Minuten!
 4 | die Eltern | Derya > you, on the tram: Wo wohnen deine Eltern?
@@ -13,7 +14,6 @@
 5 | oft | A guest > you: Kommst du oft nach Köln?
 5 | kennen | Kemal > you: Du kennst das Brauhaus noch nicht.
 5 | das Bett | Kemal > you, on the phone: Mila bleibt heute im Bett.
-5 | das Fieber | Kemal > you, on the phone: Sie hat Fieber.
 6 | verstehen | You, to Herr Pütz: Ich verstehe den Zettel jetzt.
 6 | böse | You > Herr Pütz, at the gate: Sind Sie böse? – Herr Pütz: Nein. Enttäuscht.
 6 | wirklich | Herr Pütz > you, when you say the lawn is cut: Wirklich?
@@ -29,7 +29,7 @@
 6 | kaputt | Renate: Unser Haus war kaputt.
 6 | damals | Renate > you: Damals war hier noch kein Baum.
 6 | leben | Mila > you, the weekend before: Wie lange leben Bäume?
-6 | niemand | Renate: Das weiß niemand.
+8 | niemand | Renate: Das weiß niemand.
 6 | versprochen | Renate > you: Du sagst nichts. – You: Versprochen.
 6 | geschrieben | Mila > you: Hast du Derya geschrieben? – You: Noch nicht.
 6 | schlecht | Mila > you, about the film: Der war schlecht. Aber lang.
@@ -54,7 +54,6 @@
 8 | gewusst | You: Das habe ich nicht gewusst.
 8 | das Ding | Renate: Das Ding liegt seit Montag auf dem Tisch.
 8 | das Geld | You > Kemal: So viel Geld habe ich nicht.
-9 | schlafen | Kemal: Ich schlafe schlecht.
 9 | der Brief | Kemal: Ich habe einen Brief geschrieben.
 9 | ehrlich | Kemal: Ehrlich? Ich habe es gewusst.
 9 | das Fest | Mila: Das Fest ist am Samstag.
@@ -72,13 +71,15 @@
 10 | endlich | Mila > everybody, when the last guest comes through the gate: Endlich!
 9 | die Hose | Mila > you, on the morning of the festival: Die Hose ist grün. Unten. – You: Das war die Hecke.
 9 | das Hemd | Renate > Kemal, before the festival: Das Hemd ist sauber. Lass es so.
-9 | passen | You > Renate, who lends you a jacket: Sie passt mir. – Renate: Sie passt allen. Das war die Bahn.
+9 | passen | You > Renate, in her old jacket from the tram: Sie passt mir. – Renate: Die passt allen. Typisch Bahn.
 9 | Das steht dir gut. | You > Mila, in a hat made of a pumpkin leaf: Das steht dir gut.
-5 | aufstehen | Kemal > you, about the brewery: Ich stehe um vier auf. – You: Ich nicht.
-5 | anfangen | You > Kemal, on your first day: Wann fangen wir an?
-6 | das Wetter | Derya > you, on the phone from Hamburg: Wie ist das Wetter bei euch?
-6 | die Sonne | You > Derya: Wir haben Sonne. Und bei euch?
-7 | sollen | You > Renate, home from the doctor: Ich soll viel trinken. – Renate: Kaffee ist auch Trinken.
+5 | aufstehen | You > Kemal, the evening before: Dann muss ich um vier aufstehen! – Kemal: Genau. Viertel vor.
+5 | frühstücken | You > Kemal, at the brewery: Wann frühstücken wir? – Kemal: Um neun.
+5 | schlafen | You > Kemal: Und wann schläfst du? – Kemal: Im Winter.
+5 | anfangen | Kemal > you, the evening before your day at the brewery: Wir fangen um fünf an.
+6 | das Wetter | Mila > you, on the phone from her grandmother: Oma fragt: Wie ist das Wetter bei euch?
+6 | die Sonne | You > Mila: Wir haben Sonne. Und bei euch? – Mila: Es regnet. Seit Samstag.
+7 | sollen | Herr Pütz > everybody who walks past: Ich soll sitzen. Drei Wochen! – You, home from the doctor: Und ich soll viel gehen. – Renate: Dritter Stock. Bitte.
 10 | abstimmen | Herr Pütz > the meeting: Wir stimmen jetzt ab.
 10 | legen | Derya > you: Ich lege die Liste auf den Tisch.
 10 | geholfen | You, in the speech: Ihr habt mir geholfen.

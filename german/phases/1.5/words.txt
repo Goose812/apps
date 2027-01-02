@@ -379,7 +379,8 @@ dürfen ; darf, darfst, darf ; få ; be allowed to ;
 wollen ; will, willst, will ; vilja ; want to ; sf ; will, for the future
 aufstehen ; stehe auf, stehst auf, steht auf ; gå upp, stiga upp ; get up ; s
 anfangen ; fange an, fängst an, fängt an ; börja ; begin ;
-frühstücken ; frühstücke, frühstückst, frühstückt ; äta frukost ; have breakfast ; k
+frühstücken ; frühstücke, frühstückst, frühstückt ; äta frukost ; have breakfast ;
+schlafen ; schlafe, schläfst, schläft ; sova ; sleep ; e
 man ;  ; man ; one, you ; s
 heute ist mein erster Tag ;  ; i dag är min första dag ; today is my first day ; p
 der Tag, die Tage ;  ; dag ; day ; b
@@ -393,7 +394,6 @@ warum ;  ; varför ; why ; s
 vielleicht ;  ; kanske ; perhaps ;
 der Herbst, - ;  ; höst ; autumn ; bk
 der Sommer, die Sommer ;  ; sommar ; summer ; b
-denken ; denke, denkst, denkt ; tänka ; think ; b
 wissen ; weiß, weißt, weiß ; veta ; know ; s
 nichts ;  ; inget ; nothing ; e
 doch ;  ; jo ; yes (after a not) ; s
@@ -424,7 +424,7 @@ der Kopf, die Köpfe ;  ; huvud ; head ; f ; kopp, cup (die Tasse)
 die Kopfschmerzen ;  ; huvudvärk ; headache ;
 der Arzt, die Ärzte ;  ; läkare ; doctor ; k
 das Bett, die Betten ;  ; säng ; bed ; b
-das Fieber, - ;  ; feber ; fever ; b
+das Fieber, - ;  ; feber ; fever ; bk
 @ the noticeboard
 + die Nummer, der Meter, mal, schneiden
 die Liste, die Listen ;  ; lista ; list ; bk
@@ -449,13 +449,16 @@ der Fehler, die Fehler ;  ; fel ; mistake ; b
 verstehen ; verstehe, verstehst, versteht ; förstå ; understand ; s
 böse ;  ; arg ; angry ;
 das Wetter, - ;  ; väder ; weather ; b
+heiß ;  ; het ; hot ; b
+kalt ;  ; kall ; cold ; b
+warm ;  ; varm ; warm ; b
 die Sonne, die Sonnen ;  ; sol ; sun ; b
 Und bei euch? ;  ; och hos er? ; and where you are? ; pk
 wirklich ;  ; verkligen ; really ; s
 enttäuscht ;  ; besviken ; disappointed ; k
 das Kilo, die Kilos ;  ; kilo ; kilo. After a number: zehn Kilo ; bk
 @ the weekend
-+ das Wochenende, hören, die Musik, der Fußball, spielen, mögen, lieber und am liebsten, zu Hause, noch nicht, schon, heute ist mein erster Tag, die Arbeit, der Sommer, oft, das Bett, funktionieren, der Preis, gern, der Tag, aufstehen, anfangen
++ das Wochenende, hören, die Musik, der Fußball, spielen, mögen, lieber und am liebsten, zu Hause, noch nicht, schon, heute ist mein erster Tag, die Arbeit, der Sommer, oft, das Bett, funktionieren, der Preis, gern, der Tag, aufstehen, anfangen, frühstücken, schlafen
 ich war ; war, warst, war ; jag var ; I was ; b
 ich hatte ; hatte, hattest, hatte ; jag hade ; I had ; b
 gearbeitet ;  ; arbetat ; worked ; s
@@ -469,7 +472,7 @@ Ich bin nach Köln gefahren. ;  ; jag åkte till Köln ; I went to Köln ; bpk
 schön ;  ; fin, härlig ; lovely ; s
 die Leute ;  ; folk ; people ;
 schlecht ;  ; dålig ; bad ;
-wieder ;  ; igen ; again ;
+wieder ;  ; igen ; again ; k
 @ Kemal and the vote
 + der Verein, können, man, sagen, der Herbst, vielleicht, geben, finden, typisch, wollen, kennen, doch
 das Buch, die Bücher ;  ; bok ; book ; b
@@ -483,7 +486,7 @@ die Seite, die Seiten ;  ; sida ; page, side ; bk
 die Parzelle, die Parzellen ;  ; lott ; plot ; k
 der Auszug, - ;  ; utflyttning ; moving out ; k
 @ coffee, and wait
-+ warum, denken, stehen, der Regen, regnen, zeigen, die Kopfschmerzen, krank, der Kopf, Gute Besserung!, Was hast du denn?, das Fieber
++ warum, stehen, der Regen, regnen, zeigen, die Kopfschmerzen, krank, der Kopf, Gute Besserung!, Was hast du denn?
 kochen ; koche, kochst, kocht ; koka, laga mat ; boil, cook ; b
 die Tasse, die Tassen ;  ; kopp ; cup ;
 sitzen ; sitze, sitzt, sitzt ; sitta ; sit ; b
@@ -498,13 +501,13 @@ der Krieg, die Kriege ;  ; krig ; war ; s
 kaputt ;  ; trasig ; broken ; s
 damals ;  ; då, på den tiden ; back then ;
 geboren ;  ; född ; born ; b
-das Zimmer, die Zimmer ;  ; rum ; room ;
+das Zimmer, die Zimmer ;  ; rum ; room ; k
 leben ; lebe, lebst, lebt ; leva ; live ; b
 der Winter, die Winter ;  ; vinter ; winter ; b
 das Dach, die Dächer ;  ; tak ; roof ; sk
 gepflanzt ;  ; planterat ; planted ; bk
 @ a promise
-niemand ;  ; ingen ; nobody ;
+niemand ;  ; ingen ; nobody ; k
 versprochen ;  ; lovat ; promised ;
 gehört ;  ; hört ; heard ; b
 geschrieben ;  ; skrivit ; written ; s
@@ -544,7 +547,7 @@ hinter ;  ; bakom ; behind ; ek
 der Schnaps, die Schnäpse ;  ; snaps ; spirits ; bk
 sehen ; sehe, siehst, sieht ; se ; see ; b
 @ the waiting room
-+ lange, die Leute, gefragt, erzählen, die Frage, die Person, gelesen, das Buch, geschrieben, wieder
++ lange, die Leute, gefragt, erzählen, die Frage, die Person, gelesen, das Buch, geschrieben
 seit ;  ; sedan, i (om tid) ; since, for ;
 seit sieben Monaten ;  ; i sju månader (seit sechs Jahren: i sex år) ; for seven months ; p
 der Termin, die Termine ;  ; tid, bokad tid ; appointment ; f ; termin, half a school year
@@ -559,7 +562,8 @@ hatschi ;  ; atjo ; atchoo ; k
 der Hals, die Hälse ;  ; hals ; throat, neck ; sk
 sprechen ; spreche, sprichst, spricht ; prata, tala ; speak ; b
 @ orders from a chair
-+ gegossen, kochen, die Tasse, letzt, sein, das Wetter, die Sonne
++ gegossen, kochen, die Tasse, letzt, sein, das Wetter, die Sonne, heiß, warm
+wieder ;  ; igen ; again ;
 der Stuhl, die Stühle ;  ; stol ; chair ; s
 zu viel ;  ; för mycket ; too much ; p
 genug ;  ; nog ; enough ; b
@@ -572,7 +576,7 @@ gekommen ;  ; kommit ; come ; b
 der Kompost, - ;  ; kompost ; compost ; bk
 gelb ;  ; gul ; yellow ; bk
 @ something in the ground
-+ ihr (her), unser, gesehen, gehört, versprochen, das Zimmer
++ ihr (her), unser, gesehen, gehört, versprochen
 graben ; grabe, gräbst, gräbt ; gräva ; dig ; sk
 das Loch, die Löcher ;  ; hål ; hole ; k
 gefunden ;  ; hittat ; found ; b
@@ -581,18 +585,17 @@ der Römer, die Römer ;  ; romare ; Roman ; bk
 tausend ;  ; tusen ; thousand ; b
 die Scherbe, die Scherben ;  ; skärva ; shard ; sk
 @ the evenings
-+ gearbeitet, gegessen, getrunken, gekocht, schön, der Krieg, damals, geboren, das Foto, niemand, leben, der Winter
++ gearbeitet, gegessen, getrunken, gekocht, schön, der Krieg, damals, geboren, das Foto, leben, der Winter, kalt
 gegangen ;  ; gått ; gone ; b
 geblieben ;  ; stannat ; stayed ; s
 gefahren ;  ; åkt, kört ; gone, driven ; s
-kalt ;  ; kall ; cold ; b
 die Heizung, die Heizungen ;  ; värme, element ; heating ;
 das Ende, die Enden ;  ; slut ; end ; b
 bald ;  ; snart ; soon ;
 
 = 8
 @ the heater
-+ kalt, die Heizung, der Termin, seit, Was ist passiert?, genau, gekommen, gegangen, gefahren
++ die Heizung, der Termin, seit, Was ist passiert?, genau, gekommen, gegangen, gefahren, wieder
 Die Heizung geht nicht. ;  ; värmen fungerar inte ; the heating doesn't work ; p
 reparieren ; repariere, reparierst, repariert ; reparera ; repair ; b
 ab ;  ; från (och med) ; from (a time) ; s
@@ -601,7 +604,6 @@ der Stock, - ;  ; våning (räknas från en trappa upp) ; floor (above the groun
 im dritten Stock ;  ; tre trappor upp ; on the third floor ; bp
 abends ;  ; på kvällarna ; in the evenings ;
 leise ;  ; tyst, lågt ; quiet ;
-warm ;  ; varm ; warm ; b
 natürlich ;  ; självklart ; of course ; sk
 der Zwerg, die Zwerge ;  ; dvärg, tomte ; gnome ; b
 das Beet, die Beete ;  ; rabatt, land ; bed (in a garden) ; e
@@ -609,6 +611,7 @@ der Schrank, die Schränke ;  ; skåp ; cupboard ;
 der Schlüssel, die Schlüssel ;  ; nyckel ; key ; 
 @ an empty flat
 + das Loch, die Hand, zu viel, genug, mehr, weniger, liegen, tausend, geblieben, sehen
+das Zimmer, die Zimmer ;  ; rum ; room ;
 die Wohnung, die Wohnungen ;  ; lägenhet ; flat ;
 frei ;  ; ledig, fri ; free ; b
 die Miete, die Mieten ;  ; hyra ; rent ;
@@ -645,6 +648,7 @@ zwischen ;  ; mellan ; between ;
 rechnen ; rechne, rechnest, rechnet ; räkna ; calculate ; s
 @ with Derya at the fence
 + seit sieben Monaten, Das tut weh., bald, der Rücken, gebrochen, die Schmerzen, Bleiben Sie liegen!, melden, gefallen, die Leiter, das Pflaster, der Krankenwagen, Hilfe!, der Römer
+niemand ;  ; ingen ; nobody ;
 beide ;  ; båda ; both ; s
 der Zaun, die Zäune ;  ; staket ; fence ;
 gewusst ;  ; vetat ; known ; s
@@ -662,7 +666,7 @@ das Ding, die Dinge ;  ; sak ; thing ; b
 = 9
 @ Kemal's confession
 + rechnen, der Quadratmeter, höchstens, größer als, das Gesetz, das Papier, unterschreiben, gewusst, der Antrag, sich anmelden
-schlafen ; schlafe, schläfst, schläft ; sova ; sleep ; e
+denken ; denke, denkst, denkt ; tänka ; think ; b
 selbst ;  ; själv ; oneself ; s
 der Brief, die Briefe ;  ; brev ; letter ; s
 angerufen ;  ; ringt upp ; phoned ;
@@ -691,7 +695,7 @@ schwer ;  ; tung, svår ; heavy, difficult ; s
 euch ;  ; er, till er ; (to) you, more than one ;
 ihnen ;  ; dem, till dem ; (to) them ;
 @ the jar
-+ das Ding, unter, neben, zwischen, frei, das Tor, leise, abends, warm, der Zwerg, das Beet
++ das Ding, unter, neben, zwischen, frei, das Tor, leise, abends, der Zwerg, das Beet, niemand
 das Geheimnis, die Geheimnisse ;  ; hemlighet ; secret ;
 offen ;  ; öppen ; open ; b
 gewesen ;  ; varit ; been ;
@@ -699,7 +703,7 @@ stellen ; stelle, stellst, stellt ; ställa ; put (standing) ; s
 die Idee, die Ideen ;  ; idé ; idea ; b
 der Kaffeesatz, - ;  ; kaffesump ; coffee grounds ; k
 @ giving and thanking
-+ die Tomate, bekommen, die Küche, das Fenster, teuer, die Miete, das Bad, der Keller, die Wohnung, der Schlüssel, der Schrank, im dritten Stock, der Aufzug, Die Heizung geht nicht., reparieren, der Stock
++ die Tomate, bekommen, die Küche, das Fenster, teuer, die Miete, das Bad, der Keller, die Wohnung, der Schlüssel, der Schrank, im dritten Stock, der Aufzug, Die Heizung geht nicht., reparieren, der Stock, das Zimmer
 danken ; danke, dankst, dankt ; tacka ; thank ; b
 Das ist lieb von dir. ;  ; det var snällt av dig ; that's kind of you ; p
 schenken ; schenke, schenkst, schenkt ; ge i present ; give as a present ; s
@@ -723,7 +727,7 @@ sterben ; sterbe, stirbst, stirbt ; dö ; die ; k
 
 = 10
 @ two cups
-+ offen, das Geheimnis, schlafen, gewesen, froh, ehrlich
++ offen, das Geheimnis, gewesen, froh, ehrlich
 die Einladung, die Einladungen ;  ; inbjudan ; invitation ; 
 gebraucht ;  ; behövt ; needed ; s
 der Herr, die Herren ;  ; herre, herr ; gentleman, Mr ; s
@@ -736,7 +740,7 @@ der Platz, die Plätze ;  ; plats ; place, room ; b
 die Mitte, - ;  ; mitt ; middle ; b
 der Birnbaum, die Birnbäume ;  ; päronträd ; pear tree ; k
 @ the meeting
-+ der Mann, die Stadt, der Brief, selbst, angerufen, der Erste, der Zweite, ruhig, gewinnen, gewonnen, Ihnen, ja sagen, euch, ihnen
++ der Mann, die Stadt, der Brief, selbst, angerufen, der Erste, der Zweite, ruhig, gewinnen, gewonnen, Ihnen, ja sagen, euch, ihnen, denken
 die Liste, die Listen ;  ; lista ; list ; b
 abstimmen ; stimme ab, stimmst ab, stimmt ab ; rösta ; vote ;
 am Anfang ;  ; i början ; at the beginning ; p
