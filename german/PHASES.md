@@ -11,7 +11,7 @@ What everything else rests on comes first, while it is cheap to change: words on
 | Phase | What comes out | Steps | The owner |
 |---|---|---|---|
 | 0 Look at what we have | [The review of 0.1](phases/0/README.md) | | Done |
-| 1 The course on paper | Needs, story, ten units, lesson form, words, lesson 1 as a script | 1.1–1.9 | Picks the story (1.2). **Says yes** (1.9) |
+| 1 The course on paper | Needs, story, ten units, lesson form, words, lesson 1 as a script | 1.1–1.10 | Picks the story (1.2). **Says yes** (1.9) |
 | 2 The app as a trial | Screens to tap, people, one scene, voices, a game | 2.1–2.8 | Tries it in grey (2.2), picks people (2.3), letters (2.4) and voices (2.5). **Says yes on a phone** (2.8) |
 | 3 One lesson | Lesson 1, finished in every way | 3.1–3.6 | **Does it on the phone, says yes** |
 | 4 One unit | Unit 1, by the recipe | U1–U9, 4.1–4.5 | **Uses it for a week, says yes** |
@@ -31,7 +31,7 @@ What everything else rests on comes first, while it is cheap to change: words on
 Nothing here is code for the app. Drawings and sound come later.
 
 ### 1.1 What you need to be able to say
-*Approved 2027-01-02: [45 moments](phases/1.1/moments.md).*
+*Approved 2027-01-02: [the moments](phases/1.1/moments.md).*
 **Makes:** a list of 40 to 45 moments in real life, each with who is there and the four or five sentences that get you through it. Ranked by how soon and how often this learner meets them. Family and friends first, living in Germany last.
 **Done when**
 - Each moment is one a guest, friend or newcomer really ends up in, and the sentences are what people say there.
@@ -129,6 +129,13 @@ Nothing here is code for the app. Drawings and sound come later.
 - A new learner, who gets it one screen at a time and nothing else, can answer every task from what was on the screens, and afterwards say what they can say tonight and what they think happens next.
 
 **Reviewers:** German, teaching, learner, story, games, words, look.
+
+### 1.10 The order beside real courses
+*Added 2027-01-02, after the owner asked whether the order rests on real course books.*
+
+**Makes:** [a comparison](phases/1.3/courses.md) with six courses and the official exam, and the changes it leads to, in the units, the grammar, the moments and the words.
+**Done when:** every difference from most of the courses is either gone or has a reason. The scripts of 1.3 and 1.5 find nothing. No unit got fuller than its limit.
+**Reviewers:** teaching, German, story.
 
 ### 1.9 The whole phase together
 *Approved 2027-01-02 after three rounds: [two pages for the owner](phases/1.9/for-the-owner.md), and the files of phase 1 brought in line. The owner's own trial of lesson 1 stands on [TO-TEST.md](TO-TEST.md), and nothing waits for it.*

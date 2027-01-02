@@ -81,3 +81,15 @@
 
 **Wish**
 - They greet you by name when you introduce yourself: **half**. They say *Hallo!*, since the name can't be recorded in their voice
+
+## Round 4, the last one: only German, CHANGES
+
+1. Wrong German could still be shown as right: *aus Stockholm aus schweden*, *mude*, *aus Die schweiz*, *heute abend* → the game itself now has a list of what a right sentence can look like, and shows nothing else. *Ich komme aus Stockholm in Schweden* is right and stays
+2. *aus USA, aus Schweiz* → *aus den USA, aus der Schweiz*. *Ich bin Hungrig* and *Ich bin Schwedisch* aren't shown. Your own name is known
+3. *Ich bin von Schweden*, *Ich bin från* and *Ich bin kommer aus* got no help → a hint, and then the right sentence
+4. *Bist du müde? Ich auch.*, *Ich bin müde. Du?*, *Auch aus Köln?*, *Nicht müde?*, *Neu im Haus?*, *Müde heute?*, *… oder nicht?*, *Ja oder nein?*, *aus Schweden oder aus Köln?* → answered
+5. Somebody from Köln who hears that you are too → *Ich auch. Ich komme aus Köln.*
+6. *Hej, Guten Morgen, Hallo hallo, Tschüss Jan* → greeted back
+7. *Bist tu* was told about dots that weren't there → "It's spelt as in Swedish: *du*."
+
+**Decided after four rounds.** Games, teaching, ease and learner approve. Everything German listed is in, with each sentence in the check (`FOURTH`). Nobody has read these last changes. The game is read again in 2.8, and the German in it in 3.2. 2.7 is let through.

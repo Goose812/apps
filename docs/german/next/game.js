@@ -52,7 +52,7 @@ export function bells(R, A) {
     if (!quiet()) speak([['you', 'Nein!'], ...(R.phase === 'nein' && R.clue ? [[R.clue.who, R.clue.de]] : [])], { S })
   }
   function ask() {
-    const w = who(R.win), log = (R.asked[R.win] ??= []), r = reply(h, w, R.text, { asked: log.map((x) => x.k), said: R.texts, back: R.answer, open: R.free, short: R.short }); if (!r) return
+    const w = who(R.win), log = (R.asked[R.win] ??= []), r = reply(h, w, R.text, { asked: log.map((x) => x.k), said: R.texts, back: R.answer, open: R.free, short: R.short, me: A.S?.name ?? '' }); if (!r) return
     if (r.whole) R.short = true
     const said = { me: R.text, ...r }
     if (r.as === 'slip') { R.slips++; said.show = R.slips > 1 && r.right; if (said.show) A.missed(cards(r.right)) } else { R.slips = 0; R.text = '' }

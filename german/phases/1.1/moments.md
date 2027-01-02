@@ -1,6 +1,6 @@
 # The moments
 
-45 situations the course has to get you through, most useful first. The story and the lessons are built from these. *They* is what you have to understand, *you* is what you have to be able to say.
+46 situations the course has to get you through, most useful first. The story and the lessons are built from these. *They* is what you have to understand, *you* is what you have to be able to say.
 
 **\*** is learned whole, as one piece. The grammar in it comes later or not at all.
 **Bold** under *They* is what you must catch when the rest is too much.
@@ -63,6 +63,7 @@ In unit 1 you hear the phrases for a guest (the gift, the shoes, the free seat).
 | 33 | A birthday (*du*) | Oh, danke! · Das ist ja lieb! | Alles Gute zum Geburtstag!\* · Das ist für dich.\* |
 | 34 | The weekend (*du*) | Was hast du am **Wochenende** gemacht? · Wie war's? | Ich habe gearbeitet. · Ich war zu Hause. · Wir waren in Köln. · Schön! · Und du? |
 | 35 | Someone isn't well (*du*) | Ich bin **krank**. · Ich habe Kopfschmerzen. | Was hast du denn? · Gute Besserung!\* · Brauchst du was? |
+| 46 | The weather, over a fence and on the phone (*du* and *Sie*) | Heiß heute. · Wie ist das **Wetter** bei euch? | Ja, sehr heiß. · Es regnet. · Wir haben Sonne. · Und bei euch?\* · Es war schön. |
 
 ## More of the town
 

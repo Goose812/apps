@@ -207,7 +207,7 @@ Whoever writes a later unit finds these here.
 | The parcel for Frau Nowak | lessons 1 and 4, Renate takes it for her | lesson 7: Mila has carried it down to Kemal's hall. Frau Nowak looks at it, and thinks about whether it's hers |
 | Mila's four weeks in pencil on Renate's calendar | lesson 6 | 2: you put off the journey, and Renate goes over the pencil in blue without a word |
 
-## Where the 45 moments happen
+## Where the 46 moments happen
 
 | Unit | Moments from 1.1 |
 |---|---|
@@ -216,12 +216,12 @@ Whoever writes a later unit finds these here.
 | 3 | 23 something nice, 24 baker, 25 till, 26 café, 27 the way and the tram, 37 boots, 42 the parcel |
 | 4 | 18 your family (Derya asks), 19 numbers, 21 what you don't eat, 22 helping, 28 message, 29 a time, 30 late, 31 coming along, 33 birthday, 36 the train |
 | 5 | 32 what you like, 35 Mila is ill, 45 first day at work |
-| 6 | 34 the weekend, in the past |
+| 6 | 34 the weekend, in the past, 46 the weather (the one thing Herr Pütz still talks to you about, and what Derya asks on the phone) |
 | 7 | 38 doctor and chemist, 44 emergency |
 | 8 | 39 a flat, 40 registering, 41 the neighbour on the stairs, 43 the heater |
 | 9, 10 | Old ones come back, the other way round: you offer the drink, you open the door |
 
-All 45 have a place.
+All 46 have a place.
 
 ## Can it be drawn?
 

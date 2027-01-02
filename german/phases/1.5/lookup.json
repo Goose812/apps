@@ -13,6 +13,7 @@
   "die Tür, die Türen": "same",
   "der Sonntag, die Sonntage": "same",
   "der Dom, die Dome": "same",
+  "der Schlüssel, die Schlüssel": "same",
   "der Kaffee, -": [
    "der Kaffee, -: more than one article: der,das"
   ],
@@ -24,7 +25,6 @@
   ],
   "die Schwester, die Schwestern": "same",
   "der Bruder, die Brüder": "same",
-  "die Mutter, die Mütter": "same",
   "der Vater, die Väter": "same",
   "die Tochter, die Töchter": "same",
   "die Frau, die Frauen": "same",
@@ -55,6 +55,11 @@
   "die Gießkanne, die Gießkannen": "same",
   "brauchen (brauche, brauchst, braucht)": "same",
   "nehmen (nehme, nimmst, nimmt)": "same",
+  "der Euro, die Euros": [
+   "der Euro, die Euros: more than one article: der,die"
+  ],
+  "kaufen (kaufe, kaufst, kauft)": "same",
+  "suchen (suche, suchst, sucht)": "same",
   "das Brötchen, die Brötchen": "same",
   "möchten (möchte, möchtest, möchte)": [
    "möchten: no form 1 there",
@@ -62,6 +67,7 @@
    "möchten: no form 3 there"
   ],
   "die Tüte, die Tüten": "same",
+  "der Käse, -": "same",
   "der Schuh, die Schuhe": "same",
   "die Größe, die Größen": "same",
   "glauben (glaube, glaubst, glaubt)": "same",
@@ -82,6 +88,7 @@
   "ankommen (komme an, kommst an, kommt an)": "same",
   "umsteigen (steige um, steigst um, steigt um)": "same",
   "aussteigen (steige aus, steigst aus, steigt aus)": "same",
+  "warten (warte, wartest, wartet)": "same",
   "die Abfahrt, die Abfahrten": "same",
   "der Mantel, die Mäntel": "same",
   "fragen (frage, fragst, fragt)": "same",
@@ -107,6 +114,10 @@
   "die Nummer, die Nummern": "same",
   "schreiben (schreibe, schreibst, schreibt)": "same",
   "der Name, die Namen": "same",
+  "die Mutter, die Mütter": "same",
+  "die Eltern": "same",
+  "das Handy, die Handys": "same",
+  "der Sohn, die Söhne": "same",
   "der Opa, die Opas": "same",
   "die Oma, die Omas": "same",
   "mögen (mag, magst, mag)": "same",
@@ -115,11 +126,14 @@
   "der Fußball, -": "same",
   "spielen (spiele, spielst, spielt)": "same",
   "das Wochenende, die Wochenenden": "same",
+  "kennen (kenne, kennst, kennt)": "same",
   "können (kann, kannst, kann)": "same",
   "müssen (muss, musst, muss)": "same",
   "dürfen (darf, darfst, darf)": "same",
   "wollen (will, willst, will)": "same",
-  "sollen (soll, sollst, soll)": "same",
+  "der Tag, die Tage": [
+   "der Tag, die Tage: more than one article: der,das"
+  ],
   "die Arbeit, die Arbeiten": "same",
   "zeigen (zeige, zeigst, zeigt)": "same",
   "das Brauhaus, die Brauhäuser": "same",
@@ -137,6 +151,8 @@
   "der Kopf, die Köpfe": "same",
   "die Kopfschmerzen": "same",
   "der Arzt, die Ärzte": "same",
+  "das Bett, die Betten": "same",
+  "das Fieber, -": "same",
   "die Liste, die Listen": "same",
   "der Preis, die Preise": "same",
   "der Verein, die Vereine": "same",
@@ -146,6 +162,10 @@
   "geben (gebe, gibst, gibt)": "same",
   "der Fehler, die Fehler": "same",
   "verstehen (verstehe, verstehst, versteht)": "same",
+  "die Sonne, die Sonnen": "same",
+  "das Kilo, die Kilos": [
+   "das Kilo, die Kilos: more than one article: das,der"
+  ],
   "die Leute": "same",
   "das Buch, die Bücher": "same",
   "abstimmen (stimme ab, stimmst ab, stimmt ab)": "same",
@@ -184,13 +204,15 @@
   "das Pflaster, die Pflaster": "same",
   "der Gips, -": "same",
   "der Schnaps, die Schnäpse": "same",
+  "sehen (sehe, siehst, sieht)": "same",
   "der Termin, die Termine": "same",
   "die Schmerzen": "same",
   "die Tablette, die Tabletten": "same",
+  "sollen (soll, sollst, soll)": "same",
   "die Apotheke, die Apotheken": "same",
   "der Hals, die Hälse": "same",
+  "sprechen (spreche, sprichst, spricht)": "same",
   "der Stuhl, die Stühle": "same",
-  "die Sonne, die Sonnen": "same",
   "der Schatten, die Schatten": "same",
   "wachsen (wachse, wächst, wächst)": "same",
   "der Kompost, -": "same",
@@ -205,8 +227,10 @@
   "das Ende, die Enden": "same",
   "reparieren (repariere, reparierst, repariert)": "same",
   "der Aufzug, die Aufzüge": "same",
+  "der Stock, -": "same",
   "der Zwerg, die Zwerge": "same",
   "das Beet, die Beete": "same",
+  "der Schrank, die Schränke": "same",
   "die Wohnung, die Wohnungen": "same",
   "die Miete, die Mieten": "same",
   "die Küche, die Küchen": "same",
@@ -215,6 +239,12 @@
   "das Fenster, die Fenster": "same",
   "der Balkon, die Balkone": "same",
   "die Kaution, die Kautionen": "same",
+  "das Geld, -": "same",
+  "sich anmelden (melde mich an, meldest dich an, meldet sich an)": [
+   "sich anmelden: melde mich an, there: melde an",
+   "sich anmelden: meldest dich an, there: meldest an",
+   "sich anmelden: meldet sich an, there: meldet an"
+  ],
   "das Amt, die Ämter": "same",
   "die Adresse, die Adressen": "same",
   "unterschreiben (unterschreibe, unterschreibst, unterschreibt)": "same",
@@ -245,6 +275,7 @@
   "schlafen (schlafe, schläfst, schläft)": "same",
   "der Brief, die Briefe": "same",
   "die Stadt, die Städte": "same",
+  "die Jacke, die Jacken": "same",
   "das Fest, die Feste": "same",
   "gewinnen (gewinne, gewinnst, gewinnt)": "same",
   "der Erste": "same",
@@ -270,38 +301,16 @@
   "die Stimme, die Stimmen": "same",
   "reden (rede, redest, redet)": "same",
   "der Gast, die Gäste": "same",
-  "die Jacke, die Jacken": "same",
   "der Kühlschrank, die Kühlschränke": "same",
   "das Frühjahr, -": "same",
-  "der Schlüssel, die Schlüssel": "same",
-  "der Euro, die Euros": [
-   "der Euro, die Euros: more than one article: der,die"
+  "einkaufen (kaufe ein, kaufst ein, kauft ein)": "same",
+  "aufstehen (stehe auf, stehst auf, steht auf)": "same",
+  "anfangen (fange an, fängst an, fängt an)": "same",
+  "frühstücken (frühstücke, frühstückst, frühstückt)": "same",
+  "das Wetter, -": [
+   "das Wetter, -: more than one article: das,der"
   ],
-  "kaufen (kaufe, kaufst, kauft)": "same",
-  "suchen (suche, suchst, sucht)": "same",
-  "der Käse, -": "same",
-  "warten (warte, wartest, wartet)": "same",
-  "die Eltern": "same",
-  "das Handy, die Handys": "same",
-  "der Sohn, die Söhne": "same",
-  "kennen (kenne, kennst, kennt)": "same",
-  "der Tag, die Tage": [
-   "der Tag, die Tage: more than one article: der,das"
-  ],
-  "das Bett, die Betten": "same",
-  "das Fieber, -": "same",
-  "das Kilo, die Kilos": [
-   "das Kilo, die Kilos: more than one article: das,der"
-  ],
-  "sehen (sehe, siehst, sieht)": "same",
-  "sprechen (spreche, sprichst, spricht)": "same",
-  "der Stock, -": "same",
-  "der Schrank, die Schränke": "same",
-  "das Geld, -": "same",
-  "sich anmelden (melde mich an, meldest dich an, meldet sich an)": [
-   "sich anmelden: melde mich an, there: melde an",
-   "sich anmelden: meldest dich an, there: meldest an",
-   "sich anmelden: meldet sich an, there: meldet an"
-  ]
+  "die Hose, die Hosen": "same",
+  "das Hemd, die Hemden": "same"
  }
 }

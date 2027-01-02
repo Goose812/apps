@@ -50,7 +50,7 @@ U.forEach((x, i) => {
 // What the grammar of each unit brings, and names
 const GRAMMAR = {
   1: 'ich du bin bist ist ja nein nicht hallo wie', 2: 'er sie es wir der die das ein eine sind meine deine hat habt hast im mein dein', 3: 'den einen keinen kein keine ihre ihr sie dem achtzehn welche welcher welches dieser diese dieses diesen euro',
-  4: 'euer eure seid habt kommt geht an auf ab aus am um mit meinen', 5: 'mich dich ihn kann kannst können muss musst müssen darf will soll hin wem', 6: 'habe hat haben war warst waren hatte sein seine seinen ihren unsere', 7: 'geh komm nimm warte bleib bin dem der einem einer meinem meiner beim vom zum zur seinen', 8: 'im am auf dem in der ihm',
+  4: 'euer eure seid habt kommt geht an auf ab aus am um mit meinen', 5: 'mich dich ihn kann kannst können muss musst müssen darf will hin wem', 6: 'habe hat haben war warst waren hatte sein seine seinen ihren unsere', 7: 'soll geh komm nimm warte bleib bin dem der einem einer meinem meiner beim vom zum zur seinen', 8: 'im am auf dem in der ihm',
   7.5: 'jahren', 9: 'mir dir ihm ihr uns euch ihnen wen wem', 10: 'ins ans auf den in die zum',
 }
 const NUMBERS = 'eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf', MONTHS = 'januar februar märz april mai juni juli august september oktober november dezember montag dienstag mittwoch donnerstag freitag'
@@ -69,7 +69,7 @@ const known = (n) => {
 }
 // Everything you say in 1.1 and everything that can be read in 1.2
 const unitOf = {}
-for (const l of here('../1.3/units.md').split('## All 45 moments')[1].split('\n')) { const c = l.split('|').map((x) => x.trim()); if (/^\d+$/.test(c[1] ?? '')) for (const n of c[2].match(/\d+/g) ?? []) unitOf[n] = +c[1] }
+for (const l of here('../1.3/units.md').split('## All 46 moments')[1].split('\n')) { const c = l.split('|').map((x) => x.trim()); if (/^\d+$/.test(c[1] ?? '')) for (const n of c[2].match(/\d+/g) ?? []) unitOf[n] = +c[1] }
 const say = []
 for (const l of here('../1.1/moments.md').split('\n')) { const c = l.split('|').map((x) => x.trim()); if (/^\d+$/.test(c[1] ?? '')) for (const s of c[4].split(' · ')) say.push([unitOf[c[1]], s, `moment ${c[1]}`]) }
 const table = here('../1.2/story.md').split('## Everything that can be read')[1]

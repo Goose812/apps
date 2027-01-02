@@ -7,6 +7,9 @@ const P = [
   [1, 'endings1', 'ich -e, du -st. After ß, s and z only -t: du heißt', 'new', 'Ich wohne hier. Wo wohnst du?', [], [2, 3, 4, 5]],
   [1, 'sein', 'bin, bist, ist', 'en', 'Ich bin neu. Bist du neu?', [], [2, 3, 6, 7]],
   [1, 'nicht1', 'nicht after bin, bist, ist', 'sv', 'Ich bin nicht müde.', ['sein'], [2, 3, 5]],
+  [2, 'nicht15', 'nicht last, after a verb that stands alone. Before a place: Ich wohne nicht hier', 'sv', 'Ich weiß nicht. Ich verstehe nicht.', ['nicht1', 'endings1'], [3, 4, 5]],
+  [2, 'letters', 'The names of the letters. W is called what Swedish calls V', 'sv', 'Ich buchstabiere: K, W, J.', [], [3, 4, 8]],
+  [2, 'names', 'The -s on a name: Renates Kaffee', 'sv', 'Das ist Renates Kaffee.', [], [3, 6]],
   [2, 'gender', 'der, die, das and ein, eine', 'new', 'Das ist ein Hund. Der Hund ist alt.', [], [3, 4, 8, 9]],
   [2, 'endings2', 'er/sie/es -t, like English -s. Things too: der Kaffee is er, die Milch sie, das Brot es. wir/sie -en, and sind. du arbeitest, er arbeitet', 'en', 'Sie wohnt hier. Der Kaffee? Er ist heiß. Wir essen jetzt.', ['endings1', 'sein'], [3, 4, 5]],
   [2, 'vowel', 'Some verbs change their vowel after du and er/sie', 'new', 'Ich esse, du isst. Ich spreche, sie spricht. Ich fahre, er fährt.', ['endings2'], [3, 4, 5, 9]],
@@ -17,11 +20,11 @@ const P = [
   [3, 'plural', 'More than one: der, die and das all become die, also for the one something is done to', 'sv', 'ein Fuß, zwei Füße. Die Füße sind nass.', ['gender'], [4, 7, 8]],
   [3, 'welcher', 'welcher, dieser: the endings of der', 'new-small', 'Welche Größe? Diesen Schuh, bitte.', ['den'], [4, 7]],
   [3, 'moechte', 'möchte with a thing, or with one verb', 'en', 'Ich möchte einen Kaffee. Wir möchten zahlen.', ['den'], [4, 5]],
-  [4, 'time-first', 'Time first, or something else, and then the verb', 'sv', 'Am Samstag* komme ich.', ['endings2'], [5, 6, 7]],
+  [4, 'time-first', 'Time first, or something else, and then the verb', 'sv-hard', 'Am Samstag* komme ich.', ['endings2'], [5, 6, 7]],
   [4, 'loose', 'Loose parts of verbs go last', 'new', 'Kommst du mit? Ich rufe um sechs an.', ['time-first'], [5, 7, 8]],
   [4, 'ihr', 'ihr -t, when you talk to more than one. euer', 'new', 'Wo seid ihr? Habt ihr Hunger?', ['endings2'], [5, 6, 9, 10]],
   [4, 'es-gibt', 'es gibt', 'sv', 'Es gibt einen Kuchen.', ['den'], [5, 8]],
-  [5, 'modal', 'kann, muss, darf, will, soll, möchte, and the other verb last', 'new', 'Ich muss heute arbeiten. Soll ich helfen?', ['moechte', 'loose'], [6, 7, 8, 10]],
+  [5, 'modal', 'kann, muss, darf, will, möchte, and the other verb last', 'new', 'Ich muss um sechs aufstehen. Kann ich helfen?', ['moechte', 'loose'], [6, 7, 8, 10]],
   [5, 'nicht2', 'nicht comes after the thing and before a verb at the end. But before a place and before gern. With ein or no article it stays kein', 'new', 'Ich gieße den Kürbis nicht. Ich wohne nicht in Köln. Das esse ich nicht gern.', ['nicht1', 'den'], [6, 7, 10]],
   [5, 'mustnt', 'muss nicht = behöver inte, darf nicht = får inte', 'new', 'Sie müssen den Kürbis nicht gießen.', ['modal', 'nicht2'], [7, 8, 10]],
   [5, 'ihn', 'mich, dich, and ihn, sie, es, for things too. After für and ohne as well', 'sv', 'Der Kürbis? Ich gieße ihn. Das ist für mich.', ['den'], [6, 7, 9, 10]],
@@ -29,6 +32,7 @@ const P = [
   [6, 'war', 'war, hatte', 'both', 'Ich war müde. Es war heiß.', ['sein', 'haben'], [7, 9, 10]],
   [6, 'sein-ihr', 'sein, ihr, unser', 'en', 'Das ist sein Kürbis. Das ist ihr Baum.', ['mein'], [7, 9]],
   [7, 'bin-gefallen', 'bin gefallen: getting somewhere yourself, or changing, takes sein, and so does bleiben. Moving a thing takes haben', 'new', 'Er ist gefallen. Ich bin geblieben.', ['perfect'], [8, 9, 10]],
+  [7, 'soll', 'soll: somebody else has told you to', 'sv', 'Ich soll im Bett bleiben.', ['modal'], [8, 9]],
   [7, 'order', 'Komm! Nimm! Telling a friend what to do', 'sv', 'Warte! Nimm die Leiter!', ['vowel', 'loose'], [9, 10]],
   [7, 'mit-dem', 'mit, bei, von, zu, seit, and then dem or der, einem or einer. What is still going on stays in the present with seit', 'new', 'Er wartet seit einer Woche. Das gehört zur Leiter.', ['gender'], [8, 9, 10]],
   [8, 'im', 'Where something is: im, in der, am, auf dem. aus and nach take the same form', 'new', 'Der Zettel liegt auf dem Tisch. Das Bad ist im Keller.', ['mit-dem'], [9, 10]],
@@ -45,7 +49,7 @@ const WHOLE = {
   3: ['Vielen Dank!', 'Schöne Wohnung!', 'Ich hätte gern …', 'Können wir bitte die Karte haben?', 'Wo muss ich raus?', 'zum Dom', 'mit der Achtzehn', 'Mit Karte', 'Das gefällt mir.', 'im Mai', 'Haben Sie das auch in Blau?', 'Hast du das selbst gemacht?', 'Bitte machen Sie den Weg frei.', 'Sie haben ein Paket für mich'],
   4: ['Tut mir leid!', 'Um wie viel Uhr?', 'Alles Gute zum Geburtstag!', 'Das ist für dich.', 'Was kann ich mitbringen?', 'Ich kann leider nicht', 'Da kann ich leider nicht', 'da kann ich', 'Von welchem Gleis?', 'am Samstag', 'am Freitag', 'haben Sie das verstanden?', 'allergisch gegen', 'ins Kino', 'in die Stadt', 'in den Garten', 'nach Hause', 'nach Köln', 'zehn Minuten später', 'am zwanzigsten Juni'],
   5: ['Gute Besserung!', 'jeden Tag', 'Das steht auf dem Zettel.', 'seit gestern', 'im Brauhaus', 'zu Hause', 'ist mein erster Tag'],
-  6: ['im Garten', 'im Kino', 'in der Stadt', 'Ich bin nach Köln gefahren.', 'seit Juli', 'Ich bin hier geboren.', 'Wir waren in Köln'],
+  6: ['Und bei euch?', 'im Garten', 'im Kino', 'in der Stadt', 'Ich bin nach Köln gefahren.', 'seit Juli', 'Ich bin hier geboren.', 'Wir waren in Köln'],
   7: ['von der Leiter', 'Mein Bein tut weh.', 'Was tut Ihnen weh?', 'Ich bin in der …straße', 'seit zwei Tagen', 'seit sieben Monaten', 'seit sechs Jahren', 'etwas gegen Halsschmerzen'],
   8: ['im dritten Stock'],
 }
@@ -66,8 +70,8 @@ const READ = {
 }
 // What gives a piece away in a sentence. Rough on purpose: better a false alarm than a miss
 const SIGNS = {
-  modal: /\b(kann|kannst|können|muss|musst|müssen|darf|darfst|dürfen|will|willst|wollen|soll|sollst|sollen)\b|möchten? .*\b(üben|haben|trinken|anmelden|bleiben)\b/i,
-  moechte: /\bmöchte/i, im: /\b(im|am|in der|auf dem|hinter den|hinter dem)\b/i, 'mit-dem': /\b(mit (dem|der|einem|einer|freund|karte)|bei|beim|von|vom|zum|zur|seit)\b/i,
+  modal: /\b(kann|kannst|können|muss|musst|müssen|darf|darfst|dürfen|will|willst|wollen)\b|möchten? .*\b(üben|haben|trinken|anmelden|bleiben)\b/i,
+  soll: /\b(soll|sollst|sollen)\b/i, moechte: /\bmöchte/i, im: /\b(im|am|in der|auf dem|hinter den|hinter dem)\b/i, 'mit-dem': /\b(mit (dem|der|einem|einer|freund|karte)|bei|beim|von|vom|zum|zur|seit)\b/i,
   mir: /\b(mir|dir|ihm|uns|euch|ihnen)\b/i, perfect: /\b(habe|hast|hat|haben)\b.*\b(ge[a-zäöü]+(t|en)|verstanden)\b/i, 'bin-gefallen': /\b(bin|bist|ist|sind)\b.*\bge(fallen|kommen|blieben|fahren|gangen|boren)\b/i,
   war: /\b(war|waren|hatte|hatten)\b/i, ihn: /\b(mich|dich|ihn)\b|\bfür (mich|dich|einen|den)\b/i, den: /\b(den|einen|keinen|meinen|kein|keine)\b/i, gender: /\b(der|die|das|ein|eine)\b(?! ist)/i, mein: /\b(meine?|deine?)\b/i,
   haben: /\b(habe|hast|hat)\b/i, ins: /\b(ins|ans|in die|an den|auf den)\b/i, loose: /\b(mit|an|ab|raus|zurück|aus)[.?!]*$/i, vowel: /\b(sprichst|spricht|isst|fährst|fährt|nimmst|nimmt|hilfst|misst|nimm|iss)\b/i,
@@ -90,7 +94,7 @@ for (const [u, n] of Object.entries(news)) if (n.length > 1) { console.log(`unit
 const here = (f) => readFileSync(new URL(f, import.meta.url), 'utf8')
 const flat = (t) => t.toLowerCase().replace(/[\\*.,!?:…]/g, '').replace(/\s+/g, ' ').trim()
 const unitOf = {}
-for (const l of here('units.md').split('## All 45 moments')[1].split('\n')) {
+for (const l of here('units.md').split('## All 46 moments')[1].split('\n')) {
   const c = l.split('|').map((x) => x.trim())
   if (/^\d+$/.test(c[1] ?? '')) for (const n of c[2].match(/\d+/g) ?? []) unitOf[n] = +c[1]
 }
@@ -136,7 +140,7 @@ for (const part of here('units.md').split('\n## ').slice(1)) {
 }
 for (const [u, s] of heard) if (!Object.entries(WHOLE).some(([n, l]) => +n <= u && l.includes(s)) && !/\b(the|you|met|has|her kitchen)\b/i.test(s) && !/Renate's/.test(s) && !read.some((r) => r.includes(flat(s)) || flat(s).includes(r)) && check(u, s).length && !early.some((e) => e[1] === s)) early.push([u, s, check(u, s)])
 early.sort((a, b) => a[0] - b[0])
-const L = { sv: 'like Swedish', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
+const L = { sv: 'like Swedish', 'sv-hard': 'like Swedish, but English gets in the way', en: 'like English', both: 'like both', new: '**new**', 'new-small': 'new, small: same endings' }
 writeFileSync(new URL('grammar.md', import.meta.url), `# Grammar, in order
 
 Written by [grammar.mjs](grammar.mjs), which also checks the ${tested} lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \\* is a set phrase.

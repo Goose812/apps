@@ -1,11 +1,11 @@
 # The words
 
-Written by [words.mjs](words.mjs) from [words.txt](words.txt). **454** to use and **181** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
+Written by [words.mjs](words.mjs) from [words.txt](words.txt). **461** to use and **188** to recognise. *Italics* are learned whole. The last column: related to Swedish (sv), English (en), both, or a trap. Under each situation stands what comes back there from the unit before.
 
 | Unit | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| To use | 48 | 48 | 48 | 56 | 48 | 48 | 47 | 47 | 40 | 24 |
-| To recognise | 29 | 31 | 32 | 31 | 15 | 11 | 17 | 9 | 4 | 2 |
+| To use | 48 | 48 | 48 | 56 | 48 | 48 | 48 | 47 | 45 | 25 |
+| To recognise | 29 | 32 | 32 | 32 | 17 | 14 | 17 | 9 | 4 | 2 |
 
 ## 1
 
@@ -141,6 +141,8 @@ Comes back: Guten Tag · gut · müde · danke · bitte · hier · wo · die Tü
 | das Handtuch, die Handtücher (recognise) |  | handduk | towel | sv |
 | *Kann ich kurz duschen?* (recognise) |  | kan jag ta en snabb dusch? | can I have a quick shower? | both |
 | das WLAN-Passwort (recognise) |  | wifi-lösenord | wifi password | en |
+| Ich buchstabiere: … |  | jag bokstaverar: … | I'll spell it: … | sv |
+| null |  | noll | zero | sv |
 | Guten Abend (recognise) |  | god kväll | good evening | both |
 
 ### who is who
@@ -152,7 +154,6 @@ Comes back: heißen · ich bin · neu · Freut mich! · wohnen · in · bist du 
 | wer |  | vem | who | **trap**: where (wo) |
 | die Schwester, die Schwestern |  | syster | sister | both |
 | der Bruder, die Brüder |  | bror | brother | both |
-| die Mutter, die Mütter |  | mamma | mother | both |
 | der Vater, die Väter |  | pappa | father | both |
 | die Tochter, die Töchter (recognise) |  | dotter | daughter | both |
 | mein |  | min | my | both |
@@ -174,7 +175,7 @@ Comes back: kommen · Wo kommst du her? · Komm rein! · noch mal · ein bissche
 | *noch was* (recognise) |  | något mer | something more |  |
 | satt |  | mätt | full | **trap**: satt, sat |
 | lecker |  | god (om mat) | tasty | sv |
-| mit |  | med | with | sv |
+| mit (recognise) |  | med | with | sv |
 | Guten Appetit! (recognise) |  | smaklig måltid | enjoy your meal | both |
 | Prost! (recognise) |  | skål | cheers |  |
 | *Danke, gleichfalls.* (recognise) |  | tack detsamma | thanks, you too |  |
@@ -184,7 +185,6 @@ Comes back: kommen · Wo kommst du her? · Komm rein! · noch mal · ein bissche
 | *Ist hier noch frei?* |  | är det ledigt här? | is this seat free? |  |
 | *Das ist für euch.* |  | det är till er | this is for you |  |
 | *Soll ich die Schuhe ausziehen?* |  | ska jag ta av mig skorna? | shall I take my shoes off? |  |
-| doch |  | jo | yes (after a not) | sv |
 | ohne (recognise) |  | utan | without |  |
 
 ### what you do
@@ -202,6 +202,7 @@ Comes back: aus · lernen · Deutsch · Was heißt …? · langsam · Wie bitte?
 | das Kind, die Kinder (recognise) |  | barn | child | **trap**: kind, cheek (die Wange) |
 | als |  | som | as |  |
 | bei (recognise) |  | hos, på | at, with |  |
+| *Ich weiß nicht.* |  | jag vet inte | I don’t know |  |
 | komisch (recognise) |  | konstig | odd, strange | both, **trap**: komisk, comic (lustig) |
 | leider (recognise) |  | tyvärr | unfortunately |  |
 | und |  | och | and | en |
@@ -284,7 +285,7 @@ Comes back: der Kaffee · heiß · was · haben · noch was · das Glas · Wie h
 
 ### the baker's
 
-Comes back: das Brot · die Milch · Guten Morgen · essen · lecker · und
+Comes back: das Brot · die Milch · Guten Morgen · essen · lecker · und · null
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -324,7 +325,7 @@ Comes back: aber · die Frau · das Kind · Soll ich die Schuhe ausziehen? · Ka
 
 ### the 18
 
-Comes back: trinken · das Bier · das Wasser · Was machen wir heute? · Tschüss! · Bis bald! · mit · die Mutter · Guten Abend · Ach so!
+Comes back: trinken · das Bier · das Wasser · Was machen wir heute? · Tschüss! · Bis bald! · Guten Abend · Ach so!
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -342,7 +343,7 @@ Comes back: trinken · das Bier · das Wasser · Was machen wir heute? · Tschü
 
 ### a café, a parcel, the evening before
 
-Comes back: die Suppe · satt · arbeiten · die Schwester · der Bruder · die Tochter · dein · Gute Nacht · Ich muss langsam los. · Danke für die Einladung! · die Gurke · Das ist für euch. · Ist hier noch frei? · doch · ein Freund von …
+Comes back: die Suppe · satt · arbeiten · die Schwester · der Bruder · die Tochter · dein · Gute Nacht · Ich muss langsam los. · Danke für die Einladung! · die Gurke · Das ist für euch. · Ist hier noch frei? · ein Freund von … · Ich buchstabiere: … · Ich weiß nicht.
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -373,6 +374,7 @@ Comes back: brauchen · nehmen · kein · Ich hätte gern … · das Brötchen �
 | mitkommen | komme mit, kommst mit, kommt mit | följa med | come along | sv |
 | *Ich kann leider nicht.* |  | jag kan tyvärr inte | I'm afraid I can't |  |
 | heute |  | i dag | today |  |
+| einkaufen (recognise) | kaufe ein, kaufst ein, kauft ein | handla (mat) | do the shopping | sv |
 | Montag bis Freitag |  | måndag till fredag | Monday to Friday | both |
 | gehen | gehe, gehst, geht | gå | go, walk | both |
 | grillen (recognise) | grille, grillst, grillt | grilla | have a barbecue | both |
@@ -470,11 +472,11 @@ Comes back: möchten · das Paket · Das gefällt mir. · Schöne Wohnung! · f�
 | die Familie, die Familien |  | familj | family | both |
 | die Geschwister |  | syskon | brothers and sisters |  |
 | die Nummer, die Nummern |  | nummer | number | both |
-| Ich buchstabiere: … |  | jag bokstaverar: … | I'll spell it: … | sv |
 | schreiben | schreibe, schreibst, schreibt | skriva | write | sv |
 | *Ja, einen Bruder.* (recognise) |  | ja, en bror | yes, a brother |  |
 | *Wohin damit?* |  | vart ska det här? | where does this go? |  |
 | der Name, die Namen |  | namn | name | both |
+| die Mutter, die Mütter |  | mamma | mother | both |
 | die Eltern |  | föräldrar | parents | sv |
 | das Handy, die Handys |  | mobil | mobile phone | **trap**: handy, useful (praktisch) |
 | der Sohn, die Söhne (recognise) |  | son | son | both |
@@ -485,7 +487,7 @@ Comes back: möchten · das Paket · Das gefällt mir. · Schöne Wohnung! · f�
 
 ### what you like
 
-Comes back: der Samstag · die Zeit · heute · gehen · das Fleisch · der Hunger · die Familie · die Geschwister · es gibt · anrufen · da · nach Hause · ins Kino · in die Stadt · Wo treffen wir uns?
+Comes back: der Samstag · die Zeit · heute · gehen · das Fleisch · der Hunger · die Familie · die Geschwister · es gibt · anrufen · da · nach Hause · ins Kino · in die Stadt · Wo treffen wir uns? · die Mutter
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -510,7 +512,9 @@ Comes back: um · die Uhr · halb drei · Viertel vor und nach · Montag bis Fre
 | müssen | muss, musst, muss | måste | must | both |
 | dürfen | darf, darfst, darf | få | be allowed to |  |
 | wollen | will, willst, will | vilja | want to | sv, **trap**: will, for the future |
-| sollen | soll, sollst, soll | ska, böra | should, be supposed to | sv |
+| aufstehen | stehe auf, stehst auf, steht auf | gå upp, stiga upp | get up | sv |
+| anfangen | fange an, fängst an, fängt an | börja | begin |  |
+| frühstücken (recognise) | frühstücke, frühstückst, frühstückt | äta frukost | have breakfast |  |
 | man |  | man | one, you | sv |
 | *heute ist mein erster Tag* |  | i dag är min första dag | today is my first day |  |
 | der Tag, die Tage |  | dag | day | both |
@@ -532,7 +536,7 @@ Comes back: der Monat · Januar bis Dezember · am zwanzigsten Juni · spät · 
 | denken | denke, denkst, denkt | tänka | think | both |
 | wissen | weiß, weißt, weiß | veta | know | sv |
 | nichts |  | inget | nothing | en |
-| *Ich weiß nicht.* |  | jag vet inte | I don’t know |  |
+| doch |  | jo | yes (after a not) | sv |
 
 ### the note
 
@@ -574,11 +578,11 @@ Comes back: Tut mir leid! · helfen · Das ist für dich. · Ich komme zehn Minu
 
 ### the noticeboard
 
-Comes back: die Nummer · Ich buchstabiere: … · der Meter · mal · schneiden
+Comes back: die Nummer · der Meter · mal · schneiden
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
-| die Liste, die Listen |  | lista | list | both |
+| die Liste, die Listen (recognise) |  | lista | list | both |
 | der Preis, die Preise (recognise) |  | pris | prize, price | both |
 | der Verein, die Vereine |  | förening | club | sv |
 | *noch nicht* |  | inte än | not yet |  |
@@ -592,7 +596,7 @@ Comes back: die Nummer · Ich buchstabiere: … · der Meter · mal · schneiden
 
 ### saying sorry
 
-Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort · müssen · dürfen · sollen · richtig · wissen · nichts
+Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort · müssen · dürfen · richtig · wissen · nichts
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -604,13 +608,16 @@ Comes back: der Kürbis · gießen · der Zettel · lesen · falsch · das Wort 
 | der Fehler, die Fehler |  | fel | mistake | both |
 | verstehen | verstehe, verstehst, versteht | förstå | understand | sv |
 | böse |  | arg | angry |  |
+| das Wetter, - |  | väder | weather | both |
+| die Sonne, die Sonnen |  | sol | sun | both |
+| *Und bei euch?* (recognise) |  | och hos er? | and where you are? |  |
 | wirklich |  | verkligen | really | sv |
 | enttäuscht (recognise) |  | besviken | disappointed |  |
 | das Kilo, die Kilos (recognise) |  | kilo | kilo. After a number: zehn Kilo | both |
 
 ### the weekend
 
-Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis · gern · der Tag
+Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · mögen · lieber und am liebsten · zu Hause · noch nicht · schon · heute ist mein erster Tag · die Arbeit · der Sommer · oft · das Bett · funktionieren · der Preis · gern · der Tag · aufstehen · anfangen
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -631,16 +638,16 @@ Comes back: das Wochenende · hören · die Musik · der Fußball · spielen · 
 
 ### Kemal and the vote
 
-Comes back: der Verein · die Liste · können · man · sagen · der Herbst · vielleicht · geben · finden · typisch · wollen · kennen · Ich weiß nicht.
+Comes back: der Verein · können · man · sagen · der Herbst · vielleicht · geben · finden · typisch · wollen · kennen · doch
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | das Buch, die Bücher |  | bok | book | both |
-| abstimmen | stimme ab, stimmst ab, stimmt ab | rösta | vote |  |
+| abstimmen (recognise) | stimme ab, stimmst ab, stimmt ab | rösta | vote |  |
 | gefragt |  | frågat | asked | sv |
 | sein |  | hans | his | sv, **trap**: sin |
 | unser |  | vår | our |  |
-| *bis dahin* |  | till dess | until then |  |
+| *bis dahin* (recognise) |  | till dess | until then |  |
 | die Person, die Personen |  | person | person | both |
 | die Seite, die Seiten (recognise) |  | sida | page, side | both |
 | die Parzelle, die Parzellen (recognise) |  | lott | plot |  |
@@ -705,6 +712,7 @@ Comes back: gesagt · gemacht · verstehen · noch · die Seite · wirklich · d
 | liegen | liege, liegst, liegt | ligga | lie | both |
 | die Straße, die Straßen |  | gata | street | en |
 | von |  | från, av | from, of |  |
+| mit |  | med | with | sv |
 | *Bleiben Sie liegen!* |  | ligg kvar! | stay where you are |  |
 | genau |  | exakt | exactly |  |
 | der Notruf, - (recognise) |  | nödsamtal, larmcentral (i telefon) | emergency call, emergency services |  |
@@ -743,6 +751,7 @@ Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Perso
 | *etwas gegen …* |  | något mot … | something for … |  |
 | die Tablette, die Tabletten (recognise) |  | tablett | pill | both |
 | Halsschmerzen (recognise) |  | ont i halsen | a sore throat | sv |
+| sollen | soll, sollst, soll | ska (för att någon har sagt det) | be supposed to, have been told to | sv |
 | die Apotheke, die Apotheken |  | apotek | pharmacy | sv |
 | hatschi (recognise) |  | atjo | atchoo |  |
 | der Hals, die Hälse (recognise) |  | hals | throat, neck | sv |
@@ -750,7 +759,7 @@ Comes back: lange · die Leute · gefragt · erzählen · die Frage · die Perso
 
 ### orders from a chair
 
-Comes back: gegossen · kochen · die Tasse · letzt · sein
+Comes back: gegossen · kochen · die Tasse · letzt · sein · das Wetter · die Sonne
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -759,7 +768,6 @@ Comes back: gegossen · kochen · die Tasse · letzt · sein
 | genug |  | nog | enough | both |
 | mehr |  | mer | more | both |
 | weniger |  | mindre | less |  |
-| die Sonne, die Sonnen |  | sol | sun | both |
 | der Schatten, die Schatten (recognise) |  | skugga | shade, shadow | en |
 | wachsen | wachse, wächst, wächst | växa | grow | sv |
 | gewachsen (recognise) |  | växt | grown | sv |
@@ -783,7 +791,7 @@ Comes back: ihr (her) · unser · gesehen · gehört · versprochen · das Zimme
 
 ### the evenings
 
-Comes back: gearbeitet · gegessen · getrunken · gekocht · schön · abstimmen · bis dahin · der Krieg · damals · geboren · das Foto · niemand · leben · der Winter
+Comes back: gearbeitet · gegessen · getrunken · gekocht · schön · der Krieg · damals · geboren · das Foto · niemand · leben · der Winter
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -839,7 +847,7 @@ Comes back: das Loch · die Hand · zu viel · genug · mehr · weniger · liege
 
 ### the form and the office
 
-Comes back: die Straße · von · der Arzt · das Ende · die Apotheke · etwas gegen … · sprechen · bei · zu
+Comes back: die Straße · von · der Arzt · das Ende · die Apotheke · etwas gegen … · sprechen · bei · zu · sollen · mit
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -854,7 +862,7 @@ Comes back: die Straße · von · der Arzt · das Ende · die Apotheke · etwas 
 
 ### the law and the ruler
 
-Comes back: graben · gefunden · der Schatten · die Sonne · wachsen · gewachsen · der Stuhl · der Arm · der Fuß · das Bein
+Comes back: graben · gefunden · der Schatten · wachsen · gewachsen · der Stuhl · der Arm · der Fuß · das Bein
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
@@ -921,6 +929,11 @@ Comes back: der Tisch · beide · teilen · die Hälfte · zuerst · das Amt · 
 | ihr (to her) |  | henne | (to) her | en |
 | uns |  | oss | (to) us | both |
 | Ihnen |  | er (artigt) | (to) you |  |
+| die Jacke, die Jacken |  | jacka | jacket | both |
+| die Hose, die Hosen |  | byxor | trousers | **trap**: hose, what you water with (der Schlauch) |
+| das Hemd, die Hemden |  | skjorta | shirt |  |
+| passen | passt | passa, sitta | fit | sv |
+| *Das steht dir gut.* |  | det klär dig | that suits you |  |
 | das Fest, die Feste |  | fest | party, festival | both |
 | gewinnen | gewinne, gewinnst, gewinnt | vinna | win | both |
 | gewonnen |  | vunnit | won | both |
@@ -1010,6 +1023,8 @@ Comes back: der Mann · die Stadt · der Brief · selbst · angerufen · der Ers
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
+| die Liste, die Listen |  | lista | list | both |
+| abstimmen | stimme ab, stimmst ab, stimmt ab | rösta | vote |  |
 | *am Anfang* |  | i början | at the beginning |  |
 | denn |  | för (orsak) | because, for |  |
 | also |  | alltså | so | sv, **trap**: also (auch) |
@@ -1023,12 +1038,11 @@ Comes back: der Mann · die Stadt · der Brief · selbst · angerufen · der Ers
 
 ### you open the door
 
-Comes back: danken · Das ist lieb von dir. · schenken · das Geschenk · gegeben · das Fest · mir · dir · ihm · ihr (to her) · gehören · schwer · traurig
+Comes back: danken · Das ist lieb von dir. · schenken · das Geschenk · gegeben · das Fest · mir · dir · ihm · ihr (to her) · gehören · schwer · traurig · die Jacke · die Hose · das Hemd · passen · Das steht dir gut.
 
 | German | Forms | Swedish | English | |
 |---|---|---|---|---|
 | endlich |  | äntligen | at last | sv |
-| die Jacke, die Jacken |  | jacka | jacket | both |
 | der Kühlschrank, die Kühlschränke |  | kylskåp | fridge |  |
 | *Schön, dass du da bist!* |  | vad kul att du är här | good to see you |  |
 | *Greif zu!* |  | ta för dig | help yourself |  |

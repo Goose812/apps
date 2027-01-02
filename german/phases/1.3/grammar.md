@@ -1,6 +1,6 @@
 # Grammar, in order
 
-Written by [grammar.mjs](grammar.mjs), which also checks the 268 lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \* is a set phrase.
+Written by [grammar.mjs](grammar.mjs), which also checks the 273 lines you say in 1.1 or read in 1.2: none needs something before it has been taught, unless it is on one of the lists below. The check goes by rough patterns, so it can miss things. \* is a set phrase.
 
 | Unit | What | | Example | Needs | Comes back in |
 |---|---|---|---|---|---|
@@ -8,6 +8,9 @@ Written by [grammar.mjs](grammar.mjs), which also checks the 268 lines you say i
 | 1 | ich -e, du -st. After ß, s and z only -t: du heißt | **new** | *Ich wohne hier. Wo wohnst du?* |   | 2, 3, 4, 5 |
 | 1 | bin, bist, ist | like English | *Ich bin neu. Bist du neu?* |   | 2, 3, 6, 7 |
 | 1 | nicht after bin, bist, ist | like Swedish | *Ich bin nicht müde.* | bin | 2, 3, 5 |
+| 2 | nicht last, after a verb that stands alone. Before a place: Ich wohne nicht hier | like Swedish | *Ich weiß nicht. Ich verstehe nicht.* | nicht after bin; ich -e | 3, 4, 5 |
+| 2 | The names of the letters. W is called what Swedish calls V | like Swedish | *Ich buchstabiere: K, W, J.* |   | 3, 4, 8 |
+| 2 | The -s on a name: Renates Kaffee | like Swedish | *Das ist Renates Kaffee.* |   | 3, 6 |
 | 2 | der, die, das and ein, eine | **new** | *Das ist ein Hund. Der Hund ist alt.* |   | 3, 4, 8, 9 |
 | 2 | er/sie/es -t, like English -s. Things too: der Kaffee is er, die Milch sie, das Brot es. wir/sie -en, and sind. du arbeitest, er arbeitet | like English | *Sie wohnt hier. Der Kaffee? Er ist heiß. Wir essen jetzt.* | ich -e; bin | 3, 4, 5 |
 | 2 | Some verbs change their vowel after du and er/sie | **new** | *Ich esse, du isst. Ich spreche, sie spricht. Ich fahre, er fährt.* | er/sie/es -t | 3, 4, 5, 9 |
@@ -18,11 +21,11 @@ Written by [grammar.mjs](grammar.mjs), which also checks the 268 lines you say i
 | 3 | More than one: der, die and das all become die, also for the one something is done to | like Swedish | *ein Fuß, zwei Füße. Die Füße sind nass.* | der | 4, 7, 8 |
 | 3 | welcher, dieser: the endings of der | new, small: same endings | *Welche Größe? Diesen Schuh, bitte.* | den | 4, 7 |
 | 3 | möchte with a thing, or with one verb | like English | *Ich möchte einen Kaffee. Wir möchten zahlen.* | den | 4, 5 |
-| 4 | Time first, or something else, and then the verb | like Swedish | *Am Samstag\* komme ich.* | er/sie/es -t | 5, 6, 7 |
+| 4 | Time first, or something else, and then the verb | like Swedish, but English gets in the way | *Am Samstag\* komme ich.* | er/sie/es -t | 5, 6, 7 |
 | 4 | Loose parts of verbs go last | **new** | *Kommst du mit? Ich rufe um sechs an.* | Time first | 5, 7, 8 |
 | 4 | ihr -t, when you talk to more than one. euer | **new** | *Wo seid ihr? Habt ihr Hunger?* | er/sie/es -t | 5, 6, 9, 10 |
 | 4 | es gibt | like Swedish | *Es gibt einen Kuchen.* | den | 5, 8 |
-| 5 | kann, muss, darf, will, soll, möchte, and the other verb last | **new** | *Ich muss heute arbeiten. Soll ich helfen?* | möchte with a thing; Loose parts of verbs go last | 6, 7, 8, 10 |
+| 5 | kann, muss, darf, will, möchte, and the other verb last | **new** | *Ich muss um sechs aufstehen. Kann ich helfen?* | möchte with a thing; Loose parts of verbs go last | 6, 7, 8, 10 |
 | 5 | nicht comes after the thing and before a verb at the end. But before a place and before gern. With ein or no article it stays kein | **new** | *Ich gieße den Kürbis nicht. Ich wohne nicht in Köln. Das esse ich nicht gern.* | nicht after bin; den | 6, 7, 10 |
 | 5 | muss nicht = behöver inte, darf nicht = får inte | **new** | *Sie müssen den Kürbis nicht gießen.* | kann; nicht comes after the thing and before a verb at the end. But before a place and before gern. With ein or no article it stays kein | 7, 8, 10 |
 | 5 | mich, dich, and ihn, sie, es, for things too. After für and ohne as well | like Swedish | *Der Kürbis? Ich gieße ihn. Das ist für mich.* | den | 6, 7, 9, 10 |
@@ -30,6 +33,7 @@ Written by [grammar.mjs](grammar.mjs), which also checks the 268 lines you say i
 | 6 | war, hatte | like both | *Ich war müde. Es war heiß.* | bin; haben | 7, 9, 10 |
 | 6 | sein, ihr, unser | like English | *Das ist sein Kürbis. Das ist ihr Baum.* | mein | 7, 9 |
 | 7 | bin gefallen: getting somewhere yourself, or changing, takes sein, and so does bleiben. Moving a thing takes haben | **new** | *Er ist gefallen. Ich bin geblieben.* | Telling what happened | 8, 9, 10 |
+| 7 | soll: somebody else has told you to | like Swedish | *Ich soll im Bett bleiben.* | kann | 8, 9 |
 | 7 | Komm! Nimm! Telling a friend what to do | like Swedish | *Warte! Nimm die Leiter!* | Some verbs change their vowel after du and er/sie; Loose parts of verbs go last | 9, 10 |
 | 7 | mit, bei, von, zu, seit, and then dem or der, einem or einer. What is still going on stays in the present with seit | **new** | *Er wartet seit einer Woche. Das gehört zur Leiter.* | der | 8, 9, 10 |
 | 8 | Where something is: im, in der, am, auf dem. aus and nach take the same form | **new** | *Der Zettel liegt auf dem Tisch. Das Bad ist im Keller.* | mit | 9, 10 |
@@ -50,13 +54,13 @@ Learned whole. The unit that explains it says so: "You've been saying this since
 | 3 | Vielen Dank! · Schöne Wohnung! · Ich hätte gern … · Können wir bitte die Karte haben? · Wo muss ich raus? · zum Dom · mit der Achtzehn · Mit Karte · Das gefällt mir. · im Mai · Haben Sie das auch in Blau? · Hast du das selbst gemacht? · Bitte machen Sie den Weg frei. · Sie haben ein Paket für mich |
 | 4 | Tut mir leid! · Um wie viel Uhr? · Alles Gute zum Geburtstag! · Das ist für dich. · Was kann ich mitbringen? · Ich kann leider nicht · Da kann ich leider nicht · da kann ich · Von welchem Gleis? · am Samstag · am Freitag · haben Sie das verstanden? · allergisch gegen · ins Kino · in die Stadt · in den Garten · nach Hause · nach Köln · zehn Minuten später · am zwanzigsten Juni |
 | 5 | Gute Besserung! · jeden Tag · Das steht auf dem Zettel. · seit gestern · im Brauhaus · zu Hause · ist mein erster Tag |
-| 6 | im Garten · im Kino · in der Stadt · Ich bin nach Köln gefahren. · seit Juli · Ich bin hier geboren. · Wir waren in Köln |
+| 6 | Und bei euch? · im Garten · im Kino · in der Stadt · Ich bin nach Köln gefahren. · seit Juli · Ich bin hier geboren. · Wir waren in Köln |
 | 7 | von der Leiter · Mein Bein tut weh. · Was tut Ihnen weh? · Ich bin in der …straße · seit zwei Tagen · seit sieben Monaten · seit sechs Jahren · etwas gegen Halsschmerzen |
 | 8 | im dritten Stock |
 
 ## Heard before it is taught
 
-Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (289 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
+Found by the script in what they say in 1.1, in the spoken lines of the story and in units.md (291 lines). Each gets its meaning on the spot, and no task asks for what is early in it. What you say yourself is never on this list.
 
 | Unit | Lines |
 |---|---|
@@ -64,7 +68,7 @@ Found by the script in what they say in 1.1, in the spoken lines of the story an
 | 2 | Möchtest du was trinken? · Möchtest du noch was? · Nimm dir doch noch was! · Und dann war der Zug weg! · Schön, dass du da warst! · Komm gut nach Hause! · Wir gehen in die Stadt. · Die sind für den Winter. · Dieses Jahr gewinne ich |
 | 3 | Was darf's sein? · Was möchten Sie trinken? · Sie müssen am Neumarkt umsteigen. · Kann ich Ihnen helfen? · Können Sie ein Paket für Ihre Nachbarn annehmen? |
 | 4 | Kannst du die Gläser mitnehmen? · Information zu ICE 612 nach Hamburg, Abfahrt 10:10 Uhr, heute circa zwanzig Minuten später. · Heute von Gleis drei. · Soll ich es dir sagen? |
-| 6 | Was hast du am Wochenende gemacht? · Im Oktober stimmen wir ab. · zum Üben |
+| 6 | Was hast du am Wochenende gemacht? · Wie ist das Wetter bei euch? · Im Oktober stimmen wir ab. · zum Üben |
 | 8 | Könnten Sie abends bitte etwas leiser sein? · Ich dachte, Kemal hat es dir gesagt. |
 | 10 | Ich wollte nur den Parkplatz. |
 
