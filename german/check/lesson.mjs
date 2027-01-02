@@ -6,7 +6,8 @@
 //   w: new words met here. m: new words the learner finds alone. Both are checked against the German in the step.
 //   ok: right answers. but: [{if, say}] right German that misses the task. slips: [{if, say}] likely mistakes. again: {sit, do, ok} the same words later, in another sentence.
 //   hint: what the app says after the first wrong pick or order. fast: a line that is meant to be too fast to follow; once a lesson, and no task may need its words.
-//   deaf: for every ear task but writing down: an answer that would be right if they had said another likely thing here. With order it is the same pieces in another order that makes sense.
+//   deaf: {said, ok} for every ear task but writing down: another likely line they could have said here, and the answer that would be right then. With order, ok is the same pieces in another order that makes sense.
+//   again on an ear task has who, de, ear and deaf too, so that a missed line is heard again.
 //   react: what somebody in the picture does, or [{if, then}] when it depends on the answer.
 //   ear: the answer can't be found without listening. whole: a whole sentence. me: true about yourself. r: needs the rule's choice. notice: where the learner sees the rule before it is told.
 import { pathToFileURL } from 'node:url'
@@ -38,7 +39,7 @@ export function count(L) {
   fact.noTask = Math.round((100 * (S.length - T.length)) / S.length)
   if (fact.noTask > 30) no(2, `${fact.noTask}% of the steps have no task`)
   // 3. Writing down what was just heard, and building with the word on a tile, count as one of the three times from memory each, no more
-  const german = (s) => [s.de, ...(s.pick ? [] : s.ok ?? []), s.show, s.tiles?.join(' ')].filter(Boolean).join(' . ')
+  const german = (s) => [s.de, s.pick || s.k === 'order' ? '' : s.deaf?.ok, s.deaf?.said, s.again?.de, ...(s.pick ? [] : s.ok ?? []), s.show, s.tiles?.join(' ')].filter(Boolean).join(' . ')
   const shown = {}
   S.forEach((s, i) => { if (s.k === 'words') { if (s.w.length > 4) no(3, `${at(s)}: ${s.w.length} new at once`); for (const w of s.w) shown[w] ??= i } })
   for (const s of S) {
@@ -73,10 +74,12 @@ export function count(L) {
   for (const s of T) if (s.ear && s.k !== 'write') {
     const parts = (t) => t.split(' · ').sort().join()
     if (s.notice) no(5, `${at(s)}: noticing the rule isn't listening`)
-    if (s.deaf && s.pick && !s.pick.includes(s.deaf)) no(5, `${at(s)}: "${s.deaf}" can't be picked`)
-    if (s.deaf && s.k === 'order' && parts(s.deaf) !== parts(s.ok[0])) no(5, `${at(s)}: the other order has other pieces`)
-    if (!s.deaf) no(5, `${at(s)}: marked as listening, but no answer would be wrong without it`)
-    else if ((s.ok ?? []).some((a) => flat(a) === flat(s.deaf))) no(5, `${at(s)}: right without listening: ${s.deaf}`)
+    if (s.deaf && s.pick && !s.pick.includes(s.deaf.ok)) no(5, `${at(s)}: "${s.deaf.ok}" can't be picked`)
+    if (s.deaf && s.k === 'order' && parts(s.deaf.ok) !== parts(s.ok[0])) no(5, `${at(s)}: the other order has other pieces`)
+    if (ANSWERED.includes(s.k) && s.again && !(s.again.ear && s.again.de && s.again.deaf)) no(5, `${at(s)}: the second sentence can't be heard`)
+    if (s.k === 'build' && s.deaf?.ok && !flat(s.deaf.ok).trim().split(' ').every((t) => has(s.tiles.join(' '), t))) no(5, `${at(s)}: "${s.deaf.ok}" can't be built`)
+    if (!s.deaf?.ok || (!s.deaf.said && s.k !== 'order')) no(5, `${at(s)}: marked as listening, but no answer would be wrong without it`)
+    else if ((s.ok ?? []).some((a) => flat(a) === flat(s.deaf.ok))) no(5, `${at(s)}: right without listening: ${s.deaf.ok}`)
   }
   fact.ear = pct(T.filter((s) => s.ear).length)
   if (fact.ear < 35) no(5, `${fact.ear}% of the tasks need the ear`)

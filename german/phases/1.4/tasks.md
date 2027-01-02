@@ -19,7 +19,7 @@
 
 **Writing is short.** At most two short sentences in one task, and at most one line to write down by ear (two if they are a word or two each). Every word in it has been seen before. *ä ö ü ß* sit in a row above the keyboard.
 
-**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Show me* beside *Check*. In one thin row at the top: the lesson's name and *4 of 9*. If nobody has said anything, what happens stands in place of their line. After a first mistake the hint takes the place of *what to do*, and their line stays, with *Again* and *Again, slower*. Nothing else. By kind:
+**What you see with the keyboard open,** from the top: a strip with the face of whoever you're talking to, their last line with its sound, what to do, the field, *ä ö ü ß*, and *Show me* beside *Check*. In one thin row at the top: the lesson's name and *4 of 9*. If nobody has said anything, what happens stands in place of their line. After a first mistake the hint takes the place of *what to do*, and their line stays, with *Again* and *Again, slower*. At *Try again* what to do comes back, the hint moves under the field until the next *Check*, and what you wrote is still there. Nothing else. By kind:
 
 | | Also there | Gone until the keyboard closes |
 |---|---|---|

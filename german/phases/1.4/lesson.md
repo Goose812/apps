@@ -43,7 +43,7 @@ At most two lessons with new words in an hour. After each thing you choose *Go o
 
 ## After an answer
 
-The app goes through this list from the top and takes the first line that fits. Commas, full stops and capitals at the start don't matter. Numbers may be written with digits.
+The app goes through this list from the top and takes the first line that fits. *First time* means the first mistake in this task, whatever it was. The second one gets the answer. Commas, full stops and capitals at the start don't matter. Numbers may be written with digits.
 
 | | What you see | Buttons | Counts as |
 |---|---|---|---|
@@ -53,12 +53,12 @@ The app goes through this list from the top and takes the first line that fits. 
 | **One letter wrong where it matters, first time,** and not on the list | *Look at the end of* wohns. Or, if it isn't at the end: *One letter in* ben *is wrong.* | Try again · Show me | the same |
 | **Wrong tiles or order, first time** | The first piece that's in the wrong place | Try again · Show me | nothing yet |
 | **First wrong pick** | A hint about what you heard or saw | Try again · Show me | a miss for review, also if the second try is right |
-| **Kinds 1 to 3: second mistake, or *Show me*** | The right one is marked, and the line is played with its text. Nothing to write. (In 10 the lie is marked, and you go on to put it right) | Next | a miss for review |
+| **Kinds 1 to 3, and picking the lie in 10: second mistake, or *Show me*** | The right one is marked, and the line is played with its text. Nothing to write. (In 10 the lie is marked, and you go on to put it right. *Show me* while you write is the last row) | Next | a miss for review |
 | **Nearly right:** a capital missing or one too many (but *Sie* and *sie* are two words), *ss* for *ß*, *ae* for *ä*, one wrong letter in a word of five or more that makes no other word | How it's written | Next | right |
 | **An umlaut missing,** if that makes no other word (*schon* and *mochte* are other words) | The same, twice for each word. The third time it's a mistake | Next | right |
-| **Fill in and Write what you hear: anything else, first time** | What's right stays. The first word that isn't is marked. *Listen again from here* plays slowly from the word before it | Try again · Show me | nothing yet |
+| **Fill in and Write what you hear: anything else, first time** | What's right stays. The first word that isn't is marked. *Listen again from here* plays slowly from the word before it. In *Fill in* only if the gap isn't about the rule | Try again · Show me | nothing yet |
 | **Say it first** | The sound. Was yours the same? *Show me* gives the sentence with sound and text, and you say it after | I had it · Not quite. After *Show me*: Next | nothing · for review |
-| **Kinds 7, 9 and 10: written, and not known to the app** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
+| **Kinds 7, 9 and 10: written, not known to the app, and not a mistake it has already pointed at** | *I can't judge this one. Here's how I'd say it:* and the sentence | I had it · Not quite | right · for review |
 | **Wrong again, or *Show me*** | The full sentence with sound, and what was wrong in yours. Then it's hidden, and you write it once, or build it once if it had tiles. If that isn't the same, both stand under each other with the difference marked. *Next* works either way, also with nothing written. Not counted | Next | a miss: it comes back once at the end of the part with another sentence, and in tomorrow's review |
 
 **Never "nearly right":** what the task or the lesson's rule is about, and endings. *Du wohns, du sprechst, du fahrst* and *Haben sie* to a stranger are mistakes, even if only one letter is off. Each lesson file lists them under `strict`, and the script refuses a rule without it. A question mark counts only where it changes what is said: *Du bist neu?*
@@ -67,7 +67,7 @@ The app goes through this list from the top and takes the first line that fits. 
 
 **Can't listen now** is on every task that needs the ear. It stays on until you turn it off or the lesson ends. A small sign shows that it's on, and one tap turns it off. Each new part asks once: *Sound on again?* What people say is shown as text. Tasks that would be nothing but copying are skipped. The lesson is done all the same. Next time the app says *Listen to 6 things first*, and none of them is a miss.
 
-**Can't talk now** works the same way, with its own sign: *Say it first* turns into writing.
+**Can't talk now** works the same way, with its own sign: *Say it first* turns into *Answer* (kind 7), also in the table.
 
 **Again, slower** is beside every line with sound, in the same place.
 
@@ -96,4 +96,4 @@ Two lines, always in the same place. First **what happens**, at most 15 words. U
 - a task about the rule that can be answered without the rule, or whose text gives the form away
 - writing down what you heard, or building with the word on a tile, counted as remembering more than once each
 
-Every written task also has the likely mistakes with what the app says to each, and a second sentence for later. In the example four of them are filled in. Step 1.8 does the rest, with at least five right answers and five mistakes each.
+Every written task also has the likely mistakes with what the app says to each, and a second sentence for later. In the example six of the fifteen are filled in. A task that was heard is heard again, with another line. Step 1.8 does the rest, with at least five right answers and five mistakes each.

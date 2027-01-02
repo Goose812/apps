@@ -2,7 +2,7 @@
 
 For whoever picks this up, after a break or in a new session. Keep it short and true.
 
-- **Working on:** 1.4, second round of the panel. 1.3 is approved (story still looks at the map, log 26). 1.5 has a first draft of the list, phases/1.5/words.txt, without a script yet.
+- **Working on:** 1.4 is approved. 1.5 (phases/1.5/words.txt, run words.mjs) and 1.6 (WRITING.md, phases/1.6/samples.txt, run check/text.mjs) are both with their first panel. Then 1.7. What later steps must settle from 1.4 stands at the end of its log.
 - **How:** make the step, then a panel with the Workflow tool: `scriptPath` is `german/review/panel.js`, `args` are `{step, round, root, files, who: [{key, job, ask}], note, log}`. Fix, log, again, until all say APPROVE. Then the next step in PHASES.md.
 - **The owner is asleep or busy. Nothing waits.** Things to try go on TO-TEST.md. Feature wishes: decide, and log them.
 - **The owner is the learner:** no endings or secrets in messages.

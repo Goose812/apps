@@ -70,6 +70,8 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** teaching, German, story.
 
 ### 1.4 How a lesson works
+*Approved 2027-01-02: [a lesson](phases/1.4/lesson.md), [ten kinds of task](phases/1.4/tasks.md), [two games](phases/1.4/games.md) and [lesson 1 as an example](phases/1.4/example.mjs), with a script that counts.*
+
 **Makes**
 - The lesson minute by minute, in parts of about 5 minutes, with one worked example. Also review, a lesson without new words, and how an hour is put together.
 - The kinds of task, 8 to 10 of them. For each: what you see, what you do, what it trains, when it is used, what counts as right, nearly right and wrong, what you get to hear then. What happens with capitals, *ss* for *ß*, missing umlauts and another word order.

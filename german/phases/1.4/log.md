@@ -60,3 +60,16 @@ Wishes. The sentence for tonight on the last screen, with when to say it, **yes*
 | 40 | Games | Uneven notes need a third fact, or two people are the same. Ordinary questions got an odd answer | Written down for 2.7 |
 
 For 1.8: one of the two ja-or-nein listening tasks should have *ja* as its answer. Wishes: playing only the missed word, slowly, **yes**. Somebody in the game who remembers your answer, **yes**.
+
+## Round 4. All six have approved
+
+Small things put in at once: the line they could have said instead stands beside its answer, a missed line is heard again with another answer, *ja* is right in one of the two ja-or-nein tasks, and seven rows in the table are clearer.
+
+**Later steps must settle**
+- 1.7: no *Catch it* may be solved by a noise alone. Somebody reads every lesson with the sound off
+- 1.8: mistakes and second sentences for the nine tasks without them, and `draft` off. Count rule 5 again, it has no margin
+- 2.2: the screen after a first mistake with the keyboard open, at 360×640 and with 130% text
+- 2.6: wrong, wrong again and *Show me* in all ten kinds, and both halves of *Find the lie*
+- 2.7: choosing a window and then *Ask* or *Put Ben here*. Notes that change, with a third fact
+
+Wish: record both versions of each line you listen for, and let review play either, **yes**.
