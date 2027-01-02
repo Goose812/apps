@@ -42,7 +42,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German (would people say it?), teaching (right order, possible for a beginner?), learner (would I use it?).
 
 ### 1.2 The story
-*The garden, out of [three](phases/1.2/directions.md). Everyone who read them picked it, and the owner left the choice open.*
+*Approved 2027-01-02: [the people](phases/1.2/people.md) and [the story](phases/1.2/story.md) (spoilers). The garden, out of [three](phases/1.2/directions.md): everyone who read them picked it, and the owner left the choice open.*
 **Makes:** three directions of half a page each. The owner picks. The owner is also the learner, so endings and secrets go in a file of their own and stay out of what the owner reads. Then the chosen one in full: the people and what they want, who the learner is, what happens in each of the ten units, the ending, and anything in it that can be read (a letter, notes, signs) in full.
 **Done when**
 - The ending is written. A table shows where everything it needs is planted.

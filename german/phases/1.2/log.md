@@ -60,3 +60,11 @@ S story, L learner, G German, K look, F facts.
 
 Wishes: a page with where the gnome stood each time, **yes**, part of the shelf. A second guess in unit 3, **yes**. Placing the gnome yourself at the end with different reactions, **yes**, in the story. Black outlines as small stamps beside the lines, **yes**, for 2.3 and 2.4.
 
+## Round 3. **All five approve** (German, look and facts in round 2; story, a new learner and German again now)
+
+Put in without another look: bed three on the right side of the line, Pütz's first cup of coffee, nobody contradicts a right guess about the note, Kemal's share of the blame, the inspection as the question of unit 3, the message you write and don't send, what yes and no mean at the vote.
+
+For later steps: in unit 8 the fence with Derya gets a lesson of its own, and the office one short scene. In unit 9 each discovery gets room. *For U2.*
+
+Wishes: Kemal's tally as a note you change while the hands go up, **yes** (unit 10). Leafing back through all the garden pictures after the jar is opened and reading the gnome in each, **yes**: that's the best idea of the round (the shelf, unit 9). A page with open questions and your guesses, closed when the story answers, **yes**, on the shelf, and it replaces a recap after two weeks away.
+
