@@ -1,0 +1,33 @@
+name: German voices to choose from
+# The same ten lines in every voice German may use. Runs on other branches than main when the list changes, and publishes nothing:
+#   gh run download <id> -D somewhere
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['german/phases/2.5/try.py', '.github/workflows/german-voices.yml']
+permissions:
+  contents: read
+concurrency: { group: 'german-voices-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { which: [piper, parler, renate, puetz, kemal, mila, course] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox > /dev/null
+      - run: |
+          pip install -q faster-whisper
+          case ${{ matrix.which }} in
+            piper) pip install -q piper-tts ;;
+            parler) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q git+https://github.com/huggingface/parler-tts.git ;;
+            *) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
+          esac
+      - run: python german/phases/2.5/try.py ${{ matrix.which }} out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'voices-${{ matrix.which }}', path: out, retention-days: 14 }
