@@ -26,10 +26,12 @@ for (let i = 0; i < titles.length; i += 25) {
     const info = p.imageinfo?.[0], w = want.find((x) => `File:De-${x.word}.ogg`.toLowerCase() === p.title.toLowerCase()); if (!info || !w || credits[w.name]) continue;
     const m = info.extmetadata, licence = text(m.LicenseShortName?.value);
     if (!/^(CC0|Public domain|CC BY(-SA)? [\d.]+( \w+)?)/i.test(licence)) { console.log('skipped', p.title, licence); continue; }
+    const note = () => { credits[w.name] = { by: (text(m.Artist?.value) || info.user).replace(/^User:/, '').replace(/^joni(~commonswiki)?$/i, 'Joni'), licence, licenceUrl: m.LicenseUrl?.value ?? '', page: info.descriptionurl }; writeFileSync(`${out}/credits.json`, JSON.stringify(credits, null, 1) + '\n'); };
+    if (existsSync(`${out}/p-${w.name}.mp3`)) { note(); continue; }
     const file = await get(info.url); if (!file) continue;
     writeFileSync(`${out}/p.ogg`, Buffer.from(await file.arrayBuffer()));
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', `${out}/p.ogg`, '-af', 'silenceremove=start_periods=1:start_threshold=-60dB,volume=' + gain(`${out}/p.ogg`) + 'dB,adelay=60,apad=pad_dur=0.12', '-ac', '1', '-ar', '24000', '-b:a', '48k', `${out}/p-${w.name}.mp3`]);
-    credits[w.name] = { by: (text(m.Artist?.value) || info.user).replace(/^joni(~commonswiki)?$/i, 'Joni'), licence, licenceUrl: m.LicenseUrl?.value ?? '', page: info.descriptionurl };
+    note();
     await sleep(10000);
   }
 }

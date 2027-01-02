@@ -28,7 +28,7 @@ test('every German text has been through LanguageTool, and has a sound', () => {
   }
   for (const u of units) for (const s of core.tasksOf(u)) if (s.t === 'crack') assert.ok(all.some((w) => core.bare(w.de) === s.ans[0]), `${s.ans[0]} isn't a word with a sound`);
   for (const u of units) for (const s of core.tasksOf(u)) for (const t of [...(s.ans ?? []), ...(s.also ?? []).map((a) => a[0])]) if (t.includes(' ')) assert.deepEqual(language[t], [], t);
-  for (const [name, p] of Object.entries(json('sound/credits.json'))) { assert.ok(existsSync(at(`sound/p-${name}.mp3`)), name); assert.ok(p.by && p.licence && p.page.startsWith('https://commons.wikimedia.org/'), name); }
+  for (const [name, p] of Object.entries(json('sound/credits.json'))) { assert.ok(existsSync(at(`sound/p-${name}.mp3`)), name); assert.ok(p.by && p.licence && p.licenceUrl?.startsWith('http') && p.page.startsWith('https://commons.wikimedia.org/'), name); }
 });
 
 test('lessons only use words that have been taught', () => {
@@ -79,6 +79,7 @@ test('answers get the right verdict and the right reason', () => {
   assert.ok(j('  morgen trinke ich Wasser ').ok); assert.match(j('Morgen trinke ich wasser').note, /capital.*Wasser/); assert.equal(j('Morgen trinke ich Wasser').note, undefined);
   assert.match(j('Morgen ich trinke Wasser').why, /goes second/); assert.match(j('Morgen trinkst ich Wasser').why, /ending/); assert.ok(j('Morgen trinke ich Waser').near);
   assert.equal(j('Ich trinke Bier').sure, false); assert.equal(j('').ok, false);
+  assert.equal(j('xxxx', { t: 'crack', ans: ['machen'] }).why, '', 'one word has no rest that could be right');
   const q = { t: 'build', ans: ['Wie heißt du?'], v: 'heißt', why: [['was', 'how, not what']] };
   assert.ok(j('wie heisst du', q).ok); assert.equal(j('was heißt du', q).why, 'how, not what'); assert.match(j('wie du heißt', q).why, /second/);
   assert.match(j('du bist müde', { t: 'build', ans: ['Bist du müde?'], v: 'bist' }).why, /starts with the verb/);

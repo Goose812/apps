@@ -70,6 +70,7 @@ export function judge(task, text, forms = new Set()) {
     if (forms.has(m) && r.slice(0, 3) === m.slice(0, 3)) return { ok: false, sure: true, why: `Right verb, wrong ending: ${say(r)}, not ${say(m)}.` };
     if (/^(der|die|das|eine?)$/.test(r) && /^(der|die|das|eine?)$/.test(m)) return { ok: false, sure: true, why: `It's ${say(`${r} ${a.replace(/[.?!]/g, '').split(' ')[off[0] + 1] ?? ''}`.trim())}.` };
     if (distance(loose(r), loose(m)) <= (r.length > 6 ? 2 : 1)) return { ok: false, sure: true, near: true, why: `Almost. Look at the spelling of ${say(a.replace(/[.?!]/g, '').split(' ')[off[0]])}.` };
+    if (right.length === 1) continue;
     return { ok: false, sure: false, why: `The rest is right. Look at ${say(m)}.` };
   }
   return { ok: false, sure: task.t === 'hear' || task.t === 'crack' || task.t === 'build', why: '' };

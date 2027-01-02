@@ -20,7 +20,7 @@
 {"id":"buch","l":1,"de":"das Buch","pl":"die Bücher","sv":"bok","en":"book","pic":"book","cmp":["bo[k]","boo[k]","Bu[ch]"],"ex":["Das Buch ist gut.","Boken är bra.","The book is good."]},
 {"id":"haus","l":1,"de":"das Haus","pl":"die Häuser","sv":"hus","en":"house","pic":"house","cmp":["h[u]s","h[ou]se","H[au]s","H[uu]s"],"ex":["Das Haus ist gut.","Huset är bra.","The house is good."]},
 
-{"id":"ich","l":2,"de":"ich","sv":"jag","en":"I","note":"Small i, unless it starts the sentence. Germans save the capitals for their sausages.","ex":["Ich trinke Kaffee.","Jag dricker kaffe.","I drink coffee."]},
+{"id":"ich","l":2,"de":"ich","sv":"jag","en":"I","note":"Small i, unless it starts the sentence. Germans save the capitals for nouns, sausages included.","ex":["Ich trinke Kaffee.","Jag dricker kaffe.","I drink coffee."]},
 {"id":"du","l":2,"de":"du","sv":"du","en":"you","ex":["Was trinkst du?","Vad dricker du?","What are you drinking?"]},
 {"id":"trinken","l":2,"de":"trinken","forms":"ich trinke, du trinkst","sv":"dricka","en":"drink","cmp":["[d]ricka","[d]rink","[t]rinken"],"ex":["Ich trinke Wasser.","Jag dricker vatten.","I drink water."]},
 {"id":"essen","l":2,"de":"essen","forms":"ich esse","sv":"äta","en":"eat","cmp":["ä[t]a","ea[t]","e[ss]en"],"ex":["Ich esse Brot.","Jag äter bröd.","I eat bread."]},

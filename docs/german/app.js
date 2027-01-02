@@ -62,13 +62,14 @@ function card(w, full = false) {
     <div class="word">${speaker(w.de)}<div class="got ${w.de.length > 11 ? 'long' : ''}" lang="de">${a ? h`<span>${a}</span> ${core.bare(w.de)}` : w.de}</div></div>
     ${w.pl && h`<p><i>${fill(T.two, { p: w.pl })}</i></p>`}${w.forms && h`<p lang="de">${w.forms}</p>`}</div>
     <dl class="rows">${cmp ? order.filter((i) => cmp[i] !== '–').map((i) => h`<dt>${name[i]}</dt><dd>${marked(cmp[i])}</dd>`)
-      : h`<dt>${T.sv}</dt><dd class="small">${w.sv || '–'}</dd><dt>${T.en}</dt><dd class="small">${w.en}</dd>${/\s|[A-ZÄÖÜäöüß]/.test(w.de) && h`<dt>${T.de}</dt><dd class="small" lang="de">${sex(w.de)}${w.de}</dd>`}`}
+      : h`<dt>${T.sv}</dt><dd class="small">${w.sv || '–'}</dd><dt>${T.en}</dt><dd class="small">${w.en}</dd><dt>${T.de}</dt><dd class="small" lang="de">${sex(w.de)}${w.de}</dd>`}
       ${cmp && a && h`<dt></dt><dd class="small" lang="de">${sex(w.de)}${w.de}</dd>`}</dl>
     ${cmp && (w.sv && !loosely(cmp[0], w.sv)) && h`<p class="c">${w.sv} · ${w.en}</p>`}
     ${w.note && h`<p>${md(w.note)}</p>`}${w.say && full && h`<p>${md(w.say)}</p>`}
     ${w.ex && line(w.ex[0], `${w.ex[1]} ${w.ex[2]}`, full)}
-    ${full && people[voice] && (a ? h`<button class="link" data-a="say" data-v="p-${voice}">${fill(T.person, { n: people[voice].by })}</button>` : h`<p class="note">${fill(T.spokenBy, { n: people[voice].by })}</p>`)}`;
+    ${full && people[voice] && h`${a && h`<button class="link" data-a="say" data-v="p-${voice}">${T.person}</button>`}<p class="note">${T.recording} ${credit(people[voice])}</p>`}`;
 }
+const credit = (p) => h`<a href="${p.page}" target="_blank" rel="noopener"><u>${p.by}</u></a> (<a href="${p.licenceUrl}" target="_blank" rel="noopener"><u>${p.licence}</u></a>)`;
 const loosely = (c, sv) => c.replace(/[[\]]/g, '') === sv;
 
 /* ── Screens ── */
@@ -276,7 +277,7 @@ function moreScreen() {
     ${!installed() && h`<h2>${T.install}</h2><p>${T.installText}</p><p><a class="link" href="#/install">${T.install}</a></p>`}
     <h2>${T.backup}</h2><p>${T.backupText}</p><div class="row gap"><button class="btn outline" data-a="backup">${T.backup}</button><button class="btn outline" data-a="pickBackup">${T.restore}</button><input id="file" type="file" accept=".json,application/json" hidden></div>
     <h2>${T.reader}</h2><p>${T.readerText}</p><div class="row gap"><button class="btn outline" data-a="shareReader">${T.share}</button><a class="link" href="read.html">${T.look}</a></div>
-    <h2>${T.about}</h2><p>${T.aboutText}</p><p>${T.made}</p><p class="note">${md(T.voice)} ${[...new Map(Object.values(people).map((p) => [`${p.by}${p.licence}`, p])).values()].map((p, i) => h`${i > 0 && ', '}<a href="${p.page}" target="_blank" rel="noopener"><u>${p.by}</u></a> (${p.licence})`)}. ${Object.keys(people).length > 0 && T.edited}</p><p class="note">${T.fonts} ${fill(T.version, { v: version })}</p></main>`;
+    <h2>${T.about}</h2><p>${T.aboutText}</p><p>${T.made}</p><p class="note">${md(T.voice)} ${[...new Map(Object.values(people).map((p) => [`${p.by}${p.licence}`, p])).values()].map((p, i) => h`${i > 0 && ', '}${credit(p)}`)}. ${Object.keys(people).length > 0 && T.edited}</p><p class="note">${T.fonts} ${fill(T.version, { v: version })}</p></main>`;
 }
 function installScreen() {
   const list = (x) => h`<ol class="steps">${x.map((s) => h`<li>${md(s)}</li>`)}</ol>`, apple = h`${list(T.installApple)}<p>${T.installAppleNote}</p>`, android = installEvent ? h`<button class="btn wide gap" data-a="install">${T.installDo}</button>` : list(T.installAndroid);
