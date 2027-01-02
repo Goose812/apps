@@ -73,10 +73,11 @@ def keep(voice, n, rate, sound):
     gain = min(.13 / max(float(numpy.sqrt((loud ** 2).mean())) if len(loud) else 0, 1e-4), .85 / max(float(numpy.abs(sound).max()), 1e-4)); edge = numpy.zeros(int(rate * .06), numpy.float32); sound = numpy.concatenate([edge, sound * gain, edge])
     f = out / f"{voice}-{n}.mp3"; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-", "-ar", "24000", "-b:a", "56k", str(f)], input=sound.tobytes(), check=True); return f
 plain = lambda s: re.sub(r" +", " ", re.sub(r"[^a-z0-9äöüß ]", "", s.lower().replace("-", " "))).strip().replace("17", "siebzehn").replace("20", "zwanzig").replace("2 ", "zwei ")
-from faster_whisper import WhisperModel, decode_audio
+from faster_whisper import WhisperModel
+def load(f): return numpy.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout, numpy.float32)
 ears = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 def pitch(f):
-    x = decode_audio(str(f), sampling_rate=16000); ps = []
+    x = load(f); ps = []
     for i in range(0, len(x) - 1024, 512):
         w = x[i:i + 1024]
         if numpy.sqrt((w ** 2).mean()) < .03: continue
@@ -91,7 +92,7 @@ for voice, person, say in (piper() if which == "piper" else parler() if which ==
         for _ in range(2 if which not in ("piper",) else 1):
             try: rate, sound = say(t)
             except Exception as e: print("!!", voice, t, repr(e)[:300], flush=True); continue
-            f = keep(voice, n, rate, sound); got = " ".join(s.text for s in ears.transcribe(str(f), language="de", beam_size=5)[0]).strip(); like = difflib.SequenceMatcher(None, plain(got), plain(t)).ratio()
+            f = keep(voice, n, rate, sound); got = " ".join(s.text for s in ears.transcribe(load(f), language="de", beam_size=5)[0]).strip(); like = difflib.SequenceMatcher(None, plain(got), plain(t)).ratio()
             if best is None or like > best[0]: best = (like, got, rate, sound)
             if like == 1: break
         if not best: continue

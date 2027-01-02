@@ -27,7 +27,7 @@ jobs:
             parler) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q git+https://github.com/huggingface/parler-tts.git ;;
             *) pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts ;;
           esac
-      - run: python german/phases/2.5/try.py ${{ matrix.which }} out
+      - run: mkdir -p out && python german/phases/2.5/try.py ${{ matrix.which }} out 2>&1 | tee out/said.txt; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'voices-${{ matrix.which }}', path: out, retention-days: 14 }
