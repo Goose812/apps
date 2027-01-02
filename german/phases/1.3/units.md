@@ -47,11 +47,11 @@ About 8 lessons each, 2 of them without new words. About 45 new words or phrases
 - **The story needs it because** the train is late and you're looking for someone you've never seen: *Wo bist du? Wann kommst du an?* Then there's an inspection, a birthday and a grill, each with a day and a time.
 - **Köln** the Hauptbahnhof, and the Dom that stands in everyone's way when they come out of it.
 
-## 5. Ich muss nicht, ich darf nicht
+## 5. Ich möchte bleiben
 **Afterwards you can** say what you like, want, can, must and may. You can take part a little at a table, since most of what people say there is about what they want and what they have to do.
 
 - **Moments** 32, 35, 45
-- **Grammar** *kann, muss, darf, will, möchte*, and the other verb last (**new**) · *muss nicht* and *darf nicht* (*muss nicht* like Swedish *måste inte*, never like English *must not*) · *mich, dich, ihn, sie, es* · *man*
+- **Grammar** *kann, muss, darf, will, möchte*, and the other verb last (**new**) · *muss nicht* and *darf nicht* (*muss nicht* is *behöver inte*, never English *must not*) · *mich, dich, ihn, sie, es* · *man*
 - **The story needs it because** the disaster is one word: *Sie müssen den Kürbis nicht gießen.* And you say *Ich möchte bleiben* for the first time.
 - **Köln** who may call a beer Kölsch. *Das darf man nicht* fits well in a brewery.
 - **Only three moments** from the list, so there's room: this unit repeats the table from 2 and the shops from 3, now with your own wishes.
@@ -116,7 +116,7 @@ About 8 lessons each, 2 of them without new words. About 45 new words or phrases
 | Dative for more than one: *mit den Kindern* | Rare at the door, common in A2's stories |
 | The genitive, relative clauses, the passive | A2 and B1 |
 
-The [Goethe Institute's list for A1](https://www.goethe.de/pro/relaunch/prf/materialien/A1_sd1/sd1_modellsatz.pdf) hasn't been checked against this yet; 1.5 does that with the words.
+The [Goethe Institute's list for A1](https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf) hasn't been checked against this yet; 1.5 does that with the words.
 
 ## All 45 moments
 

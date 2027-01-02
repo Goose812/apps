@@ -45,3 +45,18 @@ S story, L learner, G German, K look, F facts.
 | S | *Dieses Jahr gewinne ich* | **Yes**, in the story now |
 | F | What a garden really costs and asks for | **Later**, as the extra of unit 8 (U7) |
 
+## Round 2. German, look and facts APPROVE. Story and learner CHANGES
+
+| | Who | How bad | What | What came of it |
+|---|---|---|---|---|
+| 22 | S, L | Major | Derya is the next on the list, so why would a no cost the tree? | Fixed: the tree needs the neighbour's yes, planted in 2. Kemal says what a no means |
+| 23 | L, S | Major | Derya disappears for two units | Fixed: two messages, and she walks past the fence. Kemal says the garden is yours until October |
+| 24 | S | Minor | Three weeks of coffee you don't go to | The gnome lies down from the festival to the meeting |
+| 25 | S | Minor | Who votes how? | Counted again: 13, 16 and 2. Kemal votes in the end |
+| 26 | L | Minor | Unit 3 starts with errands, unit 8 with paperwork | The list comes first in 3, Derya first in 8 |
+| 27 | L, G | Minor | The note, and the title that gave it away | Fixed |
+| 28 | K | Minor | Hedge in the plan, Pütz without his hat, backdrops counted wrong | Fixed |
+| 29 | F | Minor | A Köln address, the closed list, number 9, Roman finds | Fixed, or marked as invention |
+
+Wishes: a page with where the gnome stood each time, **yes**, part of the shelf. A second guess in unit 3, **yes**. Placing the gnome yourself at the end with different reactions, **yes**, in the story. Black outlines as small stamps beside the lines, **yes**, for 2.3 and 2.4.
+

@@ -4,7 +4,7 @@
 
 ## In short
 
-You come to Köln for two weeks to empty a garden. By July you've said aloud that you want to stay, and that evening you find out who has waited for that garden for six years: the sister of your friend, and you like her. In October you stand up and ask for half.
+You come to Köln for two weeks to empty a garden. In July you say aloud that you want to stay. A week later you find out who has waited for that garden for six years: the sister of your friend, and you like her. In October you stand up and ask for half.
 
 What it is about: things that are said without words, and how long it takes to learn to read them. The gnome has been asking you in for coffee since March.
 
@@ -27,18 +27,18 @@ North is up. In the afternoon the sun comes from Renate's side, and the tree thr
               path behind the gardens
    +-----------+---------------+-----------+
    |           |  shed   nettles|          |
-   |           |  bed 3  compost|          |
-   |  18       |               | 16        |
+   |           |        compost|           |
+   |  18       |  bed 3        | 16        |
    |  Renate   |   PEAR TREE   | Pütz      |
    |           |               | pumpkin   |
    |  her table|  beds   grass | his chair |
    |           |               |           |
-   +-----------+-----gate 17---+-----------+
+   +-----------+=hedge=gate=hedge+---------+
                  the path, noticeboard
                  21, Kemal and Mila
 ```
 
-**The main picture** is what you see from the path: the gate in front, the tree in the middle, the shed behind, Renate's table over the left fence, Herr Pütz's hat over the right one. Every visit opens with it, one month later than the last, with what you've done in it. The gnome is in it, big enough to find, and nobody says a word about it.
+**The main picture** is what you see from the path, from a little above the hedge, which is ragged until June and straight after: the gate in front, the tree in the middle, the shed behind, Renate's table over the left fence, Herr Pütz's hat over the right one. Every visit opens with it, one month later than the last, with what you've done in it. The gnome is in it, big enough to find, and nobody says a word about it.
 
 The dividing line in the end goes across, from fence to fence, through the tree. The half by the gate is yours. The half with the shed, and a new gate to the path behind, is Derya's.
 
@@ -47,17 +47,17 @@ The dividing line in the end goes across, from fence to fence, through the tree.
 Seven months, March to October. Three backdrops per unit. Everything else is a close-up: a counter, a hand with rolls, a list.
 
 ### 1. Komm rein! (March) *Renate's door · her kitchen · the garden*
-*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens, says *Guten Tag*, looks at you for a while, and says *du*. Mila is under the table and comes out with questions. Kemal appears in the kitchen doorway with your suitcase, out of breath. They ask who you are and where you come from, in German, then in English, and you ask them to go on in German. How long are you staying? *Zwei Wochen.* From the window you see the Dom with scaffolding on it. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate gives you a key with the number 17. At the gate stands a gnome. In the garden next door, Renate has put out two cups, though she's alone. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
+*First screen, in English: your great-aunt Lotte had a garden in Köln. You met her once. The club wants it emptied. Her neighbour has a room.* You stand in front of four doorbells with a suitcase. *Schäfer, 3. Stock.* Renate opens, says *Guten Tag*, looks at you for a while, and then: *Komm rein!* Mila is under the table and comes out with questions. Kemal appears in the kitchen doorway with your suitcase, out of breath. They ask who you are and where you come from, in German, then in English, and you ask them to go on in German. How long are you staying? *Zwei Wochen.* From the window you see the Dom with scaffolding on it. *Ist der Dom fertig? – Nein!* They all shout it. In the last lesson Renate gives you a key with the number 17. At the gate stands a gnome. In the garden next door, Renate has put out two cups, though she's alone. You hold up the key. Herr Pütz: *Nummer siebzehn? Nein. Nein, nein, nein.*
 **Asks:** what does he mean, no?
 
 ### 2. Setz dich! (April) *Renate's kitchen · the garden · inside the shed*
 Your first night, towel and breakfast. Sunday dinner with everybody, where you learn who belongs to whom, say what you do, and that you're full. Nobody believes the last one. Kemal puts a beer mat on his glass: that's *nein, danke* in Köln. The next day you kick open the shed. Hedge shears, and shelves of jars, with a note on each. One is wrapped in newspaper: *Nicht essen. 1987.* Mila wants to open it. Renate says no, far too fast. Mila asks what you think is in it, and you write down a guess. She keeps the piece of paper. One jar at the back has its label to the wall. *Birnen*, says Renate. *Die sind für den Winter.* The gnome has moved.
 Then you put off your journey, for the first time. Somebody has to look after the garden.
-**Answers:** a garden can't be inherited, least of all from a great-aunt. The board decides, and it is three people: Herr Pütz says no, Frau Nowak wants to think about it, and Kemal doesn't want to vote. So the members will, in October. Until then you may look after it, and Herr Pütz will be looking at how. *Dieses Jahr gewinne ich*, he says. He doesn't sound glad.
+**Answers:** a garden can't be inherited, least of all from a great-aunt. The board decides, and it is three people: Herr Pütz says no, Frau Nowak wants to think about it, and Kemal doesn't want to vote. So the members will, in October. Until then you may look after it, and Herr Pütz will be looking at how. And when a garden changes hands, an old tree only stays if the neighbour agrees. *Der Nachbar*, says Herr Pütz, *bin ich.* *Dieses Jahr gewinne ich*, he says. He doesn't sound glad.
 **Asks:** what is in the jar? Who moves the gnome?
 
 ### 3. Nächster Halt (May) *the corner with the baker's · the 18 · the garden*
-Now you have to buy things and talk to strangers, and each errand goes wrong in a small way: nobody at the baker's believes you want only one, and the boots exist in size 40 in pink. Renate takes you on the 18 and announces every stop before the loudspeaker does. *Barbarossaplatz. Baustelle. Natürlich.* Herr Pütz hands you a list, all with *Sie*. On 20 June the club inspects every garden. The hedge is too high, the path is gone, and from five o'clock the pear tree puts his pumpkin bed in the shade. He'd like it gone. Kemal says cutting it back would do. Renate says the tree stays, and won't say why. Every time the gnome stands in the flower bed, Herr Pütz turns up a minute later. Mila thinks he's the one who moves it.
+In the first lesson Herr Pütz hands you a list, all with *Sie*. On 20 June the club inspects every garden. The hedge is too high, the path is gone, and from five o'clock the pear tree puts his pumpkin bed in the shade. He'd like it gone. So now you have to buy things and talk to strangers, and each errand goes wrong in a small way: nobody at the baker's believes you want only one, and the boots exist in size 40 in pink. Renate takes you on the 18 and announces every stop before the loudspeaker does. *Barbarossaplatz. Baustelle. Natürlich.* Kemal says cutting it back would do. Renate says the tree stays, and won't say why. Every time the gnome stands in the flower bed, Herr Pütz turns up a minute later. Mila thinks he's the one who moves it. You write down what you think.
 **Answers:** what Herr Pütz wants from you: a tidy garden, and the tree gone.
 **Asks:** why may nobody touch the tree?
 
@@ -66,42 +66,42 @@ Kemal has to work, so you fetch his sister from the train. It is forty minutes l
 **Answers:** the garden passes. You can do this.
 **Asks:** what does Derya want with the shed? And what is Kemal not saying?
 
-### 5. Ich muss nicht, ich darf nicht (July) *the brewery · the garden · the noticeboard*
-A hot month. You work a day at Kemal's brewery, where they explain who may call a beer Kölsch. Somebody asks what you'll do in the autumn, and you say it aloud: *Ich möchte bleiben.* Herr Pütz goes away for a week and leaves a note in terrible handwriting. There's no signal in the garden, and your phone gets only some of the words: *you … must … pumpkin … not … water. Kemal … cast.* You put them together, in English: I must not water it. Renate is away that week, and the gnome doesn't move. Mila gets ill, and Kemal is at home with her: can you water the pumpkin? *Nein, ich darf nicht. Das steht auf dem Zettel.* – *Dann hat er jemanden gefragt. Typisch.* Every day the leaves hang lower, and you do as the note says. On the sixth day you read it again, by yourself this time. *Sie müssen nicht.* It's Swedish *du måste inte* and not English *you must not*. He had only meant to be polite. You run for the watering can.
+### 5. Ich möchte bleiben (July) *the brewery · the garden · the noticeboard*
+A hot month. You work a day at Kemal's brewery, where they explain who may call a beer Kölsch. Somebody asks what you'll do in the autumn, and you say it aloud: *Ich möchte bleiben.* Herr Pütz goes away for a week and leaves a note in terrible handwriting. There's no signal in the garden, and you can't read it, and your phone gets only some of the words: *you … must … pumpkin … not … water. Kemal … cast.* You put them together yourself, in English. (Anyone who suspects the right meaning may say so, and Mila answers that the phone says *must not*.) Renate is away that week. The gnome stands by the shed the whole time, and it doesn't rain. Mila gets ill, and Kemal is at home with her: can you water the pumpkin? *Nein, ich darf nicht. Das steht auf dem Zettel.* – *Ach so? Dann macht das jemand anders. Typisch.* Every day the leaves hang lower, and you do as the note says. On the sixth day you read it again, by yourself this time. *Sie müssen nicht.* *Müssen nicht* is *måste inte*, as in *behöver inte*: you don't have to. English *must not* had fooled you. He had only meant to be polite. You run for the watering can.
 The same evening Herr Pütz's poster for the pumpkin prize has slipped on the noticeboard. Under it is the waiting list. *1. Derya Kaya.*
 **Answers:** what Derya wants: your garden. That's why Kemal didn't want to vote. He could have. He thought it wasn't right.
 **Asks:** is it over?
 
-### 6. Ich habe nichts gesagt (August) *the stairs outside your door · Renate's table · the garden*
-Nobody is shouting, which is worse. The pumpkin lives, but it has stopped growing. *Achtundvierzig Kilo. Seit Juli: achtundvierzig.* Herr Pütz isn't angry. He is disappointed. You say sorry properly, in the past tense. Kemal leaves a bag of rolls at your door, and the club's old book, *zum Üben*, with a slip of paper in it. Where the slip is, you find: *Parzelle 17. Familie Schäfer, 5 Personen. Wohnt im Garten. Auszug: Mai 1962*, and a small photo: five black figures in the door of the shed, and a pear tree as thin as a stick. You've read that name every day, on the doorbell. Lotte's calendar says: *Renate und der Baum: nicht fragen. Kaffee kochen. Warten.* So you make coffee and wait. Renate tells you. It takes her five sentences. This lesson has no jokes. That day the gnome is lying down.
+### 6. Ich habe nichts gesagt (August) *your door to the stairs · Renate's table · the garden*
+Nobody is shouting, which is worse. Derya writes: *Kommst du am Samstag?* You don't know what to answer, and don't. The pumpkin lives, but it has stopped growing. *Achtundvierzig Kilo. Seit Juli: achtundvierzig.* Herr Pütz isn't angry. He is disappointed. You say sorry properly, in the past tense. Kemal comes up with a bag of rolls. *Im Oktober stimmen wir ab. Bis dahin ist es dein Garten.* And he leaves the club's old book, *zum Üben*, with a slip of paper in it. Where the slip is, you find: *Parzelle 17. Familie Schäfer, 5 Personen. Wohnt im Garten. Auszug: Mai 1962*, and a small photo: five black figures in the door of the shed, and a pear tree as thin as a stick. You've read that name every day, on the doorbell. Lotte's calendar says: *Renate und der Baum: nicht fragen. Kaffee kochen. Warten.* So you make coffee and wait. Renate tells you. It takes her five sentences. This lesson has no jokes. That day the gnome is lying down.
 **Answers:** why nobody may touch the tree.
-**Asks:** she wants you to tell no one. But if nobody knows, how do you save it?
+**Asks:** will Herr Pütz ever speak to you again? And Renate wants you to tell no one. But if nobody knows, how do you save the tree?
 
-### 7. Was tut Ihnen weh? (late August) *Herr Pütz's fence · the garden · the doctor's*
-Herr Pütz falls off a ladder on your side of the fence. You call 112. From the grass he corrects your articles. What was he doing on a ladder? *Dazu sage ich nichts.* His leg is broken, so for three weeks he sits behind the fence, a hat at one end and a plaster foot at the other, in the shade of the pear tree, and tells you how to water. You water his garden, and this time you do it right. Something yellow has been flowering in the nettles behind your compost. Under it is a pumpkin no one has planted. He looks at it for a long time and says it needs more water. You dig a hole for a post and find a piece of a Roman pot. *Das müssen Sie melden!* You ask how he'll vote. *Dazu sage ich auch nichts.*
-On the last evening it's cold for the first time, and the heater in your room is dead. Renate stands in the door. *Das Zimmer war für den Sommer.*
+### 7. Was tut Ihnen weh? (late August) *the garden, with Herr Pütz's fence · the doctor's waiting room · your door*
+Herr Pütz falls off a ladder on your side of the fence. You call 112. From the grass he corrects your articles. What was he doing on a ladder? *Dazu sage ich nichts.* You go along to the doctor's, where he tells everyone in the waiting room that it was the ladder's fault, and where you have your own back looked at. His leg is broken, so for three weeks he sits behind the fence, a hat at one end and a plaster foot at the other, in the shade of the pear tree, and tells you how to water. You water his garden, and this time you do it right. Something yellow has been flowering in the nettles behind your compost. Under it is a pumpkin no one has planted. He looks at it for a long time and says it needs more water. You dig a hole for a post and find a piece of a Roman pot. *Das müssen Sie melden!* You do, and the post has to go somewhere else. Derya walks past the fence, says hello, and keeps walking. That evening she writes: *Immer noch nicht?* You ask how he'll vote. *Dazu sage ich auch nichts.*
+On the last evening it's cold for the first time, and the heater in your room is dead. Renate stands in the door. *Das Zimmer war für den Sommer.* She says it to the door frame. Something is the matter, and it isn't the room.
 **Answers:** will Herr Pütz ever speak to you again? He won't stop.
 **Asks:** where will you live when the summer is over? And can you have a garden in a town where you don't live?
 
 ### 8. Ist die Wohnung noch frei? (September) *Renate's flat · an empty flat · the garden*
-You look at a flat: the kitchen isn't included, and there's a hole where it was. Kemal fills in your form for the club's list and stops at *address*. You never registered. A visitor has three months, and that was in June. *Genau genommen wohnst du nirgends.* So off to the office, where you're asked for a paper, and then for another one. With the form came a page of the law, and you read it for practice: *höchstens 400 Quadratmeter*. Twenty fifty times thirty. You do it three times.
-Derya comes to fix the heater, which is not a lift, as she points out. You talk at last. *Ich dachte, Kemal hat es dir gesagt.* She grew up on the fifth floor with one tomato plant. She doesn't want to take anything from you. She doesn't want to give it up either. Then you show her the number. You stand at the fence with Kemal's ruler and see where a second gate could go. *Die Hälfte ist auch ein Garten*, says Derya. Renate hands in the motion just in time: *Antrag: Parzelle 17 teilen.* And Renate's own paper for the office, the one that says where you live, has been lying filled in on the kitchen table since Monday. *Das Zimmer ist noch frei. Endstation.*
+Derya comes to fix the heater, which is not a lift, as she points out. You talk at last. *Ich dachte, Kemal hat es dir gesagt.* She grew up on the fifth floor with one tomato plant. She doesn't want to take anything from you. She doesn't want to give it up either. The heater works, and nothing else is solved. You look at a flat: the kitchen isn't included, and there's a hole where it was. Kemal fills in your form for the club's list and stops at *address*. The club only takes people who live in Köln, and you never registered. A visitor has three months, and that was in June. *Genau genommen wohnst du nirgends.* So off to the office, where they want a paper from your landlady. With the form came a page of the law, and you read it for practice: *höchstens 400 Quadratmeter*. Twenty fifty times thirty. You do it three times.
+Then you show Derya the number. You stand at the fence with Kemal's ruler and see where a second gate could go. *Die Hälfte ist auch ein Garten*, says Derya. Renate hands in the motion just in time: *Antrag: Parzelle 17 teilen. Der Birnbaum bleibt.* And the paper from your landlady has been lying on the kitchen table since Monday, filled in and signed. She only wanted you to ask. *Das Zimmer ist noch frei. Endstation.*
 **Answers:** where you will live. And no, it isn't over.
 **Asks:** Kemal measures everything. Why has he never said it?
 
 ### 9. Der Kürbis (early October) *the festival table · the garden · inside the shed*
 Kemal admits it. Lotte asked him to write 400, and he wrote 400, every year, and has slept badly every year. He has now told the association himself. They write back: *Wenn der Verein Ja sagt, sagen wir auch Ja.*
 Then it's the harvest festival. On the table lies Herr Pütz's pumpkin, forty-eight kilos, with his hat over it. The one nobody planted weighs fifty-two. You have to write a name on the card. You write *Lotte und Herr Pütz*. First prize. So he is second again, and also first. *Zwanzig Mal Zweiter*, he says. *Ein halbes Mal Erster.* Mila, who is nine and has waited long enough, drops the jar. First she reads out your guess from April. Then the sheet, in two handwritings: where the gnome stands, and what it means. *Pütz kommt*, reads Herr Pütz. *Das war mein Vater.* – *Am Anfang*, says Renate. *Kaffee war immer genug da.* Below it: *Kaffeesatz in Beet 3. Immer!* He reads that line several times. He admits what he was looking for from the ladder. So it was Renate who moved the gnome.
-Kemal has asked around and counted: fourteen for, sixteen against, one who says nothing. If it's no, the whole plot goes to the next on the list, and the tree goes in the winter.
+Kemal has asked around and counted: thirteen for, sixteen against, and two who say nothing, Herr Pütz and himself. What if it's no? *Dann bekommt Derya alles, und du bekommst nichts.* – *So will ich ihn nicht*, says Derya. And the tree needs the neighbour's yes in any case. The neighbour looks at his cup. Since the festival the gnome has been lying down. *Heute nicht.* Every day.
 **Answers:** what is in the jar, who moves the gnome, Lotte's pumpkin secret, what Herr Pütz was doing on the ladder, and why Kemal kept quiet.
 **Asks:** one story could save the tree, and you've promised not to tell it. What do you do?
 
 ### 10. Der Kaffee ist fertig (late October) *the garden · the clubhouse · inside the shed*
-The morning of the meeting, the gnome stands at the gate. You know what it means now. You take two cups and go to Renate's. *Du hast sieben Monate gebraucht*, she says, and pours. It was for you.
-In the clubhouse the chairman gives the guest three minutes. You stand up, and Derya stands up beside you. Your speech is below. Somebody says: first come, first served. Familie Brandt is second on the list, and got number 9 last week. Jonas Weber is third, and stands up. *Ich will keinen Garten. Ich wollte nur den Parkplatz.* Frau Nowak has thought about it, and lists what you've done since March. She has written it down. Then someone says that the tree has to go in any case, it's only a tree. Everybody looks at you. You know why it isn't, and you say nothing. Renate has seen it. She gets up, who never speaks at meetings, and tells them where she was born.
-Fifteen hands for, fifteen against. Herr Pütz has counted, and forgotten himself. He looks at his leg. *Der Baum bleibt. Ich brauche den Schatten.* He puts up a crutch.
+On the morning of the meeting the gnome stands at the gate again. You know what it means now. You take two cups and go to Renate's. *Du hast sieben Monate gebraucht*, she says, and pours. It was for you.
+In the clubhouse the chairman gives the guest three minutes. You stand up, and Derya stands up beside you. Your speech is below. Somebody says: first come, first served. Number 9 came free last week. Derya was asked first, and said no: she had already measured. Familie Brandt took it. Jonas Weber is third, and stands up. *Ich will keinen Garten. Ich wollte nur den Parkplatz.* Frau Nowak has thought about it, and lists what you've done since March. She has written it down. Then a man at the back says: *Teilen, ja. Aber ohne Baum.* It's only a tree. Everybody looks at you. You know why it isn't, and you say nothing. Renate has seen it. She gets up, who never speaks at meetings, and tells them where she was born.
+They vote. The man at the back has put his hand up, and looks surprised at it. Kemal looks at his own. *Genau genommen darf ich das*, he says, and it goes up. Fifteen for, fifteen against. Herr Pütz has counted, and forgotten himself. He looks at his leg. *Der Baum bleibt. Ich brauche den Schatten.* That is the neighbour's yes. Then he puts up a crutch.
 That evening you fetch pears for everyone, turn round the jar that stood with its label to the wall, and read it. *Birnen 2025. Für dich.*
-In the last scene it's November. A board with *17a* in chalk hangs on a gate that isn't finished, and Derya has begun to move the shed. You put the gnome at your gate, and wait. They come, one by one. Somebody knocks. Now you're the one who says *Komm rein!* Herr Pütz is last. He has brought his own cup. *Günter*, he says. *Wir können uns duzen.*
+In the last scene it's November. A board with *17a* in chalk hangs on a gate that isn't finished, and Derya has begun to move the shed. Bed three is on your side of the line, and Herr Pütz has already asked twice what you're planting. You put the gnome down. By the tree they'd ask for cake, and in the bed Herr Pütz would say he's already here. You put it at the gate, and wait. They come, one by one. Somebody knocks. Now you're the one who says *Komm rein!* Herr Pütz is last. He has brought his own cup. *Günter*, he says. *Wir können uns duzen.*
 **Answers:** whom the coffee was for, what you did with the promise, and whether you may stay.
 **Asks:** what will grow in bed three next year? (Course A2.)
 
@@ -118,18 +118,19 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 | 2 | Cupboard | KAFFEE IST HIER. MILCH HAT RENATE. |
 | 2 | Noticeboard | Kürbis-Preis! 9. Oktober. *Under it only the top of another sheet:* Warteliste |
 | 3 | Seed tin | KÜRBIS: IM MAI IN DIE ERDE. NICHT FRÜHER. PÜTZ FRAGT? NICHTS SAGEN. |
-| 3 | Herr Pütz's list | Garten 17. Bis zum 20. Juni: 1. Hecke: 1,50 m! 2. Der Weg muss frei sein. 3. Kein Müll. 4. Der Baum?? / Mit freundlichen Grüßen / Pütz / Vorsitzender |
+| 3 | Herr Pütz's list | Garten 17. Bis zum 20. Juni: 1. Hecke: 1,50 m! 2. Bitte machen Sie den Weg frei. 3. Kein Müll, bitte. 4. Was machen Sie mit dem Baum?? / Mit freundlichen Grüßen / Pütz / Vorsitzender |
 | 4 | Hedge shears | HECKE: 1,50. KEMAL MISST. KEMAL MISST IMMER. |
 | 4 | Invitation | Am Samstag werde ich neun. Kommst du? Du musst Deutsch sprechen. Es gibt Kuchen. Mila |
 | 5 | Herr Pütz's note | Ich bin eine Woche weg. Sie müssen den Kürbis nicht gießen. Kemal gießt. Pütz |
 | 5 | What the phone gets | you … must … pumpkin … not … water. Kemal … cast |
-| 5 | Noticeboard | Warteliste (geschlossen): 1. Derya Kaya · 2. Familie Brandt · 3. Jonas Weber |
+| 5 | Noticeboard | Warteliste: 1. Derya Kaya · 2. Familie Brandt · 3. Jonas Weber |
 | 6 | The club's book | Parzelle 17. Familie Schäfer, 5 Personen. Wohnt im Garten. Auszug: Mai 1962. |
+| 6 | Derya writes | Kommst du am Samstag? *In 7:* Immer noch nicht? |
 | 6 | Calendar | RENATE UND DER BAUM: NICHT FRAGEN. KAFFEE KOCHEN. WARTEN. |
 | 7 | First aid box | PFLASTER SIND HIER. SCHNAPS IST HINTER DEN PFLASTERN. |
 | 8 | Back of a photo | MEIN GARTEN, 1962. ER IST ZU GROSS FÜR MICH. ICH NEHME IHN. |
-| 8 | With the form | Ein Kleingarten hat höchstens 400 Quadratmeter. *(The law in easy words. The real wording: soll nicht größer als 400 Quadratmeter sein.)* |
-| 8 | The motion | Antrag: Wir teilen Parzelle 17. Renate Schäfer, Garten 18 |
+| 8 | With the form | Ein Kleingarten hat höchstens 400 Quadratmeter. *(The law in easy words. The shelf shows the real ones beside it: soll nicht größer als 400 Quadratmeter sein.)* |
+| 8 | The motion | Antrag: Parzelle 17 teilen. Der Birnbaum bleibt. Renate Schäfer, Garten 18 |
 | 9 | From the association | Wenn der Verein Ja sagt, sagen wir auch Ja. |
 
 **In the jar** (unit 9)
@@ -142,7 +143,7 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 > L. + R., 1987
 > KAFFEESATZ IN BEET 3. IMMER!
 
-**Lotte's letter** (unit 10, after the vote, on the jar that stood with its label to the wall)
+**Lotte's letter** (unit 10, after the vote, on the jar that stood with its label to the wall. The label is in capitals. The letter is on the back in ordinary handwriting, since it's long)
 
 > BIRNEN 2025. FÜR DICH.
 > Ich weiß nicht: Wer bist du? Vielleicht bist du aus der Familie, vielleicht nicht.
@@ -170,7 +171,9 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 | The gnome in the bed means Pütz | 3, twice; 7 | 9 |
 | The gnome by the tree means cake | 4, on the birthday morning | 9 |
 | The gnome by the shed means rain | 4, washing out; 7, the night the weather turns | 9 |
-| The gnome doesn't move | 5, the week Renate is away | 9 |
+| The gnome doesn't move, and is wrong about the rain | 5, the week Renate is away | 9 |
+| The tree needs the neighbour's yes | 2 *Der Nachbar bin ich*; 3 he wants it gone; 7 he sits in its shade; 9 he says nothing | 10 |
+| Kemal and his own vote | 2 he doesn't want to vote; 5 he could have | 10 |
 | The gnome lying down | 6, the day Renate tells you | 9 |
 | The jar | 2 Mila asks and you guess; 4 she asks for it as a birthday present; 7 Herr Pütz guesses | 9 |
 | The jar with its label to the wall | 2 *für den Winter*; 6 you reach for it, and Renate says it isn't winter | 10 |
@@ -185,7 +188,7 @@ These go in as they stand. In the app they collect on a shelf, where they can be
 | Herr Pütz always says no to coffee | 3, 7 | 9, 10 |
 | You begin to want it | 1 *zwei Wochen*; 2 the journey put off; 4 *mein Garten*; 5 *Ich möchte bleiben* | 5, 10 |
 | Somebody noticed what you did | 3, 7: Frau Nowak walks past and writes something down | 10 |
-| *Komm rein!* | 1, the first words you hear | 10, you say them |
+| *Komm rein!* | 1, the first thing Renate says with *du* | 10, you say it |
 
 ## Where the 45 moments happen
 
@@ -208,9 +211,22 @@ All 45 have a place.
 - People stand behind doors, tables, fences, counters and the hedge, so chest and up is enough. You are never in the picture.
 - The fall: from behind the ladder, a hat in the grass and a hand with one finger up.
 - The platform: five black outlines behind suitcases, and one of them is Derya.
-- The vote: Renate, Kemal and Derya in front, everyone else one black block with arms in the air, *15 : 15* on a board. Then one more arm, and a crutch.
+- The vote: Renate and Kemal in front, Derya beside you with her hands down, everyone else one black block with arms in the air, *15 : 15* on a board. Then one more arm, and a crutch.
 - Your speech: the room, looking at you.
-- Places come back: Renate's kitchen (1, 2, 8), the garden (always), the inside of the shed (2, 9, 10). Thirteen backdrops in all, and the garden in eight months.
+
+| Backdrop | Units |
+|---|---|
+| The garden from the path, in eight months. Other spots in it: Renate's table, the fence, the long table, the noticeboard | all |
+| Renate's door and the stairs, from both sides | 1, 6, 7 |
+| Renate's kitchen | 1, 2, 8 |
+| Inside the shed | 2, 9, 10 |
+| The corner with the baker's | 3 |
+| The 18 | 3 |
+| The platform | 4 |
+| The brewery | 5 |
+| The waiting room | 7 |
+| An empty flat | 8 |
+| The clubhouse | 10 |
 
 ## Checked
 
@@ -223,8 +239,9 @@ The club is called **Abendsonne**. No club in Köln has that name in the [associ
 | A garden shouldn't be larger than 400 m², and too large ones are sometimes divided | [BKleingG § 3](https://www.gesetze-im-internet.de/bkleingg/__3.html) · [a club in Berlin](https://kgv-schlachtensee-sued.de/service-2/). No case from Köln found |
 | The board chooses the tenant, and the list needn't be followed in order. Members vote on motions | [Vingst](https://kgv-vingst.de/intern.html) · [Kriegerhofstraße](https://kgv-kriegerhofstrasse.hier-im-netz.de/Bewerber-Merkblatt.pdf) · [Mülheim-Ost](https://kgv-muelheim-ost.de/wp-content/uploads/2024/02/KGV-Neue-Satzung.pdf). That a board hands the question to the members is our invention, and possible. In Mülheim-Ost motions come from members, in writing, four weeks before; so Renate hands it in, in September, and you speak as a guest |
 | A great-niece or great-nephew can't take over a garden | [BKleingG § 12](https://www.gesetze-im-internet.de/bkleingg/__12.html) · [Mülheim-Ost](https://kgv-muelheim-ost.de/wp-content/uploads/2024/02/KGV-Neue-Satzung.pdf) |
-| A club can't divide a plot by itself, since the land is leased from above | [Garden rules § 2 (3)](https://www.stadt-koeln.de/mediaasset/content/pdf67/kleingartenordnung_2023.pdf) · [Kriegerhofstraße](https://kgv-kriegerhofstrasse.hier-im-netz.de/Bewerber-Merkblatt.pdf). Hence the association's letter |
-| Who finds something old in the ground has to report it | DSchG NRW § 16. To be read at the source in U7 |
+| A club can't divide a plot by itself, since the land is leased from above | [Garden rules § 2 (3)](https://www.stadt-koeln.de/mediaasset/content/pdf67/kleingartenordnung_2023.pdf) · [Kriegerhofstraße](https://kgv-kriegerhofstrasse.hier-im-netz.de/Bewerber-Merkblatt.pdf). The first says that fences and gates may not be changed without permission, so the new gate needs it too. Hence the association's letter |
+| Who finds something old in the ground has to report it | [DSchG NRW § 16](https://recht.nrw.de/lrgv/gesetz/01092026-denkmalschutzgesetz-dschg-nrw): at once, and the find and the place stay as they are for a week |
+| Our club only takes people who live in Köln | The club's own rule and our invention. No source found either way. Kemal says *der Verein*, never *das Gesetz* |
 | A visitor from abroad registers after three months, someone who moves in within two weeks | [BMG § 27](https://www.gesetze-im-internet.de/bmg/__27.html) · [§ 17](https://www.gesetze-im-internet.de/bmg/__17.html) |
 | Clubs inspect the gardens. Hedges at the path: 1.50 m | Inspections: [Hoffnung](https://www.kgv-hoffnung-koeln.de/der-verein-von-a-z/) · [Deutz](http://kgv-koeln-deutz.de/Home/). 1.50 m: [Köln's garden rules § 8 (4)](https://www.stadt-koeln.de/mediaasset/content/pdf67/kleingartenordnung_2023.pdf), a city rule, so one source is enough |
 | A harvest festival with prizes | Found outside Köln only: [Gießen](https://www.giessener-zeitung.de/2024/09/30/erntedankfest-und-gartencasting/) · [Berlin](https://inselblick.org/erntedankfest-2014/). Our club does what it likes |

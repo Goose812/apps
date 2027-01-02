@@ -27,7 +27,7 @@ Rents you a room on the third floor. Her garden is number 18, next to yours. Dro
 
 ## Herr Pütz, 63
 Chairman of the club. Garden 16, on your other side. First name Günter, which nobody uses.
-**Wants** to win the pumpkin prize. Has come second nineteen times, always behind Lotte. This is his year, and he isn't as happy about it as he thought he'd be. **Talks** grandly, says *Sie*, counts, speaks of his pumpkin as if it were a relative. **Good at** looking after things. **Outline:** wide, moustache, straw hat.
+**Wants** to win the pumpkin prize. Has come second nineteen times, always behind Lotte. This is his year, and he isn't as happy about it as he thought he'd be. **Talks** grandly, says *Sie*, counts, speaks of his pumpkin as if it were a relative. **Good at** looking after things. **Outline:** wide, no neck, a moustache whose tips stick out past his cheeks, a straw hat, indoors too. Only in unit 9 is it off, and he is bald.
 
 1. Guten Tag. Nummer siebzehn? Nein. Nein, nein, nein.
 2. Neunzehn Mal Zweiter. Neunzehn Mal!
