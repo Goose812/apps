@@ -1,4 +1,4 @@
-"""Records the lines in lines.json that have no recording yet, each in its person's voice: python german/sound/say.py <person> out/ [another list, and the folder where its recordings are]
+"""Records the lines in lines.json that have no recording yet, each in its person's voice: python german/sound/say.py <person> out/ [another list, the folder where its recordings are, and the folder with the first recording of each voice]
 all: everybody in the list, one after the other.
 The voices are made from descriptions in words (german/phases/2.5). Runs in GitHub Actions. A speech recogniser writes down what it hears, another one the sounds,
 and the take that is clearest stays. Writes out/<person>.json: what was heard, for the list that a person should listen to."""
@@ -10,10 +10,12 @@ from transformers import AutoFeatureExtractor, AutoModelForCTC
 from huggingface_hub import hf_hub_download
 who, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 here = pathlib.Path("german/sound"); lists = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else here / "lines.json"; made = pathlib.Path(sys.argv[4] if len(sys.argv) > 4 else "docs/german/next/sound")
+people = pathlib.Path(sys.argv[5]) if len(sys.argv) > 5 else here / "people"
 todo = [x for x in json.loads(lists.read_text("utf8")) if who in (x["who"], "all") and not (made / f"{x['file']}.mp3").exists()]
 print(who, len(todo), "lines", flush=True)
 if not todo: sys.exit()
-plain = lambda s: re.sub(r" +", " ", re.sub(r"[^a-zäöüß ]", "", s.lower().replace("-", " "))).strip()
+NUMBERS = {"2": "zwei", "12": "zwölf", "17": "siebzehn", "20": "zwanzig"}
+plain = lambda s: re.sub(r" +", " ", re.sub(r"[^a-zäöüß ]", "", re.sub(r"\d+", lambda n: NUMBERS.get(n[0], ""), s.lower().replace("-", " ")))).strip()
 def load(f, rate=16000): return numpy.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(f), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"], check=True, capture_output=True).stdout, numpy.float32)
 def keep(f, rate, sound):
     """The same loudness for everybody, and no silence at the ends"""
@@ -54,9 +56,9 @@ def faults(de, raw, rate, a, ph, want):
         if k in want.replace("ˈ", "").replace("ˌ", "") and not any(c in ph for c in ok): f.append(f"no {k}")
     return f
 m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.bfloat16)
-texts = json.loads((here / "people" / "people.json").read_text("utf8"))
+texts = json.loads((people / "people.json").read_text("utf8"))
 for person in sorted({x["who"] for x in todo}):
-    ref = next(f for f in (here / "people" / f"{person}.flac", here / "people" / f"{person}.mp3") if f.exists()); mid = pitch(load(ref)); heard = {}
+    ref = next(f for f in (people / f"{person}.flac", people / f"{person}.mp3") if f.exists()); mid = pitch(load(ref)); heard = {}
     torch.manual_seed(7); prompt = m.create_voice_clone_prompt(ref_audio=(load(ref, 24000), 24000), ref_text=texts[person])
     for x in [x for x in todo if x["who"] == person]:
         t0, best, want = time.time(), None, should(x["de"])
