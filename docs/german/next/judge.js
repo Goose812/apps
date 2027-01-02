@@ -92,21 +92,21 @@ export function second(s) {
 }
 
 export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
-  const got = plain(text), own = WORDS(L), raw = [...(s.ok ?? []), ...(s.too ?? [])]
+  const got = plain(text), own = WORDS(L), nobody = new Set([...own, ...((s.ok ?? []).some((o) => / neu\b/.test(o)) ? L?.typos ?? [] : [])]), raw = [...(s.ok ?? []), ...(s.too ?? [])]
   if (!got) return { as: 'empty' }
   const typed = !['gap', 'write', 'build'].includes(s.k), G = got.split(' '), seen = text.match(/[\p{L}\d]+(['’][\p{L}]+)?/gu) ?? G
   // Whoever hasn't said their name yet may have said it here. Only what stands right after bin (or a slip of it) or heiße counts
-  const said = name ?? (() => { const i = G.findIndex((w, n) => n && !own.has(w) && !/\d/.test(w) && (/^(bin|heiße|heisse|är|heter|am|is)$/.test(G[n - 1]) || (n > 1 && G[n - 2] === 'ich' && (VERB.test(G[n - 1]) || /^(bist|ist)$/.test(G[n - 1]))) || (G[n - 1] === 'ich' && !VERB.test(w) && (/^\p{Lu}/u.test(seen[n]) || n === G.length - 1)))); return i < 0 ? null : seen[i] })()
+  const said = name ?? (() => { const i = G.findIndex((w, n) => n && !nobody.has(w) && !/\d/.test(w) && (/^(bin|heiße|heisse|är|heter|am|is)$/.test(G[n - 1]) || (n > 1 && G[n - 2] === 'ich' && (VERB.test(G[n - 1]) || /^(bist|ist)$/.test(G[n - 1]))) || (G[n - 1] === 'ich' && !VERB.test(w) && (/^\p{Lu}/u.test(seen[n]) || n === G.length - 1)))); return i < 0 ? null : seen[i] })()
   const mine = (t) => fill(t, said ?? HOLE), show = (t) => { const x = t.replaceAll(HOLE, '…').replaceAll('….', '…'); return typed || /\s/.test(x) ? (/[.?!…]$/.test(x) ? x : `${x}.`) : x }
-  const oks = (s.ok ?? []).map(mine), hit = raw.find((o) => same(o, got, name, own))
+  const oks = (s.ok ?? []).map(mine), hit = raw.find((o) => same(o, got, name, nobody))
   if (hit) return { as: 'right', say: 'Right.', was: show(mine(hit)) }
   // First of all ich and du, sentence by sentence, in every task and however much is right around them. Nothing kind is said before this
   const LIKE = new Set('ist bis ben binn är am are is'.split(' ').filter((w) => ![L?.new, L?.know, L?.old].flat().some((x) => x && plain(x) === w)))
   const broken = (typed || s.k === 'build') && ((L?.rule?.forms ?? []).includes('bist') || (L?.old ?? []).includes('bist')) ? text.split(/[.!?,;:…]+/).map((x) => plain(x).split(' ')).flatMap((w) => w.flatMap((v, i) => { const near = [w[i - 1], w[i + 1]], who = { bin: ['du', 'ich'], bist: ['ich', 'du'] }[v]; return (who ? near.includes(who[0]) && !near.includes(who[1]) : LIKE.has(v) && (near.includes('ich') || near.includes('du'))) ? [[near[0] === 'ich' || near[0] === 'du' ? `${near[0]} ${v}` : `${v} ${near[1]}`, near.includes('ich') && !(LIKE.has(v) && near[0] === 'du') ? 'ich' : 'du']] : [] }))[0] : undefined
   const COMMON = (L?.common ?? []).filter((c) => (!c.about || c.about === about(s)) && (!c.has || oks.some((o) => has(plain(o), c.has === '<name>' ? plain(said ?? HOLE) : c.has))) && (!c.only || oks.every((o) => plain(o).startsWith(c.only) && plain(o).split(' ').length < 4))), BUT = [...(s.but ?? []), ...COMMON.filter((c) => c.right)]
-  const but = !broken && BUT.find((b) => fits(b.if, text, name, own)); if (but) return { as: 'but', say: but.say }
+  const but = !broken && BUT.find((b) => fits(b.if, text, name, nobody)); if (but) return { as: 'but', say: but.say }
   const less = typed ? shorter(got, s, L, oks, said) : []
-  if (less.some(({ t }) => raw.some((o) => same(o, t, name, own)))) return { as: 'right', say: 'Right.', was: text.trim() }
+  if (less.some(({ t }) => raw.some((o) => same(o, t, name, nobody)))) return { as: 'right', say: 'Right.', was: text.trim() }
   // The right answer that is nearest to this one. What the app says, and what it shows after a second mistake, both come from comparing these two
   const strict = new Set([...(L?.rule?.strict ?? []), ...(L?.strict ?? [])].map(loose)), real = new Set([...own, ...(L?.not ?? []).map(plain)].map(loose)), known = new Set([L?.new, L?.know, L?.old, L?.names, said ?? HOLE].flat().filter(Boolean).flatMap((w) => plain(w).split(' ')))
   // From too only one that greets the way you did
@@ -119,6 +119,7 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const alone = G.filter((w) => /^(bin|bist)$/.test(w) || LIKE.has(w)).length, cap = (t) => { const i = plain(text).split(' ').findIndex((w, n, a) => `${w} ${a[n + 1]}` === t); return i < 0 ? t : `${seen[i]} ${seen[i + 1]}` }
   const isName = (w) => (L?.names ?? []).some((n) => plain(n) === w)
   const why = () => {
+    const mine = (s.why ?? []).find((x) => fits(x.if, text, name, nobody)); if (mine) return mine.say
     if (broken && alone < 2 && about(s) === 'me' && broken[1] === 'du') return `You wrote *${cap(broken[0])}*. About yourself it's *ich bin*.`
     if (broken && (alone > 1 || !about(s))) return `You wrote *${cap(broken[0])}*. With *${broken[1]}* it's *${{ ich: 'bin', du: 'bist' }[broken[1]]}*.`
     if (mixed) return 'You had the same words in another order.'
@@ -150,13 +151,13 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   if (typed && about(s) === 'me') { const i = G.indexOf('ich'); if (i >= 0 && G[i + 2] && !own.has(G[i + 1]) && G[i + 1].length < 5 && !VERB.test(G[i + 1]) && /^\p{Ll}/u.test(seen[i + 1])) return no('*Ich* is right. Look at the word after it.') }
   // More than one sentence: the word beside the wrong one says which
   if (broken && (alone > 1 || !about(s))) return no(`*${broken[1] === 'ich' ? 'Ich' : 'Du'}* is right. Look at the word beside it.`)
-  const slip = [...(s.slips ?? []), ...COMMON.filter((c) => !c.right)].find((x) => fits(x.if, text, name, own) && !(mixed && /missing/.test(x.say)))
+  const slip = [...(s.slips ?? []), ...COMMON.filter((c) => !c.right)].find((x) => fits(x.if, text, name, nobody) && !(mixed && /missing/.test(x.say)))
   // In a dictation something else may be off too. Then that is said at once
   if (slip) { const there = plain(slip.if.replace(/[|~?]/g, ' ')).split(' '), too = s.k === 'write' && off.find(([k, , j]) => ['soft', 'spell', 'other'].includes(k) && !there.includes(T[j])); return no(slip.say + (too ? ` And look at *${my(T[too[2]])}* once more.` : '')) }
   if (broken) return no(`*${broken[1] === 'ich' ? 'Ich' : 'Du'}* is right. Look at the word beside it.`)
-  for (const { t, whole } of less) if (whole) { const x = BUT.find((y) => fits(y.if, t, name, own)); if (x) return { as: 'but', say: x.say } }
+  for (const { t, whole } of less) if (whole) { const x = BUT.find((y) => fits(y.if, t, name, nobody)); if (x) return { as: 'but', say: x.say } }
   // Said to somebody who isn't there
-  if (typed) for (const n of (L?.names ?? []).map(plain)) if (has(got, n) && G[G.indexOf(n) - 1] !== 'bin' && !(s.to ?? '').toLowerCase().includes(n) && !oks.some((o) => has(plain(o), n)) && raw.some((o) => same(o, ` ${got} `.replace(` ${n} `, ' ').trim(), name, own))) return no(`*${my(n)}*? Look who you're talking to.`)
+  if (typed) for (const n of (L?.names ?? []).map(plain)) if (has(got, n) && G[G.indexOf(n) - 1] !== 'bin' && !(s.to ?? '').toLowerCase().includes(n) && !oks.some((o) => has(plain(o), n)) && raw.some((o) => same(o, ` ${got} `.replace(` ${n} `, ' ').trim(), name, nobody))) return no(`*${my(n)}*? Look who you're talking to.`)
   // The beginning of a right answer. Or its end
   if (typed && !tries && pool.some((o) => plain(o).startsWith(`${got} `))) return { as: 'but', say: `Right so far. Once more: ${s.do}` }
   // A phrase of the lesson that is for something else

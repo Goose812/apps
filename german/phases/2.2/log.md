@@ -45,3 +45,41 @@
 - Your turn to lie, and Mila guesses: **yes**, in 2.6 with the other kinds of task
 - Two versions of every practice: **yes**, in 4.x. The lie has two already
 - A fourth piece about Köln, the angel's wing of 1906: **yes**, in 4.x, when somebody has checked it in two sources
+
+## Round 2: words CHANGES, games CHANGES, ease CHANGES, learner CHANGES
+
+Solved since round 1, they say: nothing plays by itself with the sound off, closing after an answer, minutes, *Stop here*, the test from All lessons. New, and what was done:
+
+**Without sound** (ease, games)
+1. Put in order could only be guessed → it's left out, like writing down. Also in review, and in the count
+2. Lines were swapped but not hints, right answers or what follows → every silent version has its own hint, answers and reasons. *Nein, ich bin ein Hund* counts. No text says "Listen"
+
+**When you get it wrong** (learner, ease, games)
+3. Who got 2.10 wrong never learned who sat under the table → three tasks that carry the story show what happened after a mistake too
+4. *Ja ich bin nue* got "Right, but he asked if you're new" → badly written *neu* is no longer taken for a name, and gets its own hint
+5. "This is about you" pointed at *du* → "You're talking about yourself. In English you'd start with I. Which German word is that?"
+6. Tasks to try again came after the ending → they come before the last scene
+7. Before the app knows your name, *Show me* and then *Ich bin Robin* was refused → accepted, and the name is saved
+8. A first mistake was forgotten when you closed the app → saved
+9. *Ask them in* for tonight has the same hints as the lesson. *Kom in*: "That's Swedish"
+10. The picture where Paul is without his parcel, and then takes it down again → a picture of its own
+
+**Find the lie** (games)
+11. *Du bist nicht Kemal* counted as right about yourself → now a mistake with a reason. The second lie is *Du bist Mila*, said by Mila
+12. The judge repeated the wrong task text. A second mistake has its reason now. The three lines stay on the screen
+
+**The screen** (ease, games)
+13. Every tap scrolled back to the top → it stays where it was, until the next task
+14. Put in order: low picture, and a second try plays from where it went wrong. Only the part's name at the top
+15. *Next* without having copied anything is now a quiet *Skip*
+16. Review counts what is left without the one you've answered, and doesn't count the last scene
+17. *Stop here* after the test goes back to where you opened it. No "Next time: The form" under "The form"
+
+**Words**: 11 lines as the reviewer wrote them.
+
+**Wishes**
+- After *Not quite*: the sentence once more, slowly: **yes**, done
+- The whole lesson as one scene with your own lines: **yes**, 3.2 (was there as *Hear it all again*)
+- Mila reacts to the line you tapped: **yes**, 2.6
+
+Every path walked by machine: right, one mistake, two mistakes, with and without a voice. Nothing stuck. The tap tool can now fill two gaps and show the screen as low as with a keyboard.

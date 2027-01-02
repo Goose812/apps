@@ -81,6 +81,18 @@ export default {
  "strict": [
   "danke"
  ],
+ "typos": [
+  "nue",
+  "noi",
+  "noj",
+  "noy",
+  "nei",
+  "nui",
+  "neuh",
+  "nju",
+  "nö",
+  "nou"
+ ],
  "not": [
   "dank",
   "dankt",
@@ -123,6 +135,7 @@ export default {
   "dooropen": "The same door, wide open, and she has stepped aside. Light from a kitchen. Her elbow is bent, and she points in with a soup ladle.",
   "paul": "Paul on the stairs, from the chest up, turned to you. He is young, with a few hairs on his chin that aren't a beard yet, a peaked cap pushed back and round to one side, hair stuck to his forehead, a bag strap across his chest. The umbrella under his arm is a layer of its own, and only there in the second tries of 1.10 and 3.2.",
   "paulback": "The open door. Renate stands in it in profile and looks past you to the left. At the left edge, on the top step, Paul from the chest up, turned to her, without his parcel, his mouth open. He is nearer to you, so his face is as large as hers, and his cap reaches her chin. Both heads are in the upper third. In the second try he holds up a glove beside his face.",
+  "paulparcel": "The same door and the same two people, and now Paul holds the parcel up in front of him with both hands. Renate stands in the door, her hands at her sides. Nobody shakes their head.",
   "kitchen": "A kitchen. In front Renate in profile, from the chest up, one arm bent, with a soup ladle held up in her fist, her mouth open. Behind her a table with a cloth, and two small boots that stick out under it. On the worktop the coffee grinder, whose beans jump only in the second try of 2.2. A cactus in its paper on the windowsill, a calendar with a tram on the wall.",
   "cloth": "The table, close. Two small boots under the cloth. In a narrow gap in it two eyes. A plate with three biscuits stands on the edge.",
   "cloth2": "The same, with the gap wider. A lot of hair, two eyes that look towards Renate, and a hand among the biscuits. The cloth hides the rest of the face.",
@@ -150,6 +163,7 @@ export default {
   "dooropen": "Renate",
   "paul": "Paul's face",
   "paulback": "both faces",
+  "paulparcel": "both faces",
   "kitchen": "Renate",
   "cloth": "the two eyes",
   "cloth2": "the eyes and the hair",
@@ -252,8 +266,14 @@ export default {
   },
   {
    "about": "me",
+   "has": "neu",
+   "if": "~ich bin nue|~ich bin noi|~ich bin noj|~ich bin noy|~ich bin nei|~ich bin nui|~ich bin neuh|~ich bin nju|~ich bin nö|~ich bin nou|~ich bin new|~ich bin ny",
+   "say": "The rest is right. Look at how *neu* begins and ends: three letters, with *eu* at the end."
+  },
+  {
+   "about": "me",
    "if": "~du bin|~bin du|~bist ich|~du bist <name>|~du bist neu|~du bist ein hund|~du bist auch neu",
-   "say": "Me or you? This is about you. So who goes first?"
+   "say": "Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?"
   },
   {
    "about": "me",
@@ -360,11 +380,12 @@ export default {
     ],
     "deaf": {
      "said": "Paul: Guten Tag. Mila? – Renate: Nein! – Paul: Ah. Danke.",
-     "ok": "He's on the wrong floor"
+     "ok": "He's on the wrong floor",
+     "hint": "Who is he looking for? And what does she say?"
     },
     "hint": "What does she say right after his name? It goes up at the end.",
     "again": {
-     "at": "paulback",
+     "at": "paulparcel",
      "who": "Paul > Renate",
      "hint": "What is the first word she says after his name?",
      "de": "Paul: Guten Tag. Ich bin Paul. – Renate: Nein, danke!",
@@ -389,6 +410,9 @@ export default {
     "form": "neutral",
     "de": "Paul: Guten Tag. Ich bin Paul. – Renate: Wie bitte? – Paul: Ich bin Paul! – Renate: Ah. Danke.",
     "how": "The same four lines, now with text. And now you see why. She has the coffee grinder on.",
+    "deaf": {
+     "how": "Then he finds the right door. And now you see why she can't hear him. She has the coffee grinder on."
+    },
     "means": {
      "Guten Tag": "Hello. Swedish *god dag*, but people still say it",
      "Ich bin": "I am, or I'm",
@@ -593,6 +617,7 @@ export default {
    },
    {
     "k": "say",
+    "story": true,
     "at": "grinder",
     "whole": true,
     "me": true,
@@ -786,7 +811,7 @@ export default {
     "who": "Renate > everybody",
     "form": "neutral",
     "fast": true,
-    "de": "Nächster Halt: Küche. Bitte alle aussteigen!",
+    "de": "Renate: Nächster Halt: Küche. Bitte alle aussteigen!",
     "tr": {
      "Nächster Halt Küche": "Next stop, kitchen",
      "bitte alle aussteigen": "everybody off, please. Shown only after your answer on the next screen"
@@ -858,7 +883,7 @@ export default {
      "to": "Renate",
      "same": {},
      "replies": true,
-     "react": "She says it once more. So does the coffee grinder.",
+     "react": "She says it a third time. The coffee grinder is louder.",
      "sit": "She says it once more, and turns on the coffee grinder.",
      "do": "Say you didn't catch it.",
      "ok": [
@@ -905,7 +930,7 @@ export default {
     "slips": [
      {
       "if": "bist, bin",
-      "say": "Both are there, in each other's place. Listen to Paul first."
+      "say": "Both are there, in each other's place. Paul speaks first. What did he say at the door?"
      },
      {
       "if": "ist, bist|ist, ist",
@@ -929,7 +954,7 @@ export default {
      },
      {
       "if": "ben, bist|been, bist|är, är|am, are|är, bist|am, bist|binn, bist|bien, bist",
-      "say": "Listen to Paul again. It is short, and has an *i* in it."
+      "say": "Look at Paul's word again. It is short, and has an *i* in it."
      }
     ],
     "again": {
@@ -986,7 +1011,7 @@ export default {
     "slips": [
      {
       "if": "~du bist",
-      "say": "Me or you? The table asked about you. So who goes first when you answer?"
+      "say": "Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?"
      },
      {
       "if": "~bin ich neu",
@@ -1055,7 +1080,7 @@ export default {
     ],
     "from": "Ich bin neu.",
     "sit": "Whoever it is seems to know the kitchen well.",
-    "do": "Ask if they're new.",
+    "do": "Ask the table if it's new.",
     "call": [
      "Hund"
     ],
@@ -1082,7 +1107,7 @@ export default {
      },
      {
       "if": "wer bist du|und wer bist du|wie heißt du",
-      "say": "Right. This time ask if they're new."
+      "say": "Right. This time ask if it's new."
      },
      {
       "if": "und du|ich bin neu und du|ja ich bin neu und du",
@@ -1090,11 +1115,11 @@ export default {
      },
      {
       "if": "bist du ein hund|bist du hund",
-      "say": "*Ja!* and a giggle. This time ask if they're new."
+      "say": "*Ja!* and a giggle. This time ask if it's new."
      },
      {
       "if": "bist du renate|bist du paul|bist du mila|bist du kemal",
-      "say": "*Nein!* and a giggle. This time ask if they're new."
+      "say": "*Nein!* and a giggle. This time ask if it's new."
      },
      {
       "if": "~sind sie neu|~sind sie auch neu",
@@ -1187,10 +1212,20 @@ export default {
     "who": "The table > you",
     "de": "Und du? Bist du Mila?",
     "do": "Answer with *ja* or *nein* first.",
-    "sit": "The table asks you something. You may be a dog too.",
+    "sit": "There is a name in the table's question. You may be a dog too.",
     "deaf": {
+     "sit": "The table asks you something. You may be a dog too.",
      "said": "Bist du neu?",
-     "ok": "Ja, ich bin neu"
+     "ok": "Ja, ich bin neu",
+     "too": [
+      "Nein, ich bin ein Hund"
+     ],
+     "slips": [
+      {
+       "if": "~nein ich bin neu|ja ich bin ein hund",
+       "say": "It asks if you're new. Is that a yes or a no?"
+      }
+     ]
     },
     "tiles": [
      "Ja",
@@ -1203,8 +1238,8 @@ export default {
      "neu"
     ],
     "ok": [
-     "Nein, ich bin neu",
-     "Nein, ich bin ein Hund"
+     "Nein, ich bin ein Hund",
+     "Nein, ich bin neu"
     ],
     "but": [
      {
@@ -1219,11 +1254,11 @@ export default {
     "slips": [
      {
       "if": "~du bist",
-      "say": "Me or you? The table asked about you. So who goes first when you answer?"
+      "say": "Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?"
      },
      {
       "if": "~ja ich bin|ja",
-      "say": "Listen again. What name does it say?"
+      "say": "Listen again. Is that your name?"
      },
      {
       "if": "~bin ich",
@@ -1299,6 +1334,7 @@ export default {
    },
    {
     "k": "reply",
+    "story": true,
     "at": "cloth3",
     "after": "mila",
     "r": true,
@@ -1415,6 +1451,7 @@ export default {
   [
    {
     "k": "say",
+    "story": true,
     "at": "men",
     "m": [
      "Komm rein!"
@@ -1555,7 +1592,16 @@ export default {
     "do": "Answer in a whole sentence, and ask back.",
     "deaf": {
      "said": "Bist du neu?",
-     "ok": "Ja, ich bin neu. Und du?"
+     "ok": "Ja, ich bin neu. Und du?",
+     "too": [
+      "Nein, ich bin ein Hund. Und du?"
+     ],
+     "slips": [
+      {
+       "if": "~nein ich bin neu|~ja ich bin ein hund",
+       "say": "He asks if you're new. Is that a yes or a no?"
+      }
+     ]
     },
     "tiles": [
      "Ja",
@@ -1618,7 +1664,7 @@ export default {
      },
      {
       "if": "~du bist",
-      "say": "Me or you? He asked about you. So who goes first when you answer?"
+      "say": "Me or you? You're talking about yourself. In English you'd start with I. Which German word is that?"
      },
      {
       "if": "und du",
@@ -1719,7 +1765,13 @@ export default {
     ],
     "deaf": {
      "said": "Ich bin Mila.",
-     "ok": "Guten Tag, Mila. Bist du neu?"
+     "ok": "Guten Tag, Mila. Bist du neu?",
+     "too": [
+      "Hallo, Mila. Bist du neu?",
+      "Guten Tag. Bist du neu, Mila?",
+      "Guten Tag, Mila. Ich bin Renate. Bist du neu?",
+      "Guten Tag, Mila. Bist du auch neu?"
+     ]
     },
     "but": [
      {
@@ -1789,7 +1841,11 @@ export default {
      "de": "Ich bin Paul.",
      "deaf": {
       "said": "Ich bin Kemal.",
-      "ok": "Guten Tag, Kemal. Bist du neu?"
+      "ok": "Guten Tag, Kemal. Bist du neu?",
+      "too": [
+       "Hallo, Kemal. Bist du neu?",
+       "Guten Tag. Bist du neu, Kemal?"
+      ]
      },
      "react": "The doorbell giggles.",
      "sit": "She rings again, with an even deeper voice.",
@@ -2061,7 +2117,12 @@ export default {
     "do": "Ask him in, by name.",
     "deaf": {
      "said": "Guten Tag. Ich bin … Mila.",
-     "ok": "Komm rein, Mila!"
+     "ok": "Komm rein, Mila!",
+     "too": [
+      "Mila, komm rein!",
+      "Hallo Mila! Komm rein!",
+      "Guten Tag, Mila. Komm rein!"
+     ]
     },
     "ok": [
      "Komm rein, Paul!",
@@ -2157,7 +2218,12 @@ export default {
      "de": "Ich bin Renate.",
      "deaf": {
       "said": "Ich bin Paul.",
-      "ok": "Komm rein, Paul!"
+      "ok": "Komm rein, Paul!",
+      "too": [
+       "Paul, komm rein!",
+       "Hallo Paul, komm rein!",
+       "Guten Tag, Paul. Komm rein!"
+      ]
      },
      "react": "She comes in, and looks for the coffee.",
      "sit": "Mila knocks. Her voice is very deep.",
@@ -2209,7 +2275,8 @@ export default {
      "Guten Tag. Ich bin Paul. · Bist du neu? · Wie bitte? · Komm rein!"
     ],
     "deaf": {
-     "ok": "Guten Tag. Ich bin Paul. · Komm rein! · Wie bitte? · Bist du neu?"
+     "ok": "Guten Tag. Ich bin Paul. · Komm rein! · Wie bitte? · Bist du neu?",
+     "hint": "Who speaks first when a door opens?"
     },
     "hint": "Who speaks first when a door opens? Listen from the start.",
     "lines": "Paul: Guten Tag. Ich bin Paul. – Mila: Bist du neu? – Paul: … – Mila: Wie bitte? – Paul: … – Mila: Komm rein!",

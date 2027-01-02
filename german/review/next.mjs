@@ -13,6 +13,8 @@ const see = async (title, pic) => {
   return r
 }
 const press = (t) => b.click('.bar button', t)
+// Next, or Skip when nothing was copied. What happened in the story comes after a mistake too, with a Next of its own
+const bar = () => b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`), on = async (s) => { const was = await bar(); await press(was.includes('Skip') ? 'Skip' : 'Next'); if (was.includes('Skip') && s?.story) await press('Next') }
 const put = async (t) => { await b.click('.mid textarea, .mid input'); await b.js(`(()=>{const f=document.querySelector('.mid textarea, .mid input');f.value='';f.dispatchEvent(new Event('input'))})()`); await b.cdp('Input.insertText', { text: t }) }
 async function answer(s, right) {
   const ok = right ? s.ok[0].replaceAll('<name>', 'Robin') : null
@@ -23,6 +25,7 @@ async function answer(s, right) {
   if (s.k === 'gap') { const v = right ? ok.split(', ') : ['bist', 'bin'], c = await b.js(`document.querySelectorAll('.mid input').length`); for (let i = 0; i < c; i++) await b.js(`(()=>{const f=document.querySelectorAll('.mid input')[${i}];f.value=${JSON.stringify(v[i])};f.dispatchEvent(new Event('input'))})()`); return press('Check') }
   await put(right ? ok : 'Gurke'); return press('Check')
 }
+const again = async (pi) => { for (let j = 0; j < 12 && await b.js(`/to try again/.test(document.querySelector('header')?.innerText)`); j++) { await see(`Part ${pi + 1}, once more`, j === 0); await press('Show me'); await see(`Part ${pi + 1}, once more, shown`, false); await on() } }
 const silent = (s) => (s.deaf && !voices ? { ...s, ok: s.deaf.ok ? [s.deaf.ok] : s.ok } : s); let voices = 0
 try {
   if (how.includes('voice')) await b.cdp('Page.addScriptToEvaluateOnNewDocument', { source: `const v=[{lang:'de-DE',name:'test',localService:true}];Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>v,speak:()=>{},cancel:()=>{},addEventListener:()=>{}}});window.SpeechSynthesisUtterance=function(t){this.text=t}` })
@@ -31,16 +34,16 @@ try {
   await see('Start', true); await press('Begin')
   for (const [pi, part] of L.parts.entries()) {
     for (const [i, raw] of part.entries()) {
-      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = silent(raw); if (raw.k === 'write' && !voices) continue; await see(at, true)
+      const at = `${pi + 1}.${i + 1} ${raw.k}`, s = silent(raw); if (['write', 'order'].includes(raw.k) && !voices) continue; if (raw.k === 'end') await again(pi); await see(at, true)
       if (['scene', 'words', 'rule', 'end'].includes(s.k)) { await press('Next'); continue }
       if (['reply', 'turn', 'write'].includes(s.k)) { await b.click('.mid textarea'); await see(`${at}, writing`, pi === 0) }
-      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (then.includes('Next')) { await press('Next'); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); continue } }
+      if (wrong && s.k !== 'say') { await answer(s, false); await see(`${at}, a mistake`, i % 3 === 0); const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (state.includes('Try again')) { await press('Try again'); if (how.includes('twice')) { await answer(s, false); await see(`${at}, the second mistake`, i % 4 === 0); const then = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`); if (/Next|Skip/.test(then)) { await on(s); continue } if (then.includes('Try again')) await press('Try again') } } else if (state.includes('I had it')) { await press('Not quite'); if (s.story) await press('Next'); continue } }
       await answer(s, true); await see(`${at}, answered`, i % 4 === 0)
       const state = await b.js(`[...document.querySelectorAll('.bar button')].map(e=>e.textContent).join('|')`)
       if (state.includes('I had it')) await press('I had it'); else if (!state.includes('Next')) bad.push(`${at}: no way on: ${state}`)
-      await press('Next')
+      await on()
     }
-    for (let j = 0; j < 12 && await b.js(`/to try again/.test(document.querySelector('header')?.innerText)`); j++) { await see(`Part ${pi + 1}, once more`, j === 0); await press('Show me'); await see(`Part ${pi + 1}, once more, shown`, false); await press('Next') }
+    await again(pi)
     await see(`Part ${pi + 1} done`, true); await b.sleep(350); if (pi < 2) await press('Go on')
   }
   await b.click('button.pic'); await see('The box tapped', false); await press('Stop here'); await see('Start, when it is done', true)

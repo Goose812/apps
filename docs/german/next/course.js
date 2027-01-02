@@ -28,7 +28,7 @@ export default {
      "after": 3,
      "from": 0,
      "name": "Köln, is the Dom finished?",
-     "line": "True, all of it.",
+     "line": "They began to build it in 1248.",
      "made": "koeln"
     },
     {
@@ -68,7 +68,7 @@ export default {
     {
      "id": "a0",
      "can": "say hello and who you are",
-     "name": "hello, and who you are"
+     "name": "saying hello"
     },
     {
      "id": "a1",
@@ -110,12 +110,12 @@ export default {
        "line": "You stand in the street with a suitcase, and nobody knows who you are."
       },
       {
-       "name": "in the kitchen",
+       "name": "In the kitchen",
        "min": 4,
        "line": "Somebody under the table wants to know who you are."
       },
       {
-       "name": "a man with your suitcase",
+       "name": "A man with your suitcase",
        "min": 4,
        "line": "There is a knock. It's your suitcase, and it isn't alone."
       }
@@ -2896,6 +2896,40 @@ export default {
    "Komm rein!",
    "Hallo! Komm rein!",
    "Ja, komm rein!"
+  ],
+  "slips": [
+   {
+    "if": "~komm in|~kom in",
+    "say": "That's Swedish. The German starts the same, with two *m*. What did Renate say at the door?"
+   },
+   {
+    "if": "~come in",
+    "say": "That's English. What did Renate say at the door?"
+   },
+   {
+    "if": "~kom rain|~kom rajn|~kåm rein|~com rein|~com rain",
+    "say": "It sounds right. It has two *m*, and then *e* before *i*."
+   },
+   {
+    "if": "~kom rein",
+    "say": "The second word is right. The first has two *m*."
+   },
+   {
+    "if": "~komm rain|~komm rajn|~komm rhein",
+    "say": "It sounds right. The last word is written with *e* first, and no *h*."
+   },
+   {
+    "if": "~komm ren|~komm rin|~komm rei|~komm reen|~komm rine",
+    "say": "*Komm* is right. Look at the word after it."
+   },
+   {
+    "if": "~kommt rein|~komme rein|~kommen rein",
+    "say": "The first word is too long. It stops after *m*."
+   },
+   {
+    "if": "komm|rein",
+    "say": "That's one of the two words."
+   }
   ]
  },
  "lie": {
@@ -2929,10 +2963,26 @@ export default {
    "Du bist Mila, nicht Kemal",
    "Hallo, Mila"
   ],
+  "but": [
+   {
+    "if": "ich bin <name>|nein ich bin <name>|ich bin neu|nein ich bin neu|ja ich bin neu",
+    "say": "Right, but that's about you. This time say who she is."
+   },
+   {
+    "if": "nein",
+    "say": "Right so far. Now say who she is."
+   }
+  ],
   "slips": [
    {
     "if": "~ich bin mila|~ich bin nicht",
     "say": "This is about her, and you're talking to her. So who goes first?"
+   }
+  ],
+  "why": [
+   {
+    "if": "~ich bin",
+    "say": "You wrote *ich bin*. To her it's *du bist*."
    }
   ],
   "react": "*Schade.* (A pity.) She keeps the cap on."
@@ -2945,13 +2995,13 @@ export default {
    "Ich bin",
    "Bist du"
   ],
-  "sit": "Mila says three more things. She wants to know if you're listening.",
+  "sit": "Mila says three things. She wants to know if you're listening.",
   "says": [
    "Ich bin Mila.",
-   "Du bist neu.",
-   "Du bist Kemal."
+   "Du bist Mila.",
+   "Du bist <name>."
   ],
-  "lie": 2,
+  "lie": 1,
   "do": "Tap the one that isn't true.",
   "hint": "That one is true. Look at who each line is about: *ich* is Mila, *du* is you.",
   "me": true,
@@ -2962,24 +3012,52 @@ export default {
    "Nein, ich bin <name>"
   ],
   "too": [
-   "Ich bin nicht Kemal",
-   "Nein, ich bin nicht Kemal",
-   "Ich bin nicht Kemal. Ich bin <name>.",
-   "Nein! Ich bin nicht Kemal. Ich bin <name>.",
-   "Du bist nicht Kemal",
+   "Ich bin nicht Mila",
+   "Nein, ich bin nicht Mila",
+   "Ich bin nicht Mila. Ich bin <name>.",
+   "Nein! Ich bin nicht Mila. Ich bin <name>.",
    "Ich heiße <name>",
-   "Nein, ich heiße <name>"
+   "Nein, ich heiße <name>",
+   "Nein, du bist Mila",
+   "Nein, du bist Mila. Ich bin <name>.",
+   "Du bist Mila. Ich bin <name>."
   ],
   "but": [
    {
-    "if": "du bist <name>|nein du bist <name>",
-    "say": "Right. This time say it yourself, with *ich*."
+    "if": "nein",
+    "say": "Right so far. Now say who you are."
+   },
+   {
+    "if": "du bist mila",
+    "say": "Right, that's Mila. This time say who you are."
+   },
+   {
+    "if": "ich bin neu|nein ich bin neu",
+    "say": "Right. This time your name."
    }
   ],
   "slips": [
    {
-    "if": "~du bist kemal|~ich bin kemal",
-    "say": "That's what Mila would like. Say who you are."
+    "if": "~du bist <name>",
+    "say": "From you, *du* means Mila. You're talking about yourself, so which word goes first?"
+   },
+   {
+    "if": "~du bist nicht",
+    "say": "That's about Mila. You're talking about yourself, so which word goes first?"
+   },
+   {
+    "if": "~ich bin mila",
+    "say": "That isn't you. Say who you are."
+   }
+  ],
+  "why": [
+   {
+    "if": "~bin mila",
+    "say": "You wrote *Mila*. That isn't you."
+   },
+   {
+    "if": "~du bist",
+    "say": "You wrote *du bist*. About yourself it's *ich bin*."
    }
   ],
   "react": "She nods, and makes a note of it on her hand."
@@ -3006,17 +3084,18 @@ export default {
    "Paul"
   ],
   "hint": "Listen for *Komm rein!*, and for the name right before it.",
-  "react": "He only wanted his pen."
+  "react": "He asks who the dog was."
  },
  "listen": {
   "kitchen": {
    "at": "playring",
    "strip": "Mila",
-   "shows": "The kitchen, and you aren't in it. You see Mila's back. She is on her knees, and talks to something.",
+   "shows": "The kitchen, and you aren't in it. You see Mila's back. She is talking, and you can't see to whom.",
    "then": "The same kitchen from the other side. Mila is on her knees in front of your suitcase, with her ear against the lid.",
    "secret": "The suitcase",
    "de": "Mila: Bist du neu? – The suitcase: … – Mila: Wie bitte?",
    "q": "Who doesn't answer?",
+   "hint": "Look at what she asks. Who in this kitchen could be new?",
    "pick": [
     "The suitcase",
     "Renate",

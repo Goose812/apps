@@ -28,7 +28,7 @@ function waiting() {
   // A word you asked for more often waits every day
   const open = new Set([...dueCards(S.cards, clock()), ...Object.keys(S.cards).filter((w) => S.often[w] && dayOf(S.cards[w].last) < dayOf(clock()))]), list = []; if (!open.size) return []
   if ('0.0' in S.lessons) { list.push('tonight'); open.delete('Komm rein!'); if (!S.seen.lie) list.push('lie'); else if (!S.seen.come) { list.push('come'); open.delete('Danke') } }
-  const rest = AGAIN.filter(([r]) => !(S.mute || !hasVoice()) || ref(r).k !== 'write')
+  const rest = AGAIN.filter(([r]) => !(S.mute || !hasVoice()) || !['write', 'order'].includes(ref(r).k))
   while (open.size && rest.length) { const score = (x) => x[1].filter((w) => open.has(w)).length; rest.sort((a, b) => score(b) - score(a)); const [id, ws] = rest.shift(); if (!ws.some((w) => open.has(w))) break; list.push(id); ws.forEach((w) => open.delete(w)) }
   return list
 }
@@ -40,7 +40,7 @@ function steps(w, M) {
   if (w.do === 'lesson') return made(w.unit, w.lesson) ? L.parts[w.part] : LATER(X.title, `This lesson isn't made yet. In the finished app this part takes ${w.min} minutes.${X.tonight && w.part === 2 ? ` After it you can say this: *${X.tonight}* ${X.when}` : ''}`, [['Pretend it\'s done', {}]])
   if (w.do === 'review') return (M.list ??= w.again ? AGAIN.slice(0, w.n).map(([r]) => r) : [...(w.recap ? ['last'] : []), ...waiting().slice(0, w.n)]).map(ref)
   if (w.do === 'practice' && w.id === 'bin-bist') return [{ k: 'rule', at: 'hands' }, ref('lie2'), ...['1.5', '1.6', '2.2', '1.9', '2.3', '1.8'].map(ref)]
-  if (w.do === 'listen' && C.listen[item(w)?.made]) return [{ k: 'listen', ear: true, do: C.listen[item(w).made].q, hint: 'Who would have to say something, and doesn\'t?', ...C.listen[item(w).made] }]
+  if (w.do === 'listen' && C.listen[item(w)?.made]) return [{ k: 'listen', ear: true, do: C.listen[item(w).made].q, ...C.listen[item(w).made] }]
   if (w.do === 'koeln' && item(w)?.made) return C.koeln.pieces.map((x, n) => ({ k: 'piece', title: n ? '' : C.koeln.title, shows: x.shows, en: x.en, ...(x.de && { who: '', de: x.de[0], means: {}, how: '' }), ...(x.de && { meaning: x.de[1] }), ...(n === C.koeln.pieces.length - 1 && { links: C.koeln.from }) }))
   if (w.do === 'test') return LATER('Test', 'The test comes with the rest of the unit. Each part has six tasks, and tries two things from the unit.', [['Pretend you got them right', { missed: [] }], ['Pretend some went wrong', { missed: [`a${w.part * 2}`] }]])
   if (w.do === 'practice') return LATER('Practice', 'Seven or eight tasks on one thing, in sentences you haven\'t met.', [['Pretend you got them right', { passed: true }], ['Pretend most went wrong', { passed: false }]])
@@ -71,9 +71,11 @@ function open(what) {
   if (!list.length) return back()
   if (what.do === 'write') { S.running = { what, rest: {} }; save(); return draw() }
   run = play(M.R, {
-    S, L, name: nameOf(what), steps: list, once: what.do === 'listen', draw, field, keys, second: (n) => (list[n].again ? second(list[n]) : list[n]),
-    top: (count) => top(nameOf(what), count),
-    keep: (R) => { const left = run?.left() ?? list.length, rest = what.do === 'review' ? { n: left, min: Math.max(1, Math.round(left * .3)) } : { min: Math.max(1, Math.round((M.min ?? what.min) * left / list.length)) }; S.running = { what, rest: R.at ? rest : {} }; save() },
+    S, L, name: nameOf(what), steps: list, once: what.do === 'listen', tasks: what.do === 'review', draw, field, keys,
+    // In review the second sentence came first, so a missed line is heard again as it was in the lesson
+    second: (n) => { const r = what.do === 'review' && /^(\d)\.(\d+)$/.exec(M.list?.[n] ?? ''), first = r && L.parts[r[1]][r[2]]; return list[n].again ? second(list[n]) : first?.ear ? first : list[n] },
+    top: (count) => top(what.do === 'lesson' && what.part && !what.only && made(what.unit, what.lesson) ? C.units[what.unit].lessons[what.lesson].parts[what.part].name : nameOf(what), count),
+    keep: (R) => { const left = run?.left() ?? list.length, rest = what.do === 'review' ? { n: run?.tasks() ?? left, min: Math.max(1, Math.round((run?.tasks() ?? left) * .3)) } : { min: Math.max(1, Math.round((M.min ?? what.min) * left / list.length)) }; S.running = { what, rest: R.at ? rest : {} }; save() },
     answered: (n, wrong, again) => { if (again) return; if (what.do === 'review') for (const w of list[n].w ?? []) if (S.cards[w]) S.cards[w] = answerCard(S.cards[w], wrong ? 'wrong' : 'right', clock()); if (what.do === 'lesson' && wrong && made(what.unit, what.lesson) && list[n].again && !what.only) { const r = `${what.part}.${n}`; S.misses['0.0'] = [...new Set([...(S.misses['0.0'] ?? []), r])] } },
     done: (R) => finish(what, { wrong: R.wrong ?? 0, ...R.more }),
   })
@@ -101,7 +103,7 @@ function field(v, set, c) { const f = el(c === 'gap' ? 'input' : 'textarea', { c
 const keys = () => el('div', { className: 'keys' }, ['ä', 'ö', 'ü', 'ß'].map((c) => el('button', { type: 'button', textContent: c, onpointerdown: (e) => e.preventDefault(), onclick: () => { const f = document.activeElement?.matches('textarea, input') ? document.activeElement : app.querySelector('textarea, input'); f.setRangeText(c, f.selectionStart, f.selectionEnd, 'end'); f.dispatchEvent(new Event('input')); f.focus() } })))
 function draw() {
   document.documentElement.dataset.theme = S.opts.theme
-  const typing = document.activeElement?.matches?.('textarea, input'), s = at(), pos = app.querySelector('.mid')?.scrollTop ?? 0, same = draw.last === s.s && !run
+  const typing = document.activeElement?.matches?.('textarea, input'), s = at(), pos = app.querySelector('.mid')?.scrollTop ?? 0, key = run ? `run ${run.key()}` : s.s, same = draw.last === key
   app.replaceChildren(...(run ? run.view() : (screens[s.s] ?? screens.start)(s)).flat().filter(Boolean))
   app.classList.toggle('typing', !!typing && !!run)
   const f = app.querySelector('textarea, input')
@@ -109,7 +111,7 @@ function draw() {
   app.querySelector('.mid')?.scrollTo(0, same ? pos : 0)
   // Somebody tapping fast through a part shouldn't tap the next one open too
   if (s.s === 'done' && draw.last !== 'done') { app.style.pointerEvents = 'none'; setTimeout(() => { app.style.pointerEvents = '' }, 300) }
-  draw.last = run ? 'run' : s.s
+  draw.last = key
   if (run) app.querySelector('.say')?.scrollIntoView({ block: 'nearest' })
 }
 const begin = (o) => { if (o.do === 'install') return show({ s: 'install' }); (at().s === 'done' ? swap : show)({ s: 'run', what: o }) }
@@ -120,7 +122,7 @@ const screens = {
     if (S.box !== 'done' && '0.0' in S.lessons && S.lessons['0.0'] < now().day && S.unit === 0 && S.lesson === 1) return memory()
     const o = offer(S, C, now()), fresh = S.first === null, P = S.plan?.day === now().day ? S.plan : null, left = P ? P.min - (S.today.min - P.from) : 0
     const h = S.lesson < C.units[S.unit].lessons.length && S.stopped === now().day && !o.resume && (o.enough || o.do === 'lesson') ? here(S, C) : null
-    const first = mid(el('h1', { textContent: fresh ? 'The third floor' : o.do === 'lesson' ? C.units[o.unit].lessons[o.lesson].title : item(o)?.name ?? nameOf(o) }), h ? [p(`Next time: ${C.units[h.unit].lessons[h.lesson].title}${h.part ? `, part ${h.part + 1} of 3` : ''}.`), p(h.line)] : p(o.line), !fresh && left > 2 && p(`${Math.round(left)} of ${P.min} min left.`, 'soft'), el('div', { className: 'pic' }, el('span', { textContent: 'Picture: a garden gate in March. Nobody has opened it for a long time.' })))
+    const first = mid(el('h1', { textContent: fresh ? 'The third floor' : o.do === 'lesson' ? C.units[o.unit].lessons[o.lesson].title : item(o)?.name ?? nameOf(o) }), h ? [h.part > 0 && p(`Next time: part ${h.part + 1} of 3.`), p(h.line)] : p(o.line), !fresh && left > 2 && p(`${Math.round(left)} of ${P.min} min left.`, 'soft'), el('div', { className: 'pic' }, el('span', { textContent: 'Picture: a garden gate in March. Nobody has opened it for a long time.' })))
     first.classList.add('first')
     return [first,
       bar(btn(button(o), () => begin(o), 'main'), fresh ? btn('Settings', () => show({ s: 'settings' })) : [sub('I have … minutes', 'A plan, or a video', () => show({ s: 'minutes' })), sub('All lessons', 'Also the doorbells, Köln and Listen', () => show({ s: 'lessons' })), el('div', { className: 'row' }, btn('Words and rules', () => show({ s: 'lookup' })), (S.shelf.length > 0 || Object.keys(S.said).length > 0) && btn('The shelf', () => show({ s: 'shelf' })), btn('Settings', () => show({ s: 'settings' })))])]
@@ -180,7 +182,7 @@ const screens = {
     if (W?.tonight) body.push(el('div', { className: 'say' }, p(`*${W.tonight}* ${W.when}`), S.said[was] ? p('Said to somebody. There\'s a mark on the shelf.') : btn('I said it to somebody', () => { S.said[was] = now().day; save(); draw() })))
     // Something done again: the rest of it, and then back to where you came from
     if (((what.redo && !what.only) || (what.do === 'test' && !what.main)) && what.part < 2) { const q = { ...what, part: what.part + 1, min: what.redo ? X.parts[what.part + 1].min : 3 }; return [top(nameOf(what), ''), mid(body), bar(btn('Stop here', back), btn(`Go on: ${what.redo ? X.parts[q.part].name : 'Test'}, part ${q.part + 1} of 3, ${q.min} min`, () => swap({ s: 'run', what: q }), 'main'))] }
-    if (!what.main && !['test', 'practice'].includes(what.do)) return [top(nameOf(what), ''), mid(body), bar(btn(button(o), () => begin(o)), btn('Stop here', back, 'main'))]
+    if (!what.main && what.do !== 'practice') return [top(nameOf(what), ''), mid(body), bar(btn(button(o), () => begin(o)), btn('Stop here', back, 'main'))]
     const GO = (c) => btn(button(o), () => begin(o), c), STOP = (c) => btn('Stop here', () => toStart(true), c)
     const settled = !o.enough && S.today.reviews > 0 && S.today.parts > 0 && o.rest
     return [top(nameOf(what), ''), mid(body), bar(p(`${settled ? 'That\'s enough for today, if you like. ' : ''}${o.line}${left > 2 && !o.enough ? ` ${left} of ${P.min} min left.` : ''}`, 'next'), o.enough ? [GO(), o.videos && btn('I have … minutes', () => { toStart(); setTimeout(() => show({ s: 'minutes' }), 80) }), STOP('main')] : [el('div', { className: 'row' }, STOP(), o.also && btn(instead(o.also), () => begin(o.also))), GO('main')])]
@@ -206,7 +208,7 @@ const screens = {
     return [head('Settings'), mid(pick('Light or dark', { Light: 'light', Dark: 'dark', 'Like the phone': 'auto' }, 'theme'), pick('How fast they talk', { Slow: true, Normal: false }, 'slow'), pick('A clock in the doorbells', { On: true, Off: false }, 'clock'),
       el('label', {}, el('b', { textContent: 'Your name on the doorbell' }), el('input', { value: S.name, autocomplete: 'off', onchange: (e) => { S.name = e.target.value.trim(); save() } })),
       el('h2', { textContent: 'What you\'ve done' }), el('div', { className: 'tiles' }, btn('Save a copy of what I\'ve done', () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'german.json' }); a.click() }), btn('Go back to a saved copy', () => file.click()), file),
-      copy === 'no' ? p('That file isn\'t a copy from this app.') : copy && el('div', { className: 'say' }, p(`The copy has ${Object.keys(copy.lessons).length} lessons in it. This replaces what is on the phone now.`), el('div', { className: 'two' }, btn('Keep what\'s here', () => { history.replaceState({ s: 'settings' }, ''); draw() }), btn('Replace it', () => { S = { ...NEW(), ...copy }; save(); history.replaceState({ s: 'settings' }, ''); arrive() }, 'main'))),
+      copy === 'no' ? p('That file isn\'t a copy from this app.') : copy && el('div', { className: 'say' }, p(`The copy has ${Object.keys(copy.lessons).length} ${Object.keys(copy.lessons).length === 1 ? 'lesson' : 'lessons'} in it. This replaces what is on the phone now.`), el('div', { className: 'two' }, btn('Keep what\'s here', () => { history.replaceState({ s: 'settings' }, ''); draw() }), btn('Replace it', () => { S = { ...NEW(), ...copy }; save(); history.replaceState({ s: 'settings' }, ''); arrive() }, 'main'))),
       S.unsure.length > 0 && el('details', {}, el('summary', { textContent: `Answers the app couldn't judge: ${S.unsure.length}` }), p('Copy them and send them to whoever makes the app.', 'soft'), el('pre', { textContent: S.unsure.join('\n') })),
       btn('For somebody who speaks German', () => show({ s: 'read' })), iphone() && btn('Put it on your home screen', () => show({ s: 'install' })),
       el('div', { className: 'trial' }, el('h2', { textContent: 'Only in this trial' }), p(`It is day ${now().day - (S.first ?? now().day) + 1}. Here you can move the clock, to see what the app says later.`), el('div', { className: 'tiles' }, btn('One day later', () => { S.shift++; drop(); arrive() }), btn('Two weeks later', () => { S.shift += 14; arrive() }), btn('Begin from nothing', () => { S = NEW(); save(); history.replaceState({ s: 'settings' }, ''); arrive() }))), p(`Trial ${VERSION}. The voice is your phone's own, and will be replaced.`, 'soft'))]
@@ -227,7 +229,7 @@ function redo(u, l, X) {
 function ahead() { let T = structuredClone(S), t = now(), out = []; for (let n = 0; n < 15; n++) { const o = offer(T, C, t); if (o.enough) break; const x = out.at(-1), nm = o.name.replace(/, part \d of 3$/, ''); if (x && o.do === 'lesson' && x.key === `${o.unit}.${o.lesson}` ) { x.min += o.min; x.name = C.units[o.unit].lessons[o.lesson].title } else out.push({ name: o.do === 'lesson' && o.part ? `The rest of ${C.units[o.unit].lessons[o.lesson].title}` : nm, min: o.min, key: o.do === 'lesson' ? `${o.unit}.${o.lesson}` : '' }); T = done(T, C, t, o, {}); if (o.do === 'review') t = { ...t, due: 0 } } return out }
 function videos(left) {
   const n = Object.keys(S.lessons).length, all = at().all, only = at().only, pod = (v) => /podcast/.test(v.by), can = C.videos.filter((v) => (v.after <= n || all) && !(only && pod(v))), list = all ? [...can].sort((a, b) => (a.after > n) - (b.after > n) || pod(a) - pod(b) || a.min - b.min) : can.filter((v) => v.min <= left + 1 && !S.seen[v.url]).sort((a, b) => pod(a) - pod(b) || b.min - a.min).slice(0, 3)
-  return [(only || list.some(pod)) && el('div', { className: 'tabs' }, [['Videos and podcasts', false], ['Only videos', true]].map(([t, x]) => el('button', { type: 'button', textContent: t, ariaPressed: String(!!only === x), onclick: () => { history.replaceState({ ...at(), only: x }, ''); draw() } }))), list.length ? list.map((v) => el('div', { className: 'video' }, el('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', onclick: () => { S.told = true; save() } }, v.title), p(`${v.min} min, ${v.in}, ${v.by}`, 'soft'), p(v.after > n ? `After ${v.after} ${v.after === 1 ? 'lesson' : 'lessons'}. ${v.why}` : v.why), btn(S.seen[v.url] ? 'Done' : 'Mark as done', () => { if (S.seen[v.url]) delete S.seen[v.url]; else { S.seen[v.url] = now().day; S = done(S, C, now(), { do: 'video', id: v.url, min: v.min }) } save(); draw() }))) : p('Nothing that short yet.'), !S.told && p('They open on YouTube or the podcast\'s own page, which can see that you come.', 'soft'), !all && btn('Show all', () => { history.replaceState({ ...at(), all: true }, ''); draw() })]
+  return [(only || list.some(pod)) && el('div', { className: 'tabs' }, [['Videos and podcasts', false], ['Only videos', true]].map(([t, x]) => el('button', { type: 'button', textContent: t, ariaPressed: String(!!only === x), onclick: () => { history.replaceState({ ...at(), only: x }, ''); draw() } }))), list.length ? list.map((v) => el('div', { className: 'video' }, el('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer', onclick: () => { S.told = true; save() } }, v.title), p(`${v.min} min, ${v.in}, ${v.by}`, 'soft'), p(v.after > n ? `After ${v.after} ${v.after === 1 ? 'lesson' : 'lessons'}. ${v.why}` : v.why), btn(S.seen[v.url] ? 'Done' : 'Mark as done', () => { if (S.seen[v.url]) delete S.seen[v.url]; else { S.seen[v.url] = now().day; S = done(S, C, now(), { do: 'video', id: v.url, min: v.min }) } save(); draw() }))) : p('Nothing that short yet.'), !S.told && p('They open on YouTube or the podcast\'s own page. Those pages can see that you visit.', 'soft'), !all && btn('Show all', () => { history.replaceState({ ...at(), all: true }, ''); draw() })]
 }
 // The day after lesson 1: what is still there, before anything is shown. Only in the trial
 const memory = () => [mid(el('h1', { textContent: 'What do you remember?' }), p('Write all the German you remember from lesson 1. Spelling doesn\'t count. This page is only in the trial.'), el('textarea', { className: 'long', rows: 6, value: S.memory ?? '', lang: 'de', autocomplete: 'off', spellcheck: false, ariaLabel: 'The German you remember', oninput: (e) => { S.memory = e.target.value; save() } }),
