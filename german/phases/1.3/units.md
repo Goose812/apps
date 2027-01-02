@@ -146,7 +146,7 @@ One line each, where the word turns up.
 | *durch, gegen, um; neben, zwischen, hinter, unter, über, vor* with their forms | As words from 8, in phrases. They follow the two tables you have by then |
 | The genitive, relative clauses, the passive | A2 and B1 |
 
-**Checked against the [Goethe Institute's word list for A1](https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf)** (2027-01-02). It has no list of grammar. Its example sentences use all that is taught here except *größer als*, which the story needs. *Weil, dass, würde, könnte* and *hätte* aren't in it at all. It asks for dates, ordinal numbers, *Viertel vor* and *lieber*, and those have been added. The words themselves are checked in 1.5.
+**Checked against the [Goethe Institute's word list for A1](https://www.goethe.de/pro/relaunch/prf/ca/A1_SD1_Wortliste_02.pdf)** (2027-01-02). It has no list of grammar. We looked up single words, not every rule. *Größer* and *hatte* aren't in it. The story needs the first, and the second comes free with *war*. *Weil, dass, würde, könnte* and *hätte* aren't in it either. It asks for dates, ordinal numbers, *Viertel vor* and *lieber*, and those have been added. The words themselves are checked in 1.5.
 
 ## All 45 moments
 
