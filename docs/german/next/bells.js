@@ -86,7 +86,7 @@ export const wrongFloor = (h, put) => Math.min(...h.names.filter((n) => put[n] !
 
 // ── Questions in the evening ──
 const T = 'köln|koeln|koln|cologne|hamburg|berlin|bonn', TOWN = (t) => TOWNS.find((x) => plain(x) === t.replace(/koeln|koln|cologne/, 'köln')) ?? t
-const LITTLE = '(?:auch |denn |eigentlich |nicht |gar |schon |doch |hier |noch |immer |sehr |so |ganz |jetzt |heute |abend |wirklich |vielleicht |ursprünglich |ein bisschen |etwas |gerade |im moment |echt |total |richtig |wieder |etwa |zufällig |oft |auch so )*', LATE = '(?: hier| im haus| hier im haus| in diesem haus| in dem haus| in der stadt| in köln| heute| heute abend| jetzt| gerade| auch)*'
+const LITTLE = '(?:auch |denn |eigentlich |nicht |gar |schon |doch |hier |noch |immer |sehr |so |ganz |jetzt |heute |abend |wirklich |vielleicht |ursprünglich |ein bisschen |etwas |gerade |im moment |echt |total |richtig |wieder |etwa |zufällig |oft |auch so |nicht mehr |hier im haus |im haus |in diesem haus |in köln |in der stadt |mehr )*', LATE = '(?: hier| im haus| hier im haus| in diesem haus| in dem haus| in der stadt| in köln| heute| heute abend| jetzt| gerade| auch)*'
 const TIRED = '(?:müde|muede|mude)'
 const ASK = [
   [/^(?:woher|wo|von wo|von woher)(?: genau)? (?:kommst|bist) du(?: denn| eigentlich| ursprünglich| genau)*(?<her> her)?(?: genau)?$/, 'from'], [/^(?:aus )?welcher stadt (?:kommst|bist) du$/, 'from'],
@@ -94,19 +94,20 @@ const ASK = [
   [new RegExp(`^bist du ${LITTLE}neu${LATE}$`), 'neu'], [new RegExp(`^(?:du bist ${LITTLE})?(?:auch |noch )?neu(?: hier)?$`), 'neu', '?'],
   [new RegExp(`^bist du ${LITTLE}${TIRED}${LATE}$`), 'müde'], [new RegExp(`^(?:du bist ${LITTLE})?(?:auch |schon )?${TIRED}$`), 'müde', '?'], [new RegExp(`^bist du ${LITTLE}wach$`), 'wach'], [/^(?:noch |auch |schon )*wach$/, 'wach', '?'],
 ]
-const START = /^(?:hallo|guten tag|guten abend|hi|hey|entschuldigung|entschuldige|sag mal|und|bitte|du(?= [^ ]+ du\b)|sorry|okay|ok|gut|danke|ach so|ach|ah|oh|na|ja|nein) (?=.+)/, END = / (?:bitte|ja|oder|danke|oder nicht|nicht wahr|richtig|stimmt's|nein)$/
+const START = /^(?:hallo|guten tag|guten abend|hi|hey|entschuldigung|entschuldige|sag mal|und|bitte|du(?= [^ ]+ du\b)|sorry|okay|ok|gut|danke|ach so|ach|ah|oh|na|ja|nein|aber) (?=.+)/, END = / (?:bitte|ja|oder|danke|oder nicht|nicht wahr|richtig|stimmt's|nein)$/
 // What goes wrong when you ask, with where. The first that fits
 const SLIPS = [
   [/^(?:are you|where are|where do|do you|är du|var|varifrån|kommer du|från)\b/, 'They only speak German here. The first word is *bist*, *kommst* or *wo*.'],
-  [/^bist (?:dü|do|tu|dû|duu|dy)\b|^kommst (?:dü|do|tu|dy)\b/, 'Look at the second word. It\'s *du*, without dots.'], [new RegExp(`^bist (?:neu|${TIRED}) du$`), 'The words are right. *Du* goes straight after *bist*.'],
+  [/(?<!\p{L})(?:här|där)(?!\p{L})/u, 'One word is still Swedish. Here is *hier*, and *Wo kommst du …* ends with *her*.'], [/^(?:woher|wo) (?:kommst|bist)(?: her)?$/, 'Who are you asking? One word is missing after *kommst*.'], [/^wo her (?:kommst|bist) du(?: her)?$/, 'Nearly. *Wo kommst du her?* or *Woher kommst du?* Take one of them.'],
+  [/^(?:bist|kommst) (?:dü|do|tu|dû|duu|dy)(?!\p{L})/u, 'Look at the second word. It\'s *du*, without dots.'], [new RegExp(`^bist (?:neu|${TIRED}) du$`), 'The words are right. *Du* goes straight after *bist*.'],
   [/\b(?:seid|hast|hat|sei) du\b.* (?:neu|müde|muede|mude)\b|^(?:seid|hast|hat) du (?:neu|müde|muede|mude)\b/, '*Du* is right. Look at the word before it. You are: *du …*'],
-  [/\b(?:inte|också|ikke|not)\b/, 'One word in there isn\'t German. “Not” is *nicht*, and “too” is *auch*.'],
+  [/(?<!\p{L})(?:inte|också|ikke|not)(?!\p{L})/u, 'One word in there isn\'t German. “Not” is *nicht*, and “too” is *auch*.'],
   [/^(?:bist|kommst) (?!(?:du|dich|dir|ich|sie|ihr)\b)/, 'Who are you asking? One word is missing after the first.'],
-  [/\b(?:bin|ist|sind|är|are) du\b|\bdu (?:bin|ist|är)\b/, '*Du* is right. Look at the word beside it.'],
+  [/(?<!\p{L})(?:bin|ist|sind|är|are) du\b|\bdu (?:bin|ist|är)(?!\p{L})/u, '*Du* is right. Look at the word beside it.'],
   [/\b(?:komme|kommt|kommen|kom|komm|kommer) du\b/, '*Du* is right. Look at the end of the word before it.'],
   [/\bkommst (?:dich|dir|ich|sie|ihr)\b|\bbist (?:dich|dir|ich|sie|ihr)\b/, 'Who are you talking to? Look at the word after the first one.'],
   [/^wo (?:kommst|bist) du (?:aus|von|ifrån|från|from)$/, 'The question ends with another word. *Aus* goes in the answer.'], [/^wo kommst du$/, 'One small word is missing at the end.'], [/^(?:woher|wohin) (?:kommst|bist) du (?:her|aus|von|ifrån|från|from)$|^wohin kommst du$/, 'Nearly. *Wo kommst du her?* or *Woher kommst du?* Take one of them.'],
-  [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:von|in|from|från|ifrån) (?:${T})$`), 'Look at the word before the town. What did you say about Sweden?'], [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:${T})$`), 'A small word is missing before the town.'], [/\baus (?:in|von|från|ifrån)\b/, 'One small word before the town is enough: *aus*.'], [/\baus (?:neu|müde|muede|mude)\b/, '*Aus* goes before a place. Before *neu* and *müde* there\'s nothing.'],
+  [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:von|in|from|från|ifrån) (?!hier$|hier oben$)(?:\\p{L}+ ?){1,2}$`, 'u'), 'Look at the word before the town. What did you say about Sweden?'], [new RegExp(`^(?:kommst|bist) du ${LITTLE}(?:${T})$`), 'A small word is missing before the town.'], [/\baus (?:in|von|från|ifrån)\b/, 'One small word before the town is enough: *aus*.'], [/\baus (?:neu|müde|muede|mude)\b/, '*Aus* goes before a place. Before *neu* and *müde* there\'s nothing.'],
   [/^(?:kommst du her|woher du kommst|wo du herkommst|wo du kommst(?: her)?|du kommst (?:woher|wo her))$/, 'Nearly. Start with *wo*, then *kommst du*, and *her* at the end.'],
   [new RegExp(`^bist du ${LITTLE}(?:nue|noi|noy|nei|new|ny|neue?|neuer|nytt)${LATE}$`), 'Look at the last word. It has three letters, with *eu* at the end.'], [new RegExp(`^bist du ${LITTLE}(?:trött|tired|müd|müder|möde|myde)${LATE}$`), 'Look at the last word. It ends with an *e*, and has dots on the *u*.'],
   [new RegExp(`^(?:neu|${TIRED}) (?:bist )?du$|^(?:neu|${TIRED}) du bist$`), 'Start with *bist* when you ask.'], [new RegExp(`^du (?:neu|${TIRED})$`), 'A word is missing. It goes first when you ask.'],
@@ -114,10 +115,16 @@ const SLIPS = [
 const TELLS = /^du (?:bist|kommst) /
 // Where you answer back, or tell them something first
 const SELF = '(?:auch |nicht |noch |sehr |so |ganz |immer |ein bisschen |etwas |heute |hier |schon |gar |jetzt |aber |leider |ursprünglich |eigentlich |echt |total |richtig |wieder |wirklich )*'
-const ABOUT = [[new RegExp(`^ich (?:bin|komme|komm) ${SELF}aus (?:.+)$`), 'aus'], [new RegExp(`^ich bin ${SELF}neu${LATE}$`), 'neu'], [new RegExp(`^ich bin ${SELF}(?:müde|muede|mude)${LATE}$`), 'müde'], [/^ich (?:bin|heiße|heisse) [^ ]+$/, 'name']]
+const ABOUT = [[new RegExp(`^ich (?:bin|komme|komm) ${SELF}(?:aus (?!(?:auch|hier|her|neu|müde|nicht)$)(?:.+)|von hier)$`), 'aus'], [new RegExp(`^ich bin ${SELF}neu${LATE}$`), 'neu'], [new RegExp(`^ich bin ${SELF}(?:müde|muede|mude)${LATE}$`), 'müde'], [/^ich (?:bin|heiße|heisse) [^ ]+$/, 'name']]
 const SHORT = new RegExp(`^(?:ich )?(?:auch(?: nicht)?|nicht|ja|nein|doch|immer|${SELF}(?:neu|müde|muede|mude)${LATE}|ein bisschen|sehr|nicht so|aus (?:[^ ]+ ?){1,3})$`)
-const WRONG = [[/\bich (?:bist|ist|kommst|kommt|är|am|kommer|kom|komme? ?r)\b/, '*Ich* is right. Look at the word after it.'], [/\b(?:ben|binn|bien)\b/, 'Look at the word after *ich*. It has an *i* in it.'], [/\bich komme? (?:von|från|from|in)\b/, 'A town or a country comes after another little word: the one in their own answers.'], [/^ich komme? (?!.*\baus\b)/, 'A small word is missing before the place.'], [/\b(?:ny|new|nue|noi)\b/, 'That isn\'t the German word for *new* yet. It has three letters.'.replace(/\*new\*/, '“new”')], [/\b(?:trött|tired|müd)\b/, 'You need the German word for “tired”. It starts with *m*.'], [/^(?:i am|i'm|jag)\b/, 'They only speak German here. Start with *ich*.']]
-const mend = (t) => { const x = t.replace(/\bich (?:bist|ist|är|am|ben|binn|bien)\b/g, 'ich bin').replace(/\bich (?:kommst|kommt|kommer|kom|komm)\b/g, 'ich komme').replace(/\b(?:von|från|from|in)\b/g, 'aus').replace(/^ich komme (?!.*\baus\b)((?:auch |nicht |ursprünglich |eigentlich |hier )*)/, 'ich komme $1aus ').replace(/\b(?:ny|new|nue|noi)\b/g, 'neu').replace(/\b(?:trött|tired|müd)\b/g, 'müde').replace(/^(?:i am|i'm|jag är|jag)\b/, 'ich bin').replace(/\b(?:schweden|köln|hamburg|berlin|bonn|deutschland)\b/g, (w) => w[0].toUpperCase() + w.slice(1)); return `${x[0].toUpperCase()}${x.slice(1)}.` }
+const WRONG = [[/\bich (?:bist|ist|kommst|kommt|är|am|kommer|kom|komme? ?r)\b/, '*Ich* is right. Look at the word after it.'], [/\b(?:ben|binn|bien)\b/, 'Look at the word after *ich*. It has an *i* in it.'], [/\bich komme? (?:auch |nicht )?(?:von|från|from|in) (?!hier$)/, 'A town or a country comes after another little word: the one in their own answers.'], [/^ich komme? (?!.*\b(?:aus|von hier)\b)/, 'A small word is missing before the place.'], [/\b(?:ny|new|nue|noi)\b/, 'That isn\'t the German word for *new* yet. It has three letters.'.replace(/\*new\*/, '“new”')], [/\b(?:trött|tired|müd)\b/, 'You need the German word for “tired”. It starts with *m*.'], [/^(?:i am|i'm|jag)\b/, 'They only speak German here. Start with *ich*.']]
+const mended = (t) => t.replace(/\bich (?:bist|ist|är|am|ben|binn|bien)\b/g, 'ich bin').replace(/\bich (?:kommst|kommt|kommer|kom|komm)\b/g, 'ich komme').replace(/\b(?:von|från|from|in)\b(?! hier\b)/g, 'aus').replace(/^ich komme (?!.*\b(?:aus|von hier)\b)((?:auch |nicht |ursprünglich |eigentlich |hier )*)/, 'ich komme $1aus ').replace(/\b(?:ny|new|nue|noi)\b/g, 'neu').replace(/\b(?:trött|tired|müd)\b/g, 'müde').replace(/^(?:i am|i'm|jag är|jag)\b/, 'ich bin')
+/** The sentence you meant, with your own capitals, or null when it wouldn't be German */
+function mend(t, text = '') {
+  const own = new Map(text.split(/[^\p{L}-]+/u).filter((w) => /^\p{Lu}/u.test(w) && !/^(?:ich|neu|müde|auch|nicht|aus|und|du|jag|bin|komme|ja|nein|hallo|aber)$/i.test(w)).map((w) => [w.toLowerCase(), w])), big = (w) => own.get(w) ?? w[0].toUpperCase() + w.slice(1)
+  const x = mended(t.replace(/^jag (?:kommer|komme|kom)\b/, 'ich komme').replace(/^jag (?:är|bin|bist)(?!\p{L})/u, 'ich bin').replace(/(?<!\p{L})(?:här|here)(?!\p{L})/gu, 'hier')).replace(/\baus ((?:der |dem |den )?)(\p{L}[\p{L}-]*)/u, (_, a, w) => `aus ${a}${big(w)}`).replace(/^(ich (?:bin|heiße)) (?!(?:neu|müde|aus)$)(\p{L}+)$/iu, (_, a, w) => `${a} ${own.has(w) ? big(w) : w}`).replace(/^./, (c) => c.toUpperCase())
+  const low = plain(x), kind = ABOUT.find(([re]) => re.test(low))?.[1]; return kind && (kind !== 'name' || /\p{Lu}\p{L}*$/u.test(x)) && !/\baus (?:Auch|Hier|Neu|Müde|Nicht)\b/.test(x) ? `${x}.` : null
+}
 /** What you said about yourself, for the stairs afterwards. Nothing when it isn't sure */
 export function mine(text) {
   const t = plain(text).replace(/ und du$/, ''), no = /\bnicht\b/.test(t), m = /(?:^| )(neu|müde)(?: |$)/.exec(t), c = /\baus (\p{Lu}[\p{L}-]+)/u.exec(text)
@@ -130,29 +137,38 @@ const close = (a, b) => { if (a === b) return true; if (Math.abs(a.length - b.le
  *  asked: what this window has told you. said: every question so far, at any window. back: they asked you something */
 export function reply(h, who, text, { asked: log = [], said = [], back = false, open = false, short = false } = {}) {
   // *Du auch?* after something about yourself is *Und du?*
-  text = text.replace(/^(ich .*[^\p{L}])(?:und )?du auch\s*\?*\s*$/iu, '$1Und du?')
+  text = text.replace(/^(ich .*[^\p{L}])(?:und )?du auch\s*\?*\s*$/iu, '$1Und du?').replace(/ oder (?:kommst|bist) du aus /i, ' oder aus ')
+  // With more than one sentence about yourself, the last one counts. *Ich bin Robin und komme aus Schweden* too
+  const bits = text.replace(/[\s,.!?]*(?<!\p{L})und du\s*[?.!]*\s*$/iu, '').split(/[.!?]+\s*|,\s*(?:und\s+)?|\s+und\s+(?=(?:ich\s+)?(?:bin|komme|heiße|heisse)(?!\p{L}))/iu).map((x) => plain(x).replace(/^(?=(?:bin|komme|heiße|heisse)(?!\p{L}))/u, 'ich ')).filter(Boolean)
   const parts = text.split(/(?<=[.!?])\s+|,\s*(?=(?:und |aber )?(?:bist|kommst|wo|woher|wie)\b|und du\b)|\s+(?=(?:und|oder) (?:bist|kommst|wo|woher|wie)\b)/i).map((x) => x.trim()).filter((x) => plain(x)); if (!parts.length) return null
   let full = ''
   const N = h.notes[who], lead2 = (x) => lead(x).replace(END, ''), whole = plain(text), lead = (x) => { for (let i = 0; i < 4; i++) x = x.replace(START, ''); return x }
-  const first = lead(whole.replace(/(?:^| )und du$/, '')), told = ABOUT.find(([re]) => re.test(first))?.[1], ends = /(?:^| )und du$/.test(whole)
+  const before = lead(whole.replace(/(?:^| )und du$/, '')), final = lead(bits.at(-1) ?? ''), first = bits.length > 1 && /^ich /.test(final) ? final : before, about = (x) => ABOUT.find(([re]) => re.test(x))?.[1], told = about(first), ends = /(?:^| )und du$/.test(whole)
+  // They greet whoever says who they are, and don't ask back what they have just been told
+  const met = bits.length > 1 && bits.slice(0, -1).some((x) => about(lead(x)) === 'name') ? 'Hallo! ' : '', heard = bits.some((x) => about(lead(x)))
   // You answer what they asked. And so you do when you ask back the thing they have just told you
   if (back && (!/\bdu\b/.test(whole) || (ends && (!told || log.includes(told))))) {
-    const t = lead(whole.replace(/ und du$/, '')).replace(/^(?:ja|nein|doch) (?=.)/, ''), bad = WRONG.find(([re]) => re.test(t))
-    if (bad) return slip(bad[1], false, mend(t))
-    const too = /\bauch\b/.test(t) && !/\bnicht\b/.test(t)
+    const t = first.replace(/^(?:ja|nein|doch) (?=.)/, ''), bad = WRONG.find(([re]) => re.test(t))
+    if (bad) return slip(bad[1], false, mend(t, text))
+    if (/^ich auch$/.test(t) && /\bnicht\b/.test(back)) return slip('They said *nicht*. To say *me neither*, it\'s *Ich auch nicht*.', false, 'Ich auch nicht.')
+    // *You too* only when it's true of them
+    const so = told === 'neu' || told === 'müde' ? N[told] : told === 'aus' ? first.includes(plain(N.aus)) : true
+    const too = so && /\bauch\b/.test(t) && !/\bnicht\b/.test(t)
     return ABOUT.some(([re]) => re.test(t)) || SHORT.test(t) ? (too ? { as: 'mine', de: 'Ach, du auch!', en: 'Oh, you too!' } : { as: 'mine', de: 'Ah!', en: '' }) : { as: 'mine', de: 'Ah!', en: '', unsure: true }
   }
   // Something about yourself, and then back to them
   if (ends && !/^(?:mir |es |sehr |auch )?(?:geht|gut|schlecht|nicht so)/.test(first)) {
     const bad = (!told || told === 'name') && WRONG.find(([re]) => re.test(first))
-    if (bad) return slip(bad[1], false, `${mend(first)} Und du?`)
+    if (bad) { const m = mend(first, text); return slip(bad[1], false, m && `${m} Und du?`) }
     if (told === 'name' && /\b[Ii]ch (?:bin|hei(?:ß|ss)e) \p{Lu}/u.test(text) && !/schwed|deutsch/.test(first)) return name('w')
     if (/^ich\b/.test(first) && (!told || told === 'name')) return slip('I can\'t judge the first part. Write the whole question.', true)
-    if (told) { const no = /\bnicht\b/.test(first); return fact(told, told === 'aus' ? `Ich komme aus ${N.aus}.` : no ? (N[told] ? `Ich bin ${told}.` : 'Ich auch nicht.') : N[told] ? 'Ich auch.' : 'Ich nicht.', told === 'aus' ? '' : no ? (N[told] ? '' : '*Ich auch nicht*: me neither.') : N[told] ? '*Ich auch*: me too.' : '*Ich nicht*: I\'m not.') }
+    if (told) { const no = /\bnicht\b/.test(first); return fact(told, met + (told === 'aus' ? `Ich komme aus ${N.aus}.` : no ? (N[told] ? `Ich bin ${told}.` : 'Ich auch nicht.') : N[told] ? 'Ich auch.' : 'Ich nicht.'), told === 'aus' ? '' : no ? (N[told] ? '' : '*Ich auch nicht*: me neither.') : N[told] ? '*Ich auch*: me too.' : '*Ich nicht*: I\'m not.') }
     return slip('They didn\'t hear what you said to the others. Write the whole question.', true)
   }
   // Only the last sentence is the question. A name after it, or *oder nicht*, changes nothing
-  const last = parts.at(-1), q = /\?\s*$/.test(text.trim()); let t = plain(last.replace(/^((?:hallo|hi|hey|guten (?:tag|abend)),? )\p{Lu}\p{L}+,? (?=\p{L})/iu, '$1').replace(/,\s*\p{Lu}\p{L}+\s*([.?!]*)$/u, (x, m) => (/^(?:köln|hamburg|berlin|bonn)/i.test(x.slice(1).trim()) ? x : m))); const bare = t
+  const asks = (x) => /^(?:bist|kommst|wo|woher) /.test(lead(plain(x))), kind = (x) => (/\bneu\b/.test(plain(x)) ? 'neu' : /müde|muede|mude|wach/.test(plain(x)) ? 'müde' : 'aus')
+  // A question, and then something about yourself: the question is still the question
+  const last = parts.length > 1 && !asks(parts.at(-1)) && about(lead(plain(parts.at(-1)))) && asks(parts.at(-2)) ? parts.at(-2) : parts.at(-1), q = /\?\s*$/.test(last.trim()); let t = plain(last.replace(/^((?:hallo|hi|hey|guten (?:tag|abend)),? )\p{Lu}\p{L}+,? (?=\p{L})/iu, '$1').replace(/,\s*\p{Lu}\p{L}+\s*([.?!]*)$/u, (x, m) => (/^(?:köln|hamburg|berlin|bonn)/i.test(x.slice(1).trim()) ? x : m))); const bare = t
   for (let i = 0; i < 4; i++) t = t.replace(START, '').replace(END, (x) => (t.split(' ').length > 2 ? '' : x))
   const not = / (?:nicht|gar nicht) /.test(` ${t} `)
   const yes = (b, good, bad) => (b ? `${not ? 'Doch' : 'Ja'}, ${good}` : `Nein, ${bad}`)
@@ -161,13 +177,18 @@ export function reply(h, who, text, { asked: log = [], said = [], back = false, 
     if (!open && h.fussy === who && !log.includes(k) && said.some((x) => lead2(plain(x)) === lead2(whole))) return { as: 'again', de: 'Das hat schon jemand gefragt.', en: 'Somebody has already asked that.' }
     // What is true of all four settles nothing, and costs nothing
     const same = Object.values(h.notes).every((x) => x[k] === N[k]) && Object.keys(h.notes).length > 1
-    return { as: log.includes(k) ? 'asked' : same ? 'same' : 'fact', k, de, tr: /^Doch/.test(de) ? '*Doch*: yes, after a question with *nicht*.' : tr, ...(full && { whole: full }), short: k === 'aus' ? `aus ${N.aus}` : `${N[k] ? '' : 'nicht '}${k}`, told: !!told || ends }
+    return { as: log.includes(k) ? 'asked' : same ? 'same' : 'fact', k, de, tr: /^Doch/.test(de) ? '*Doch*: yes, after a question with *nicht*.' : tr, ...(full && { whole: full }), short: k === 'aus' ? `aus ${N.aus}` : `${N[k] ? '' : 'nicht '}${k}`, told: heard || ends }
   }
   function name(x) { return open ? { as: 'polite', de: /^w/.test(x) ? `Ich bin ${who}.` : x.endsWith(plain(who)) ? `Ja, ich bin ${who}.` : `Nein, ich bin ${who}.`, en: '' } : { as: 'name', de: 'Das sage ich nicht.', en: 'I\'m not telling you.' } }
-  const asks = (x) => /^(?:bist|kommst|wo|woher) /.test(lead(plain(x)))
+  // Two questions in a row about different things
+  if (parts.length > 1 && asks(last) && asks(parts.at(-2)) && last !== parts.at(-2) && kind(last) !== kind(parts.at(-2))) return slip('One thing at a time. Ask about the first, and then about the second.', true)
+  if (/^bist du .*\b(?:wach oder (?:bist du )?(?:müde|muede|mude)|(?:müde|muede|mude) oder (?:bist du )?wach)$/.test(t)) return fact('müde', `Ich bin ${N.müde ? '' : 'nicht '}müde.`)
   if ((parts.length > 1 && asks(last) && /^(?:und|oder) /i.test(last) && asks(parts.at(-2)) && !/[?]$/.test(parts.at(-2))) || /^bist du .*\b(?:neu|müde|muede|mude)\b.* (?:und|oder) (?:auch )?(?:neu|müde|muede|mude|aus|wach)\b/.test(t)) return slip('One thing at a time. Ask about the first, and then about the second.', true)
   // *Neu?* is right, and people say it. The first time it's answered, with the whole question beside it. After that they want it whole, since asking is what this is for
   const only = q && new RegExp(`^(?:auch |schon |noch )?(?:(neu)(?: hier)?|(${TIRED})|(wach)|aus (${T}))$`).exec(t); if (only && !open) { full = only[1] ? 'Bist du neu?' : only[2] ? 'Bist du müde?' : only[3] ? 'Bist du wach?' : `Kommst du aus ${TOWN(only[4])}?`; if (short) return slip('People do ask like that. But tonight they want the whole question, with *du* in it.', false, full) }
+  if (/^bist du .*\bneu\b/.test(t) && /\bin (?:köln|koeln|der stadt)\b/.test(t)) return fact('neu', `Ich bin ${N.neu ? '' : 'nicht '}neu im Haus.`)
+  if (/^kommst du (?:auch )?von hier$/.test(t)) return fact('aus', `Ich komme aus ${N.aus}.`)
+  if (new RegExp(`^bist du ${LITTLE}(?:deutsche?r?|schwede|schwedin|schwedisch)$`).test(t)) return fact('aus', `${/schwed/.test(t) ? 'Nein, ich' : 'Ich'} komme aus ${N.aus}.`)
   for (const [re, what, need] of ASK) {
     const m = re.exec(t); if (!m) continue
     if (need === '?' && !q) return slip('That tells them. To ask, start with the other word.')
@@ -180,14 +201,18 @@ export function reply(h, who, text, { asked: log = [], said = [], back = false, 
   const place = new RegExp(`^(?:kommst|bist) du ${LITTLE}aus (?!(?:in|von|från|ifrån|neu|müde|muede|mude)\\b)((?:[^ ]+ ?){1,3})$`).exec(t)?.[1]
   if (place) return fact('aus', /^(?:der )?(?:brd|deutschland)$/.test(place) ? `${not ? 'Doch' : 'Ja'}, aus ${N.aus}.` : place.split(' ').some((x) => close(x, plain(N.aus))) ? `${not ? 'Doch' : 'Ja'}, ich komme aus ${N.aus}.` : `Ich komme aus ${N.aus}.`)
   const names = h.names.map(plain), called = /^(?:Bist|bist|Heißt|heißt|Heisst|heisst) du (?:die |der )?\p{Lu}[\p{L}]+\s*\??$/u.test(last) && !new RegExp(`neu|müde|${T}`, 'i').test(last)
-  if (called || /^(?:wie heißt du|wie heisst du|wie heist du|wer bist du|wer ist da|wie ist dein name|was ist dein name)$/.test(t) || names.some((n) => [`bist du ${n}`, `heißt du ${n}`, `heisst du ${n}`, `du bist ${n}`, n].includes(t))) return name(t)
+  // After *Bist du* a capital can be any word, so only names we know are taken for one
+  const known = [...h.names, ...EVENING.flat(), ...Object.keys(IDLE), 'Mila', 'Kemal', 'Paul', 'Renate', 'Robin', 'Anna'].map(plain), isName = /^hei/i.test(last) || known.includes(t.split(' ').at(-1))
+  const hi = /^(?:hallo|hi|hey|guten tag|guten abend) (\p{L}+)$/u.exec(bare)?.[1]
+  if (hi && !/^(?:hallo|du|ihr)$/.test(hi)) return { as: 'polite', de: open && known.includes(hi) && hi !== plain(who) ? `Nein, ich bin ${who}.` : 'Hallo.', en: open && hi !== plain(who) ? '' : 'Hello.' }
+  if ((called && isName) || /^(?:wie heißt du|wie heisst du|wie heist du|wer bist du|wer ist da|wie ist dein name|was ist dein name)$/.test(t) || names.some((n) => [`bist du ${n}`, `heißt du ${n}`, `heisst du ${n}`, `du bist ${n}`, n].includes(t))) return name(t)
   if (/^(?:wo wohnst du|(?:wohnst|bist) du (?:hier|hier oben|oben|unten|in köln|ganz oben|ganz unten|im (?:ersten|zweiten) stock))$/.test(t)) return { as: 'here', de: /^wo /.test(t) ? 'Hier.' : /^bist/.test(t) ? 'Ich bin hier.' : 'Ich wohne hier.', en: /^wo /.test(t) ? 'Here.' : /^bist/.test(t) ? 'I\'m here.' : 'I live here.' }
-  if (/^(?:wie geht'?s|wie geht es dir|wie geht's dir|wie gehts|geht's gut)$/.test(t)) return { as: 'polite', de: 'Gut. Und dir?', en: 'Good. And you?' }
+  if (/^(?:wie geht'?s|wie geht es dir|wie geht's dir|wie gehts|geht's gut)(?: heute| heute abend| so)?$/.test(t)) return { as: 'polite', de: 'Gut. Und dir?', en: 'Good. And you?' }
   if (/^(?:auch |sehr |ganz )?gut(?: danke)?$/.test(plain(last)) || /^(?:mir |es )?(?:geht's |geht es )?(?:mir )?(?:auch )?gut(?: danke)?$/.test(plain(last))) return { as: 'polite', de: 'Schön.', en: 'Nice.' }
   const you = plain(text)
   if (/^(?:mir geht'?s |mir geht es |es geht mir )?(?:auch |sehr |ganz )?gut(?: danke)? und (?:dir|du)$/.test(you) || /^danke (?:auch |sehr )?gut und dir$/.test(you)) return { as: 'polite', de: 'Auch gut, danke.', en: 'Good too, thanks.' }
   if (/^(?:mir geht'?s |mir geht es |es geht mir )?(?:nicht (?:so )?gut|schlecht|es geht|geht so|so lala)(?: danke)?(?: und (?:dir|du))?$/.test(you)) return { as: 'polite', de: 'Oh.', en: '' }
-  if (/^(?:gute nacht|schlaf gut|schlaf schön|bis morgen|tschüss|tschüs)$/.test(bare)) return { as: 'polite', ...(/^tsch/.test(bare) ? { de: 'Tschüss!', en: 'Bye!' } : { de: 'Gute Nacht!', en: 'Good night!' }) }
+  if (/^(?:danke |ja |ok |okay )*(?:gute nacht|schlaf gut|schlaf schön|bis morgen|tschüss|tschüs|auf wiedersehen|bis bald)$/.test(bare)) return { as: 'polite', ...(/tsch|wiedersehen|bald/.test(bare) ? { de: 'Tschüss!', en: 'Bye!' } : { de: 'Gute Nacht!', en: 'Good night!' }) }
   if (/^(?:danke|danke schön|vielen dank)$/.test(bare)) return { as: 'polite', de: 'Bitte.', en: 'You\'re welcome.' }
   if (/^(?:hallo|guten tag|guten abend|hi|hey)$/.test(bare)) return { as: 'polite', de: 'Hallo.', en: 'Hello.' }
   if (/^bist du ein hund$/.test(t)) return { as: 'polite', de: 'Wuff.', en: 'Woof.' }
@@ -199,13 +224,13 @@ export function reply(h, who, text, { asked: log = [], said = [], back = false, 
   if (/^(?:sind sie|kommen sie|woher kommen sie|wie heißen sie|wo kommen sie)\b/.test(t)) return slip('That\'s right to somebody you don\'t know. In this house everybody says *du*.', true)
   for (const [re, hint] of SLIPS) if (re.test(t)) return slip(hint)
   if (TELLS.test(t) && !q) return slip('That tells them. To ask, start with the other word.')
-  if (/^(?:ich|i am|i'm|jag)\b/.test(t)) { const bad = WRONG.find(([re]) => re.test(t)); return bad ? slip(bad[1], false, `${mend(t)} Und du?`) : slip('That\'s about you. Ask about them, or put *Und du?* after it.', true) }
+  if (/^(?:ich|i am|i'm|jag)\b/.test(t)) { const bad = WRONG.find(([re]) => re.test(t)); return bad ? slip(bad[1], false, mend(t, text) && `${mend(t, text)} Und du?`) : slip('That\'s about you. Ask about them, or put *Und du?* after it.', true) }
   // One letter off in something they'd understand
   const J = judge({ k: 'reply', do: '', about: 'you', ok: CANON }, t, { lesson: WORDS, tries: 0 })
   if (J.as === 'near') return { ...reply(h, who, J.was, { asked: log, said, open }), near: J.was }
   if (J.as === 'slip' && /^(?:One letter|Two letters) /.test(J.say)) return slip(J.say)
   return /\b(?:du|dir|dich|dein|deine)\b/.test(t) ? { as: 'other', de: 'Das sage ich nicht.', en: 'I\'m not telling you.' } : { as: 'other', de: 'Das weiß ich nicht.', en: 'I don\'t know.' }
-  function slip(hint, right = false, show = '') { return { as: 'slip', de: 'Wie bitte?', en: 'Sorry?', hint, right: right ? '' : show || near(lead(whole)) } }
+  function slip(hint, right = false, show = '') { return { as: 'slip', de: 'Wie bitte?', en: 'Sorry?', hint, right: right || show === null ? '' : show || near(lead(whole)) } }
 }
 const CANON = ['Bist du neu?', 'Bist du müde?', 'Woher kommst du?', 'Wo kommst du her?', ...TOWNS.map((t) => `Kommst du aus ${t}?`)]
 const WORDS = { new: ['bist', 'du', 'neu', 'müde', 'woher', 'kommst', 'wo', 'her', 'aus', 'nicht', 'ich', 'bin', ...TOWNS], know: ['ja', 'nein', 'hallo'], names: [] }

@@ -2,7 +2,7 @@
 // node german/check/judge.mjs <lesson file>             checks every answer a lesson lists
 // node german/check/judge.mjs <lesson file> 1.5 again "an answer"   the sentence that comes when the first was missed
 // node german/check/judge.mjs <lesson file> 1.5         shows a screen. With "an answer" after it: what the app says. With a third: the second try
-import { judge, order, plain, fits, fill, about, second, WORDS } from '../../docs/german/next/judge.js'
+import { alone, judge, order, plain, fits, fill, about, second, WORDS } from '../../docs/german/next/judge.js'
 
 // --pairs (two minutes): every two phrases of the lesson in a row, twice, in every task. --why: the same, and prints each reason
 
@@ -92,10 +92,24 @@ export function check(L) {
   return out
 }
 
+// Single answers somebody found: where, what, what it must be, and what the reply has in it
+const FOUND = [
+  ...['lie', 'lie2+'].flatMap((l) => [[l, 'Nej, du bist Mila', 'slip', 'Swedish'], [l, 'Hej du bist Mila', 'slip', 'Swedish'], [l, 'Nen, du bist Mila', 'slip', 'Nen'], [l, 'Du bist Mila inte Kemal', 'slip'], [l, 'Du bist Milla', 'near', ''], [l, 'Nein, du bist Mila', 'right'], [l, 'Klar, du bist Mila', 'right']]),
+  ...['lie2', 'lie2+'].flatMap((l) => [[l, 'Nej, ich bin Robin', 'slip', 'Swedish'], [l, 'No, ich bin Robin', 'slip', 'English'], [l, 'Ich bin Robin och du bist Mila', 'slip', 'och'], [l, 'Ich bin Robin, nicht du', 'right'], [l, 'Du bist Mila, nicht ich', 'right'], [l, 'Nein, ich bin Robin!', 'right']]),
+  ['lie+', 'Nej, ich bin neu', 'slip', 'Swedish'], ['lie+', 'Nein, ich bin neu, nicht du', 'right'], ['lie2+', 'Du bist nicht ich', 'right'],
+  ['2.7 alone', 'Mila, bist du neu?', 'right'], ['2.7 alone', 'Bist du neu, Mila?', 'right'], ['2.7 alone', 'Hallo Mila! Bist du neu?', 'right'], ['2.10 alone', 'Ich bin Robin. Und du, Mila?', 'right'], ['2.7', 'Bist du neu, Mila?', 'but', "don't know"],
+  ['3.5', 'Wie bitte? Komm!', 'slip', 'One more word'], ['3.5', 'Wie bitte? Kom!', 'slip', 'two'], ['3.5', 'Wie bitte? Nein, du bist ein Hund!', 'right'], ['3.5', 'Wie bitte? Du bist ein Hund!', 'but', 'giggles'], ['3.5+', 'Wie bitte? Komm!', 'slip', 'One more word'],
+  ['tonight', 'Gut Abend, komm rein', 'slip', 'Abend'], ['tonight', 'Gute Abend, komm rein', 'slip', 'Abend'], ['tonight', 'Hallo anna, komm rein', 'near', 'capital'], ['tonight', 'Komm rein anna', 'near', 'capital'], ['tonight', 'Ja, komm rein, anna', 'near', 'capital'], ['tonight', 'Hallo Anna, komm rein', 'right'], ['tonight', 'Komm rein bitte', 'right'],
+  ['2.9+', 'Nein, ich bin müde', 'right'], ['3.3+', 'Nein, ich bin müde. Und du?', 'right'], ['3.3+', 'Nein, ich bin ein Katze. Und du?', 'but', 'eine Katze'],
+]
+export function found(L, X) {
+  return FOUND.flatMap(([at, q, as, has = '']) => { const key = at.replace(/\+| alone/g, ''), [i, j] = key.split('.'), base = X[key] ?? L.parts[i - 1][j - 1], s = at.endsWith('+') ? second(base) : at.endsWith('alone') ? alone(base) : base, g = judge(s, q, { lesson: L, name: 'Robin' }); return g.as === as && g.say.includes(has) ? [] : [`${at} "${q}" gives ${g.as}: ${g.say}, and should be ${as} ${has}`] })
+}
+
 if (process.argv[1]?.endsWith('judge.mjs') && process.argv[2]) {
   const { pathToFileURL } = await import('node:url'), { resolve } = await import('node:path')
   const { default: L } = await import(pathToFileURL(resolve(process.argv[2]))), [, , , at, ...said] = process.argv
-  if (!at || at.startsWith('--')) { const X = (await import('../phases/2.2/more.mjs')).default, o = [...check(L), ...check({ ...L, parts: [[X.tonight, X.lie, X.lie2]], pics: Object.fromEntries(Object.keys(L.strip).map((a) => [a, a])) }).map((x) => `more ${x}`)]; console.log(o.join('\n') || 'every listed answer gives what it should'); process.exit(o.length ? 1 : 0) }
+  if (!at || at.startsWith('--')) { const X = (await import('../phases/2.2/more.mjs')).default, o = [...check(L), ...check({ ...L, parts: [[X.tonight, X.lie, X.lie2]], pics: Object.fromEntries(Object.keys(L.strip).map((a) => [a, a])) }).map((x) => `more ${x}`), ...found(L, X)]; console.log(o.join('\n') || 'every listed answer gives what it should'); process.exit(o.length ? 1 : 0) }
   const [p, n] = at.split('.').map(Number), later = said[0] === 'again' && said.shift(), first = L.parts[p - 1]?.[n - 1], s = later && first?.again ? second(first) : first
   if (!s) { console.log(`The end of part ${p}.`); process.exit() }
   const en = (o) => (o ? Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(' · ') : ''), react = (t) => (Array.isArray(s.react) ? (s.react.find((r) => plain(t).includes(plain(r.if))) ?? s.react.at(-1)).then : s.react ?? '')

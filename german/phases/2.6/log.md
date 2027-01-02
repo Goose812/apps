@@ -110,3 +110,16 @@ New since then and not yet seen by anybody: seventeen drawings for lesson 1, in 
 - A line from Mila about her lie at the end of practice: **yes**, done
 - A set with two lies, or none: **yes**, unit 1 (4.x), when there are more words to lie with
 - Another hint when the same wrong answer comes twice: **yes**, 3.2
+
+## Round 4, the last one: only German, CHANGES
+
+1. *Nej, ich bin Robin* counted as right when you answer one of Mila's lies, and so did *hej*, *och*, *inte* and *no* → a word from home in a right sentence is always a slip, in every writing task: "The rest is right. *Nej* is Swedish. You know the German word."
+2. In practice you're told that Mila is under the table, and then her name was a mistake → she may be called by name there
+3. *Komm!* got "One letter is missing", with both *m* there → its own reply
+4. *Nein, du bist ein Hund!*, *Ich bin Robin, nicht du*, *Nein, ich bin müde* → right
+5. *Gut Abend* passed, and *Gute Abend* got the wrong reason → "The word before it ends as in *Guten Tag*."
+6. *Hallo anna, komm rein* → right, with the capital shown
+7. *Milla* was taken for your own name → right, with the spelling shown
+8. *ein Katze* → "It's *eine Katze*."
+
+**Decided after four rounds.** Teaching, games and look approve. Everything German listed in round 4 is in, and the answers are in the check (`FOUND` in check/judge.mjs). Nobody has read those last changes. Step 3.2 is about nothing but judging answers, with the same reviewer and fifteen answers for each writing task, so they are read there. 2.2 and 2.6 are let through.

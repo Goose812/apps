@@ -67,3 +67,17 @@
 - The questions you wrote, each with its sound, at the end of the evening: **yes**, 3.5
 - *Undo*: **no**. A plate can be moved for nothing
 - Windows with something worth asking about afterwards: **yes**, unit 2, when there are more questions
+
+## Round 3: only German, CHANGES
+
+1. *Ich bin Robin. Ich komme aus Schweden. Und du?* wasn't understood → the last thing you say about yourself counts, and they say *Hallo!* first
+2. The sentence shown after the second mistake could be wrong German: *aus stockholm*, *Ich bin kommer aus …* → your own capitals stay. What doesn't end up as a German sentence isn't shown, and every such sentence in the check is held against a list of what is allowed
+3. *Bist du Student?* was taken for a name, so somebody from Köln seemed to say that he isn't German → only names we know are names. *Bist du Deutscher?* is answered with where they come from
+4. *Bist du neu in Köln?* → *Ich bin neu im Haus.* The place may stand before *neu* too
+5. Two towns with *oder*, *wach oder müde*, *aber bist du …*, *nicht mehr*, and a question followed by something about yourself → answered. Two different questions in a row → one thing at a time
+6. *Ich auch* after a sentence with *nicht* → "To say *me neither*, it's *Ich auch nicht*." *Ach, du auch!* only when it's true of them
+7. They asked back what you had just told them → not any more
+8. Greetings with a name, *Danke, gute Nacht!*, *Auf Wiedersehen!*, and ten likely Swedish slips (*här*, *också*, *von Stockholm*, *Woher kommst?*) → answered, or a hint
+
+**Wish**
+- They greet you by name when you introduce yourself: **half**. They say *Hallo!*, since the name can't be recorded in their voice

@@ -30,6 +30,8 @@ const SV = 'hej hejsan hallå tack jag är heter mitt namn och dig ny god dag va
 const FOREIGN = OTHER.slice(0, OTHER.indexOf('gut'))
 export const WORDS = (L) => new Set([OTHER, L && [L.new, L.know, L.old, L.names, L.rule?.forms]].flat(2).filter(Boolean).flatMap((w) => plain(w).split(' ')))
 // A badly written bin isn't a name either, where the verb is missing. In Ich bin Ben it is
+// Words from home that slip in around a right sentence, with the German one where the lesson has it
+const HOME = { nej: 'Swedish', nä: 'Swedish', no: 'English', hej: 'Swedish', hejsan: 'Swedish', hallå: 'Swedish', och: 'Swedish', and: 'English', inte: 'Swedish', not: 'English', jo: 'Swedish', yes: 'English', men: 'Swedish', but: 'English' }, OFF = /^(?:nen|nine|nain|näin|nien|neine|nin)$/
 const VERB = /^(b[ieu]*n+|b[ei]+[ms]?|bn|bins?|biin|hei.*|heter|heis.*)$/
 // The same sentence? <name> is any one to three words that the lesson doesn't know
 function same(want, got, name, own, inside, open = inside) {
@@ -93,6 +95,9 @@ export function second(s) {
   return { ...s, ...Object.fromEntries(CLEAR.map((k) => [k, undefined])), ...a, k: s.k === 'build' && !a.tiles ? 'reply' : s.k, ok: a.ok ?? [], but: [...(a.but ?? []), ...turn(s.but)], slips: [...(a.slips ?? []), ...turn(s.slips)], too: [...(a.too ?? []), ...(a.same ? [...(s.ok ?? []), ...(s.too ?? [])].map((o) => swap(o, both)) : [])] }
 }
 
+/** Outside the lesson nobody has just seen what came before, so some steps have another line there. By then you know who is under the table */
+export const alone = (s) => (s?.alone ? { ...s, sit: s.alone, ...(/^(?:Mila is under|The table)/.test(s.alone) && { to: 'Mila', but: (s.but ?? []).filter((b) => !/don't know yet/.test(b.say)) }) } : s)
+
 export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const got = plain(text), own = WORDS(L), nobody = new Set([...own, ...(L?.typos ?? []).filter((w) => w !== plain(name ?? ''))]), raw = [...(s.ok ?? []), ...(s.too ?? [])]
   if (!got) return { as: 'empty' }
@@ -102,8 +107,15 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   const mine = (t) => fill(t, said ?? HOLE), show = (t) => { const x = t.replaceAll(HOLE, '…').replaceAll('….', '…'); return typed || /\s/.test(x) ? (/[.?!…]$/.test(x) ? x : `${x}.`) : x }
   const oks = (s.ok ?? []).map(mine), hit = raw.find((o) => same(o, got, name, nobody))
   if (hit) return { as: 'right', say: 'Right.', was: show(mine(hit)) }
+  const slipped = (s.slips ?? []).some((x) => fits(x.if, text, name, nobody))
+  // Right, but for a word from home
+  const abroad = typed && !slipped && G.find((w) => (HOME[w] || OFF.test(w)) && w !== plain(name ?? ''))
+  if (abroad && G.length > 1 && judge(s, seen.filter((_, n) => G[n] !== abroad).join(' '), { lesson: L, name, tries }).as === 'right') {
+    const w = seen[G.indexOf(abroad)], from = HOME[abroad]
+    return tries ? { as: 'wrong', say: 'Not that either. It goes like this:', was: show(oks[0]), why: from ? `*${w}* is ${from}.` : '' } : { as: 'slip', say: `The rest is right. ${from ? `*${w}* is ${from}. ${/^(?:och|and|inte|not|men|but)$/.test(abroad) ? 'You can leave it out.' : 'You know the German word.'}` : `Look at *${w}* again.`}`, was: show(oks[0]) }
+  }
   // In your own life it's somebody the app has never heard of
-  if (s.friend && G.length > 2 && !(s.but ?? []).some((b) => fits(b.if, text, name, nobody))) { const i = seen.findIndex((w, n) => /^\p{Lu}/u.test(w) && !nobody.has(G[n]) && !/^(bin|heiße|heisse)$/.test(G[n - 1] ?? '') && (n ? !new RegExp(`[.!?]\\s*${w}`).test(text) : /^\S+\s*[,!]/.test(text))); if (i < 0 && /^(?:hallo |guten abend )?komm rein \p{Ll}{2,}$/u.test(got) && !nobody.has(G.at(-1)) && !/^(?:schnell|bitte|doch|mal|jetzt|los|endlich|ruhig|gern|gerne|sofort|da|so|freund|freundin)$/.test(G.at(-1))) return { as: 'near', say: 'Right. A name has a capital letter:', was: text.trim().replace(/(\p{L})(\p{L}+[.!]*)$/u, (_, a, b) => a.toUpperCase() + b) }; if (i >= 0) { const r = judge({ ...s, friend: false }, text.replace(seen[i], ''), { lesson: L, name, tries }); return r.as === 'right' ? { ...r, was: text.trim() } : r } }
+  if (s.friend && !slipped && G.length > 2 && !(s.but ?? []).some((b) => fits(b.if, text, name, nobody))) { const i = seen.findIndex((w, n) => /^\p{Lu}/u.test(w) && !nobody.has(G[n]) && !/^(bin|heiße|heisse)$/.test(G[n - 1] ?? '') && (n ? !new RegExp(`[.!?]\\s*${w}`).test(text) : /^\S+\s*[,!]/.test(text))); const small = /^(?:(?:ja|na) )?(?:hallo |hi |guten abend )?(?:ja )?komm rein (\p{Ll}{2,})$/u.exec(got)?.[1] ?? /^(?:hallo|hi|guten abend) (\p{Ll}{2,}) komm rein$/u.exec(got)?.[1]; if (i < 0 && small && !nobody.has(small) && !HOME[small] && !/^(?:schnell|bitte|doch|mal|jetzt|los|endlich|ruhig|gern|gerne|sofort|da|so|ja|nur|freund|freundin)$/.test(small)) return { as: 'near', say: 'Right. A name has a capital letter:', was: text.trim().replace(new RegExp(`(?<!\\p{L})${small}(?!\\p{L})`, 'u'), (w) => w[0].toUpperCase() + w.slice(1)) }; if (i >= 0) { const r = judge({ ...s, friend: false }, text.replace(seen[i], ''), { lesson: L, name, tries }); return r.as === 'right' ? { ...r, was: text.trim() } : r } }
   // First of all ich and du, sentence by sentence, in every task and however much is right around them. Nothing kind is said before this
   const LIKE = new Set('ist bis ben binn är am are is'.split(' ').filter((w) => ![L?.new, L?.know, L?.old].flat().some((x) => x && plain(x) === w)))
   const broken = (typed || s.k === 'build') && ((L?.rule?.forms ?? []).includes('bist') || (L?.old ?? []).includes('bist')) ? text.split(/[.!?,;:…]+/).map((x) => plain(x).split(' ')).flatMap((w) => w.flatMap((v, i) => { const near = [w[i - 1], w[i + 1]], who = { bin: ['du', 'ich'], bist: ['ich', 'du'] }[v]; return (who ? near.includes(who[0]) && !near.includes(who[1]) : LIKE.has(v) && (near.includes('ich') || near.includes('du'))) ? [[near[0] === 'ich' || near[0] === 'du' ? `${near[0]} ${v}` : `${v} ${near[1]}`, near.includes('ich') && !(LIKE.has(v) && near[0] === 'du') ? 'ich' : 'du']] : [] }))[0] : undefined
@@ -171,6 +183,8 @@ export function judge(s, text, { lesson: L, name, tries = 0 } = {}) {
   if (typed && about(s) === 'me') { const i = G.indexOf('ich'); if (i >= 0 && G[i + 2] && !own.has(G[i + 1]) && G[i + 1].length < 5 && !VERB.test(G[i + 1]) && /^\p{Ll}/u.test(seen[i + 1])) return no('*Ich* is right. Look at the word after it.') }
   // More than one sentence: the word beside the wrong one says which
   if (broken && (alone > 1 || !about(s))) return no(`*${broken[1] === 'ich' ? 'Ich' : 'Du'}* is right. Look at the word beside it.`)
+  // One letter off in the name of somebody in the lesson isn't your own name
+  if (typed) for (const n of L?.names ?? []) { const i = G.findIndex((w) => !nobody.has(w) && w !== plain(name ?? '') && one(plain(n), w)); if (i >= 0 && raw.some((o) => has(plain(o), plain(n)) && same(o, G.map((w, k) => (k === i ? plain(n) : w)).join(' '), name, nobody))) return { as: 'near', say: 'Right. It\'s written like this:', was: show(text.trim().replace(seen[i], n)) } }
   const slip = [...(s.slips ?? []), ...COMMON.filter((c) => !c.right)].find((x) => fits(x.if, text, name, nobody) && !(mixed && /missing/.test(x.say)))
   // In a dictation something else may be off too. Then that is said at once
   if (slip) { const there = plain(slip.if.replace(/[|~?]/g, ' ')).split(' '), too = s.k === 'write' && off.find(([k, , j]) => ['soft', 'spell', 'other'].includes(k) && !there.includes(T[j])); return no(slip.say + (too ? ` And look at *${my(T[too[2]])}* once more.` : '')) }

@@ -1,7 +1,7 @@
 // The redone course as a grey trial: every screen in german/phases/2.1/map.md, with lesson 1 in it. Keeps its own place, and never touches the app.
 import L from './lesson1.js'
 import C from './course.js'
-import { second, plain } from './judge.js'
+import { second, plain, alone } from './judge.js'
 import { EMPTY, LENGTHS, wake, offer, done, plan, leave, jump, here, button, instead } from './today.js'
 import { newCard, answerCard, due as dueCards } from '../core.js'
 import { el, text, p, btn, speak, hush, hasVoice, draw as paint, sound, pic, tape } from './ui.js'
@@ -23,8 +23,6 @@ const iphone = () => now().iphone
 
 // ── What is in each thing you can open ──
 const made = (u, l) => C.units[u]?.lessons[l]?.made
-/** Outside the lesson nobody has just seen what came before, so some steps have another line there */
-const alone = (s) => (s?.alone ? { ...s, sit: s.alone } : s)
 const ref = (r) => alone(r === 'last' ? { k: 'scene', at: 'bells', title: 'What happened last', en: `${L.now} ${L.open}` } : r === 'tonight' ? C.tonight : r.endsWith('+') ? { ...second(C[r.slice(0, -1)]), again: C[r.slice(0, -1)] } : ['lie', 'lie2', 'come'].includes(r) ? C[r] : second(L.parts[r.split('.')[0]][r.split('.')[1]]))
 /** In review: whoever solved the second sentence yesterday gets the first one today, and not the same one again */
 const later = (s) => (s?.later ? { ...s, ...s.later } : s)

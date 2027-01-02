@@ -60,7 +60,7 @@ export function bells(R, A) {
     if (r.as === 'fact' && !R.free) {
       log.push({ k: r.k, short: r.short }); R.texts.push(said.me); R.cost++; R.owe = false
       // Nobody asks back what you've just told them
-      if (R.cost >= h.back && !R.back && !r.told) { said.de += ' Und du?'; R.answer = R.back = true }
+      if (R.cost >= h.back && !R.back && !r.told) { said.de += ' Und du?'; R.answer = said.de; R.back = true }
     }
     go({ said }); if (!quiet()) speak([['you', said.de]], { S })
   }

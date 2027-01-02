@@ -2929,6 +2929,10 @@ export default {
   ],
   "slips": [
    {
+    "if": "~gut abend|~gute abend|~guter abend|~god abend|~guden abend|~gutes abend",
+    "say": "*Abend* is right. The word before it ends as in *Guten Tag*."
+   },
+   {
     "if": "~hej|~hejsan|~hallå|~tja",
     "say": "*Hej* is Swedish. You know a German one."
    },
@@ -3146,7 +3150,11 @@ export default {
    "Nein, du bist Mila. Ich bin <name>.",
    "Du bist Mila. Ich bin <name>.",
    "Ich bin nicht Mila. Du bist Mila.",
-   "Nein, ich bin nicht Mila. Du bist Mila."
+   "Nein, ich bin nicht Mila. Du bist Mila.",
+   "Ich bin <name>, nicht du",
+   "Ich bin <name>, nicht Mila",
+   "Du bist Mila, nicht ich",
+   "Nein, du bist Mila, nicht ich"
   ],
   "but": [
    {
@@ -3233,7 +3241,13 @@ export default {
     "Nein, ich bin <name>. Du bist Mila.",
     "Du bist nicht <name>",
     "Nein, du bist nicht <name>",
-    "Nein, du bist nicht <name>. Du bist Mila."
+    "Nein, du bist nicht <name>. Du bist Mila.",
+    "Ich bin <name>, nicht du",
+    "Nein, ich bin <name>, nicht du",
+    "Du bist Mila, nicht ich",
+    "Nein, du bist Mila, nicht ich",
+    "Du bist nicht ich",
+    "Nein, du bist nicht ich"
    ],
    "but": [
     {

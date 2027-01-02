@@ -1497,6 +1497,10 @@ export default {
      ],
      "but": [
       {
+       "if": "~ich bin ein katze|~ich bin katze",
+       "say": "Right idea. It's *eine Katze*. This time with a word from the lesson."
+      },
+      {
        "if": "nein",
        "say": "Right. This time say who you are as well."
       },
@@ -1530,6 +1534,12 @@ export default {
       "Nein, ich bin Mila",
       "Nein, ich bin Paul",
       "Nein, ich bin eine Katze",
+      "Nein, ich bin müde",
+      "Nein, ich bin krank",
+      "Nein, ich bin fertig",
+      "Nein, ich bin hungrig",
+      "Nein, ich bin alt",
+      "Nein, ich bin jung",
       "Nein, ich bin ein Kaktus",
       "Ja, ich bin neu hier",
       "Ja, ich bin auch neu",
@@ -2001,6 +2011,10 @@ export default {
        "say": "Right, for his last question. Now he asks if you're new."
       },
       {
+       "if": "~ich bin ein katze|~ich bin katze",
+       "say": "Right idea. It's *eine Katze*. This time with a word from the lesson."
+      },
+      {
        "if": "~und du bist",
        "say": "Right. People ask like that too. This time with only two words."
       },
@@ -2046,6 +2060,12 @@ export default {
       "Nein, ich bin Paul. Und du?",
       "Nein, ich bin Kemal. Und du?",
       "Nein, ich bin eine Katze. Und du?",
+      "Nein, ich bin müde. Und du?",
+      "Nein, ich bin krank. Und du?",
+      "Nein, ich bin fertig. Und du?",
+      "Nein, ich bin hungrig. Und du?",
+      "Nein, ich bin alt. Und du?",
+      "Nein, ich bin jung. Und du?",
       "Nein, ich bin ein Kaktus. Und du?",
       "Ja, ich bin neu hier. Und du?",
       "Ja, ich bin auch neu. Und du?",
@@ -2278,11 +2298,14 @@ export default {
      "Wie bitte? Du bist nicht Kemal! Komm rein!",
      "Wie bitte? Du bist nicht Kemal! Nein!",
      "Wie bitte? Nie!",
-     "Wie bitte? Niemals!"
+     "Wie bitte? Niemals!",
+     "Wie bitte? Nein, du bist ein Hund!",
+     "Wie bitte? Du bist ein Hund! Komm rein!",
+     "Wie bitte? Du bist ein Hund! Nein!"
     ],
     "but": [
      {
-      "if": "wie bitte du bist mila|wie bitte bist du mila|wie bitte du bist kemal|wie bitte bist du kemal|wie bitte du bist nicht kemal",
+      "if": "wie bitte du bist mila|wie bitte bist du mila|wie bitte du bist kemal|wie bitte bist du kemal|wie bitte du bist nicht kemal|wie bitte du bist ein hund|wie bitte bist du ein hund",
       "say": "Right. She giggles. This time also say if she may come in."
      },
      {
@@ -2316,8 +2339,12 @@ export default {
       "say": "It sounds right. It has two *m*, and then *e* before *i*."
      },
      {
-      "if": "wie bitte kom|wie bitte komm|kom",
-      "say": "One letter is missing: *Komm* has two *m*. And one more word comes after it."
+      "if": "wie bitte kom|kom",
+      "say": "That word has two *m*. And one more word comes after it."
+     },
+     {
+      "if": "wie bitte komm|komm",
+      "say": "*Komm* is right. One more word comes after it."
      },
      {
       "if": "wie bitte rein",
@@ -2379,8 +2406,12 @@ export default {
      ],
      "slips": [
       {
-       "if": "wie bitte kom|wie bitte komm|kom",
-       "say": "One letter is missing: *Komm* has two *m*. And one more word comes after it."
+       "if": "wie bitte kom|kom",
+       "say": "That word has two *m*. And one more word comes after it."
+      },
+      {
+       "if": "wie bitte komm|komm",
+       "say": "*Komm* is right. One more word comes after it."
       }
      ],
      "react": "She comes in, and bows to the cactus.",
