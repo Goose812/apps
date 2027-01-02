@@ -4,6 +4,8 @@ How things get approved: [REVIEW.md](REVIEW.md). What lessons and screens must m
 
 A phase is a row of **steps**. Each step makes one thing that can be read or tried by itself, with its own pass rules and its own few reviewers. The next step starts when they have all approved. At the end of a phase the whole panel looks at everything together, since good parts can make a bad whole.
 
+Where a step says the owner picks, tries or says yes, it goes on [TO-TEST.md](TO-TEST.md) and the work goes on. Nothing waits.
+
 What everything else rests on comes first, while it is cheap to change: words on paper, a trial of the screens, one lesson, one unit, then many.
 
 | Phase | What comes out | Steps | The owner |
@@ -40,7 +42,7 @@ Nothing here is code for the app. Drawings and sound come later.
 **Reviewers:** German (would people say it?), teaching (right order, possible for a beginner?), learner (would I use it?).
 
 ### 1.2 The story
-*Waiting for the owner's choice: [three stories](phases/1.2/directions.md).*
+*The garden, out of [three](phases/1.2/directions.md). Everyone who read them picked it, and the owner left the choice open.*
 **Makes:** three directions of half a page each. The owner picks. The owner is also the learner, so endings and secrets go in a file of their own and stay out of what the owner reads. Then the chosen one in full: the people and what they want, who the learner is, what happens in each of the ten units, the ending, and anything in it that can be read (a letter, notes, signs) in full.
 **Done when**
 - The ending is written. A table shows where everything it needs is planted.

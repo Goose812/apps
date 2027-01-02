@@ -1,6 +1,8 @@
 # How things get approved
 
-The steps are in [PHASES.md](PHASES.md), the shared pass rules in [RULES.md](RULES.md). **A step is done when every reviewer named for it approves. The next one doesn't start before that.** At the end of a phase, everyone named there looks at the whole. Where it says so, the owner also tries it and says yes.
+The steps are in [PHASES.md](PHASES.md), the shared pass rules in [RULES.md](RULES.md). **A step is done when every reviewer named for it approves. The next one doesn't start before that.** At the end of a phase, everyone named there looks at the whole.
+
+**The owner never holds up the work** (their decision, 2027-01-02). Everything they should try, choose or judge goes on [TO-TEST.md](TO-TEST.md), and the work goes on with the best guess. What they say later goes in as a finding, and counts for more than any reviewer. New accounts, services, costs and anything else CLAUDE.md asks a yes for still wait.
 
 ## The loop, for every step
 
@@ -11,7 +13,8 @@ The steps are in [PHASES.md](PHASES.md), the shared pass rules in [RULES.md](RUL
 5. **Log.** Every finding gets a number in `phases/<step>/log.md`: who, how bad, what, and what came of it (fixed, later, or no and why).
 6. **Fix.** Check every finding first, since reviewers can be wrong. Blockers and majors get fixed. A minor gets fixed or goes to `phases/later.md` with a reason. If you disagree, write back to that reviewer and say why.
 7. **Review again.** The same reviewers, who remember what they said, get the log and the new version. The learner is the exception: **a new learner every round**, because one who has seen the lesson already knows the answers.
-8. **Still no after four rounds**, or two reviewers who want opposite things: the owner gets both sides and decides.
+8. **Still no after four rounds**, or two reviewers who want opposite things: whoever leads the work decides, writes down both sides in the log, and puts it on TO-TEST.md if the owner could see it differently.
+9. **Feature requests.** A reviewer may ask for something new, for the step or for later. It goes in the log as a wish. Whoever leads the work says yes, later or no, with a reason. No more than what makes the course teach better or be more fun, and nothing that costs money, needs an account or sends data anywhere.
 
 After a phase: `phases/<phase>-report.md` for the owner, one page. What was made, each pass rule and its state, each reviewer's rounds and verdict, what wasn't checked.
 
@@ -29,7 +32,7 @@ Fixes for one reviewer can spoil things for another. So after the last fix, ever
 - No browser of your own unless the brief says so. The walk has every screen. One browser at a time on this computer.
 - A pass rule you can't check from what you were given is a finding too.
 
-**The answer:** APPROVE or CHANGES, then the pass rules, then the findings with the worst first. Each finding: where (picture or step), what happens, why it matters for this learner, what to do about it.
+**The answer:** APPROVE or CHANGES, then the pass rules, then the findings with the worst first, then wishes: features you'd like to see, and what they would do for this learner. Each finding: where (picture or step), what happens, why it matters for this learner, what to do about it.
 
 | | |
 |---|---|
